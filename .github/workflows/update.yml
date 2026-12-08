@@ -45,6 +45,7 @@ jobs:
           LEAGUE: ${{ vars.LEAGUE }}
           TRADE_BUDGET: ${{ github.event.inputs.trade_budget || '40' }}
           PREV_TRADE_URL: ${{ steps.pages.outputs.base_url }}/data/trade.json
+          PREV_HISTORY_URL: ${{ steps.pages.outputs.base_url }}/data/history.json
         run: node scripts/update.mjs
 
       - uses: actions/upload-pages-artifact@v3

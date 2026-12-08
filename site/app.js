@@ -1,8 +1,11 @@
-// PoE Craft EV – computes expected cost/profit in the browser from the generated JSON files.
+// PoE Craft EV – computes expected cost/profit, risk, confidence and trends in the browser
+// from the generated JSON files.
 
 const STALE_MIN = 90; // poe.ninja prices older than this are flagged red
+const SIMS = 4000; // Monte Carlo runs per craft for the risk columns
 const PHASES = { start: "Start", v1: "W1", mid: "W2–4", late: "Late" };
-const PHASE_ORDER = { start: 0, v1: 1, mid: 2, late: 3 };
+const LIFEFORCE = ["Wild Crystallised Lifeforce", "Vivid Crystallised Lifeforce", "Primal Crystallised Lifeforce", "Sacred Crystallised Lifeforce"];
+const STORE = "poe-craft-ev.settings.v1";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -10,20 +13,69 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 let DATA = null;
 let ROWS = [];
 let BY_ID = {};
-let USES = {}; // "craftId|role" -> trade entry
-const state = { tab: location.hash === "#fractured" ? "fractured" : "crafts", sort: "profit", asc: false, open: new Set() };
+const state = { tab: "crafts", sort: "profit", asc: false, open: new Set() };
+
+// ---------- settings (saved in this browser) ----------
+
+const FILTERS = ["q", "group", "category", "phase", "tier", "maxcost", "minlist", "hideloss", "hidenosell", "unit"];
+let SETTINGS = { freeLifeforce: false, sellPct: 100, overrides: {}, ui: {} };
+try { SETTINGS = { ...SETTINGS, ...JSON.parse(localStorage.getItem(STORE) || "{}") }; } catch {}
+const saveSettings = () => localStorage.setItem(STORE, JSON.stringify(SETTINGS));
+
+function saveUi() {
+  SETTINGS.ui = { tab: state.tab, sort: state.sort, asc: state.asc, filters: Object.fromEntries(FILTERS.map((f) => [f, $(f).type === "checkbox" ? $(f).checked : $(f).value])) };
+  saveSettings();
+}
+function restoreUi() {
+  const ui = SETTINGS.ui || {};
+  if (location.hash === "#fractured") state.tab = "fractured";
+  else if (ui.tab) state.tab = ui.tab;
+  if (ui.sort) { state.sort = ui.sort; state.asc = !!ui.asc; }
+  for (const [f, v] of Object.entries(ui.filters || {})) {
+    if (!$(f) || f === "category") continue;
+    if ($(f).type === "checkbox") $(f).checked = !!v; else $(f).value = v;
+  }
+}
+
+// ---------- data ----------
 
 async function load() {
   const bust = `?t=${Math.floor(Date.now() / 60000)}`;
-  const [crafts, prices, trade] = await Promise.all(
-    ["crafts", "prices", "trade"].map((f) => fetch(`data/${f}.json${bust}`).then((r) => (r.ok ? r.json() : null))),
+  const [crafts, prices, trade, history] = await Promise.all(
+    ["crafts", "prices", "trade", "history"].map((f) => fetch(`data/${f}.json${bust}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)),
   );
   if (!crafts || !prices) throw new Error("Price data missing – has the GitHub Action run?");
-  DATA = { crafts, prices, trade: trade || { entries: {} } };
-  for (const e of Object.values(DATA.trade.entries || {})) {
-    const uses = e.uses || (e.craft ? [{ craft: e.craft, role: e.role }] : []);
-    for (const u of uses) USES[`${u.craft}|${u.role}`] = e;
+  DATA = { crafts, prices, trade: trade || { entries: {} }, history: history?.days || [] };
+  DATA.useKey = {}; // "craftId|role" -> trade entry key
+  for (const [key, e] of Object.entries(DATA.trade.entries || {})) {
+    for (const u of e.uses || (e.craft ? [{ craft: e.craft, role: e.role }] : [])) DATA.useKey[`${u.craft}|${u.role}`] = key;
   }
+}
+
+// Trade currency ids in old listing samples ("5 divine") -> poe.ninja names
+const CUR = { chaos: "Chaos Orb", divine: "Divine Orb", exalted: "Exalted Orb", alch: "Orb of Alchemy", alt: "Orb of Alteration", fusing: "Orb of Fusing", chrome: "Chromatic Orb", regal: "Regal Orb", vaal: "Vaal Orb", annul: "Orb of Annulment", mirror: "Mirror of Kalandra" };
+
+function entryVals(e) {
+  if (e.vals?.length) return e.vals;
+  return (e.sample || []).map((s) => {
+    const [amt, cur] = s.split(" ");
+    const c = cur === "chaos" ? 1 : CUR[cur] ? DATA.prices.prices[CUR[cur]]?.c : null;
+    return c != null ? Number(amt) * c : null;
+  }).filter((v) => v != null && v > 0).sort((a, b) => a - b);
+}
+
+// A price context: everything a craft's cost/profit depends on. The live one, or one per history day.
+function liveContext() {
+  const trade = {};
+  for (const [key, e] of Object.entries(DATA.trade.entries || {})) {
+    const vals = entryVals(e);
+    trade[key] = { median: e.chaos, low: e.low ?? (vals.length >= 3 ? vals[1] : vals[0] ?? e.chaos), entry: e, vals };
+  }
+  return { prices: Object.fromEntries(Object.entries(DATA.prices.prices).map(([k, v]) => [k, v.c])), bases: Object.fromEntries(Object.entries(DATA.prices.bases || {}).map(([k, v]) => [k, v?.c ?? null])), trade, live: true };
+}
+function dayContext(day) {
+  const trade = Object.fromEntries(Object.entries(day.trade || {}).map(([k, [median, low]]) => [k, { median, low: low ?? median }]));
+  return { prices: day.prices || {}, bases: day.bases || {}, trade, live: false };
 }
 
 // ---------- pricing ----------
@@ -34,78 +86,65 @@ function chanceNum(c) {
   return m ? Number(m[1]) / Number(m[2]) : Number(c);
 }
 
-// Chaos price of an item or recipe. Returns { c, flags:Set }
-function priceOf(name, seen = new Set()) {
+// Chaos price of an item or recipe in a context. Returns { c, flags:Set }
+function priceOf(ctx, name, seen = new Set()) {
   const { recipes, fallbackPrices } = DATA.crafts;
   if (recipes[name] && !seen.has(name)) {
     seen.add(name);
     let c = 0;
     const flags = new Set();
     for (const [it, q] of recipes[name]) {
-      const p = priceOf(it, seen);
+      const p = priceOf(ctx, it, seen);
       if (p.c == null) { flags.add(`no price: ${it}`); continue; }
       c += p.c * q;
       p.flags.forEach((f) => flags.add(f));
     }
     return { c, flags };
   }
-  const p = DATA.prices.prices[name];
-  if (p) return { c: p.c, flags: new Set() };
+  if (SETTINGS.overrides[name] != null && SETTINGS.overrides[name] !== "") return { c: Number(SETTINGS.overrides[name]), flags: new Set([`your price: ${name}`]) };
+  if (SETTINGS.freeLifeforce && LIFEFORCE.includes(name)) return { c: 0, flags: new Set() };
+  if (ctx.prices[name] != null) return { c: ctx.prices[name], flags: new Set() };
   if (fallbackPrices[name] != null) return { c: fallbackPrices[name], flags: new Set([`estimated price: ${name}`]) };
   return { c: null, flags: new Set([`no price: ${name}`]) };
 }
 
 const baseKey = (b) => `base:${b.name}|${b.influence || ""}|${(b.ilvl || [0, 100]).join("-")}`;
 const clusterKey = (b) => `cluster:${b.size}|${b.enchant}|${b.passives}|${b.ilvl.join("-")}`;
-const tradeEntry = (craftId, role) => USES[`${craftId}|${role}`] || null;
-
-// Trade currency ids in listing samples ("5 divine") -> poe.ninja names
-const CUR = { chaos: "Chaos Orb", divine: "Divine Orb", exalted: "Exalted Orb", alch: "Orb of Alchemy", alt: "Orb of Alteration", fusing: "Orb of Fusing", chrome: "Chromatic Orb", regal: "Regal Orb", vaal: "Vaal Orb", annul: "Orb of Annulment", mirror: "Mirror of Kalandra" };
-
-// Price to BUY a base (or sell one as a base): 2nd cheapest listing. The search also matches
-// finished items built on that base, so the median would overstate what a base is worth.
-function basePriceOf(e) {
-  if (!e) return null;
-  const vals = (e.sample || []).map((s) => {
-    const [amt, cur] = s.split(" ");
-    const c = CUR[cur] ? (cur === "chaos" ? 1 : DATA.prices.prices[CUR[cur]]?.c) : null;
-    return c != null ? Number(amt) * c : null;
-  }).filter((v) => v != null && v > 0).sort((a, b) => a - b);
-  if (!vals.length) return e.chaos;
-  return vals.length >= 3 ? vals[1] : vals[0];
-}
+const tradeOf = (ctx, craftId, role) => ctx.trade[DATA.useKey[`${craftId}|${role}`]] || null;
+const tradeBody = (craftId, role) => DATA.trade.entries?.[DATA.useKey[`${craftId}|${role}`]]?.body || null;
 
 function tradeUrl(body) {
   if (!body) return null;
   return `https://www.pathofexile.com/trade/search/${encodeURIComponent(DATA.prices.league)}?q=${encodeURIComponent(JSON.stringify(body))}`;
 }
 
-function basePrice(craft, m) {
+function basePrice(ctx, craft, m) {
   const b = m.base || {};
   if (b.chaos != null) return { c: b.chaos, flags: new Set(["estimated base price"]), src: "manual" };
   if (b.ninjaBase || b.ninjaCluster) {
-    const p = DATA.prices.bases?.[b.ninjaBase ? baseKey(b.ninjaBase) : clusterKey(b.ninjaCluster)];
-    return p ? { c: p.c, flags: new Set(), src: "poe.ninja", listings: p.v } : { c: null, flags: new Set(["no base price"]), src: "poe.ninja" };
+    const c = ctx.bases[b.ninjaBase ? baseKey(b.ninjaBase) : clusterKey(b.ninjaCluster)];
+    const v = DATA.prices.bases?.[b.ninjaBase ? baseKey(b.ninjaBase) : clusterKey(b.ninjaCluster)]?.v;
+    return c != null ? { c, flags: new Set(), src: "poe.ninja", listings: v } : { c: null, flags: new Set(["no base price"]), src: "poe.ninja" };
   }
   if (b.trade) {
-    const e = tradeEntry(craft.id, `base:${m.id}`);
-    return basePriceOf(e) != null
-      ? { c: basePriceOf(e), flags: new Set(), src: "trade", listings: e.total, url: tradeUrl(e.body), updatedAt: e.updatedAt }
-      : { c: null, flags: new Set(["base price from trade not fetched yet"]), src: "trade", url: tradeUrl(e?.body) };
+    const t = tradeOf(ctx, craft.id, `base:${m.id}`);
+    return t?.low != null
+      ? { c: t.low, flags: new Set(), src: "trade, 2nd cheapest", listings: t.entry?.total, url: tradeUrl(tradeBody(craft.id, `base:${m.id}`)) }
+      : { c: null, flags: new Set(["base price from trade not fetched yet"]), src: "trade", url: tradeUrl(tradeBody(craft.id, `base:${m.id}`)) };
   }
   return { c: 0, flags: new Set(), src: "-" };
 }
 
-function evalMethod(craft, m) {
-  const base = basePrice(craft, m);
+function evalMethod(ctx, craft, m) {
+  const base = basePrice(ctx, craft, m);
   const flags = new Set(base.flags);
   let total = base.c ?? 0;
-  let est = false;
+  let est = false, computed = false;
   let minChance = 1;
   const stages = m.stages.map((s) => {
     let cost = 0;
     const parts = s.cost.map(([it, q]) => {
-      const p = priceOf(it);
+      const p = priceOf(ctx, it);
       p.flags.forEach((f) => flags.add(f));
       const c = p.c == null ? null : p.c * q;
       cost += c ?? 0;
@@ -113,39 +152,108 @@ function evalMethod(craft, m) {
     });
     const p = chanceNum(s.chance);
     if (s.est) est = true;
+    if (s.computed) computed = true;
     if (p < minChance) minChance = p;
     const before = total;
     total = s.restart ? (total + cost) / p : total + cost / p;
-    return { label: s.label, cost, p, tries: 1 / p, expected: total - before, restart: !!s.restart, est: !!s.est, parts };
+    return { label: s.label, cost, p, tries: 1 / p, expected: total - before, restart: !!s.restart, est: !!s.est, computed: s.computed, parts };
   });
-  return { m, base, stages, total, est, minChance, flags, complete: base.c != null };
+  return { m, base, stages, total, est, computed, minChance, flags, complete: base.c != null };
 }
 
-function evalCraft(c) {
-  const methods = c.methods.map((m) => evalMethod(c, m));
+function evalCraft(ctx, c) {
+  const methods = c.methods.map((m) => evalMethod(ctx, c, m));
   const valid = methods.filter((x) => x.complete);
   const best = (valid.length ? valid : methods).reduce((a, b) => (a.total <= b.total ? a : b));
-  const sell = tradeEntry(c.id, "sell");
-  const sellC = c.group === "Fractured" ? basePriceOf(sell) : sell?.chaos ?? null;
+  const t = tradeOf(ctx, c.id, "sell");
+  const raw = c.group === "Fractured" ? t?.low : t?.median;
+  const sellC = raw != null ? raw * (SETTINGS.sellPct / 100) : null;
   const profit = sellC != null && best.complete ? sellC - best.total : null;
-  return {
-    c, methods, best, sell, sellC, profit,
-    margin: profit != null && best.total > 0 ? profit / best.total : null,
-    listings: sell?.total ?? null,
-    phase: Math.min(...c.phases.map((p) => PHASE_ORDER[p] ?? 9)),
-    search: [c.name, c.category, c.summary, ...(c.sell?.notables || []), ...((c.sell?.anyOf || []).map((x) => x.text))].join(" ").toLowerCase(),
-  };
+  return { methods, best, t, sellC, profit, margin: profit != null && best.total > 0 ? profit / best.total : null };
 }
 
-// For a gear craft whose base is a fractured trade search: the matching Fractured Bases entry, if any.
-function selfFracture(craftId) {
-  return ROWS.find((r) => r.c.group === "Fractured" && (r.c.usedBy || []).includes(craftId)) || null;
+// ---------- risk (Monte Carlo over the cheapest method) ----------
+
+function simulate(best, sellC) {
+  if (!best.complete) return null;
+  let seed = 987654321;
+  const rnd = () => ((seed = (seed * 1103515245 + 12345) >>> 0) / 4294967296);
+  const geom = (p) => (p >= 1 ? 1 : Math.max(1, Math.ceil(Math.log(1 - rnd()) / Math.log(1 - p))));
+  const base = best.base.c, st = best.stages;
+  const totals = new Float64Array(SIMS);
+  for (let i = 0; i < SIMS; i++) {
+    let total = base, k = 0, guard = 0;
+    while (k < st.length && guard++ < 100000) {
+      const s = st[k];
+      if (!s.restart) { total += geom(s.p) * s.cost; k++; }
+      else { total += s.cost; if (rnd() < s.p) k++; else { total += base; k = 0; } }
+    }
+    totals[i] = total;
+  }
+  totals.sort();
+  const q = (x) => totals[Math.min(SIMS - 1, Math.floor(x * SIMS))];
+  let loss = null;
+  if (sellC != null) { let n = 0; for (const t of totals) if (t > sellC) n++; loss = n / SIMS; }
+  return { p10: q(0.1), p50: q(0.5), p90: q(0.9), loss };
+}
+
+// ---------- confidence ----------
+
+function confidence(r) {
+  const reasons = [];
+  let score = 3;
+  const t = r.t;
+  const n = t?.entry?.total ?? null;
+  if (r.sellC == null) return { level: 0, label: "–", reasons: ["no sell price"] };
+  if (n != null && n < 5) { score -= 2; reasons.push(`only ${n} listed`); }
+  else if (n != null && n < 15) { score -= 1; reasons.push(`${n} listed`); }
+  const vals = t?.vals || [];
+  if (vals.length >= 4) {
+    const v = vals.slice(1), med = v[Math.floor(v.length / 2)];
+    const spread = (v[Math.floor(v.length * 0.75)] - v[Math.floor(v.length * 0.25)]) / med;
+    if (spread > 1) { score -= 1; reasons.push(`wide price spread (${Math.round(spread * 100)}%)`); }
+  }
+  const age = t?.entry?.updatedAt ? (Date.now() - new Date(t.entry.updatedAt)) / 3600e3 : null;
+  if (age != null && age > 6) { score -= 1; reasons.push(`sell price ${age.toFixed(0)} h old`); }
+  if (r.cur.best.est) { score -= 1; reasons.push("some chances are estimates"); }
+  if (r.c.group === "Gear") { score -= 1; reasons.push("trade search matches key mods only"); }
+  if ([...r.cur.best.flags].some((f) => f.startsWith("no price") || f.startsWith("estimated"))) { score -= 1; reasons.push("a cost item is missing or estimated"); }
+  const level = score >= 3 ? 3 : score === 2 ? 2 : 1;
+  return { level, label: ["–", "Low", "Medium", "High"][level], reasons: reasons.length ? reasons : ["many listings, tight prices, guide or game-data odds"] };
+}
+
+// ---------- trend ----------
+
+function trend(c) {
+  const days = DATA.history.slice(-30);
+  if (days.length < 2) return null;
+  const pts = days.map((d) => ({ date: d.date, profit: evalCraft(dayContext(d), c).profit }));
+  const valid = pts.filter((p) => p.profit != null);
+  if (valid.length < 2) return null;
+  const last = valid[valid.length - 1].profit;
+  const weekAgo = valid.find((p) => p.date >= new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10)) || valid[0];
+  return { pts, change: last - weekAgo.profit };
+}
+
+function sparkline(tr) {
+  if (!tr) return '<span class="muted small">building…</span>';
+  const vals = tr.pts.map((p) => p.profit);
+  const ok = vals.filter((v) => v != null);
+  const min = Math.min(0, ...ok), max = Math.max(0, ...ok), w = 84, h = 24;
+  const x = (i) => (i / Math.max(1, vals.length - 1)) * (w - 2) + 1;
+  const y = (v) => h - 2 - ((v - min) / (max - min || 1)) * (h - 4);
+  let d = "", pen = false;
+  vals.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`; pen = true; });
+  const cls = tr.change > 0 ? "pos" : tr.change < 0 ? "neg" : "muted";
+  const title = tr.pts.map((p) => `${p.date}: ${p.profit == null ? "–" : money(p.profit, true, true)}`).join("\n");
+  return `<svg class="spark ${cls}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Profit trend"><title>${esc(title)}</title><line x1="0" x2="${w}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}" class="zero"/><path d="${d}"/></svg>
+    <div class="small ${cls}">${money(tr.change, true)} 7d</div>`;
 }
 
 // ---------- formatting ----------
 
-function money(chaos, signed = false) {
-  if (chaos == null || !isFinite(chaos)) return '<span class="muted">–</span>';
+function money(chaos, signed = false, plain = false) {
+  if (chaos == null || !isFinite(chaos)) return plain ? "–" : '<span class="muted">–</span>';
   const div = DATA.prices.divine || 1;
   const sign = signed && chaos > 0 ? "+" : "";
   if ($("unit").value === "c") return `${sign}${Math.round(chaos).toLocaleString("en-US")}c`;
@@ -184,6 +292,29 @@ function ninjaBaseUrl(base) {
   return null;
 }
 
+// ---------- rows ----------
+
+function buildRows() {
+  const ctx = liveContext();
+  ROWS = DATA.crafts.crafts.map((c) => {
+    const cur = evalCraft(ctx, c);
+    const r = {
+      c, cur, t: cur.t, sellC: cur.sellC, profit: cur.profit, margin: cur.margin,
+      listings: cur.t?.entry?.total ?? null,
+      search: [c.name, c.category, c.summary, ...(c.sell?.notables || []), ...((c.sell?.anyOf || []).map((x) => x.text))].join(" ").toLowerCase(),
+    };
+    r.risk = simulate(cur.best, cur.sellC);
+    r.conf = confidence(r);
+    r.trend = trend(c);
+    return r;
+  });
+  BY_ID = Object.fromEntries(ROWS.map((r) => [r.c.id, r]));
+}
+
+function selfFracture(craftId) {
+  return ROWS.find((r) => r.c.group === "Fractured" && (r.c.usedBy || []).includes(craftId)) || null;
+}
+
 // ---------- rendering ----------
 
 function renderStatus() {
@@ -192,24 +323,26 @@ function renderStatus() {
   const entries = Object.values(DATA.trade.entries || {});
   const withData = entries.filter((e) => e.chaos != null).length;
   const oldest = entries.map((e) => e.updatedAt).filter(Boolean).sort()[0];
+  const custom = [SETTINGS.freeLifeforce && "free lifeforce", SETTINGS.sellPct !== 100 && `selling at ${SETTINGS.sellPct}%`, Object.keys(SETTINGS.overrides).length && `${Object.keys(SETTINGS.overrides).length} own prices`].filter(Boolean);
   $("status").innerHTML = `
     <div>League <strong>${esc(p.league)}</strong> · 1 div = ${Math.round(p.divine)}c</div>
     <div>poe.ninja: <span class="${min > STALE_MIN ? "bad" : "ok"}">${ago(p.updatedAt)}</span>${min > STALE_MIN ? " – prices are stale!" : ""}</div>
-    <div>Trade: ${withData}/${entries.length} searches priced · oldest ${ago(oldest)}</div>`;
+    <div>Trade: ${withData}/${entries.length} searches priced · oldest ${ago(oldest)}</div>
+    ${custom.length ? `<div class="warnline">Your settings: ${esc(custom.join(", "))}</div>` : ""}`;
 }
+
+const inTab = (r) => (state.tab === "fractured" ? r.c.group === "Fractured" : r.c.group !== "Fractured");
 
 function renderTabChrome() {
   const fr = state.tab === "fractured";
-  document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
+  document.querySelectorAll(".tabs button[data-tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
   $("groupWrap").hidden = fr;
   $("tabnote").hidden = !fr;
   $("colName").textContent = fr ? "Fractured base" : "Craft";
   const cats = [...new Set(ROWS.filter(inTab).map((r) => r.c.category))].sort();
-  const cur = $("category").value;
+  const cur = $("category").value || SETTINGS.ui?.filters?.category || "";
   $("category").innerHTML = `<option value="">All</option>` + cats.map((c) => `<option${c === cur ? " selected" : ""}>${esc(c)}</option>`).join("");
 }
-
-const inTab = (r) => (state.tab === "fractured" ? r.c.group === "Fractured" : r.c.group !== "Fractured");
 
 function filterRows() {
   const q = $("q").value.trim().toLowerCase();
@@ -224,7 +357,7 @@ function filterRows() {
     (!cat || r.c.category === cat) &&
     (!ph || r.c.phases.includes(ph)) &&
     (!tier || r.c.tier === tier) &&
-    (!maxc || (r.best.complete && r.best.total <= maxc)) &&
+    (!maxc || (r.risk && r.risk.p90 <= maxc)) &&
     (!minl || (r.listings ?? 0) >= minl) &&
     (!$("hideloss").checked || (r.profit ?? 0) > 0) &&
     (!$("hidenosell").checked || r.sellC != null));
@@ -233,8 +366,9 @@ function filterRows() {
 function sortRows(rows) {
   const k = state.sort;
   const val = (r) => ({
-    name: r.c.name, phase: r.phase, cost: r.best.complete ? r.best.total : null, sell: r.sellC,
-    profit: r.profit, margin: r.margin, chance: r.best.minChance, listings: r.listings,
+    name: r.c.name, cost: r.cur.best.complete ? r.cur.best.total : null, budget: r.risk?.p90 ?? null, sell: r.sellC,
+    profit: r.profit, margin: r.margin, loss: r.risk?.loss ?? null, conf: r.conf.level || null,
+    trend: r.trend?.change ?? null, listings: r.listings,
   }[k]);
   return rows.sort((a, b) => {
     const va = val(a), vb = val(b);
@@ -247,26 +381,30 @@ function sortRows(rows) {
 }
 
 function rowHtml(r) {
-  const c = r.c;
-  const flags = [...r.best.flags];
+  const c = r.c, best = r.cur.best;
+  const flags = [...best.flags];
   const warn = flags.length ? `<span class="badge warn" title="${esc(flags.join("\n"))}">!</span>` : "";
-  const est = r.best.est ? '<span class="badge est" title="At least one chance is an estimate, not from the guide">≈</span>' : "";
-  const sellLow = r.listings != null && r.listings < 5 ? ' <span class="badge warn" title="Fewer than 5 listings – uncertain price">few</span>' : "";
-  const sellUrl = tradeUrl(r.sell?.body);
+  const est = best.est ? '<span class="badge est" title="At least one chance is an estimate">≈</span>' : best.computed ? '<span class="badge data" title="Chances computed from game data (RePoE)">data</span>' : "";
+  const sellUrl = tradeUrl(tradeBody(c.id, "sell"));
   const buildsUrl = ninjaBuildsUrl(c.usage);
-  const baseUrl = r.best.base.url || ninjaBaseUrl(r.best.m.base);
+  const baseUrl = best.base.url || ninjaBaseUrl(best.m.base);
   const open = state.open.has(c.id);
   const usedBy = (c.usedBy || []).length ? ` · used by ${c.usedBy.length} craft${c.usedBy.length > 1 ? "s" : ""}` : "";
+  const risk = r.risk;
+  const lossCls = risk?.loss == null ? "" : risk.loss > 0.5 ? "neg" : risk.loss > 0.25 ? "warn" : "pos";
   return `
   <tr class="craft${open ? " open" : ""}" data-id="${esc(c.id)}">
     <td><div class="cname"><span class="tier">${esc(c.tier)}</span>${esc(c.name)}</div>
-        <div class="cmeta">${esc(c.category)} · ${esc(r.best.m.name)}${c.methods.length > 1 ? ` (best of ${c.methods.length})` : ""}${usedBy}</div></td>
-    <td>${c.phases.map((p) => `<span class="phase">${PHASES[p] || p}</span>`).join("")}</td>
-    <td class="num">${r.best.complete ? money(r.best.total) : '<span class="muted">–</span>'}${warn}${est}</td>
-    <td class="num">${money(r.sellC)}${sellLow}<div class="small muted">${r.sell?.updatedAt ? ago(r.sell.updatedAt) : "not fetched"}</div></td>
+        <div class="cmeta">${esc(c.category)} · ${esc(best.m.name)}${c.methods.length > 1 ? ` (best of ${c.methods.length})` : ""}${usedBy}</div>
+        <div>${c.phases.map((p) => `<span class="phase">${PHASES[p] || p}</span>`).join("")}</div></td>
+    <td class="num">${best.complete ? money(best.total) : '<span class="muted">–</span>'}${warn}${est}<div class="small muted">hardest step ${chanceTxt(best.minChance)}</div></td>
+    <td class="num" title="Budget that finishes the craft in 90% of simulated runs (median ${risk ? money(risk.p50, false, true) : "–"})">${risk ? money(risk.p90) : '<span class="muted">–</span>'}</td>
+    <td class="num">${money(r.sellC)}<div class="small muted">${r.t?.entry?.updatedAt ? ago(r.t.entry.updatedAt) : "not fetched"}</div></td>
     <td class="num ${r.profit > 0 ? "pos" : r.profit < 0 ? "neg" : ""}">${money(r.profit, true)}</td>
     <td class="num ${r.margin > 0 ? "pos" : r.margin < 0 ? "neg" : ""}">${pct(r.margin)}</td>
-    <td class="num">${chanceTxt(r.best.minChance)}</td>
+    <td class="num ${lossCls}" title="Share of simulated runs that cost more than the sell price">${risk?.loss == null ? '<span class="muted">–</span>' : pct(risk.loss)}</td>
+    <td><span class="conf conf${r.conf.level}" title="${esc(r.conf.reasons.join("\n"))}">${r.conf.label}</span></td>
+    <td class="trendcell">${sparkline(r.trend)}</td>
     <td class="num">${r.listings ?? '<span class="muted">–</span>'}</td>
     <td class="links">
       ${sellUrl ? `<a href="${esc(sellUrl)}" target="_blank" rel="noopener">${c.group === "Fractured" ? "Fractured base" : "Finished item"} ↗</a>` : ""}
@@ -278,14 +416,14 @@ function rowHtml(r) {
 }
 
 function methodHtml(r, x) {
-  const isBest = x === r.best;
-  const fr = r.c.group !== "Fractured" && x.base.src === "trade" ? selfFracture(r.c.id) : null;
-  const frNote = fr?.best.complete
-    ? `<div class="small">Fracture it yourself: <a href="#" data-goto="${esc(fr.c.id)}">${money(fr.best.total)} expected</a>${x.base.c != null ? (fr.best.total < x.base.c ? ' <span class="pos">– cheaper than buying</span>' : ' <span class="muted">– buying is cheaper</span>') : ""}</div>`
+  const isBest = x === r.cur.best;
+  const fr = r.c.group !== "Fractured" && x.base.src.startsWith("trade") ? selfFracture(r.c.id) : null;
+  const frNote = fr?.cur.best.complete
+    ? `<div class="small">Fracture it yourself: <a href="#" data-goto="${esc(fr.c.id)}">${money(fr.cur.best.total)} expected</a>${x.base.c != null ? (fr.cur.best.total < x.base.c ? ' <span class="pos">– cheaper than buying</span>' : ' <span class="muted">– buying is cheaper</span>') : ""}</div>`
     : "";
   const rows = x.stages.map((s) => `
     <tr>
-      <td>${esc(s.label)}${s.est ? ' <span class="badge est" title="Estimated chance">≈</span>' : ""}${s.restart ? ' <span class="muted small">(miss = start over)</span>' : ""}
+      <td>${esc(s.label)}${s.est ? ' <span class="badge est" title="Estimated chance">≈</span>' : ""}${s.computed ? ` <span class="badge data" title="${esc(s.computed)}">data</span>` : ""}${s.restart ? ' <span class="muted small">(miss = start over)</span>' : ""}
         <div class="small muted">${s.parts.map((p) => `${p.q}× ${esc(p.it)} = ${p.c == null ? "?" : money(p.c)}`).join(" · ")}</div></td>
       <td class="num">${money(s.cost)}</td>
       <td class="num">${chanceTxt(s.p)}</td>
@@ -306,27 +444,41 @@ function methodHtml(r, x) {
 
 function detailHtml(r) {
   const c = r.c;
-  const sample = r.sell?.sample?.length ? `<p class="sample">Cheapest listings: ${r.sell.sample.map(esc).join(", ")}</p>` : "";
-  const err = r.sell?.error ? `<p class="small neg">Trade error: ${esc(r.sell.error)}</p>` : "";
+  const e = r.t?.entry;
+  const sample = e?.sample?.length ? `<p class="sample">Cheapest listings: ${e.sample.map(esc).join(", ")}</p>` : "";
+  const err = e?.error ? `<p class="small neg">Trade error: ${esc(e.error)}</p>` : "";
   const usedBy = (c.usedBy || []).map((id) => BY_ID[id]).filter(Boolean);
   const usedHtml = usedBy.length
     ? `<h3>Used by</h3><ul class="used">${usedBy.map((u) => `<li><a href="#" data-goto="${esc(u.c.id)}">${esc(u.c.name)}</a> <span class="muted small">${u.profit != null ? `exp. profit ${money(u.profit, true)}` : ""}</span></li>`).join("")}</ul>`
     : "";
+  const risk = r.risk;
+  const riskHtml = risk ? `
+    <h3>Risk (${SIMS.toLocaleString("en-US")} simulated runs of the cheapest method)</h3>
+    <div class="riskbar">
+      <div><span class="muted small">Lucky (10%)</span><strong>${money(risk.p10)}</strong></div>
+      <div><span class="muted small">Typical (median)</span><strong>${money(risk.p50)}</strong></div>
+      <div><span class="muted small">Unlucky (90%)</span><strong>${money(risk.p90)}</strong></div>
+      <div><span class="muted small">Loss risk</span><strong>${risk.loss == null ? "–" : pct(risk.loss)}</strong></div>
+    </div>
+    <p class="small muted">Have the 90% budget before you start; a run that costs more than the sell price is a loss.</p>` : "";
+  const sellNote = c.group === "Fractured" ? "2nd cheapest listing (the search also matches finished items on this base)" : "median of the cheapest listings";
   return `
-  <tr class="detail"><td colspan="9">
+  <tr class="detail"><td colspan="11">
     <div class="detail-grid detail">
       <div>
         <h3>Process</h3>
         <p>${esc(c.summary)}</p>
         <ol>${c.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
         <h3>Sell price</h3>
-        <p>${money(r.sellC)} – ${c.group === "Fractured" ? "2nd cheapest listing (the search also matches finished items on this base, so the median would be too high)" : "median of the cheapest listings"}, ${r.listings ?? "?"} listed. Updated ${ago(r.sell?.updatedAt)}.</p>
+        <p>${money(r.sellC)} – ${sellNote}${SETTINGS.sellPct !== 100 ? `, at your ${SETTINGS.sellPct}%` : ""}, ${r.listings ?? "?"} listed. Updated ${ago(e?.updatedAt)}.</p>
         ${sample}${err}
+        <p class="small">Confidence: <strong>${r.conf.label}</strong> – ${esc(r.conf.reasons.join("; "))}.</p>
         ${usedHtml}
       </div>
       <div>
+        ${riskHtml}
         <h3>Methods (expected cost)</h3>
-        ${r.methods.map((x) => methodHtml(r, x)).join("")}
+        ${r.cur.methods.map((x) => methodHtml(r, x)).join("")}
       </div>
     </div>
   </td></tr>`;
@@ -340,11 +492,12 @@ function render() {
     th.classList.toggle("sorted", th.dataset.sort === state.sort);
     th.classList.toggle("asc", th.dataset.sort === state.sort && state.asc);
   });
+  saveUi();
 }
 
 function setTab(tab) {
   state.tab = tab;
-  history.replaceState(null, "", tab === "fractured" ? "#fractured" : "#");
+  history.replaceState(null, "", tab === "fractured" ? "#fractured" : location.pathname);
   $("category").value = "";
   renderTabChrome();
   render();
@@ -364,19 +517,49 @@ function goTo(id) {
   document.querySelector(`tr.craft[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "center" });
 }
 
+// ---------- settings dialog ----------
+
+function leafItems() {
+  const { recipes } = DATA.crafts;
+  const items = new Set();
+  const add = (it) => (recipes[it] ? recipes[it].forEach(([x]) => add(x)) : items.add(it));
+  for (const c of DATA.crafts.crafts) for (const m of c.methods) for (const s of m.stages) for (const [it] of s.cost) add(it);
+  return [...items].sort();
+}
+
+function renderSettings() {
+  $("setFreeLife").checked = SETTINGS.freeLifeforce;
+  $("setSellPct").value = SETTINGS.sellPct;
+  const q = $("setSearch").value.trim().toLowerCase();
+  const live = DATA.prices.prices;
+  $("setItems").innerHTML = leafItems().filter((n) => !q || n.toLowerCase().includes(q)).map((n) => {
+    const ninja = live[n]?.c ?? DATA.crafts.fallbackPrices[n];
+    const v = SETTINGS.overrides[n] ?? "";
+    return `<tr><td>${esc(n)}</td><td class="num">${ninja == null ? "–" : `${ninja}c`}</td>
+      <td class="num"><input type="number" min="0" step="any" data-item="${esc(n)}" value="${esc(v)}" placeholder="—" aria-label="Your price for ${esc(n)}"></td></tr>`;
+  }).join("");
+}
+
+function applySettings() {
+  saveSettings();
+  buildRows();
+  renderStatus();
+  render();
+}
+
 function init() {
-  ROWS = DATA.crafts.crafts.map(evalCraft);
-  BY_ID = Object.fromEntries(ROWS.map((r) => [r.c.id, r]));
+  restoreUi();
+  buildRows();
   renderStatus();
   renderTabChrome();
   render();
 
-  document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
+  document.querySelectorAll(".tabs button[data-tab]").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
   document.querySelectorAll(".controls input, .controls select").forEach((el) => el.addEventListener("input", render));
   document.querySelectorAll("th[data-sort]").forEach((th) => th.addEventListener("click", () => {
     const k = th.dataset.sort;
     if (state.sort === k) state.asc = !state.asc;
-    else { state.sort = k; state.asc = k === "name" || k === "phase" || k === "cost"; }
+    else { state.sort = k; state.asc = ["name", "cost", "budget", "loss"].includes(k); }
     render();
   }));
   $("rows").addEventListener("click", (ev) => {
@@ -389,8 +572,26 @@ function init() {
     state.open.has(id) ? state.open.delete(id) : state.open.add(id);
     render();
   });
+
+  $("openSettings").addEventListener("click", () => { renderSettings(); $("settings").showModal(); });
+  $("closeSettings").addEventListener("click", () => $("settings").close());
+  $("setSearch").addEventListener("input", renderSettings);
+  $("setFreeLife").addEventListener("change", (e) => { SETTINGS.freeLifeforce = e.target.checked; applySettings(); });
+  $("setSellPct").addEventListener("change", (e) => { SETTINGS.sellPct = Math.max(1, Math.min(200, Number(e.target.value) || 100)); applySettings(); });
+  $("setItems").addEventListener("change", (e) => {
+    const n = e.target.dataset.item;
+    if (!n) return;
+    if (e.target.value === "") delete SETTINGS.overrides[n]; else SETTINGS.overrides[n] = Number(e.target.value);
+    applySettings();
+  });
+  $("resetSettings").addEventListener("click", () => {
+    SETTINGS = { freeLifeforce: false, sellPct: 100, overrides: {}, ui: SETTINGS.ui };
+    renderSettings();
+    applySettings();
+  });
 }
 
 load().then(init).catch((e) => {
   $("status").innerHTML = `<span class="bad">${esc(e.message)}</span>`;
+  console.error(e);
 });

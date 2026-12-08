@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T09:07:04.427Z",
+ "generatedAt": "2026-12-08T09:36:56.887Z",
  "recipes": {
   "Alt+Aug": [
    [
@@ -8,7 +8,7 @@
    ],
    [
     "Orb of Augmentation",
-    0.5
+    0.25
    ]
   ],
   "Regal+Exalt": [
@@ -8147,9 +8147,8 @@
          1
         ]
        ],
-       "chance": "1/4",
-       "restart": true,
-       "est": false
+       "chance": 0.25,
+       "restart": true
       }
      ]
     },
@@ -8180,9 +8179,10 @@
          1
         ]
        ],
-       "chance": 0.0011111111111111111,
+       "chance": 0.0016,
        "restart": true,
-       "est": true
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
       }
      ]
     }
@@ -8268,9 +8268,8 @@
          1
         ]
        ],
-       "chance": "1/4",
-       "restart": true,
-       "est": false
+       "chance": 0.25,
+       "restart": true
       }
      ]
     },
@@ -8301,9 +8300,10 @@
          1
         ]
        ],
-       "chance": 0.005555555555555556,
+       "chance": 0.0032,
        "restart": true,
-       "est": true
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
       }
      ]
     }
@@ -8324,7 +8324,7 @@
    "steps": [
     "Buy Convoking Wand (ilvl 1+).",
     "Spam Deafening Essence of Fear – it guarantees Minion Damage.",
-    "Fracturing Orb: ≈1/4.5 to fracture the right mod – a miss means starting over.",
+    "Fracturing Orb: ≈1/4.3 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil + Bound Fossil on a fresh base – the mod must roll and be the fractured one.",
     "ilvl ≤82 matters: the +2 minion fossil craft is 1/18 there vs 1/120 at 83+."
    ],
@@ -8394,9 +8394,8 @@
          1
         ]
        ],
-       "chance": "1/4.5",
-       "restart": true,
-       "est": true
+       "chance": 0.23055555555555557,
+       "restart": true
       }
      ]
     },
@@ -8431,9 +8430,10 @@
          1
         ]
        ],
-       "chance": 0.1111111111111111,
+       "chance": 0.08528,
        "restart": true,
-       "est": true
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
       }
      ]
     }
@@ -8499,8 +8499,9 @@
          1
         ]
        ],
-       "chance": "1/40",
-       "est": true
+       "chance": 0.005115,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among suffixes"
       },
       {
        "label": "Regal + Exalt to reach 4 mods",
@@ -8520,9 +8521,8 @@
          1
         ]
        ],
-       "chance": "1/4",
-       "restart": true,
-       "est": false
+       "chance": 0.25,
+       "restart": true
       }
      ]
     },
@@ -8557,9 +8557,10 @@
          1
         ]
        ],
-       "chance": 0.05555555555555555,
+       "chance": 0.006437,
        "restart": true,
-       "est": true
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
       }
      ]
     }
@@ -8625,8 +8626,9 @@
          1
         ]
        ],
-       "chance": "1/25",
-       "est": true
+       "chance": 0.04756,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among suffixes"
       },
       {
        "label": "Regal + Exalt to reach 4 mods",
@@ -8646,9 +8648,8 @@
          1
         ]
        ],
-       "chance": "1/4",
-       "restart": true,
-       "est": false
+       "chance": 0.25,
+       "restart": true
       }
      ]
     },
@@ -8679,9 +8680,10 @@
          1
         ]
        ],
-       "chance": 0.044444444444444446,
+       "chance": 0.02743,
        "restart": true,
-       "est": true
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
       }
      ]
     }
@@ -8702,7 +8704,7 @@
    "steps": [
     "Buy Kinetic Wand (ilvl 83+).",
     "Spam Deafening Essence of Scorn – it guarantees Crit Multi.",
-    "Fracturing Orb: ≈1/4.5 to fracture the right mod – a miss means starting over.",
+    "Fracturing Orb: ≈1/4.3 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil + Deft Fossil on a fresh base – the mod must roll and be the fractured one."
    ],
    "usedBy": [
@@ -8767,9 +8769,8 @@
          1
         ]
        ],
-       "chance": "1/4.5",
-       "restart": true,
-       "est": true
+       "chance": 0.23055555555555557,
+       "restart": true
       }
      ]
     },
@@ -8804,9 +8805,10 @@
          1
         ]
        ],
-       "chance": 0.06666666666666667,
+       "chance": 0.06885,
        "restart": true,
-       "est": true
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
       }
      ]
     }
@@ -8872,8 +8874,9 @@
          1
         ]
        ],
-       "chance": "1/20",
-       "est": true
+       "chance": 0.02127,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among prefixes"
       },
       {
        "label": "Regal + Exalt to reach 4 mods",
@@ -8893,9 +8896,8 @@
          1
         ]
        ],
-       "chance": "1/4",
-       "restart": true,
-       "est": false
+       "chance": 0.25,
+       "restart": true
       }
      ]
     },
@@ -8930,9 +8932,10 @@
          1
         ]
        ],
-       "chance": 0.08888888888888889,
+       "chance": 0.02697,
        "restart": true,
-       "est": true
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
       }
      ]
     }
@@ -8998,8 +9001,9 @@
          1
         ]
        ],
-       "chance": "1/20",
-       "est": true
+       "chance": 0.04396,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among prefixes"
       },
       {
        "label": "Regal + Exalt to reach 4 mods",
@@ -9019,9 +9023,8 @@
          1
         ]
        ],
-       "chance": "1/4",
-       "restart": true,
-       "est": false
+       "chance": 0.25,
+       "restart": true
       }
      ]
     },
@@ -9056,9 +9059,10 @@
          1
         ]
        ],
-       "chance": 0.08888888888888889,
+       "chance": 0.07736,
        "restart": true,
-       "est": true
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
       }
      ]
     }
@@ -9127,8 +9131,9 @@
          1
         ]
        ],
-       "chance": "1/25",
-       "est": true
+       "chance": 0.03092,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among suffixes"
       },
       {
        "label": "Regal + Exalt to reach 4 mods",
@@ -9148,9 +9153,8 @@
          1
         ]
        ],
-       "chance": "1/4",
-       "restart": true,
-       "est": false
+       "chance": 0.25,
+       "restart": true
       }
      ]
     },
@@ -9181,9 +9185,10 @@
          1
         ]
        ],
-       "chance": 0.044444444444444446,
+       "chance": 0.02239,
        "restart": true,
-       "est": true
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
       }
      ]
     }
@@ -9204,7 +9209,7 @@
    "steps": [
     "Buy Two-Toned Boots (ilvl 84+).",
     "Hollow Fossil guarantees the abyssal socket.",
-    "Fracturing Orb: ≈1/4.5 to fracture the right mod – a miss means starting over.",
+    "Fracturing Orb: ≈1/4.3 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base – the mod must roll and be the fractured one."
    ],
    "usedBy": [],
@@ -9269,9 +9274,8 @@
          1
         ]
        ],
-       "chance": "1/4.5",
-       "restart": true,
-       "est": true
+       "chance": 0.23055555555555557,
+       "restart": true
       }
      ]
     },
@@ -9329,7 +9333,7 @@
    "steps": [
     "Buy Amethyst Ring (ilvl 84+).",
     "Spam Deafening Essence of Greed – it guarantees Life.",
-    "Fracturing Orb: ≈1/4.5 to fracture the right mod – a miss means starting over.",
+    "Fracturing Orb: ≈1/4.3 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil + Pristine Fossil on a fresh base – the mod must roll and be the fractured one."
    ],
    "usedBy": [
@@ -9392,9 +9396,8 @@
          1
         ]
        ],
-       "chance": "1/4.5",
-       "restart": true,
-       "est": true
+       "chance": 0.23055555555555557,
+       "restart": true
       }
      ]
     },
@@ -9429,9 +9432,10 @@
          1
         ]
        ],
-       "chance": 0.13333333333333333,
+       "chance": 0.1265,
        "restart": true,
-       "est": true
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
       }
      ]
     }
@@ -9452,7 +9456,7 @@
    "steps": [
     "Buy Bone Ring (ilvl 84+).",
     "Spam Deafening Essence of Greed – it guarantees Life.",
-    "Fracturing Orb: ≈1/4.5 to fracture the right mod – a miss means starting over.",
+    "Fracturing Orb: ≈1/4.3 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil + Pristine Fossil on a fresh base – the mod must roll and be the fractured one."
    ],
    "usedBy": [
@@ -9517,9 +9521,8 @@
          1
         ]
        ],
-       "chance": "1/4.5",
-       "restart": true,
-       "est": true
+       "chance": 0.23055555555555557,
+       "restart": true
       }
      ]
     },
@@ -9554,9 +9557,10 @@
          1
         ]
        ],
-       "chance": 0.13333333333333333,
+       "chance": 0.1553,
        "restart": true,
-       "est": true
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
       }
      ]
     }
@@ -9577,7 +9581,7 @@
    "steps": [
     "Buy Vermillion Ring (ilvl 84+).",
     "Spam Deafening Essence of Greed – it guarantees Life.",
-    "Fracturing Orb: ≈1/4.5 to fracture the right mod – a miss means starting over.",
+    "Fracturing Orb: ≈1/4.3 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil + Pristine Fossil on a fresh base – the mod must roll and be the fractured one."
    ],
    "usedBy": [
@@ -9640,9 +9644,8 @@
          1
         ]
        ],
-       "chance": "1/4.5",
-       "restart": true,
-       "est": true
+       "chance": 0.23055555555555557,
+       "restart": true
       }
      ]
     },
@@ -9677,9 +9680,10 @@
          1
         ]
        ],
-       "chance": 0.13333333333333333,
+       "chance": 0.1265,
        "restart": true,
-       "est": true
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
       }
      ]
     }
@@ -9700,7 +9704,7 @@
    "steps": [
     "Buy Onyx Amulet (ilvl 84+).",
     "Spam Essence of Delirium – it guarantees DoT Multi.",
-    "Fracturing Orb: ≈1/4.5 to fracture the right mod – a miss means starting over.",
+    "Fracturing Orb: ≈1/4.3 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil on a fresh base – the mod must roll and be the fractured one."
    ],
    "usedBy": [
@@ -9765,9 +9769,8 @@
          1
         ]
        ],
-       "chance": "1/4.5",
-       "restart": true,
-       "est": true
+       "chance": 0.23055555555555557,
+       "restart": true
       }
      ]
     },
@@ -9798,9 +9801,10 @@
          1
         ]
        ],
-       "chance": 0.03333333333333333,
+       "chance": 0.004837,
        "restart": true,
-       "est": true
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
       }
      ]
     }
@@ -9821,7 +9825,7 @@
    "steps": [
     "Buy Onyx Amulet (ilvl 84+).",
     "Spam Deafening Essence of Greed – it guarantees Life.",
-    "Fracturing Orb: ≈1/4.5 to fracture the right mod – a miss means starting over.",
+    "Fracturing Orb: ≈1/4.3 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil + Pristine Fossil on a fresh base – the mod must roll and be the fractured one."
    ],
    "usedBy": [
@@ -9884,9 +9888,8 @@
          1
         ]
        ],
-       "chance": "1/4.5",
-       "restart": true,
-       "est": true
+       "chance": 0.23055555555555557,
+       "restart": true
       }
      ]
     },
@@ -9921,9 +9924,10 @@
          1
         ]
        ],
-       "chance": 0.13333333333333333,
+       "chance": 0.09225,
        "restart": true,
-       "est": true
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
       }
      ]
     }
@@ -9989,8 +9993,9 @@
          1
         ]
        ],
-       "chance": "1/20",
-       "est": true
+       "chance": 0.06175,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among suffixes"
       },
       {
        "label": "Regal + Exalt to reach 4 mods",
@@ -10010,9 +10015,8 @@
          1
         ]
        ],
-       "chance": "1/4",
-       "restart": true,
-       "est": false
+       "chance": 0.25,
+       "restart": true
       }
      ]
     },
@@ -10047,9 +10051,10 @@
          1
         ]
        ],
-       "chance": 0.06666666666666667,
+       "chance": 0.1603,
        "restart": true,
-       "est": true
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
       }
      ]
     }
@@ -10118,8 +10123,9 @@
          1
         ]
        ],
-       "chance": "1/15",
-       "est": true
+       "chance": 0.2295,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among prefixes"
       },
       {
        "label": "Regal + Exalt to reach 4 mods",
@@ -10139,9 +10145,8 @@
          1
         ]
        ],
-       "chance": "1/4",
-       "restart": true,
-       "est": false
+       "chance": 0.25,
+       "restart": true
       }
      ]
     },
@@ -10176,9 +10181,10 @@
          1
         ]
        ],
-       "chance": 0.08888888888888889,
+       "chance": 0.2287,
        "restart": true,
-       "est": true
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
       }
      ]
     }
@@ -10247,8 +10253,9 @@
          1
         ]
        ],
-       "chance": "1/40",
-       "est": true
+       "chance": 0.001512,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among prefixes"
       },
       {
        "label": "Regal + Exalt to reach 4 mods",
@@ -10268,9 +10275,8 @@
          1
         ]
        ],
-       "chance": "1/4",
-       "restart": true,
-       "est": false
+       "chance": 0.25,
+       "restart": true
       }
      ]
     },
@@ -10305,9 +10311,10 @@
          1
         ]
        ],
-       "chance": 0.03333333333333333,
+       "chance": 0.0048,
        "restart": true,
-       "est": true
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
       }
      ]
     }
@@ -10328,7 +10335,7 @@
    "steps": [
     "Buy Jewelled Foil (ilvl 83+).",
     "Spam Deafening Essence of Hatred – it guarantees Flat Cold.",
-    "Fracturing Orb: ≈1/4.5 to fracture the right mod – a miss means starting over.",
+    "Fracturing Orb: ≈1/4.3 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil + Frigid Fossil on a fresh base – the mod must roll and be the fractured one."
    ],
    "usedBy": [
@@ -10396,9 +10403,8 @@
          1
         ]
        ],
-       "chance": "1/4.5",
-       "restart": true,
-       "est": true
+       "chance": 0.23055555555555557,
+       "restart": true
       }
      ]
     },
@@ -10433,9 +10439,10 @@
          1
         ]
        ],
-       "chance": 0.13333333333333333,
+       "chance": 0.2239,
        "restart": true,
-       "est": true
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
       }
      ]
     }
@@ -10499,8 +10506,9 @@
          1
         ]
        ],
-       "chance": "1/10",
-       "est": true
+       "chance": 0.01918,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among prefixes"
       },
       {
        "label": "Regal + Exalt to reach 4 mods",
@@ -10520,9 +10528,8 @@
          1
         ]
        ],
-       "chance": "1/4",
-       "restart": true,
-       "est": false
+       "chance": 0.25,
+       "restart": true
       }
      ]
     },
@@ -10557,9 +10564,10 @@
          1
         ]
        ],
-       "chance": 0.1111111111111111,
+       "chance": 0.0851,
        "restart": true,
-       "est": true
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
       }
      ]
     }
@@ -10623,8 +10631,9 @@
          1
         ]
        ],
-       "chance": "1/15",
-       "est": true
+       "chance": 0.01549,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among suffixes"
       },
       {
        "label": "Regal + Exalt to reach 4 mods",
@@ -10644,9 +10653,8 @@
          1
         ]
        ],
-       "chance": "1/4",
-       "restart": true,
-       "est": false
+       "chance": 0.25,
+       "restart": true
       }
      ]
     },
@@ -10677,9 +10685,10 @@
          1
         ]
        ],
-       "chance": 0.044444444444444446,
+       "chance": 0.01057,
        "restart": true,
-       "est": true
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
       }
      ]
     }

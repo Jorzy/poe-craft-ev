@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { crafts, recipes, fallbackPrices } from "../data/crafts.src.mjs";
 import { buildQuery, setStats } from "./update.mjs";
+import { oddsKey } from "./odds-key.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -15,6 +16,17 @@ for (const c of crafts) {
   c.methods.forEach((m, i) => (m.id ||= `m${i}`));
 }
 for (const c of crafts) for (const u of c.usedBy || []) if (!ids.has(u)) throw new Error(`${c.id}: usedBy unknown craft ${u}`);
+
+// Replace estimated chances with odds computed from game data (data/odds.json, see compute-odds.mjs)
+let oddsFile = { odds: {} };
+try { oddsFile = JSON.parse(await readFile(path.join(ROOT, "data", "odds.json"), "utf8")); } catch {}
+let applied = 0;
+for (const c of crafts) for (const m of c.methods) for (const s of m.stages) {
+  const o = s.odds && oddsFile.odds[oddsKey(s.odds)];
+  if (o && o.p > 0) { s.chance = o.p; s.est = false; s.computed = `${oddsFile.source}: ${o.note}`; applied++; }
+  delete s.odds;
+}
+console.log(`odds applied: ${applied}`);
 
 const out = { generatedAt: new Date().toISOString(), recipes, fallbackPrices, crafts };
 await mkdir(path.join(ROOT, "site", "data"), { recursive: true });

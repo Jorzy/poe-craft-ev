@@ -17,7 +17,8 @@ import { fractured } from "./fractured.src.mjs";
 
 export const recipes = {
   // Pseudo-items expanded into real prices on the page
-  "Alt+Aug": [["Orb of Alteration", 1], ["Orb of Augmentation", 0.5]],
+  // An alt fills the wanted side 3/4 of the time; otherwise one Aug does.
+  "Alt+Aug": [["Orb of Alteration", 1], ["Orb of Augmentation", 0.25]],
   "Regal+Exalt": [["Regal Orb", 1], ["Exalted Orb", 1]],
   "Harvest: Reforge Fire": [["Wild Crystallised Lifeforce", 50]],
   "Harvest: Reforge Cold": [["Vivid Crystallised Lifeforce", 50]],

@@ -6,6 +6,7 @@
 //   LEAGUE          League name (e.g. "Covens"). Empty = current challenge league from poe.ninja.
 //   TRADE_BUDGET    Max trade searches per run (default 40; stay under GGG's ~600 per 6 h).
 //   PREV_TRADE_URL  URL of the previous run's trade.json (to rotate which searches get refreshed).
+//   PREV_HISTORY_URL URL of the previous run's history.json (daily snapshots for trend graphs).
 //   TRADE_MAX_MINUTES  Stop trade searches after this many minutes (default 15).
 //   SKIP_TRADE=1    Skip the trade API entirely (poe.ninja only).
 
@@ -222,10 +223,11 @@ function priceFromListings(listings, curMap) {
     .filter((p) => p && p.amount > 0 && curMap[p.currency] != null)
     .map((p) => p.amount * curMap[p.currency])
     .sort((a, b) => a - b);
-  if (!vals.length) return null;
-  // Skip the cheapest (often price fixers / mispriced), take the median of the rest.
+  if (!vals.length) return { chaos: null, low: null, vals: [] };
+  // Sell price: skip the cheapest (often price fixers / mispriced), take the median of the rest.
+  // Base price ("low"): 2nd cheapest – the search also matches finished items on that base.
   const pool = vals.length >= 4 ? vals.slice(1) : vals;
-  return round(pool[Math.floor(pool.length / 2)]);
+  return { chaos: round(pool[Math.floor(pool.length / 2)]), low: round(vals.length >= 3 ? vals[1] : vals[0]), vals: vals.map(round) };
 }
 
 async function runTradeSearch(league, body, curMap) {
@@ -246,15 +248,58 @@ async function runTradeSearch(league, body, curMap) {
     throw e;
   }
   const s = await res.json();
-  const out = { total: s.total ?? s.result?.length ?? 0, chaos: null, sample: [] };
+  const out = { total: s.total ?? s.result?.length ?? 0, chaos: null, low: null, vals: [], sample: [] };
   if (s.result?.length) {
     await sleep(FETCH_SPACING_MS);
     const ids = s.result.slice(0, 10).join(",");
     const { json } = await getJson(`${TRADE}/fetch/${ids}?query=${s.id}`);
-    out.chaos = priceFromListings(json.result || [], curMap);
+    Object.assign(out, priceFromListings(json.result || [], curMap));
     out.sample = (json.result || []).slice(0, 10).map((l) => l?.listing?.price).filter(Boolean).map((p) => `${p.amount} ${p.currency}`);
   }
   return out;
+}
+
+// ---------- history ----------
+
+const HISTORY_DAYS = 60;
+
+async function loadJson(url, file) {
+  if (url) {
+    try {
+      const r = await fetch(url, { headers: { "User-Agent": UA } });
+      if (r.ok) return await r.json();
+      log(`Previous ${path.basename(file)}: ${r.status}`);
+    } catch (e) {
+      log(`Previous ${path.basename(file)}: ${e.message}`);
+    }
+  }
+  try {
+    return JSON.parse(await readFile(file, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+// One snapshot per day (the day's latest run wins): just the prices the page needs to recompute
+// every craft's cost and profit for that day.
+async function writeHistory({ league, now, divine, prices, bases, entries, crafts }) {
+  const file = path.join(SITE_DATA, "history.json");
+  const prev = await loadJson(process.env.PREV_HISTORY_URL, file);
+  const days = prev && prev.league === league ? prev.days || [] : [];
+  const { recipes } = JSON.parse(await readFile(path.join(SITE_DATA, "crafts.json"), "utf8"));
+  const items = new Set();
+  const addItem = (it) => (recipes[it] ? recipes[it].forEach(([x]) => addItem(x)) : items.add(it));
+  for (const c of crafts) for (const m of c.methods) for (const st of m.stages) for (const [it] of st.cost) addItem(it);
+  const snap = {
+    date: now.slice(0, 10),
+    divine,
+    prices: Object.fromEntries([...items].filter((n) => prices[n]).map((n) => [n, prices[n].c])),
+    bases: Object.fromEntries(Object.entries(bases).filter(([, v]) => v).map(([k, v]) => [k, v.c])),
+    trade: Object.fromEntries(Object.entries(entries).filter(([, e]) => e.chaos != null || e.low != null).map(([k, e]) => [k, [e.chaos, e.low]])),
+  };
+  const kept = days.filter((d) => d.date !== snap.date).concat(snap).slice(-HISTORY_DAYS);
+  await writeFile(file, JSON.stringify({ league, days: kept }));
+  log(`history.json: ${kept.length} days`);
 }
 
 // ---------- main ----------
@@ -314,7 +359,7 @@ async function main() {
           const old = prevEntries[key];
           entries[key] = {
             body, uses: [],
-            chaos: old?.chaos ?? null, total: old?.total ?? null, sample: old?.sample ?? [],
+            chaos: old?.chaos ?? null, low: old?.low ?? null, vals: old?.vals ?? [], total: old?.total ?? null, sample: old?.sample ?? [],
             updatedAt: old?.updatedAt ?? null, error: old?.error ?? null,
           };
         }
@@ -360,6 +405,7 @@ async function main() {
     path.join(SITE_DATA, "trade.json"),
     JSON.stringify({ league, updatedAt: now, specErrors: errors, entries }),
   );
+  await writeHistory({ league, now, divine, prices, bases, entries, crafts });
   log("Done");
 }
 

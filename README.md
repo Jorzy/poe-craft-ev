@@ -5,14 +5,22 @@ A static page (GitHub Pages) that lists profit crafts for Path of Exile 1 with *
 - **Costs** (currency, essences, fossils, lifeforce, beasts, bases, cluster bases) come from **poe.ninja**.
 - **Sell prices of finished items** and **prices of fractured bases** come from the **official trade API** (median of the cheapest listings, the very cheapest skipped).
 - Every entry links to the trade search for the finished item, the base, and **poe.ninja Builds** filtered on the relevant notable/skill (so you can see how many people use something similar).
-- Sort by profit, cost, margin, chance, supply or league phase. Click a row for the step-by-step process and a cost breakdown per method.
+- Sort by profit, cost, 90% budget, margin, loss risk, confidence, trend or supply; filter by league phase, budget and slot. Click a row for the step-by-step process and a cost breakdown per method.
 
 Two tabs:
 
 - **Crafts** – gear and cluster jewel crafts.
-- **Fractured Bases** – which bases are worth fracturing, priced both with a **Fracturing Orb** (get the mod on a 4+ mod rare, then 1/4–1/4.5) and with a **Fractured Fossil** (the mod has to roll and be the fractured one). "Used by" links each base to the crafts that start from it, and those crafts show whether fracturing your own base beats buying one.
+- **Fractured Bases** – which bases are worth fracturing, priced both with a **Fracturing Orb** (get the mod on a 4+ mod rare, then 1/4–1/4.3) and with a **Fractured Fossil** (the mod has to roll and be the fractured one). "Used by" links each base to the crafts that start from it, and those crafts show whether fracturing your own base beats buying one.
 
-Methods and probabilities come from WizChamp's *League Start Wealth Plan* (3.30). Where the guide gives no number, the chance is my estimate and marked **≈**.
+Per craft the page also shows:
+
+- **90% budget** and **loss risk** – each craft is simulated thousands of times: the budget that finishes it in 90% of runs, and how often a run costs more than the item sells for. Expected value alone hides that a 1/591 craft can take 1 500 tries.
+- **Confidence** (High/Medium/Low) – based on number of listings, price spread, age of the sell price, estimated chances, approximate trade searches and missing prices. Hover for the reasons.
+- **Trend** – expected profit per day for the last 30 days (from daily price snapshots in `history.json`), sorted by 7-day change.
+
+**Settings** (saved in your browser): treat lifeforce as free if you farm Harvest, sell at a % of market (undercutting), and override the price of any currency/essence/fossil/beast. Filters, tab and sort are remembered too.
+
+Methods and guide probabilities come from WizChamp's *League Start Wealth Plan* (3.30). Where the target is a specific mod, chances are **computed from real mod weights** (RePoE game data) and marked **data**: alt odds analytically, Fractured Fossil rerolls by simulation. The rest are the guide's numbers, or my estimates marked **≈** where neither exists.
 
 ## How updating works
 
@@ -20,7 +28,10 @@ poe.ninja and the trade API don't allow calls straight from a web page (CORS), s
 
 1. `scripts/build-crafts.mjs` turns `data/crafts.src.mjs` (+ `data/fractured.src.mjs`) into `site/data/crafts.json`.
 2. `scripts/update.mjs` fetches all poe.ninja prices and runs up to 40 trade searches (oldest first). GGG allows ~600 searches per 6 h, so each sell price refreshes roughly every two hours. Identical searches are shared (most fractured bases use the same search as the craft that starts from them).
-3. `site/` is published to GitHub Pages.
+3. A daily snapshot of the prices is added to `site/data/history.json` (last 60 days) for the trend graphs.
+4. `site/` is published to GitHub Pages.
+
+A second workflow (`.github/workflows/odds.yml`, weekly + manual) runs `scripts/compute-odds.mjs`, which downloads RePoE mod weights and recomputes `data/odds.json`. Run it after a game patch.
 
 The page shows in red if the poe.ninja prices are older than 90 minutes.
 
@@ -40,6 +51,7 @@ Edit `data/crafts.src.mjs` (crafts) or `data/fractured.src.mjs` (fractured bases
 - `sell` – trade search for the finished item (mod texts exactly as in the trade API, e.g. `+# to Level of all Minion Skill Gems`; weapon mods are often `... (Local)`).
 - `methods[].base` – `ninjaBase`, `ninjaCluster`, `trade` (fractured bases) or a fixed `chaos`.
 - `methods[].stages` – cost per attempt + chance (`"1/98"`). `restart: true` if a miss destroys the item, `est: true` if the chance is an estimate.
+- `odds` on a stage (optional) – `{ kind: "alt" | "fossil", base, ilvl, target: { stat, min }, fossils }` makes `compute-odds.mjs` compute the chance from game data (RePoE stat ids).
 - `phases` – `start`, `v1`, `mid`, `late`.
 - `usage` – `keypassives` / `skills` for the poe.ninja Builds link.
 

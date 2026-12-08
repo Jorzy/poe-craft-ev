@@ -10,14 +10,17 @@
   <header class="top">
     <div class="brand">
       <h1>PoE Craft EV</h1>
-      <p class="sub">Expected cost and profit per craft – live prices from poe.ninja and trade</p>
+      <p class="sub">Expected cost, risk and profit per craft – live prices from poe.ninja and trade</p>
     </div>
     <div id="status" class="status" aria-live="polite">Loading prices…</div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="Views">
-    <button role="tab" data-tab="crafts" aria-selected="true">Crafts</button>
-    <button role="tab" data-tab="fractured" aria-selected="false">Fractured Bases</button>
+  <nav class="tabs" aria-label="Views">
+    <div role="tablist">
+      <button role="tab" data-tab="crafts" aria-selected="true">Crafts</button>
+      <button role="tab" data-tab="fractured" aria-selected="false">Fractured Bases</button>
+    </div>
+    <button id="openSettings" class="settingsbtn" type="button">⚙ Settings</button>
   </nav>
 
   <section class="controls" aria-label="Filters">
@@ -40,7 +43,7 @@
     <label>Budget
       <select id="tier"><option value="">All</option><option value="$">$ (≤2 div)</option><option value="$$">$$ (3–10 div)</option><option value="$$$">$$$ (&gt;10 div)</option></select>
     </label>
-    <label>Max cost (div)
+    <label title="Hide crafts whose 90% budget is above this">My budget (div)
       <input id="maxcost" type="number" min="0" step="1" placeholder="—">
     </label>
     <label>Min listings
@@ -54,7 +57,7 @@
   </section>
 
   <p id="tabnote" class="tabnote" hidden>
-    Each base is priced two ways: <strong>Fracturing Orb</strong> (get the mod on a rare with 4+ mods, then 1/4–1/4.5 to fracture the right one)
+    Each base is priced two ways: <strong>Fracturing Orb</strong> (get the mod on a rare with 4+ mods, then 1/4–1/4.3 to fracture the right one)
     and <strong>Fractured Fossil</strong> (the mod has to roll and be the fractured one). A miss consumes the base either way.
     "Used by" shows which crafts start from the base – that is where the demand comes from.
   </p>
@@ -64,12 +67,14 @@
       <thead>
         <tr>
           <th data-sort="name" id="colName">Craft</th>
-          <th data-sort="phase">Phase</th>
-          <th data-sort="cost" class="num">Exp. cost</th>
+          <th data-sort="cost" class="num" title="Average cost to finish one item">Exp. cost</th>
+          <th data-sort="budget" class="num" title="Budget that finishes the craft in 90% of simulated runs">90% budget</th>
           <th data-sort="sell" class="num">Sell price</th>
           <th data-sort="profit" class="num">Exp. profit</th>
           <th data-sort="margin" class="num">Margin</th>
-          <th data-sort="chance" class="num" title="Chance per attempt of the hardest step">Chance</th>
+          <th data-sort="loss" class="num" title="Share of simulated runs that cost more than the sell price">Loss risk</th>
+          <th data-sort="conf" title="How much to trust the profit number – hover a value for the reasons">Confidence</th>
+          <th data-sort="trend" title="Expected profit per day, last 30 days; sorted by 7-day change">Trend</th>
           <th data-sort="listings" class="num" title="Similar items listed on trade">Supply</th>
           <th>Links</th>
         </tr>
@@ -79,11 +84,34 @@
     <p id="empty" class="empty" hidden>No entries match the filters.</p>
   </main>
 
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <header class="dlghead">
+      <h2 id="settingsTitle">Settings</h2>
+      <button id="closeSettings" type="button" aria-label="Close">✕</button>
+    </header>
+    <p class="small muted">Saved in this browser only. Changes apply immediately.</p>
+    <label class="check"><input id="setFreeLife" type="checkbox"> Lifeforce is free – I farm Harvest myself</label>
+    <label class="row">I sell at <input id="setSellPct" type="number" min="1" max="200" step="1"> % of the market price
+      <span class="small muted">(e.g. 90 if you undercut to sell fast)</span></label>
+    <h3>My own prices (chaos)</h3>
+    <p class="small muted">Override any currency, essence, fossil or beast – e.g. what you value your own stash at. Leave empty to use poe.ninja.</p>
+    <input id="setSearch" type="search" placeholder="Filter items…" aria-label="Filter items">
+    <div class="itemlist">
+      <table>
+        <thead><tr><th>Item</th><th class="num">poe.ninja</th><th class="num">Mine</th></tr></thead>
+        <tbody id="setItems"></tbody>
+      </table>
+    </div>
+    <footer class="dlgfoot"><button id="resetSettings" type="button">Reset to defaults</button></footer>
+  </dialog>
+
   <footer class="foot">
     <p><strong>How it is calculated:</strong> expected cost = base + Σ (cost per attempt ÷ chance) for every step. Steps that can destroy the item restart everything up to that point.
-      Sell price = median of the cheapest trade listings (the very cheapest is skipped); bases you buy and fractured bases use the 2nd cheapest listing. <span class="badge est">≈</span> = the chance is an estimate, not from the guide.
+      <strong>90% budget</strong> and <strong>loss risk</strong> come from simulating each craft thousands of times.
+      Sell price = median of the cheapest trade listings (the very cheapest is skipped); bases you buy and fractured bases use the 2nd cheapest listing.
+      <span class="badge data">data</span> = chance computed from game data (RePoE mod weights). <span class="badge est">≈</span> = the chance is an estimate.
       <span class="badge warn">!</span> = a price is missing or estimated.</p>
-    <p>Methods and probabilities: WizChamp's <em>League Start Wealth Plan</em> (3.30). Prices: <a href="https://poe.ninja">poe.ninja</a> and pathofexile.com/trade. Not affiliated with Grinding Gear Games.</p>
+    <p>Methods and guide probabilities: WizChamp's <em>League Start Wealth Plan</em> (3.30). Prices: <a href="https://poe.ninja">poe.ninja</a> and pathofexile.com/trade. Mod weights: <a href="https://repoe-fork.github.io/">RePoE</a>. Not affiliated with Grinding Gear Games.</p>
   </footer>
 
   <script src="app.js" type="module"></script>

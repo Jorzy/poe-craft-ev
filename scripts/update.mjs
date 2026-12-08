@@ -1,0 +1,364 @@
+// Fetches live prices from poe.ninja and sell prices from the official trade API,
+// and writes site/data/prices.json + site/data/trade.json.
+// Run by GitHub Actions every 30 minutes (Node 20+, no dependencies).
+//
+// Environment:
+//   LEAGUE          League name (e.g. "Covens"). Empty = current challenge league from poe.ninja.
+//   TRADE_BUDGET    Max trade searches per run (default 40; stay under GGG's ~600 per 6 h).
+//   PREV_TRADE_URL  URL of the previous run's trade.json (to rotate which searches get refreshed).
+//   SKIP_TRADE=1    Skip the trade API entirely (poe.ninja only).
+
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const SITE_DATA = path.join(ROOT, "site", "data");
+const UA = "poe-craft-ev/1.0 (static craft expected-value page; runs every 30 min)";
+const NINJA = "https://poe.ninja/poe1/api";
+const TRADE = "https://www.pathofexile.com/api/trade";
+const TRADE_BUDGET = Number(process.env.TRADE_BUDGET || 40);
+const SEARCH_SPACING_MS = 11_000; // 30 searches / 300 s => at most one per 10 s
+const FETCH_SPACING_MS = 2_000;
+
+const EXCHANGE_TYPES = [
+  "Currency", "Fragment", "Essence", "Fossil", "Resonator", "Omen", "DeliriumOrb",
+  "Oil", "Scarab", "Tattoo", "Runegraft", "Artifact", "Ducat",
+];
+const STASH_TYPES = ["Beast"];
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
+const round = (x) => (x == null ? null : Math.round(x * 100) / 100);
+
+async function getJson(url, opts = {}) {
+  const res = await fetch(url, { ...opts, headers: { "User-Agent": UA, Accept: "application/json", ...(opts.headers || {}) } });
+  if (!res.ok) {
+    const err = new Error(`${res.status} ${url}`);
+    err.status = res.status;
+    err.retryAfter = Number(res.headers.get("retry-after") || 0);
+    throw err;
+  }
+  return { json: await res.json(), headers: res.headers };
+}
+
+// ---------- poe.ninja ----------
+
+async function resolveLeague() {
+  const { json } = await getJson(`${NINJA}/data/index-state`);
+  const leagues = json.economyLeagues || [];
+  if (process.env.LEAGUE) {
+    const l = leagues.find((x) => x.name.toLowerCase() === process.env.LEAGUE.toLowerCase());
+    if (!l) throw new Error(`League ${process.env.LEAGUE} not found on poe.ninja`);
+    return l;
+  }
+  const skip = /^(standard|hardcore)$|^hardcore |hc/i;
+  const l = leagues.find((x) => !skip.test(x.name) && !x.isPrivate);
+  if (!l) throw new Error("No challenge league found on poe.ninja");
+  return l;
+}
+
+async function ninjaPrices(league) {
+  const prices = {}; // name -> { c: chaos, v: volume/listings, t: type }
+  let divine = null;
+  for (const type of EXCHANGE_TYPES) {
+    try {
+      const { json } = await getJson(`${NINJA}/economy/exchange/current/overview?league=${encodeURIComponent(league)}&type=${type}`);
+      const names = Object.fromEntries((json.items || []).map((i) => [i.id, i.name]));
+      for (const l of json.lines || []) {
+        const name = names[l.id] || l.id;
+        if (typeof l.primaryValue === "number") prices[name] = { c: round(l.primaryValue), v: Math.round(l.volumePrimaryValue || 0), t: type };
+      }
+      if (json.core?.rates?.divine) divine = round(1 / json.core.rates.divine);
+    } catch (e) {
+      log(`poe.ninja ${type}: ${e.message}`);
+    }
+  }
+  for (const type of STASH_TYPES) {
+    try {
+      const { json } = await getJson(`${NINJA}/economy/stash/current/item/overview?league=${encodeURIComponent(league)}&type=${type}`);
+      for (const l of json.lines || []) {
+        if (!prices[l.name] || (l.listingCount || 0) > (prices[l.name].v || 0)) prices[l.name] = { c: round(l.chaosValue), v: l.listingCount || l.count || 0, t: type };
+      }
+    } catch (e) {
+      log(`poe.ninja ${type}: ${e.message}`);
+    }
+  }
+  if (!divine && prices["Divine Orb"]) divine = prices["Divine Orb"].c;
+  prices["Chaos Orb"] = { c: 1, v: 0, t: "Currency" };
+  return { prices, divine };
+}
+
+// Base items (regular bases and cluster bases) – only those crafts.json uses.
+async function ninjaBases(league, crafts) {
+  const wantBases = new Map();
+  const wantClusters = new Map();
+  for (const c of crafts) {
+    for (const m of c.methods) {
+      const b = m.base;
+      if (b?.ninjaBase) wantBases.set(baseKey(b.ninjaBase), b.ninjaBase);
+      if (b?.ninjaCluster) wantClusters.set(clusterKey(b.ninjaCluster), b.ninjaCluster);
+    }
+  }
+  const bases = {};
+  if (wantBases.size) {
+    const { json } = await getJson(`${NINJA}/economy/stash/current/item/overview?league=${encodeURIComponent(league)}&type=BaseType`);
+    for (const [key, want] of wantBases) {
+      const rows = json.lines.filter((l) => l.name === want.name && (l.variant || "") === (want.influence || "") &&
+        l.levelRequired >= (want.ilvl?.[0] ?? 0) && l.levelRequired <= (want.ilvl?.[1] ?? 100));
+      bases[key] = cheapestReliable(rows);
+    }
+  }
+  if (wantClusters.size) {
+    const { json } = await getJson(`${NINJA}/economy/stash/current/item/overview?league=${encodeURIComponent(league)}&type=ClusterJewel`);
+    for (const [key, want] of wantClusters) {
+      const rows = json.lines.filter((l) => l.baseType === want.size + " Cluster Jewel" && l.name === want.enchant &&
+        l.variant === `${want.passives} passives` && l.levelRequired >= want.ilvl[0] && l.levelRequired <= want.ilvl[1]);
+      bases[key] = cheapestReliable(rows);
+    }
+  }
+  return bases;
+}
+
+function cheapestReliable(rows) {
+  if (!rows.length) return null;
+  const ok = rows.filter((r) => (r.listingCount || r.count || 0) >= 5);
+  const pool = ok.length ? ok : rows;
+  const best = pool.reduce((a, b) => (a.chaosValue <= b.chaosValue ? a : b));
+  return { c: round(best.chaosValue), v: best.listingCount || best.count || 0, ilvl: best.levelRequired };
+}
+
+export const baseKey = (b) => `base:${b.name}|${b.influence || ""}|${(b.ilvl || [0, 100]).join("-")}`;
+export const clusterKey = (b) => `cluster:${b.size}|${b.enchant}|${b.passives}|${b.ilvl.join("-")}`;
+
+// ---------- trade ----------
+
+let STATS = null;
+export function setStats(json) {
+  STATS = {};
+  for (const g of json.result) {
+    for (const e of g.entries) {
+      const k = `${g.id}::${e.text}`;
+      if (!STATS[k]) STATS[k] = e.id;
+    }
+  }
+}
+async function loadStats() {
+  if (!STATS) setStats((await getJson(`${TRADE}/data/stats`)).json);
+}
+
+function statId(kind, text) {
+  const id = STATS[`${kind}::${text}`];
+  if (!id) throw new Error(`Unknown ${kind} mod: "${text}"`);
+  return id;
+}
+
+function clusterEnchantId(enchant) {
+  // poe.ninja writes two-line enchants as "A, B"; trade as "Added ...: A\nAdded ...: B"
+  const want = "Added Small Passive Skills grant: " + enchant.split(", ").join("\nAdded Small Passive Skills grant: ");
+  const id = STATS[`enchant::${want}`];
+  if (!id) throw new Error(`Unknown cluster enchant: "${enchant}"`);
+  return id;
+}
+
+// Builds a trade query from a short spec in crafts.json.
+export function buildQuery(spec) {
+  const and = [];
+  const stats = [{ type: "and", filters: and }];
+  for (const m of spec.mods || []) {
+    const id = m.id || statId(m.kind || "explicit", m.text);
+    const value = {};
+    if (m.min != null) value.min = m.min;
+    if (m.max != null) value.max = m.max;
+    and.push(Object.keys(value).length ? { id, value } : { id });
+  }
+  if (spec.anyOf?.length) {
+    const filters = spec.anyOf.map((m) => {
+      const id = m.id || statId(m.kind || "explicit", m.text);
+      return m.min != null ? { id, value: { min: m.min } } : { id };
+    });
+    stats.push({ type: "count", value: { min: spec.anyOfMin || 1 }, filters });
+  }
+  for (const n of spec.notables || []) and.push({ id: statId("explicit", `1 Added Passive Skill is ${n}`) });
+  if (spec.enchant) and.push({ id: clusterEnchantId(spec.enchant) });
+  if (spec.passives) and.push({ id: statId("enchant", "Adds # Passive Skills"), value: { min: spec.passives[0], max: spec.passives[1] } });
+
+  const misc = { corrupted: { option: String(!!spec.corrupted) } };
+  if (spec.ilvl) misc.ilvl = { min: spec.ilvl[0], ...(spec.ilvl[1] ? { max: spec.ilvl[1] } : {}) };
+  if (spec.quality) misc.quality = { min: spec.quality };
+  for (const inf of spec.influences || []) misc[`${inf}_item`] = { option: "true" };
+  if (spec.fractured === true) misc.fractured_item = { option: "true" };
+
+  const query = { status: { option: "available" }, stats, filters: { misc_filters: { filters: misc } } };
+  if (spec.pdps) query.filters.weapon_filters = { filters: { pdps: { min: spec.pdps } } };
+  if (spec.es) query.filters.armour_filters = { filters: { es: { min: spec.es } } };
+  if (spec.type) query.type = spec.type;
+  const typeFilters = { rarity: { option: spec.rarity || "nonunique" } };
+  if (spec.category) typeFilters.category = { option: spec.category };
+  query.filters.type_filters = { filters: typeFilters };
+  return { query, sort: { price: "asc" } };
+}
+
+export const queryKey = (q) => createHash("sha1").update(JSON.stringify(q)).digest("hex").slice(0, 12);
+
+async function tradeCurrencyMap(chaosOf) {
+  const { json } = await getJson(`${TRADE}/data/static`);
+  const map = { chaos: 1 };
+  for (const g of json.result) {
+    for (const e of g.entries) {
+      const v = chaosOf(e.text);
+      if (v != null) map[e.id] = v;
+    }
+  }
+  return map;
+}
+
+function priceFromListings(listings, curMap) {
+  const vals = listings
+    .map((l) => l?.listing?.price)
+    .filter((p) => p && p.amount > 0 && curMap[p.currency] != null)
+    .map((p) => p.amount * curMap[p.currency])
+    .sort((a, b) => a - b);
+  if (!vals.length) return null;
+  // Skip the cheapest (often price fixers / mispriced), take the median of the rest.
+  const pool = vals.length >= 4 ? vals.slice(1) : vals;
+  return round(pool[Math.floor(pool.length / 2)]);
+}
+
+async function runTradeSearch(league, body, curMap) {
+  const res = await fetch(`${TRADE}/search/${encodeURIComponent(league)}`, {
+    method: "POST",
+    headers: { "User-Agent": UA, "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (res.status === 429) {
+    const e = new Error("429 rate limited");
+    e.status = 429;
+    e.retryAfter = Number(res.headers.get("retry-after") || 60);
+    throw e;
+  }
+  if (!res.ok) {
+    const e = new Error(`search ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    e.status = res.status;
+    throw e;
+  }
+  const s = await res.json();
+  const out = { total: s.total ?? s.result?.length ?? 0, chaos: null, sample: [] };
+  if (s.result?.length) {
+    await sleep(FETCH_SPACING_MS);
+    const ids = s.result.slice(0, 10).join(",");
+    const { json } = await getJson(`${TRADE}/fetch/${ids}?query=${s.id}`);
+    out.chaos = priceFromListings(json.result || [], curMap);
+    out.sample = (json.result || []).slice(0, 10).map((l) => l?.listing?.price).filter(Boolean).map((p) => `${p.amount} ${p.currency}`);
+  }
+  return out;
+}
+
+// ---------- main ----------
+
+async function loadPrevTrade() {
+  const url = process.env.PREV_TRADE_URL;
+  if (url) {
+    try {
+      const r = await fetch(url, { headers: { "User-Agent": UA } });
+      if (r.ok) return await r.json();
+      log(`Previous trade.json: ${r.status}`);
+    } catch (e) {
+      log(`Previous trade.json: ${e.message}`);
+    }
+  }
+  try {
+    return JSON.parse(await readFile(path.join(SITE_DATA, "trade.json"), "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+async function main() {
+  const crafts = JSON.parse(await readFile(path.join(SITE_DATA, "crafts.json"), "utf8")).crafts;
+  const leagueObj = await resolveLeague();
+  const league = leagueObj.name;
+  log(`League: ${league}`);
+
+  const { prices, divine } = await ninjaPrices(league);
+  log(`poe.ninja: ${Object.keys(prices).length} prices, 1 div = ${divine}c`);
+  const bases = await ninjaBases(league, crafts);
+  log(`poe.ninja: ${Object.keys(bases).length} bases`);
+
+  const now = new Date().toISOString();
+  await mkdir(SITE_DATA, { recursive: true });
+  await writeFile(
+    path.join(SITE_DATA, "prices.json"),
+    JSON.stringify({ league, leagueSlug: leagueObj.url, updatedAt: now, divine, prices, bases }),
+  );
+
+  // Trade searches. Identical searches (e.g. a fractured base and the craft that starts from it)
+  // share one entry; `uses` lists every craft/role that reads it.
+  const prev = await loadPrevTrade();
+  const prevEntries = prev && prev.league === league ? prev.entries || {} : {};
+  await loadStats();
+  const entries = {};
+  const errors = [];
+  for (const c of crafts) {
+    const specs = [];
+    if (c.sell) specs.push(["sell", c.sell]);
+    for (const m of c.methods) if (m.base?.trade) specs.push([`base:${m.id}`, m.base.trade]);
+    for (const [role, spec] of specs) {
+      try {
+        const body = buildQuery(spec);
+        const key = queryKey(body);
+        if (!entries[key]) {
+          const old = prevEntries[key];
+          entries[key] = {
+            body, uses: [],
+            chaos: old?.chaos ?? null, total: old?.total ?? null, sample: old?.sample ?? [],
+            updatedAt: old?.updatedAt ?? null, error: old?.error ?? null,
+          };
+        }
+        entries[key].uses.push({ craft: c.id, role });
+      } catch (e) {
+        errors.push(`${c.id} (${role}): ${e.message}`);
+      }
+    }
+  }
+  if (errors.length) log(`Spec errors:\n  ${errors.join("\n  ")}`);
+
+  if (process.env.SKIP_TRADE !== "1") {
+    const chaosOf = (name) => prices[name]?.c ?? null;
+    const curMap = await tradeCurrencyMap(chaosOf);
+    const queue = Object.entries(entries)
+      .sort(([, a], [, b]) => (a.updatedAt || "").localeCompare(b.updatedAt || ""))
+      .slice(0, TRADE_BUDGET);
+    log(`Trade: refreshing ${queue.length} of ${Object.keys(entries).length} searches`);
+    for (const [, e] of queue) {
+      const label = e.uses.map((u) => `${u.craft}/${u.role}`).join(", ");
+      try {
+        const r = await runTradeSearch(league, e.body, curMap);
+        Object.assign(e, r, { updatedAt: new Date().toISOString(), error: null });
+        log(`  ${label}: ${r.total} listed, ${r.chaos ?? "-"}c`);
+      } catch (err) {
+        e.error = err.message;
+        log(`  ${label}: ${err.message}`);
+        if (err.status === 429) {
+          log(`Rate limited – stopping trade for this run (retry-after ${err.retryAfter}s)`);
+          break;
+        }
+      }
+      await sleep(SEARCH_SPACING_MS);
+    }
+  }
+
+  await writeFile(
+    path.join(SITE_DATA, "trade.json"),
+    JSON.stringify({ league, updatedAt: now, specErrors: errors, entries }),
+  );
+  log("Done");
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}

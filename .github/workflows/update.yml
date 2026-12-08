@@ -1,0 +1,55 @@
+name: Update prices and publish
+
+on:
+  schedule:
+    - cron: "7,37 * * * *" # every 30 minutes
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      trade_budget:
+        description: "Trade searches this run"
+        default: "40"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build crafts.json
+        run: node scripts/build-crafts.mjs
+
+      - name: Fetch prices (poe.ninja + trade)
+        env:
+          LEAGUE: ${{ vars.LEAGUE }}
+          TRADE_BUDGET: ${{ github.event.inputs.trade_budget || '40' }}
+          PREV_TRADE_URL: ${{ steps.pages.outputs.base_url }}/data/trade.json
+        run: node scripts/update.mjs
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

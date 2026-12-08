@@ -8,6 +8,9 @@
 //   PREV_TRADE_URL  URL of the previous run's trade.json (to rotate which searches get refreshed).
 //   PREV_HISTORY_URL URL of the previous run's history.json (daily snapshots for trend graphs).
 //   TRADE_MAX_MINUTES  Stop trade searches after this many minutes (default 15).
+//   FILL_BUDGET / FILL_MAX_MINUTES  Fill mode: while some searches have never run (new crafts, a new
+//                   scan), one run does up to FILL_BUDGET searches (default 300) in FILL_MAX_MINUTES
+//                   (default 65) – as fast as GGG's limits allow. FILL=0 turns it off.
 //   SKIP_TRADE=1    Skip the trade API entirely (poe.ninja only).
 //   SCAN_BUDGET     Of TRADE_BUDGET, at most this many go to fracture-scan searches (default 10);
 //                   each scan search is refreshed at most once per SCAN_REFRESH_HOURS (default 24).
@@ -25,7 +28,9 @@ const NINJA = "https://poe.ninja/poe1/api";
 const TRADE = "https://www.pathofexile.com/api/trade";
 const TRADE_BUDGET = Number(process.env.TRADE_BUDGET || 40);
 const TRADE_MAX_MINUTES = Number(process.env.TRADE_MAX_MINUTES || 15); // stop early so the page always gets published
-const SEARCH_SPACING_MS = 11_000; // 30 searches / 300 s => at most one per 10 s
+const SEARCH_SPACING_MS = 10_500; // GGG: 5/10 s, 15/60 s, 30/300 s, 600/6 h per IP => one per 10 s, from search start
+const FILL_BUDGET = Number(process.env.FILL_BUDGET || 300);
+const FILL_MAX_MINUTES = Number(process.env.FILL_MAX_MINUTES || 65);
 const FETCH_SPACING_MS = 2_000;
 const FETCH_LISTINGS = 20; // cheapest listings fetched per search (2 fetch calls of 10)
 const MAX_LISTING_AGE_DAYS = Number(process.env.MAX_LISTING_AGE_DAYS ?? 5);
@@ -264,12 +269,30 @@ function priceFromListings(listings, curMap) {
   return { chaos: st.chaos, low: st.low, vals, indexed, fresh: st.fresh, usedFresh: st.usedFresh };
 }
 
+// Latest rate-limit headers of the search endpoint: "max:period:penalty,..." and "used:period:penalty,..."
+const RATE = { limits: "", state: "" };
+// ms to wait before the next search so no window overflows; Infinity = the long (6 h) window is nearly used up
+function rateWait() {
+  const lim = RATE.limits.split(",").filter(Boolean).map((x) => x.split(":").map(Number));
+  const st = RATE.state.split(",").filter(Boolean).map((x) => x.split(":").map(Number));
+  let wait = 0;
+  for (const [max, period] of lim) {
+    const used = st.find(([, p]) => p === period)?.[0] ?? 0;
+    if (used < max - 1) continue;
+    if (period >= 3600) return Infinity;
+    wait = Math.max(wait, period * 1000);
+  }
+  return wait;
+}
+
 async function runTradeSearch(league, body, curMap) {
   const res = await fetch(`${TRADE}/search/${encodeURIComponent(league)}`, {
     method: "POST",
     headers: { "User-Agent": UA, "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify(body),
   });
+  RATE.limits = res.headers.get("x-rate-limit-ip") || RATE.limits;
+  RATE.state = res.headers.get("x-rate-limit-ip-state") || RATE.state;
   if (res.status === 429) {
     const e = new Error("429 rate limited");
     e.status = 429;
@@ -418,16 +441,33 @@ async function main() {
     const oldest = ([, a], [, b]) => (a.updatedAt || "").localeCompare(b.updatedAt || "");
     const all = Object.entries(entries);
     const dueBefore = new Date(Date.now() - SCAN_REFRESH_HOURS * 3600e3).toISOString();
-    const scanQ = all.filter(([, e]) => e.scan && (!e.updatedAt || e.updatedAt < dueBefore)).sort(oldest).slice(0, Math.min(SCAN_BUDGET, TRADE_BUDGET));
-    const mainQ = all.filter(([, e]) => !e.scan).sort(oldest).slice(0, TRADE_BUDGET - scanQ.length);
+    // Fill mode: searches that never ran get done in one long run instead of ~10 per run.
+    const never = all.filter(([, e]) => !e.updatedAt);
+    const fill = never.length > 0 && process.env.FILL !== "0";
+    const budget = fill ? Math.max(TRADE_BUDGET, Math.min(FILL_BUDGET, TRADE_BUDGET + never.length)) : TRADE_BUDGET;
+    const maxMinutes = fill ? Math.max(TRADE_MAX_MINUTES, FILL_MAX_MINUTES) : TRADE_MAX_MINUTES;
+    const neverScan = never.filter(([, e]) => e.scan).length;
+    const scanQ = all.filter(([, e]) => e.scan && (!e.updatedAt || e.updatedAt < dueBefore)).sort(oldest)
+      .slice(0, Math.min(SCAN_BUDGET + (fill ? neverScan : 0), budget));
+    const mainQ = all.filter(([, e]) => !e.scan).sort(oldest).slice(0, budget - scanQ.length);
     const queue = [...mainQ, ...scanQ];
+    if (fill) log(`Fill mode: ${never.length} searches have never run – up to ${budget} searches in ${maxMinutes} min`);
     log(`Trade: refreshing ${mainQ.length} of ${all.filter(([, e]) => !e.scan).length} guide searches and ${scanQ.length} of ${all.filter(([, e]) => e.scan).length} scan searches`);
-    const deadline = Date.now() + TRADE_MAX_MINUTES * 60_000;
+    const deadline = Date.now() + maxMinutes * 60_000;
+    let done = 0;
     for (const [, e] of queue) {
       if (Date.now() > deadline) {
-        log(`Time limit of ${TRADE_MAX_MINUTES} min reached – the rest is refreshed next run`);
+        log(`Time limit of ${maxMinutes} min reached after ${done} searches – the rest is refreshed next run`);
         break;
       }
+      const w = rateWait();
+      if (w === Infinity) {
+        log(`GGG's 6-hour search limit is nearly used up (${RATE.state}) – stopping after ${done} searches`);
+        break;
+      }
+      if (w) { log(`Rate-limit window nearly full (${RATE.state}) – waiting ${Math.round(w / 1000)} s`); await sleep(w); }
+      const started = Date.now();
+      done++;
       const label = e.uses.map((u) => `${u.craft}/${u.role}`).join(", ");
       try {
         const r = await runTradeSearch(league, e.body, curMap);
@@ -441,7 +481,7 @@ async function main() {
           break;
         }
       }
-      await sleep(SEARCH_SPACING_MS);
+      await sleep(Math.max(0, SEARCH_SPACING_MS - (Date.now() - started)));
     }
   }
 

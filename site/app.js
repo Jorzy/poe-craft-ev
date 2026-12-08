@@ -369,7 +369,7 @@ function ninjaBaseUrl(base) {
   if (nb.ilvl) misc.ilvl = { min: nb.ilvl[0], ...(nb.ilvl[1] && nb.ilvl[1] < 100 ? { max: nb.ilvl[1] } : {}) };
   for (const inf of (nb.influence || "").toLowerCase().split("/").filter(Boolean)) if (INFLUENCE_FILTER[inf]) misc[INFLUENCE_FILTER[inf]] = { option: "true" };
   return tradeUrl({
-    query: { status: { option: "available" }, type: nb.name, stats: [{ type: "and", filters: [] }],
+    query: { status: { option: "securable" }, type: nb.name, stats: [{ type: "and", filters: [] }],
       filters: { type_filters: { filters: { rarity: { option: "normal" } } }, misc_filters: { filters: misc } } },
     sort: { price: "asc" },
   });

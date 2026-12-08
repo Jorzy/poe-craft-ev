@@ -3,7 +3,7 @@
 A static page (GitHub Pages) that lists profit crafts for Path of Exile 1 with **expected cost, sell price and expected profit**, based on the current economy.
 
 - **Costs** (currency, essences, fossils, lifeforce, beasts, bases, cluster bases) come from **poe.ninja**.
-- **Sell prices of finished items** and **prices of fractured bases** come from the **official trade API** (median of the 20 cheapest listings, the very cheapest skipped). Listings older than 5 days are left out when at least 3 newer ones exist – an item listed for a week has usually not sold at that price. The age limit can be changed in ⚙ Settings, and the Supply column shows how many of the cheapest listings are old.
+- **Sell prices of finished items** and **prices of fractured bases** come from the **official trade API**, instant-buyout listings only (median of the 20 cheapest listings, the very cheapest skipped). Listings older than 5 days are left out when at least 3 newer ones exist – an item listed for a week has usually not sold at that price. The age limit can be changed in ⚙ Settings, and the Supply column shows how many of the cheapest listings are old.
 - Every entry links to the trade search for the finished item, the base, and **poe.ninja Builds** filtered on the relevant notable/skill (so you can see how many people use something similar).
 - Sort by profit, cost, 90% budget, margin, loss risk, confidence, trend or supply; filter by league phase, budget and slot. Click a row for the step-by-step process and a cost breakdown per method.
 

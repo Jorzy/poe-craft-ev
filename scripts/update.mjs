@@ -31,6 +31,9 @@ const TRADE_MAX_MINUTES = Number(process.env.TRADE_MAX_MINUTES || 15); // stop e
 const SEARCH_SPACING_MS = 10_500; // GGG: 5/10 s, 15/60 s, 30/300 s, 600/6 h per IP => one per 10 s, from search start
 const FILL_BUDGET = Number(process.env.FILL_BUDGET || 300);
 const FILL_MAX_MINUTES = Number(process.env.FILL_MAX_MINUTES || 65);
+// Only instant-buyout listings count: "securable" on the trade API (the old "available" also matched
+// in-person trades, which often never answer).
+const TRADE_STATUS = "securable";
 const FETCH_SPACING_MS = 6_200; // GGG fetch limit: 12/4 s, 16/12 s, 50/300 s, 1000/6 h per IP => one per 6 s
 const ENOUGH_FRESH = 5; // fetch listings 11-20 only when fewer of the first 10 are recent
 const FETCH_LISTINGS = 20; // cheapest listings fetched per search (2 fetch calls of 10)
@@ -233,7 +236,7 @@ export function buildQuery(spec) {
   for (const inf of spec.influences || []) misc[`${inf}_item`] = { option: "true" };
   if (spec.fractured === true) misc.fractured_item = { option: "true" };
 
-  const query = { status: { option: "available" }, stats, filters: { misc_filters: { filters: misc } } };
+  const query = { status: { option: TRADE_STATUS }, stats, filters: { misc_filters: { filters: misc } } };
   if (spec.pdps) query.filters.weapon_filters = { filters: { pdps: { min: spec.pdps } } };
   if (spec.es) query.filters.armour_filters = { filters: { es: { min: spec.es } } };
   if (spec.type) query.type = spec.type;
@@ -451,12 +454,15 @@ async function main() {
         const body = buildQuery(spec);
         const key = queryKey(body);
         if (!entries[key]) {
-          const old = prevEntries[key];
+          // A search whose status filter changed keeps its last prices until it has run again
+          // (updatedAt stays empty, so fill mode picks it up first).
+          const legacy = !prevEntries[key] && prevEntries[queryKey({ ...body, query: { ...body.query, status: { option: "available" } } })];
+          const old = prevEntries[key] || legacy;
           entries[key] = {
             body, uses: [],
             chaos: old?.chaos ?? null, low: old?.low ?? null, vals: old?.vals ?? [], indexed: old?.indexed ?? [], fresh: old?.fresh ?? null, usedFresh: old?.usedFresh ?? null,
             total: old?.total ?? null, sample: old?.sample ?? [],
-            updatedAt: old?.updatedAt ?? null, error: old?.error ?? null,
+            updatedAt: legacy ? null : old?.updatedAt ?? null, error: old?.error ?? null,
           };
         }
         entries[key].uses.push({ craft: c.id, role });

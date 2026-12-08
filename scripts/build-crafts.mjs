@@ -17,6 +17,38 @@ for (const c of crafts) {
 }
 for (const c of crafts) for (const u of c.usedBy || []) if (!ids.has(u)) throw new Error(`${c.id}: usedBy unknown craft ${u}`);
 
+// Guide crafts that start from a hand-picked fractured base follow that base's tier: T1 by default,
+// and a "<id>@T2" variant (base search and finished-item search at T2+) for the page's tier switch.
+{
+  const byId = Object.fromEntries(crafts.map((c) => [c.id, c]));
+  const variants = [];
+  for (const f of crafts.filter((c) => c.group === "Fractured" && !c.scan && !c.variantOf)) {
+    const fm = f.sell.mods[0];
+    const v = byId[`${f.id}@T2`];
+    for (const gid of f.usedBy || []) {
+      const link = (craft, min) => {
+        let n = 0;
+        for (const m of craft.methods) for (const x of m.base?.trade?.mods || []) {
+          if (x.kind === "fractured" && x.text === fm.text) { x.min = min; m.base.fracturedFrom = f.id; n++; }
+        }
+        return n;
+      };
+      const g = byId[gid];
+      if (!link(g, fm.min)) continue;
+      g.tierFrom = f.id;
+      if (v) {
+        const gv = structuredClone(g);
+        gv.id = `${g.id}@T2`;
+        gv.variantOf = g.id;
+        gv.name = `${g.name} (T2+ base)`;
+        link(gv, v.sell.mods[0].min);
+        variants.push(gv);
+      }
+    }
+  }
+  crafts.push(...variants);
+}
+
 // A gear craft that starts from a fractured base keeps that mod, so the finished-item search
 // requires it too – as a normal or fractured mod (either counts).
 for (const c of crafts) {

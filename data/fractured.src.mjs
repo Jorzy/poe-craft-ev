@@ -19,6 +19,8 @@ const ESSENCE_K = 1 / ((8 / 12) / 4 + (3 / 12) / 5 + (1 / 12) / 6);
 
 const RESONATOR = { 1: "Primitive Chaotic Resonator", 2: "Potent Chaotic Resonator", 3: "Powerful Chaotic Resonator" };
 
+const OPTS = new WeakMap(); // craft -> the options it was built from (for tier variants)
+
 export function fracture(o) {
   const target = { kind: "fractured", text: o.mod, min: o.min };
   // extraMods: other stats of the same (hybrid) mod – fractured too, so they pin the hybrid
@@ -66,7 +68,7 @@ export function fracture(o) {
     }],
   }));
 
-  return {
+  const craft = {
     id: o.id, name: o.name, group: "Fractured", category: o.slot, tier: o.tier || "$$", phases: o.phases || ["v1", "mid", "late"],
     summary: o.summary || `Fractured ${o.short} on ${o.base}. Used as the starting point for other crafts, so demand follows the meta.`,
     steps: [
@@ -82,6 +84,8 @@ export function fracture(o) {
     methods: [orb, ...fossils],
     ...(o.scan ? { scan: true, source: o.source, defence: o.defence } : {}),
   };
+  OPTS.set(craft, o);
+  return craft;
 }
 
 export const fractured = [
@@ -216,3 +220,42 @@ export const fractured = [
     usedBy: ["g-dot-jewel"],
   }),
 ];
+
+// T2+ variants of the hand-picked bases: the page shows T1 by default and lets you lower a base to
+// "T2 or better" when T1 is too expensive. The variant has its own trade search and computed odds, and
+// build-crafts.mjs makes the same switch drive the guide craft that starts from the base.
+// id: [T2 min, T2 max, base ilvl override] – tier ranges from RePoE 3.30.
+const T2 = {
+  "fr-necrotic-suppress": [17, 19],
+  "fr-convoking-minion": [70, 84],
+  "fr-convoking-chaosdot": [29, 33],
+  "fr-profane-projspeed": [34, 41],
+  "fr-kinetic-critmulti": [30, 34],
+  "fr-wand-spelldmg": [85, 99],
+  "fr-tss-spelldmg": [85, 99],
+  "fr-boots-suppress": [11, 12, [84, 86]],
+  "fr-amethyst-life": [85, 99],
+  "fr-bone-life": [85, 99],
+  "fr-vermillion-life": [85, 99],
+  "fr-amulet-dotmulti": [20, 23],
+  "fr-amulet-life": [100, 114],
+  "fr-quiver-bowcrit": [30, 34],
+  "fr-regalia-es": [92, 100, [84, 86]],
+  "fr-axe-phys": [155, 169],
+};
+
+export const fracturedT2 = fractured.filter((c) => T2[c.id]).map((c) => {
+  const o = OPTS.get(c);
+  const [lo, hi, ilvl] = T2[c.id];
+  const label = o.short.replace(/^T1 /, "").replace(/ \(.*\)$/, "");
+  const v = fracture({
+    ...o, id: `${c.id}@T2`, min: lo, ...(o.target ? { target: { ...o.target, min: lo } } : {}),
+    ...(ilvl ? { baseIlvl: ilvl } : {}),
+    short: `T2+ ${label} (${lo}+)`, name: o.name.replace("fractured T1 ", "fractured T2+ "),
+    altFromGuide: false, fossilFromGuide: false, usedBy: [],
+  });
+  v.variantOf = c.id;
+  c.tierOptions = { T1: o.short, T2: `T2+ ${label} (${lo}–${hi} or T1)` };
+  v.tierOptions = c.tierOptions;
+  return v;
+});

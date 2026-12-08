@@ -19,7 +19,7 @@ const PAGE_SIZES = [25, 50, 100, 0]; // 0 = all
 // ---------- settings (saved in this browser) ----------
 
 const FILTERS = ["q", "group", "source", "defence", "category", "phase", "tier", "maxcost", "minlist", "hideloss", "hidenosell", "unit"];
-const DEFAULTS = { freeLifeforce: false, sellPct: 100, maxAge: 5, runBudget: 60, runScan: 30, overrides: {} };
+const DEFAULTS = { freeLifeforce: false, sellPct: 100, maxAge: 5, runBudget: 60, runScan: 30, overrides: {}, tiers: {} };
 let SETTINGS = { ...DEFAULTS, ui: {} };
 try { SETTINGS = { ...SETTINGS, ...JSON.parse(localStorage.getItem(STORE) || "{}") }; } catch {}
 const saveSettings = () => localStorage.setItem(STORE, JSON.stringify(SETTINGS));
@@ -48,10 +48,46 @@ async function load() {
   );
   if (!crafts || !prices) throw new Error("Price data missing – has the GitHub Action run?");
   DATA = { crafts, prices, trade: trade || { entries: {} }, history: history?.days || [] };
+  DATA.allCrafts = crafts.crafts; // includes the "<id>@T2" tier variants
   DATA.useKey = {}; // "craftId|role" -> trade entry key
   for (const [key, e] of Object.entries(DATA.trade.entries || {})) {
     for (const u of e.uses || (e.craft ? [{ craft: e.craft, role: e.role }] : [])) DATA.useKey[`${u.craft}|${u.role}`] = key;
   }
+}
+
+// Tier switch: a hand-picked fractured base (and the guide craft that starts from it) is shown at T1
+// unless the user lowered it to T2+ – then the "<id>@T2" variant stands in under the original id.
+function applyTiers() {
+  const tiers = SETTINGS.tiers || {};
+  const byId = Object.fromEntries(DATA.allCrafts.map((c) => [c.id, c]));
+  if (!DATA.useKeyAll) DATA.useKeyAll = { ...DATA.useKey };
+  DATA.useKey = { ...DATA.useKeyAll };
+  DATA.crafts.crafts = DATA.allCrafts.filter((c) => !c.variantOf).map((c) => {
+    const key = c.group === "Fractured" ? c.id : c.tierFrom;
+    const v = key && tiers[key] === "T2" ? byId[`${c.id}@T2`] : null;
+    if (!v) return c;
+    for (const [k, val] of Object.entries(DATA.useKeyAll)) {
+      if (k.startsWith(`${v.id}|`)) DATA.useKey[`${c.id}|${k.slice(v.id.length + 1)}`] = val;
+      else if (k.startsWith(`${c.id}|`) && !DATA.useKeyAll[`${v.id}|${k.slice(c.id.length + 1)}`]) delete DATA.useKey[k];
+    }
+    return { ...v, id: c.id, usedBy: c.usedBy, tierFrom: c.tierFrom, tierActive: "T2" };
+  });
+}
+const tierKey = (c) => (c.group === "Fractured" ? (c.tierOptions ? c.id : null) : c.tierFrom || null);
+function tierOptionsOf(c) {
+  const key = tierKey(c);
+  if (!key) return null;
+  const base = DATA.allCrafts.find((x) => x.id === key);
+  return base?.tierOptions ? { key, opts: base.tierOptions } : null;
+}
+function tierSwitchHtml(c) {
+  const t = tierOptionsOf(c);
+  if (!t) return "";
+  const cur = (SETTINGS.tiers || {})[t.key] === "T2" ? "T2" : "T1";
+  const what = c.group === "Fractured" ? "Tier" : "Fractured base";
+  return `<div class="tierswitch"><span class="muted small">${what}:</span>
+    ${["T1", "T2"].map((k) => `<button type="button" data-tier="${k}" data-tierkey="${esc(t.key)}" aria-pressed="${k === cur}">${esc(t.opts[k])}</button>`).join("")}
+    <span class="muted small">${c.group === "Fractured" ? "also used for the craft that starts from it" : "same switch as on the base"}</span></div>`;
 }
 
 // Trade currency ids in old listing samples ("5 divine") -> poe.ninja names
@@ -542,7 +578,7 @@ const ageTxt = (d) => (d == null ? "" : d < 1 ? `${Math.max(1, Math.round(d * 24
 function detailHtml(r) {
   const c = r.c;
   const e = r.t?.entry;
-  const sample = e?.indexed?.length === r.t.vals.length
+  const sample = e?.indexed?.length && e.indexed.length === r.t?.vals?.length
     ? `<p class="sample">Cheapest listings (age): ${r.t.vals.slice(0, 12).map((v, i) => {
         const d = ageDays(e.indexed[i]);
         const old = SETTINGS.maxAge > 0 && d > SETTINGS.maxAge;
@@ -572,6 +608,7 @@ function detailHtml(r) {
       <div>
         <h3>Expected item</h3>
         ${itemHtml(c)}
+        ${tierSwitchHtml(c)}
         <h3>Process</h3>
         <p class="small muted">Source: ${esc(c.source || "–")}</p>
         <p>${esc(c.summary)}</p>
@@ -701,7 +738,7 @@ async function refreshRunStatus() {
   } else if (lastRunId != null && run.conclusion === "success") {
     lastRunId = null;
     $("runStatus").innerHTML += ' · <span class="pos">new prices loaded</span>';
-    try { await load(); buildRows(); renderStatus(); renderTabChrome(); render(); } catch (e) { console.error(e); }
+    try { await load(); applyTiers(); buildRows(); renderStatus(); renderTabChrome(); render(); } catch (e) { console.error(e); }
   } else {
     lastRunId = null;
   }
@@ -765,6 +802,8 @@ function applySettings() {
 }
 
 function init() {
+  SETTINGS.tiers ||= {};
+  applyTiers();
   restoreUi();
   buildRows();
   renderStatus();
@@ -796,6 +835,15 @@ function init() {
     render();
   }));
   $("rows").addEventListener("click", (ev) => {
+    const tb = ev.target.closest("button[data-tier]");
+    if (tb) {
+      if (tb.dataset.tier === "T2") SETTINGS.tiers[tb.dataset.tierkey] = "T2"; else delete SETTINGS.tiers[tb.dataset.tierkey];
+      saveSettings();
+      applyTiers();
+      buildRows();
+      render();
+      return;
+    }
     const go = ev.target.closest("a[data-goto]");
     if (go) { ev.preventDefault(); goTo(go.dataset.goto); return; }
     if (ev.target.closest("a")) return;
@@ -831,7 +879,8 @@ function init() {
     applySettings();
   });
   $("resetSettings").addEventListener("click", () => {
-    SETTINGS = { ...DEFAULTS, overrides: {}, ui: SETTINGS.ui };
+    SETTINGS = { ...DEFAULTS, overrides: {}, tiers: {}, ui: SETTINGS.ui };
+    applyTiers();
     renderSettings();
     applySettings();
   });

@@ -1,6 +1,6 @@
 {
  "source": "RePoE 3.30.0.6",
- "generatedAt": "2026-12-08T14:33:20.100Z",
+ "generatedAt": "2026-12-08T14:41:13.618Z",
  "odds": {
   "{\"base\":\"Archdemon Crown\",\"ilvl\":84,\"influences\":[\"elder\"],\"kind\":\"reforge\",\"tag\":\"fire\",\"targets\":[{\"stat\":\"local_display_socketed_gems_supported_by_level_x_increased_burning_damage\"},{\"stat\":\"local_display_socketed_gems_get_concentrated_area_level\"}]}": {
    "p": 0.01494,
@@ -34,29 +34,13 @@
    "p": 0.05401,
    "note": "80,000 simulated Harvest life reforges"
   },
-  "{\"base\":\"Void Sceptre\",\"ilvl\":84,\"kind\":\"alt\",\"target\":{\"min\":1,\"stat\":\"fire_spell_skill_gem_level_+\"}}": {
-   "p": 0.00286,
-   "note": "alt+aug: weight share among prefixes"
-  },
-  "{\"base\":\"Void Sceptre\",\"ilvl\":84,\"kind\":\"alt\",\"target\":{\"min\":20,\"stat\":\"dot_multiplier_+\"}}": {
-   "p": 0.007337,
-   "note": "alt+aug: weight share among suffixes"
-  },
   "{\"base\":\"Onyx Amulet\",\"ilvl\":84,\"kind\":\"alt\",\"target\":{\"min\":1,\"stat\":\"all_skill_gem_level_+\"}}": {
    "p": 0.0005727,
    "note": "alt+aug: weight share among prefixes"
   },
-  "{\"base\":\"Onyx Amulet\",\"ilvl\":84,\"kind\":\"alt\",\"target\":{\"min\":15,\"stat\":\"dot_multiplier_+\"}}": {
-   "p": 0.007847,
-   "note": "alt+aug: weight share among suffixes"
-  },
   "{\"base\":\"Spine Bow\",\"fossils\":[\"Corroded Fossil\",\"Jagged Fossil\",\"Metallic Fossil\"],\"ilvl\":84,\"kind\":\"fossil\",\"targets\":[{\"min\":2,\"stat\":\"local_socketed_bow_gem_level_+\"},{\"min\":1,\"stat\":\"local_socketed_gem_level_+\"}]}": {
    "p": 0.1699,
    "note": "80,000 simulated fossil rerolls"
-  },
-  "{\"anyOf\":[{\"min\":155,\"stat\":\"local_physical_damage_+%\",\"type\":\"LocalPhysicalDamagePercent\"},{\"min\":65,\"stat\":\"local_physical_damage_+%\",\"type\":\"LocalIncreasedPhysicalDamagePercentAndAccuracyRating\"},{\"min\":34,\"stat\":\"local_minimum_added_physical_damage\",\"type\":\"LocalPhysicalDamageTwoHanded\"}],\"base\":\"Vaal Axe\",\"ilvl\":83,\"kind\":\"alt\"}": {
-   "p": 0.01226,
-   "note": "alt+aug: weight share among prefixes"
   },
   "{\"base\":\"Spine Bow\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":2,\"stat\":\"number_of_additional_arrows\"}}": {
    "p": 0.0008625,
@@ -204,6 +188,134 @@
   },
   "{\"base\":\"Viridian Jewel\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":4,\"stat\":\"dot_multiplier_+\"}}": {
    "p": 0.007675,
+   "note": "80,000 simulated fossil rerolls"
+  },
+  "{\"base\":\"Necrotic Armour\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":17,\"stat\":\"base_spell_suppression_chance_%\"}}": {
+   "p": 0.01718,
+   "note": "alt+aug: weight share among suffixes"
+  },
+  "{\"base\":\"Necrotic Armour\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":17,\"stat\":\"base_spell_suppression_chance_%\"}}": {
+   "p": 0.009888,
+   "note": "80,000 simulated fossil rerolls"
+  },
+  "{\"base\":\"Convoking Wand\",\"ilvl\":82,\"kind\":\"alt\",\"target\":{\"min\":70,\"stat\":\"minion_damage_+%\"}}": {
+   "p": 0.004625,
+   "note": "alt+aug: weight share among prefixes"
+  },
+  "{\"base\":\"Convoking Wand\",\"fossils\":[\"Fractured Fossil\",\"Bound Fossil\"],\"fracture\":true,\"ilvl\":82,\"kind\":\"fossil\",\"target\":{\"min\":70,\"stat\":\"minion_damage_+%\"}}": {
+   "p": 0.005812,
+   "note": "80,000 simulated fossil rerolls"
+  },
+  "{\"base\":\"Convoking Wand\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":29,\"stat\":\"chaos_dot_multiplier_+\"}}": {
+   "p": 0.0013,
+   "note": "alt+aug: weight share among suffixes"
+  },
+  "{\"base\":\"Convoking Wand\",\"fossils\":[\"Fractured Fossil\",\"Corroded Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":29,\"stat\":\"chaos_dot_multiplier_+\"}}": {
+   "p": 0.00085,
+   "note": "80,000 simulated fossil rerolls"
+  },
+  "{\"base\":\"Profane Wand\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":34,\"stat\":\"base_projectile_speed_+%\"}}": {
+   "p": 0.02537,
+   "note": "alt+aug: weight share among suffixes"
+  },
+  "{\"base\":\"Profane Wand\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":34,\"stat\":\"base_projectile_speed_+%\"}}": {
+   "p": 0.01312,
+   "note": "80,000 simulated fossil rerolls"
+  },
+  "{\"base\":\"Kinetic Wand\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":30,\"stat\":\"base_critical_strike_multiplier_+\"}}": {
+   "p": 0.02537,
+   "note": "alt+aug: weight share among suffixes"
+  },
+  "{\"base\":\"Kinetic Wand\",\"fossils\":[\"Fractured Fossil\",\"Deft Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":30,\"stat\":\"base_critical_strike_multiplier_+\"}}": {
+   "p": 0.04849,
+   "note": "80,000 simulated fossil rerolls"
+  },
+  "{\"base\":\"Profane Wand\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":85,\"stat\":\"spell_damage_+%\"}}": {
+   "p": 0.002391,
+   "note": "alt+aug: weight share among prefixes"
+  },
+  "{\"base\":\"Profane Wand\",\"fossils\":[\"Fractured Fossil\",\"Aetheric Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":85,\"stat\":\"spell_damage_+%\"}}": {
+   "p": 0.00365,
+   "note": "80,000 simulated fossil rerolls"
+  },
+  "{\"base\":\"Titanium Spirit Shield\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":85,\"stat\":\"spell_damage_+%\"}}": {
+   "p": 0.002263,
+   "note": "alt+aug: weight share among prefixes"
+  },
+  "{\"base\":\"Titanium Spirit Shield\",\"fossils\":[\"Fractured Fossil\",\"Aetheric Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":85,\"stat\":\"spell_damage_+%\"}}": {
+   "p": 0.004112,
+   "note": "80,000 simulated fossil rerolls"
+  },
+  "{\"base\":\"Two-Toned Boots\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":11,\"stat\":\"base_spell_suppression_chance_%\"}}": {
+   "p": 0.01767,
+   "note": "alt+aug: weight share among suffixes"
+  },
+  "{\"base\":\"Two-Toned Boots\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":11,\"stat\":\"base_spell_suppression_chance_%\"}}": {
+   "p": 0.01024,
+   "note": "80,000 simulated fossil rerolls"
+  },
+  "{\"base\":\"Amethyst Ring\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":85,\"stat\":\"base_maximum_life\"}}": {
+   "p": 0.0332,
+   "note": "alt+aug: weight share among prefixes"
+  },
+  "{\"base\":\"Amethyst Ring\",\"fossils\":[\"Fractured Fossil\",\"Pristine Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":85,\"stat\":\"base_maximum_life\"}}": {
+   "p": 0.05055,
+   "note": "80,000 simulated fossil rerolls"
+  },
+  "{\"base\":\"Bone Ring\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":85,\"stat\":\"base_maximum_life\"}}": {
+   "p": 0.03162,
+   "note": "alt+aug: weight share among prefixes"
+  },
+  "{\"base\":\"Bone Ring\",\"fossils\":[\"Fractured Fossil\",\"Pristine Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":85,\"stat\":\"base_maximum_life\"}}": {
+   "p": 0.04571,
+   "note": "80,000 simulated fossil rerolls"
+  },
+  "{\"base\":\"Vermillion Ring\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":85,\"stat\":\"base_maximum_life\"}}": {
+   "p": 0.0332,
+   "note": "alt+aug: weight share among prefixes"
+  },
+  "{\"base\":\"Vermillion Ring\",\"fossils\":[\"Fractured Fossil\",\"Pristine Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":85,\"stat\":\"base_maximum_life\"}}": {
+   "p": 0.05055,
+   "note": "80,000 simulated fossil rerolls"
+  },
+  "{\"base\":\"Onyx Amulet\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":20,\"stat\":\"dot_multiplier_+\"}}": {
+   "p": 0.00476,
+   "note": "alt+aug: weight share among suffixes"
+  },
+  "{\"base\":\"Onyx Amulet\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":20,\"stat\":\"dot_multiplier_+\"}}": {
+   "p": 0.003063,
+   "note": "80,000 simulated fossil rerolls"
+  },
+  "{\"base\":\"Onyx Amulet\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":100,\"stat\":\"base_maximum_life\"}}": {
+   "p": 0.02257,
+   "note": "alt+aug: weight share among prefixes"
+  },
+  "{\"base\":\"Onyx Amulet\",\"fossils\":[\"Fractured Fossil\",\"Pristine Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":100,\"stat\":\"base_maximum_life\"}}": {
+   "p": 0.0433,
+   "note": "80,000 simulated fossil rerolls"
+  },
+  "{\"base\":\"Primal Arrow Quiver\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":30,\"stat\":\"bow_critical_strike_multiplier_+\"}}": {
+   "p": 0.0262,
+   "note": "alt+aug: weight share among suffixes"
+  },
+  "{\"base\":\"Primal Arrow Quiver\",\"fossils\":[\"Fractured Fossil\",\"Deft Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":30,\"stat\":\"bow_critical_strike_multiplier_+\"}}": {
+   "p": 0.0614,
+   "note": "80,000 simulated fossil rerolls"
+  },
+  "{\"base\":\"Vaal Regalia\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":92,\"stat\":\"local_energy_shield_+%\"}}": {
+   "p": 0.03279,
+   "note": "alt+aug: weight share among prefixes"
+  },
+  "{\"base\":\"Vaal Regalia\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":92,\"stat\":\"local_energy_shield_+%\"}}": {
+   "p": 0.04043,
+   "note": "80,000 simulated fossil rerolls"
+  },
+  "{\"base\":\"Vaal Axe\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":155,\"stat\":\"local_physical_damage_+%\"}}": {
+   "p": 0.001512,
+   "note": "alt+aug: weight share among prefixes"
+  },
+  "{\"base\":\"Vaal Axe\",\"fossils\":[\"Fractured Fossil\",\"Jagged Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":155,\"stat\":\"local_physical_damage_+%\"}}": {
+   "p": 0.0024,
    "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Syndicate's Garb\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":175,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {

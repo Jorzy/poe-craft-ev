@@ -21,7 +21,7 @@ Per craft the page also shows:
 
 **Settings** (saved in your browser): treat lifeforce as free if you farm Harvest, sell at a % of market (undercutting), and override the price of any currency/essence/fossil/beast. Filters, tab and sort are remembered too.
 
-Methods and guide probabilities come from WizChamp's *League Start Wealth Plan* (3.30), Pohx's Righteous Fire crafting guides ([pohx.net/crafts](https://pohx.net/crafts), 3.30), Maxroll's Crafting Resources and xTheFarmerX (Vaal Axe alt spam). Each entry shows its source. Where the target is a specific mod, chances are **computed from real mod weights** (RePoE game data) and marked **data**: alt odds analytically, Fractured Fossil rerolls by simulation. The rest are the guide's numbers, or my estimates marked **≈** where neither exists.
+Methods and guide probabilities come from WizChamp's *League Start Wealth Plan* (3.30), Pohx's Righteous Fire crafting guides ([pohx.net/crafts](https://pohx.net/crafts), 3.30) and Maxroll's Crafting Resources. Recombinator crafts are left out – after the 3.30 nerf a recomb hits ~5%, so they are not worth it. Each entry shows its source. Where the target is a specific mod, chances are **computed from real mod weights** (RePoE game data) and marked **data**: alt odds analytically, Fractured Fossil rerolls by simulation. The rest are the guide's numbers, or my estimates marked **≈** where neither exists.
 
 ## How updating works
 

@@ -1,3 +1,4 @@
+// Recombinator crafts (Recomb Sceptre, Recomb +2 Amulet) were removed: recombs hit ~5% after the 3.30 nerf.
 // Crafts from Pohx's Righteous Fire crafting guides (pohx.net/crafts, updated Nov–Dec 2026 for 3.30)
 // and one fossil example from Maxroll's Crafting Resources. Same model as crafts.src.mjs.
 //
@@ -146,23 +147,6 @@ export const pohx = [
       ] }],
   },
   {
-    id: "px-recomb-sceptre", name: "Recomb Sceptre (+1 Fire + DoT Multi)", group: "Gear", category: "Weapon", tier: "$$", phases: ["v1", "mid", "late"], source: POHX,
-    summary: "Alt many ilvl 84 Void Sceptres for +1 fire spells and for DoT multi, recombine them (≈22% in 3.30), then multimod fire DoT multi + fire damage.",
-    steps: ["Alt/aug ilvl 84 Void Sceptres with Pohx's regex until you have one with +1 fire spells (open suffix) and one with DoT multi (open prefix).", "Recombinate (unpredictable): ≈22% in 3.30 (was 33%). The recombinator costs gold only.", "Craft: multimod, +% fire DoT multiplier, % fire damage and chance to ignite.", "Optional: Harvest enchant for elemental damage or area of effect."],
-    sell: { type: "Void Sceptre", rarity: "rare", mods: [{ text: "+# to Level of all Fire Spell Skill Gems", min: 1 }, { text: "+#% to Damage over Time Multiplier", min: 20 }] },
-    result: ["+% to Fire Damage over Time Multiplier (crafted)", "% increased Fire Damage and chance to Ignite (crafted)"],
-    usage: { skills: ["Righteous Fire"] },
-    methods: [{ id: "m0", name: "Alt + recombinator", base: { ninjaBase: { name: "Void Sceptre", influence: "", ilvl: [84, 86] }, note: "Void Sceptre ilvl 84 (poe.ninja); a second one is bought for the other half" },
-      stages: [
-        { label: "Alt + Aug until +1 fire spells", cost: [["Alt+Aug", 1]], chance: "1/60", est: true,
-          odds: { kind: "alt", base: "Void Sceptre", ilvl: 84, target: T.fireSpell } },
-        { label: "Second sceptre: alt + aug until 20%+ DoT multi", cost: [["Alt+Aug", 1]], chance: "1/60", est: true,
-          odds: { kind: "alt", base: "Void Sceptre", ilvl: 84, target: T.dotMulti20 } },
-        { label: "Recombinate (≈22%, gold only) – a miss loses both", cost: [["base:Void Sceptre||84-86", 1]], chance: "22/100", restart: true },
-        { label: "Multimod + fire DoT multi + fire damage", cost: [["Bench: Multimod", 1], ["Bench: mod", 2]], chance: 1 },
-      ] }],
-  },
-  {
     id: "px-cogwork-ring", name: "RF Cogwork Ring (fractured 18% DoT Multi)", group: "Gear", category: "Ring", tier: "$$$", phases: ["mid", "late"], source: POHX,
     summary: "Essence of Delirium (forces 18% DoT multi) until exactly 4 mods, Fracturing Orb the DoT multi, then Anger essence, Reforge Chaos and Reforge Life.",
     steps: ["Buy an ilvl 84+ Cogwork Ring (no fractures/influence).", "Essence of Delirium (+ annul) until 18% DoT multi and exactly 3 other mods.", "Fracturing Orb – 1/4 to fracture the DoT multi.", "Deafening Essence of Anger until a T2+ elemental resistance (Harvest swap to fire later); annul down.", "Suffixes cannot be changed + Reforge Chaos for T2+ chaos res; lock suffixes + Reforge Life until happy.", "Craft 17% increased damage; suffix catalysts."],
@@ -195,24 +179,6 @@ export const pohx = [
         { label: "Multimod + 2 prefixes locked + Harvest add/remove fire (+1 fire gems)", cost: [["Bench: Multimod", 1], ["Bench: 2 Prefixes Cannot Be Changed", 1], ["Harvest: Add/Remove Fire", 1]], chance: 1 },
         { label: "2 prefixes locked + Veiled Exalt, unveil", cost: [["Bench: 2 Prefixes Cannot Be Changed", 1], ["Veiled Exalted Orb", 1]], chance: "1/2", est: true },
         { label: "Aspect of the Spider (beast) + final craft", cost: [["Beast: Aspect of the Spider", 1], ["Bench: mod", 1]], chance: 1 },
-      ] }],
-  },
-  {
-    id: "px-recomb-2-amulet", name: "RF Recomb +2 Amulet (+1 all + +1 fire)", group: "Gear", category: "Amulet", tier: "$$$", phases: ["mid", "late"], source: POHX,
-    summary: "Alt amulets for +1 all skill gems and for DoT multi, recombine them, Harvest add fire for +1 fire gems, Hunter's exalt, Aspect of the Spider.",
-    steps: ["Alt/aug many ilvl 82+ amulets: one with +1 all skill gems (open suffix), one with DoT multi (open prefix); annul bad mods.", "Recombinate (unpredictable) for +1 all + DoT multi (gold only).", "Multimod + 2 prefixes cannot be changed + fire attack damage, Harvest add/remove fire (always +1 fire; may remove DoT multi).", "Remove crafts, craft +55 life, Hunter's Exalted Orb.", "Fenumus + Black Mórrigan for Aspect of the Spider, anoint, catalysts."],
-    sell: { category: "accessory.amulet", rarity: "rare", mods: [{ text: "+# to Level of all Skill Gems", min: 1 }, { text: "+# to Level of all Fire Skill Gems", min: 1 }, { text: "+#% to Damage over Time Multiplier", min: 15 }] },
-    result: ["Hunter mod (e.g. Malevolence reservation, charge on kill)", "Grants Level 30 Aspect of the Spider", "+55 to maximum Life (crafted)"],
-    usage: { skills: ["Righteous Fire"] },
-    methods: [{ id: "m0", name: "Alt + recombinator", base: { ninjaBase: { name: "Onyx Amulet", influence: "", ilvl: [82, 86] }, note: "Onyx Amulet ilvl 82+ (poe.ninja); a second one for the DoT multi half" },
-      stages: [
-        { label: "Alt + Aug until +1 to all skill gems", cost: [["Alt+Aug", 1]], chance: "1/200", est: true,
-          odds: { kind: "alt", base: "Onyx Amulet", ilvl: 84, target: T.allGems } },
-        { label: "Second amulet: alt + aug until 15%+ DoT multi", cost: [["Alt+Aug", 1]], chance: "1/60", est: true,
-          odds: { kind: "alt", base: "Onyx Amulet", ilvl: 84, target: { stat: "dot_multiplier_+", min: 15 } } },
-        { label: "Recombinate (≈22%, gold only) – a miss loses both", cost: [["base:Onyx Amulet||82-86", 1]], chance: "22/100", restart: true, est: true },
-        { label: "Multimod + lock + Harvest add/remove fire (may remove DoT multi)", cost: [["Bench: Multimod", 1], ["Bench: 2 Prefixes Cannot Be Changed", 1], ["Harvest: Add/Remove Fire", 1]], chance: "3/4", est: true },
-        { label: "Craft life + Hunter's Exalted Orb + Aspect of the Spider", cost: [["Bench: mod", 1], ["Hunter's Exalted Orb", 1], ["Beast: Aspect of the Spider", 1]], chance: 1 },
       ] }],
   },
   {

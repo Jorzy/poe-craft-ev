@@ -150,3 +150,6 @@ dialog input[type=search] { width: 100%; margin: 6px 0; }
 .runbox .settingsbtn[disabled] { opacity: .5; cursor: default; }
 .linkbtn { background: none; border: none; color: var(--link); cursor: pointer; font: inherit; padding: 0 4px; }
 dialog input[type=password] { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; font: inherit; width: 260px; }
+.tierswitch { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 4px; }
+.tierswitch button { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+.tierswitch button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 700; }

@@ -1,6 +1,6 @@
 {
  "source": "RePoE 3.30.0.6",
- "generatedAt": "2026-12-08T15:03:10.436Z",
+ "generatedAt": "2026-12-08T15:11:17.815Z",
  "odds": {
   "{\"annul\":true,\"base\":\"Titanium Spirit Shield\",\"ilvl\":84,\"keep\":{\"type\":\"WeaponSpellDamage\"},\"kind\":\"reforge\",\"open\":{\"suffix\":1},\"tag\":\"physical\",\"targets\":[{\"min\":1,\"stat\":\"physical_spell_skill_gem_level_+\"}]}": {
    "p": 0.04806,
@@ -12,6 +12,26 @@
     ]
    ]
   },
+  "{\"annul\":true,\"base\":\"Vaal Axe\",\"essence\":\"Deafening Essence of Contempt\",\"ilvl\":84,\"keep\":{\"type\":\"LocalPhysicalDamagePercent\"},\"kind\":\"essence\",\"open\":{\"suffix\":1},\"targets\":[{\"min\":65,\"stat\":\"local_physical_damage_+%\",\"type\":\"LocalIncreasedPhysicalDamagePercentAndAccuracyRating\"},{\"stat\":\"local_minimum_added_physical_damage\",\"type\":\"LocalPhysicalDamageTwoHanded\"}]}": {
+   "p": 0.0014,
+   "note": "200,000 simulated Deafening Essence of Contempt rerolls (forces: Adds (31-42) to (65-75) Physical Damage); annul to free slots (0.00 annuls per attempt)",
+   "extraCost": [
+    [
+     "Orb of Annulment",
+     0
+    ]
+   ]
+  },
+  "{\"annul\":true,\"base\":\"Convoking Wand\",\"essence\":\"Deafening Essence of Fear\",\"ilvl\":84,\"keep\":{\"type\":\"ChaosDamageOverTimeMultiplier\"},\"kind\":\"essence\",\"open\":{\"prefix\":1},\"targets\":[{\"min\":20,\"stat\":\"dot_multiplier_+\",\"type\":\"GlobalDamageOverTimeMultiplier\"},{\"stat\":\"minion_damage_+%\",\"type\":\"MinionDamageOnWeapon\"}]}": {
+   "p": 0.00696,
+   "note": "200,000 simulated Deafening Essence of Fear rerolls (forces: Minions deal (83-94)% increased Damage); annul to free slots (0.00 annuls per attempt)",
+   "extraCost": [
+    [
+     "Orb of Annulment",
+     0.001
+    ]
+   ]
+  },
   "{\"annul\":true,\"base\":\"Profane Wand\",\"fossils\":[\"Corroded Fossil\",\"Shuddering Fossil\",\"Aetheric Fossil\"],\"ilvl\":84,\"keep\":{\"type\":\"ProjectileSpeed\"},\"kind\":\"fossil\",\"open\":{\"prefix\":1,\"suffix\":1},\"targets\":[{\"min\":1,\"stat\":\"spell_skill_gem_level_+\"}]}": {
    "p": 0.02684,
    "note": "200,000 simulated fossil rerolls; annul to free slots (0.06 annuls per attempt)",
@@ -19,6 +39,26 @@
     [
      "Orb of Annulment",
      0.062
+    ]
+   ]
+  },
+  "{\"annul\":true,\"base\":\"Kinetic Wand\",\"essence\":\"Deafening Essence of Zeal\",\"ilvl\":84,\"keep\":{\"type\":\"CriticalStrikeMultiplier\"},\"kind\":\"essence\",\"open\":{\"prefix\":1},\"targets\":[{\"min\":30,\"stat\":\"local_critical_strike_chance_+%\",\"type\":\"LocalCriticalStrikeChance\"},{\"stat\":\"local_attack_speed_+%\",\"type\":\"LocalIncreasedAttackSpeed\"}]}": {
+   "p": 0.02287,
+   "note": "200,000 simulated Deafening Essence of Zeal rerolls (forces: (17-18)% increased Attack Speed); annul to free slots (0.00 annuls per attempt)",
+   "extraCost": [
+    [
+     "Orb of Annulment",
+     0.002
+    ]
+   ]
+  },
+  "{\"annul\":true,\"base\":\"Spine Bow\",\"essence\":\"Deafening Essence of Contempt\",\"ilvl\":86,\"keep\":{\"type\":\"AdditionalArrows\"},\"kind\":\"essence\",\"open\":{\"prefix\":1,\"suffix\":2},\"targets\":[{\"min\":155,\"stat\":\"local_physical_damage_+%\",\"type\":\"LocalPhysicalDamagePercent\"},{\"stat\":\"local_minimum_added_physical_damage\",\"type\":\"LocalPhysicalDamageTwoHanded\"}]}": {
+   "p": 0.000485,
+   "note": "200,000 simulated Deafening Essence of Contempt rerolls (forces: Adds (31-42) to (65-75) Physical Damage); annul to free slots (0.00 annuls per attempt)",
+   "extraCost": [
+    [
+     "Orb of Annulment",
+     0.002
     ]
    ]
   },

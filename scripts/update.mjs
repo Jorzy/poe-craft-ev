@@ -31,7 +31,8 @@ const TRADE_MAX_MINUTES = Number(process.env.TRADE_MAX_MINUTES || 15); // stop e
 const SEARCH_SPACING_MS = 10_500; // GGG: 5/10 s, 15/60 s, 30/300 s, 600/6 h per IP => one per 10 s, from search start
 const FILL_BUDGET = Number(process.env.FILL_BUDGET || 300);
 const FILL_MAX_MINUTES = Number(process.env.FILL_MAX_MINUTES || 65);
-const FETCH_SPACING_MS = 2_000;
+const FETCH_SPACING_MS = 6_200; // GGG fetch limit: 12/4 s, 16/12 s, 50/300 s, 1000/6 h per IP => one per 6 s
+const ENOUGH_FRESH = 5; // fetch listings 11-20 only when fewer of the first 10 are recent
 const FETCH_LISTINGS = 20; // cheapest listings fetched per search (2 fetch calls of 10)
 const MAX_LISTING_AGE_DAYS = Number(process.env.MAX_LISTING_AGE_DAYS ?? 5);
 const MIN_FRESH = 3; // need this many recent listings to price from recent ones only
@@ -283,12 +284,16 @@ function priceFromListings(listings, curMap) {
   return { chaos: st.chaos, low: st.low, vals, indexed, fresh: st.fresh, usedFresh: st.usedFresh };
 }
 
-// Latest rate-limit headers of the search endpoint: "max:period:penalty,..." and "used:period:penalty,..."
-const RATE = { limits: "", state: "" };
-// ms to wait before the next search so no window overflows; Infinity = the long (6 h) window is nearly used up
-function rateWait() {
-  const lim = RATE.limits.split(",").filter(Boolean).map((x) => x.split(":").map(Number));
-  const st = RATE.state.split(",").filter(Boolean).map((x) => x.split(":").map(Number));
+// Latest rate-limit headers per endpoint ("search", "fetch"): "max:period:penalty,..." and "used:period:penalty,..."
+const RATE = { search: { limits: "", state: "" }, fetch: { limits: "", state: "" } };
+function noteRate(kind, headers) {
+  RATE[kind].limits = headers.get("x-rate-limit-ip") || RATE[kind].limits;
+  RATE[kind].state = headers.get("x-rate-limit-ip-state") || RATE[kind].state;
+}
+// ms to wait before the next call so no window overflows; Infinity = the long (6 h) window is nearly used up
+function rateWait(kind) {
+  const lim = RATE[kind].limits.split(",").filter(Boolean).map((x) => x.split(":").map(Number));
+  const st = RATE[kind].state.split(",").filter(Boolean).map((x) => x.split(":").map(Number));
   let wait = 0;
   for (const [max, period] of lim) {
     const used = st.find(([, p]) => p === period)?.[0] ?? 0;
@@ -299,14 +304,15 @@ function rateWait() {
   return wait;
 }
 
+let lastFetch = 0;
+
 async function runTradeSearch(league, body, curMap) {
   const res = await fetch(`${TRADE}/search/${encodeURIComponent(league)}`, {
     method: "POST",
     headers: { "User-Agent": UA, "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify(body),
   });
-  RATE.limits = res.headers.get("x-rate-limit-ip") || RATE.limits;
-  RATE.state = res.headers.get("x-rate-limit-ip-state") || RATE.state;
+  noteRate("search", res.headers);
   if (res.status === 429) {
     const e = new Error("429 rate limited");
     e.status = 429;
@@ -324,8 +330,14 @@ async function runTradeSearch(league, body, curMap) {
     const listings = [];
     const ids = s.result.slice(0, FETCH_LISTINGS);
     for (let i = 0; i < ids.length; i += 10) {
-      await sleep(FETCH_SPACING_MS);
-      const { json } = await getJson(`${TRADE}/fetch/${ids.slice(i, i + 10).join(",")}?query=${s.id}`);
+      // the next 10 only help when too few of the cheapest are recent (saves fetch calls)
+      if (i && listings.filter((l) => l?.listing?.indexed && (Date.now() - Date.parse(l.listing.indexed)) / 864e5 <= MAX_LISTING_AGE_DAYS).length >= ENOUGH_FRESH) break;
+      const w = rateWait("fetch");
+      if (w === Infinity) { const e = new Error("fetch limit for 6 h nearly used up"); e.status = 429; throw e; }
+      await sleep(Math.max(w, FETCH_SPACING_MS - (Date.now() - lastFetch)));
+      lastFetch = Date.now();
+      const { json, headers } = await getJson(`${TRADE}/fetch/${ids.slice(i, i + 10).join(",")}?query=${s.id}`);
+      noteRate("fetch", headers);
       listings.push(...(json.result || []));
     }
     Object.assign(out, priceFromListings(listings, curMap));
@@ -488,12 +500,12 @@ async function main() {
         log(`Time limit of ${maxMinutes} min reached after ${done} searches – the rest is refreshed next run`);
         break;
       }
-      const w = rateWait();
+      const w = rateWait("search");
       if (w === Infinity) {
-        log(`GGG's 6-hour search limit is nearly used up (${RATE.state}) – stopping after ${done} searches`);
+        log(`GGG's 6-hour search limit is nearly used up (${RATE.search.state}) – stopping after ${done} searches`);
         break;
       }
-      if (w) { log(`Rate-limit window nearly full (${RATE.state}) – waiting ${Math.round(w / 1000)} s`); await sleep(w); }
+      if (w) { log(`Search rate-limit window nearly full (${RATE.search.state}) – waiting ${Math.round(w / 1000)} s`); await sleep(w); }
       const started = Date.now();
       done++;
       const label = e.uses.map((u) => `${u.craft}/${u.role}`).join(", ");

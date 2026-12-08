@@ -48,15 +48,29 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const round = (x) => (x == null ? null : Math.round(x * 100) / 100);
 
-async function getJson(url, opts = {}) {
-  const res = await fetch(url, { ...opts, headers: { "User-Agent": UA, Accept: "application/json", ...(opts.headers || {}) } });
-  if (!res.ok) {
-    const err = new Error(`${res.status} ${url}`);
-    err.status = res.status;
-    err.retryAfter = Number(res.headers.get("retry-after") || 0);
-    throw err;
+// GET JSON. Network errors and 5xx answers are retried (a single dropped request should not fail
+// the whole run); 4xx answers, including 429, are thrown at once so the caller can decide.
+async function getJson(url, opts = {}, tries = 3) {
+  for (let i = 1; ; i++) {
+    let res;
+    try {
+      res = await fetch(url, { ...opts, headers: { "User-Agent": UA, Accept: "application/json", ...(opts.headers || {}) } });
+      if (res.ok) return { json: await res.json(), headers: res.headers };
+    } catch (e) {
+      if (i >= tries) throw new Error(`${e.message} ${url}`);
+      log(`  ${e.message} – retrying ${url}`);
+      await sleep(5000 * i);
+      continue;
+    }
+    if (res.status < 500 || i >= tries) {
+      const err = new Error(`${res.status} ${url}`);
+      err.status = res.status;
+      err.retryAfter = Number(res.headers.get("retry-after") || 0);
+      throw err;
+    }
+    log(`  ${res.status} – retrying ${url}`);
+    await sleep(5000 * i);
   }
-  return { json: await res.json(), headers: res.headers };
 }
 
 // ---------- poe.ninja ----------
@@ -405,10 +419,18 @@ async function main() {
   // share one entry; `uses` lists every craft/role that reads it.
   const prev = await loadPrevTrade();
   const prevEntries = prev && prev.league === league ? prev.entries || {} : {};
-  await loadStats();
-  const entries = {};
+  // If the trade API is unreachable (e.g. it refuses this runner), keep the previous trade prices and
+  // still publish the fresh poe.ninja prices instead of failing the whole run.
+  let tradeUp = process.env.SKIP_TRADE !== "1";
+  try {
+    await loadStats();
+  } catch (e) {
+    log(`Trade API unavailable (${e.message}) – keeping the previous trade prices this run`);
+    tradeUp = false;
+  }
+  const entries = STATS ? {} : { ...prevEntries };
   const errors = [];
-  for (const c of crafts) {
+  for (const c of STATS ? crafts : []) {
     const specs = [];
     if (c.sell) specs.push(["sell", c.sell]);
     for (const m of c.methods) if (m.base?.trade) specs.push([`base:${m.id}`, m.base.trade]);
@@ -434,9 +456,15 @@ async function main() {
   }
   if (errors.length) log(`Spec errors:\n  ${errors.join("\n  ")}`);
 
-  if (process.env.SKIP_TRADE !== "1") {
-    const chaosOf = (name) => prices[name]?.c ?? null;
-    const curMap = await tradeCurrencyMap(chaosOf);
+  let curMap = null;
+  if (tradeUp) {
+    try {
+      curMap = await tradeCurrencyMap((name) => prices[name]?.c ?? null);
+    } catch (e) {
+      log(`Trade API unavailable (${e.message}) – keeping the previous trade prices this run`);
+    }
+  }
+  if (curMap) {
     // Guide crafts: oldest first. Fracture scan: its own quota, and only once it is SCAN_REFRESH_HOURS old.
     const oldest = ([, a], [, b]) => (a.updatedAt || "").localeCompare(b.updatedAt || "");
     const all = Object.entries(entries);

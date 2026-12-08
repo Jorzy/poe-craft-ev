@@ -9,6 +9,8 @@
 //   PREV_HISTORY_URL URL of the previous run's history.json (daily snapshots for trend graphs).
 //   TRADE_MAX_MINUTES  Stop trade searches after this many minutes (default 15).
 //   SKIP_TRADE=1    Skip the trade API entirely (poe.ninja only).
+//   SCAN_BUDGET     Of TRADE_BUDGET, at most this many go to fracture-scan searches (default 10);
+//                   each scan search is refreshed at most once per SCAN_REFRESH_HOURS (default 24).
 //   MAX_LISTING_AGE_DAYS  Listings older than this are ignored for prices when enough newer ones exist (default 5).
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -27,7 +29,9 @@ const SEARCH_SPACING_MS = 11_000; // 30 searches / 300 s => at most one per 10 s
 const FETCH_SPACING_MS = 2_000;
 const FETCH_LISTINGS = 20; // cheapest listings fetched per search (2 fetch calls of 10)
 const MAX_LISTING_AGE_DAYS = Number(process.env.MAX_LISTING_AGE_DAYS ?? 5);
-const MIN_FRESH = 3; // need this many recent listings to price from recent ones only
+const MIN_FRESH = 3;
+const SCAN_BUDGET = Number(process.env.SCAN_BUDGET ?? 10);
+const SCAN_REFRESH_HOURS = Number(process.env.SCAN_REFRESH_HOURS ?? 24); // need this many recent listings to price from recent ones only
 
 const EXCHANGE_TYPES = [
   "Currency", "Fragment", "Essence", "Fossil", "Resonator", "Omen", "DeliriumOrb",
@@ -399,6 +403,7 @@ async function main() {
           };
         }
         entries[key].uses.push({ craft: c.id, role });
+        entries[key].scan = entries[key].uses.length === 1 ? !!c.scan : entries[key].scan && !!c.scan;
       } catch (e) {
         errors.push(`${c.id} (${role}): ${e.message}`);
       }
@@ -409,10 +414,14 @@ async function main() {
   if (process.env.SKIP_TRADE !== "1") {
     const chaosOf = (name) => prices[name]?.c ?? null;
     const curMap = await tradeCurrencyMap(chaosOf);
-    const queue = Object.entries(entries)
-      .sort(([, a], [, b]) => (a.updatedAt || "").localeCompare(b.updatedAt || ""))
-      .slice(0, TRADE_BUDGET);
-    log(`Trade: refreshing ${queue.length} of ${Object.keys(entries).length} searches`);
+    // Guide crafts: oldest first. Fracture scan: its own quota, and only once it is SCAN_REFRESH_HOURS old.
+    const oldest = ([, a], [, b]) => (a.updatedAt || "").localeCompare(b.updatedAt || "");
+    const all = Object.entries(entries);
+    const dueBefore = new Date(Date.now() - SCAN_REFRESH_HOURS * 3600e3).toISOString();
+    const scanQ = all.filter(([, e]) => e.scan && (!e.updatedAt || e.updatedAt < dueBefore)).sort(oldest).slice(0, Math.min(SCAN_BUDGET, TRADE_BUDGET));
+    const mainQ = all.filter(([, e]) => !e.scan).sort(oldest).slice(0, TRADE_BUDGET - scanQ.length);
+    const queue = [...mainQ, ...scanQ];
+    log(`Trade: refreshing ${mainQ.length} of ${all.filter(([, e]) => !e.scan).length} guide searches and ${scanQ.length} of ${all.filter(([, e]) => e.scan).length} scan searches`);
     const deadline = Date.now() + TRADE_MAX_MINUTES * 60_000;
     for (const [, e] of queue) {
       if (Date.now() > deadline) {

@@ -28,8 +28,14 @@
     <label id="groupWrap">Group
       <select id="group"><option value="">All</option><option>Gear</option><option>Cluster</option></select>
     </label>
+    <label id="sourceWrap" hidden>Source
+      <select id="source"><option value="">All</option><option value="guide">Guides</option><option value="scan">Fracture scan</option></select>
+    </label>
     <label>Slot
       <select id="category"><option value="">All</option></select>
+    </label>
+    <label id="defenceWrap" hidden>Defence
+      <select id="defence"><option value="">All</option><option>Armour</option><option>Evasion</option><option>Energy Shield</option><option>Armour/Evasion</option><option>Armour/ES</option><option>Evasion/ES</option></select>
     </label>
     <label>League phase
       <select id="phase">
@@ -60,6 +66,9 @@
     Each base is priced two ways: <strong>Fracturing Orb</strong> (get the mod on a rare with 4+ mods, then 1/4–1/4.3 to fracture the right one)
     and <strong>Fractured Fossil</strong> (the mod has to roll and be the fractured one). A miss consumes the base either way.
     "Used by" shows which crafts start from the base – that is where the demand comes from.
+    <br><strong>Fracture scan</strong> rows are generated weekly: for each armour slot and defence type the top base crafters pay most for on poe.ninja,
+    with every mod worth fracturing that can roll on it (life, % defence, the % defence + stun hybrid, resists, suppress, movement speed, abyssal socket).
+    Their trade prices refresh once a day.
   </p>
 
   <main>

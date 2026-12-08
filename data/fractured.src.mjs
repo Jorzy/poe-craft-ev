@@ -17,9 +17,11 @@ const ESSENCE_K = 1 / ((8 / 12) / 4 + (3 / 12) / 5 + (1 / 12) / 6);
 
 const RESONATOR = { 1: "Primitive Chaotic Resonator", 2: "Potent Chaotic Resonator", 3: "Powerful Chaotic Resonator" };
 
-function fracture(o) {
+export function fracture(o) {
   const target = { kind: "fractured", text: o.mod, min: o.min };
-  const sell = { ...(o.type ? { type: o.type } : {}), ...(o.category ? { category: o.category } : {}), mods: [target], ...(o.sellIlvl ? { ilvl: o.sellIlvl } : {}) };
+  // extraMods: other stats of the same (hybrid) mod – fractured too, so they pin the hybrid
+  const extra = (o.extraMods || []).map((m) => ({ kind: "fractured", text: m.text, min: m.min }));
+  const sell = { ...(o.type ? { type: o.type } : {}), ...(o.category ? { category: o.category } : {}), mods: [target, ...extra], ...(o.sellIlvl ? { ilvl: o.sellIlvl } : {}) };
   const base = { ninjaBase: { name: o.base, influence: "", ilvl: o.baseIlvl }, note: `${o.base} ilvl ${o.baseIlvl[0]}–${o.baseIlvl[1]} (poe.ninja)` };
 
   // Route to the target mod on a rare with 4+ mods
@@ -49,17 +51,18 @@ function fracture(o) {
     stages: [...prep, { label: `Fracturing Orb hits ${o.short}`, cost: [["Fracturing Orb", 1]], chance: 1 / k, restart: true }],
   };
 
-  const helpers = o.helper ? [o.helper] : [];
-  const fossilChance = o.fossilChance ?? (o.pModOnRare / 4.5);
-  const fossil = {
-    id: "fossil", name: `Fractured Fossil${helpers.length ? " + " + helpers.join(" + ") : ""}`, base,
+  // helpers: alternative helper-fossil sets, one Fractured Fossil method each (the page shows the cheapest)
+  const helperSets = o.helpers || [o.helper ? [o.helper] : []];
+  const fossilChance = o.fossilChance ?? (o.pModOnRare ? o.pModOnRare / 4.5 : 0.01);
+  const fossils = helperSets.map((hs, i) => ({
+    id: i ? `fossil-${i + 1}` : "fossil", name: `Fractured Fossil${hs.length ? " + " + hs.join(" + ") : ""}`, base,
     stages: [{
-      label: `${["Fractured Fossil", ...helpers].join(" + ")} until ${o.short} rolls and is the fractured mod`,
-      cost: [["Fractured Fossil", 1], ...helpers.map((h) => [h, 1]), [RESONATOR[1 + helpers.length], 1]],
+      label: `${["Fractured Fossil", ...hs].join(" + ")} until ${o.short} rolls and is the fractured mod`,
+      cost: [["Fractured Fossil", 1], ...hs.map((h) => [h, 1]), [RESONATOR[1 + hs.length], 1]],
       chance: fossilChance, restart: true, est: !o.fossilFromGuide,
-      ...(o.target && !o.fossilFromGuide ? { odds: { kind: "fossil", base: o.base, ilvl: o.baseIlvl[1], fossils: ["Fractured Fossil", ...helpers], target: o.target, fracture: true } } : {}),
+      ...(o.target && !o.fossilFromGuide ? { odds: { kind: "fossil", base: o.base, ilvl: o.baseIlvl[1], fossils: ["Fractured Fossil", ...hs], target: o.target, fracture: true } } : {}),
     }],
-  };
+  }));
 
   return {
     id: o.id, name: o.name, group: "Fractured", category: o.slot, tier: o.tier || "$$", phases: o.phases || ["v1", "mid", "late"],
@@ -68,13 +71,14 @@ function fracture(o) {
       `Buy ${o.base} (ilvl ${o.baseIlvl[0]}+).`,
       o.essence ? `Spam ${o.essence} – it guarantees ${o.short}.` : o.hollow ? "Hollow Fossil guarantees the abyssal socket." : `Alt + Aug until ${o.short}${o.altFromGuide ? ` (${o.alt}, from the guide)` : ""}, then Regal + Exalt to reach 4 mods.`,
       `Fracturing Orb: ${k === 4 ? "1/4" : "≈1/4.3"} to fracture the right mod – a miss means starting over.`,
-      `Alternative: ${["Fractured Fossil", ...helpers].join(" + ")} on a fresh base – the mod must roll and be the fractured one.`,
+      `Alternative: ${helperSets.map((hs) => ["Fractured Fossil", ...hs].join(" + ")).join(" or ")} on a fresh base – the mod must roll and be the fractured one.`,
       ...(o.extraSteps || []),
     ],
     usedBy: o.usedBy || [],
     sell,
     usage: o.usage || { keypassives: [] },
-    methods: [orb, fossil],
+    methods: [orb, ...fossils],
+    ...(o.scan ? { scan: true, source: o.source, defence: o.defence } : {}),
   };
 }
 

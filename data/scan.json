@@ -1,0 +1,7747 @@
+{
+ "generatedAt": "2026-12-08T12:16:17.336Z",
+ "picks": [
+  {
+   "slot": "Shield",
+   "defence": "Armour",
+   "base": "Pinnacle Tower Shield",
+   "price": 30,
+   "listings": 797
+  },
+  {
+   "slot": "Gloves",
+   "defence": "Energy Shield",
+   "base": "Warlock Gloves",
+   "price": 27.8,
+   "listings": 2257
+  },
+  {
+   "slot": "Body Armour",
+   "defence": "Energy Shield",
+   "base": "Twilight Regalia",
+   "price": 25,
+   "listings": 1322
+  },
+  {
+   "slot": "Shield",
+   "defence": "Armour/ES",
+   "base": "Champion Kite Shield",
+   "price": 20,
+   "listings": 586
+  },
+  {
+   "slot": "Gloves",
+   "defence": "Armour",
+   "base": "Leviathan Gauntlets",
+   "price": 20,
+   "listings": 2327
+  },
+  {
+   "slot": "Boots",
+   "defence": "Energy Shield",
+   "base": "Warlock Boots",
+   "price": 20,
+   "listings": 3125
+  },
+  {
+   "slot": "Gloves",
+   "defence": "Armour/ES",
+   "base": "Paladin Gloves",
+   "price": 18.7,
+   "listings": 2238
+  },
+  {
+   "slot": "Boots",
+   "defence": "Armour/Evasion",
+   "base": "Wyvernscale Boots",
+   "price": 18.2,
+   "listings": 3019
+  },
+  {
+   "slot": "Body Armour",
+   "defence": "Armour/Evasion",
+   "base": "Conquest Lamellar",
+   "price": 17.1,
+   "listings": 1022
+  },
+  {
+   "slot": "Gloves",
+   "defence": "Armour/Evasion",
+   "base": "Wyvernscale Gauntlets",
+   "price": 17,
+   "listings": 2033
+  },
+  {
+   "slot": "Helmet",
+   "defence": "Armour",
+   "base": "Royal Burgonet",
+   "price": 15,
+   "listings": 236
+  },
+  {
+   "slot": "Shield",
+   "defence": "Energy Shield",
+   "base": "Titanium Spirit Shield",
+   "price": 10,
+   "listings": 3758
+  },
+  {
+   "slot": "Gloves",
+   "defence": "Evasion/ES",
+   "base": "Phantom Mitts",
+   "price": 10,
+   "listings": 1895
+  },
+  {
+   "slot": "Shield",
+   "defence": "Evasion",
+   "base": "Imperial Buckler",
+   "price": 10,
+   "listings": 803
+  },
+  {
+   "slot": "Shield",
+   "defence": "Armour/Evasion",
+   "base": "Spiny Round Shield",
+   "price": 10,
+   "listings": 686
+  },
+  {
+   "slot": "Helmet",
+   "defence": "Energy Shield",
+   "base": "Lich's Circlet",
+   "price": 10,
+   "listings": 2244
+  },
+  {
+   "slot": "Boots",
+   "defence": "Armour/ES",
+   "base": "Paladin Boots",
+   "price": 10,
+   "listings": 3003
+  },
+  {
+   "slot": "Gloves",
+   "defence": "Evasion",
+   "base": "Velour Gloves",
+   "price": 10,
+   "listings": 2306
+  },
+  {
+   "slot": "Body Armour",
+   "defence": "Evasion/ES",
+   "base": "Necrotic Armour",
+   "price": 10,
+   "listings": 1186
+  },
+  {
+   "slot": "Boots",
+   "defence": "Armour",
+   "base": "Leviathan Greaves",
+   "price": 10,
+   "listings": 3631
+  },
+  {
+   "slot": "Helmet",
+   "defence": "Armour/ES",
+   "base": "Divine Crown",
+   "price": 10,
+   "listings": 2102
+  },
+  {
+   "slot": "Boots",
+   "defence": "Evasion/ES",
+   "base": "Assassin's Boots",
+   "price": 9.1,
+   "listings": 262
+  },
+  {
+   "slot": "Boots",
+   "defence": "Evasion",
+   "base": "Velour Boots",
+   "price": 9,
+   "listings": 3196
+  },
+  {
+   "slot": "Helmet",
+   "defence": "Armour/Evasion",
+   "base": "Haunted Bascinet",
+   "price": 6,
+   "listings": 1874
+  },
+  {
+   "slot": "Shield",
+   "defence": "Evasion/ES",
+   "base": "Supreme Spiked Shield",
+   "price": 5.7,
+   "listings": 2260
+  },
+  {
+   "slot": "Helmet",
+   "defence": "Evasion",
+   "base": "Majestic Pelt",
+   "price": 5,
+   "listings": 1944
+  },
+  {
+   "slot": "Body Armour",
+   "defence": "Armour/ES",
+   "base": "Sacred Chainmail",
+   "price": 5,
+   "listings": 1139
+  },
+  {
+   "slot": "Helmet",
+   "defence": "Evasion/ES",
+   "base": "Torturer's Mask",
+   "price": 5,
+   "listings": 1854
+  },
+  {
+   "slot": "Body Armour",
+   "defence": "Evasion",
+   "base": "Syndicate's Garb",
+   "price": 5,
+   "listings": 1255
+  },
+  {
+   "slot": "Body Armour",
+   "defence": "Armour",
+   "base": "Royal Plate",
+   "price": 5,
+   "listings": 1136
+  }
+ ],
+ "candidates": [
+  {
+   "id": "fs-syndicate-s-garb-life",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Evasion",
+   "name": "Syndicate's Garb – fractured Life",
+   "base": "Syndicate's Garb",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Syndicate's Garb",
+   "mod": "+# to maximum Life",
+   "min": 160,
+   "short": "Life (160–189)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 160,
+    "type": "IncreasedLife"
+   },
+   "essence": "Deafening Essence of Greed",
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1255
+  },
+  {
+   "id": "fs-syndicate-s-garb-def",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Evasion",
+   "name": "Syndicate's Garb – fractured %Evasion",
+   "base": "Syndicate's Garb",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Syndicate's Garb",
+   "mod": "#% increased Evasion Rating (Local)",
+   "min": 92,
+   "short": "%Evasion (92–110)",
+   "target": {
+    "stat": "local_evasion_rating_+%",
+    "min": 92,
+    "type": "LocalEvasionRatingIncreasePercent"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1255
+  },
+  {
+   "id": "fs-syndicate-s-garb-hybrid",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Evasion",
+   "name": "Syndicate's Garb – fractured %Evasion + Stun Recovery",
+   "base": "Syndicate's Garb",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Syndicate's Garb",
+   "mod": "#% increased Evasion Rating (Local)",
+   "min": 39,
+   "short": "%Evasion + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_evasion_rating_+%",
+    "min": 39,
+    "type": "LocalEvasionRatingAndStunRecoveryIncreasePercent"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1255
+  },
+  {
+   "id": "fs-syndicate-s-garb-fire",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Evasion",
+   "name": "Syndicate's Garb – fractured Fire Res",
+   "base": "Syndicate's Garb",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Syndicate's Garb",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1255
+  },
+  {
+   "id": "fs-syndicate-s-garb-cold",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Evasion",
+   "name": "Syndicate's Garb – fractured Cold Res",
+   "base": "Syndicate's Garb",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Syndicate's Garb",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1255
+  },
+  {
+   "id": "fs-syndicate-s-garb-light",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Evasion",
+   "name": "Syndicate's Garb – fractured Lightning Res",
+   "base": "Syndicate's Garb",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Syndicate's Garb",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1255
+  },
+  {
+   "id": "fs-syndicate-s-garb-chaos",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Evasion",
+   "name": "Syndicate's Garb – fractured Chaos Res",
+   "base": "Syndicate's Garb",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Syndicate's Garb",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1255
+  },
+  {
+   "id": "fs-syndicate-s-garb-suppress",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Evasion",
+   "name": "Syndicate's Garb – fractured Suppress",
+   "base": "Syndicate's Garb",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Syndicate's Garb",
+   "mod": "+#% chance to Suppress Spell Damage",
+   "min": 17,
+   "short": "Suppress (17–22)",
+   "target": {
+    "stat": "base_spell_suppression_chance_%",
+    "min": 17,
+    "type": "ChanceToSuppressSpells"
+   },
+   "helpers": [
+    []
+   ],
+   "basePrice": 5,
+   "baseListings": 1255
+  },
+  {
+   "id": "fs-syndicate-s-garb-abyss",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Evasion",
+   "name": "Syndicate's Garb – fractured Abyssal Socket",
+   "base": "Syndicate's Garb",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Syndicate's Garb",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1255
+  },
+  {
+   "id": "fs-necrotic-armour-life",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Evasion/ES",
+   "name": "Necrotic Armour – fractured Life",
+   "base": "Necrotic Armour",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Necrotic Armour",
+   "mod": "+# to maximum Life",
+   "min": 160,
+   "short": "Life (160–189)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 160,
+    "type": "IncreasedLife"
+   },
+   "essence": "Deafening Essence of Greed",
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 1186
+  },
+  {
+   "id": "fs-necrotic-armour-def",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Evasion/ES",
+   "name": "Necrotic Armour – fractured %Evasion/ES",
+   "base": "Necrotic Armour",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Necrotic Armour",
+   "mod": "#% increased Evasion and Energy Shield (Local)",
+   "min": 92,
+   "short": "%Evasion/ES (92–110)",
+   "target": {
+    "stat": "local_evasion_and_energy_shield_+%",
+    "min": 92,
+    "type": "LocalEvasionAndEnergyShield"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 1186
+  },
+  {
+   "id": "fs-necrotic-armour-hybrid",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Evasion/ES",
+   "name": "Necrotic Armour – fractured %Evasion/ES + Stun Recovery",
+   "base": "Necrotic Armour",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Necrotic Armour",
+   "mod": "#% increased Evasion and Energy Shield (Local)",
+   "min": 39,
+   "short": "%Evasion/ES + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_evasion_and_energy_shield_+%",
+    "min": 39,
+    "type": "LocalEvasionAndEnergyShieldAndStunRecovery"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 1186
+  },
+  {
+   "id": "fs-necrotic-armour-fire",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Evasion/ES",
+   "name": "Necrotic Armour – fractured Fire Res",
+   "base": "Necrotic Armour",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Necrotic Armour",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 1186
+  },
+  {
+   "id": "fs-necrotic-armour-cold",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Evasion/ES",
+   "name": "Necrotic Armour – fractured Cold Res",
+   "base": "Necrotic Armour",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Necrotic Armour",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 1186
+  },
+  {
+   "id": "fs-necrotic-armour-light",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Evasion/ES",
+   "name": "Necrotic Armour – fractured Lightning Res",
+   "base": "Necrotic Armour",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Necrotic Armour",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 1186
+  },
+  {
+   "id": "fs-necrotic-armour-chaos",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Evasion/ES",
+   "name": "Necrotic Armour – fractured Chaos Res",
+   "base": "Necrotic Armour",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Necrotic Armour",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 1186
+  },
+  {
+   "id": "fs-necrotic-armour-suppress",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Evasion/ES",
+   "name": "Necrotic Armour – fractured Suppress",
+   "base": "Necrotic Armour",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Necrotic Armour",
+   "mod": "+#% chance to Suppress Spell Damage",
+   "min": 17,
+   "short": "Suppress (17–22)",
+   "target": {
+    "stat": "base_spell_suppression_chance_%",
+    "min": 17,
+    "type": "ChanceToSuppressSpells"
+   },
+   "helpers": [
+    []
+   ],
+   "basePrice": 10,
+   "baseListings": 1186
+  },
+  {
+   "id": "fs-necrotic-armour-abyss",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Evasion/ES",
+   "name": "Necrotic Armour – fractured Abyssal Socket",
+   "base": "Necrotic Armour",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Necrotic Armour",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 1186
+  },
+  {
+   "id": "fs-twilight-regalia-life",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Energy Shield",
+   "name": "Twilight Regalia – fractured Life",
+   "base": "Twilight Regalia",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Twilight Regalia",
+   "mod": "+# to maximum Life",
+   "min": 160,
+   "short": "Life (160–189)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 160,
+    "type": "IncreasedLife"
+   },
+   "essence": "Deafening Essence of Greed",
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 25,
+   "baseListings": 1322
+  },
+  {
+   "id": "fs-twilight-regalia-def",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Energy Shield",
+   "name": "Twilight Regalia – fractured %Energy Shield",
+   "base": "Twilight Regalia",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Twilight Regalia",
+   "mod": "#% increased Energy Shield (Local)",
+   "min": 92,
+   "short": "%Energy Shield (92–110)",
+   "target": {
+    "stat": "local_energy_shield_+%",
+    "min": 92,
+    "type": "LocalEnergyShieldPercent"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 25,
+   "baseListings": 1322
+  },
+  {
+   "id": "fs-twilight-regalia-hybrid",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Energy Shield",
+   "name": "Twilight Regalia – fractured %Energy Shield + Stun Recovery",
+   "base": "Twilight Regalia",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Twilight Regalia",
+   "mod": "#% increased Energy Shield (Local)",
+   "min": 39,
+   "short": "%Energy Shield + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_energy_shield_+%",
+    "min": 39,
+    "type": "LocalEnergyShieldAndStunRecoveryPercent"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 25,
+   "baseListings": 1322
+  },
+  {
+   "id": "fs-twilight-regalia-fire",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Energy Shield",
+   "name": "Twilight Regalia – fractured Fire Res",
+   "base": "Twilight Regalia",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Twilight Regalia",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 25,
+   "baseListings": 1322
+  },
+  {
+   "id": "fs-twilight-regalia-cold",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Energy Shield",
+   "name": "Twilight Regalia – fractured Cold Res",
+   "base": "Twilight Regalia",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Twilight Regalia",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 25,
+   "baseListings": 1322
+  },
+  {
+   "id": "fs-twilight-regalia-light",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Energy Shield",
+   "name": "Twilight Regalia – fractured Lightning Res",
+   "base": "Twilight Regalia",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Twilight Regalia",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 25,
+   "baseListings": 1322
+  },
+  {
+   "id": "fs-twilight-regalia-chaos",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Energy Shield",
+   "name": "Twilight Regalia – fractured Chaos Res",
+   "base": "Twilight Regalia",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Twilight Regalia",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 25,
+   "baseListings": 1322
+  },
+  {
+   "id": "fs-twilight-regalia-abyss",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Energy Shield",
+   "name": "Twilight Regalia – fractured Abyssal Socket",
+   "base": "Twilight Regalia",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Twilight Regalia",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 25,
+   "baseListings": 1322
+  },
+  {
+   "id": "fs-royal-plate-life",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour",
+   "name": "Royal Plate – fractured Life",
+   "base": "Royal Plate",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Royal Plate",
+   "mod": "+# to maximum Life",
+   "min": 160,
+   "short": "Life (160–189)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 160,
+    "type": "IncreasedLife"
+   },
+   "essence": "Deafening Essence of Greed",
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1136
+  },
+  {
+   "id": "fs-royal-plate-def",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour",
+   "name": "Royal Plate – fractured %Armour",
+   "base": "Royal Plate",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Royal Plate",
+   "mod": "#% increased Armour (Local)",
+   "min": 92,
+   "short": "%Armour (92–110)",
+   "target": {
+    "stat": "local_physical_damage_reduction_rating_+%",
+    "min": 92,
+    "type": "LocalPhysicalDamageReductionRatingPercent"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1136
+  },
+  {
+   "id": "fs-royal-plate-hybrid",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour",
+   "name": "Royal Plate – fractured %Armour + Stun Recovery",
+   "base": "Royal Plate",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Royal Plate",
+   "mod": "#% increased Armour (Local)",
+   "min": 39,
+   "short": "%Armour + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_physical_damage_reduction_rating_+%",
+    "min": 39,
+    "type": "LocalPhysicalDamageReductionRatingAndStunRecoveryPercent"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1136
+  },
+  {
+   "id": "fs-royal-plate-fire",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour",
+   "name": "Royal Plate – fractured Fire Res",
+   "base": "Royal Plate",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Royal Plate",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1136
+  },
+  {
+   "id": "fs-royal-plate-cold",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour",
+   "name": "Royal Plate – fractured Cold Res",
+   "base": "Royal Plate",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Royal Plate",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1136
+  },
+  {
+   "id": "fs-royal-plate-light",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour",
+   "name": "Royal Plate – fractured Lightning Res",
+   "base": "Royal Plate",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Royal Plate",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1136
+  },
+  {
+   "id": "fs-royal-plate-chaos",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour",
+   "name": "Royal Plate – fractured Chaos Res",
+   "base": "Royal Plate",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Royal Plate",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1136
+  },
+  {
+   "id": "fs-royal-plate-abyss",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour",
+   "name": "Royal Plate – fractured Abyssal Socket",
+   "base": "Royal Plate",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Royal Plate",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1136
+  },
+  {
+   "id": "fs-conquest-lamellar-life",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour/Evasion",
+   "name": "Conquest Lamellar – fractured Life",
+   "base": "Conquest Lamellar",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Conquest Lamellar",
+   "mod": "+# to maximum Life",
+   "min": 160,
+   "short": "Life (160–189)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 160,
+    "type": "IncreasedLife"
+   },
+   "essence": "Deafening Essence of Greed",
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 17.1,
+   "baseListings": 1022
+  },
+  {
+   "id": "fs-conquest-lamellar-def",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour/Evasion",
+   "name": "Conquest Lamellar – fractured %Armour/Evasion",
+   "base": "Conquest Lamellar",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Conquest Lamellar",
+   "mod": "#% increased Armour and Evasion (Local)",
+   "min": 92,
+   "short": "%Armour/Evasion (92–110)",
+   "target": {
+    "stat": "local_armour_and_evasion_+%",
+    "min": 92,
+    "type": "LocalArmourAndEvasion"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 17.1,
+   "baseListings": 1022
+  },
+  {
+   "id": "fs-conquest-lamellar-hybrid",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour/Evasion",
+   "name": "Conquest Lamellar – fractured %Armour/Evasion + Stun Recovery",
+   "base": "Conquest Lamellar",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Conquest Lamellar",
+   "mod": "#% increased Armour and Evasion (Local)",
+   "min": 39,
+   "short": "%Armour/Evasion + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_armour_and_evasion_+%",
+    "min": 39,
+    "type": "LocalArmourAndEvasionAndStunRecovery"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 17.1,
+   "baseListings": 1022
+  },
+  {
+   "id": "fs-conquest-lamellar-fire",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour/Evasion",
+   "name": "Conquest Lamellar – fractured Fire Res",
+   "base": "Conquest Lamellar",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Conquest Lamellar",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 17.1,
+   "baseListings": 1022
+  },
+  {
+   "id": "fs-conquest-lamellar-cold",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour/Evasion",
+   "name": "Conquest Lamellar – fractured Cold Res",
+   "base": "Conquest Lamellar",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Conquest Lamellar",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 17.1,
+   "baseListings": 1022
+  },
+  {
+   "id": "fs-conquest-lamellar-light",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour/Evasion",
+   "name": "Conquest Lamellar – fractured Lightning Res",
+   "base": "Conquest Lamellar",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Conquest Lamellar",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 17.1,
+   "baseListings": 1022
+  },
+  {
+   "id": "fs-conquest-lamellar-chaos",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour/Evasion",
+   "name": "Conquest Lamellar – fractured Chaos Res",
+   "base": "Conquest Lamellar",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Conquest Lamellar",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 17.1,
+   "baseListings": 1022
+  },
+  {
+   "id": "fs-conquest-lamellar-suppress",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour/Evasion",
+   "name": "Conquest Lamellar – fractured Suppress",
+   "base": "Conquest Lamellar",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Conquest Lamellar",
+   "mod": "+#% chance to Suppress Spell Damage",
+   "min": 17,
+   "short": "Suppress (17–22)",
+   "target": {
+    "stat": "base_spell_suppression_chance_%",
+    "min": 17,
+    "type": "ChanceToSuppressSpells"
+   },
+   "helpers": [
+    []
+   ],
+   "basePrice": 17.1,
+   "baseListings": 1022
+  },
+  {
+   "id": "fs-conquest-lamellar-abyss",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour/Evasion",
+   "name": "Conquest Lamellar – fractured Abyssal Socket",
+   "base": "Conquest Lamellar",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Conquest Lamellar",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 17.1,
+   "baseListings": 1022
+  },
+  {
+   "id": "fs-sacred-chainmail-life",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour/ES",
+   "name": "Sacred Chainmail – fractured Life",
+   "base": "Sacred Chainmail",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Sacred Chainmail",
+   "mod": "+# to maximum Life",
+   "min": 160,
+   "short": "Life (160–189)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 160,
+    "type": "IncreasedLife"
+   },
+   "essence": "Deafening Essence of Greed",
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1139
+  },
+  {
+   "id": "fs-sacred-chainmail-def",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour/ES",
+   "name": "Sacred Chainmail – fractured %Armour/ES",
+   "base": "Sacred Chainmail",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Sacred Chainmail",
+   "mod": "#% increased Armour and Energy Shield (Local)",
+   "min": 92,
+   "short": "%Armour/ES (92–110)",
+   "target": {
+    "stat": "local_armour_and_energy_shield_+%",
+    "min": 92,
+    "type": "LocalArmourAndEnergyShield"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1139
+  },
+  {
+   "id": "fs-sacred-chainmail-hybrid",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour/ES",
+   "name": "Sacred Chainmail – fractured %Armour/ES + Stun Recovery",
+   "base": "Sacred Chainmail",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Sacred Chainmail",
+   "mod": "#% increased Armour and Energy Shield (Local)",
+   "min": 39,
+   "short": "%Armour/ES + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_armour_and_energy_shield_+%",
+    "min": 39,
+    "type": "LocalArmourAndEnergyShieldAndStunRecovery"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1139
+  },
+  {
+   "id": "fs-sacred-chainmail-fire",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour/ES",
+   "name": "Sacred Chainmail – fractured Fire Res",
+   "base": "Sacred Chainmail",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Sacred Chainmail",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1139
+  },
+  {
+   "id": "fs-sacred-chainmail-cold",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour/ES",
+   "name": "Sacred Chainmail – fractured Cold Res",
+   "base": "Sacred Chainmail",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Sacred Chainmail",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1139
+  },
+  {
+   "id": "fs-sacred-chainmail-light",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour/ES",
+   "name": "Sacred Chainmail – fractured Lightning Res",
+   "base": "Sacred Chainmail",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Sacred Chainmail",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1139
+  },
+  {
+   "id": "fs-sacred-chainmail-chaos",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour/ES",
+   "name": "Sacred Chainmail – fractured Chaos Res",
+   "base": "Sacred Chainmail",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Sacred Chainmail",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1139
+  },
+  {
+   "id": "fs-sacred-chainmail-abyss",
+   "scan": true,
+   "slot": "Body Armour",
+   "defence": "Armour/ES",
+   "name": "Sacred Chainmail – fractured Abyssal Socket",
+   "base": "Sacred Chainmail",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Sacred Chainmail",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1139
+  },
+  {
+   "id": "fs-velour-boots-life",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Evasion",
+   "name": "Velour Boots – fractured Life",
+   "base": "Velour Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Velour Boots",
+   "mod": "+# to maximum Life",
+   "min": 100,
+   "short": "Life (100–129)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 100,
+    "type": "IncreasedLife"
+   },
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 9,
+   "baseListings": 3196
+  },
+  {
+   "id": "fs-velour-boots-def",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Evasion",
+   "name": "Velour Boots – fractured %Evasion",
+   "base": "Velour Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Velour Boots",
+   "mod": "#% increased Evasion Rating (Local)",
+   "min": 80,
+   "short": "%Evasion (80–100)",
+   "target": {
+    "stat": "local_evasion_rating_+%",
+    "min": 80,
+    "type": "LocalEvasionRatingIncreasePercent"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 9,
+   "baseListings": 3196
+  },
+  {
+   "id": "fs-velour-boots-hybrid",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Evasion",
+   "name": "Velour Boots – fractured %Evasion + Stun Recovery",
+   "base": "Velour Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Velour Boots",
+   "mod": "#% increased Evasion Rating (Local)",
+   "min": 39,
+   "short": "%Evasion + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_evasion_rating_+%",
+    "min": 39,
+    "type": "LocalEvasionRatingAndStunRecoveryIncreasePercent"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 9,
+   "baseListings": 3196
+  },
+  {
+   "id": "fs-velour-boots-fire",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Evasion",
+   "name": "Velour Boots – fractured Fire Res",
+   "base": "Velour Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Velour Boots",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 9,
+   "baseListings": 3196
+  },
+  {
+   "id": "fs-velour-boots-cold",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Evasion",
+   "name": "Velour Boots – fractured Cold Res",
+   "base": "Velour Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Velour Boots",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 9,
+   "baseListings": 3196
+  },
+  {
+   "id": "fs-velour-boots-light",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Evasion",
+   "name": "Velour Boots – fractured Lightning Res",
+   "base": "Velour Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Velour Boots",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 9,
+   "baseListings": 3196
+  },
+  {
+   "id": "fs-velour-boots-chaos",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Evasion",
+   "name": "Velour Boots – fractured Chaos Res",
+   "base": "Velour Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Velour Boots",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 9,
+   "baseListings": 3196
+  },
+  {
+   "id": "fs-velour-boots-suppress",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Evasion",
+   "name": "Velour Boots – fractured Suppress",
+   "base": "Velour Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Velour Boots",
+   "mod": "+#% chance to Suppress Spell Damage",
+   "min": 11,
+   "short": "Suppress (11–14)",
+   "target": {
+    "stat": "base_spell_suppression_chance_%",
+    "min": 11,
+    "type": "ChanceToSuppressSpells"
+   },
+   "helpers": [
+    []
+   ],
+   "basePrice": 9,
+   "baseListings": 3196
+  },
+  {
+   "id": "fs-velour-boots-ms",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Evasion",
+   "name": "Velour Boots – fractured Movement Speed",
+   "base": "Velour Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Velour Boots",
+   "mod": "#% increased Movement Speed",
+   "min": 30,
+   "short": "Movement Speed (30–35)",
+   "target": {
+    "stat": "base_movement_velocity_+%",
+    "min": 30,
+    "type": "MovementVelocity"
+   },
+   "essence": "Deafening Essence of Zeal",
+   "helpers": [
+    []
+   ],
+   "basePrice": 9,
+   "baseListings": 3196
+  },
+  {
+   "id": "fs-velour-boots-abyss",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Evasion",
+   "name": "Velour Boots – fractured Abyssal Socket",
+   "base": "Velour Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Velour Boots",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 9,
+   "baseListings": 3196
+  },
+  {
+   "id": "fs-assassin-s-boots-life",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Evasion/ES",
+   "name": "Assassin's Boots – fractured Life",
+   "base": "Assassin's Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Assassin's Boots",
+   "mod": "+# to maximum Life",
+   "min": 100,
+   "short": "Life (100–129)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 100,
+    "type": "IncreasedLife"
+   },
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 9.1,
+   "baseListings": 262
+  },
+  {
+   "id": "fs-assassin-s-boots-def",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Evasion/ES",
+   "name": "Assassin's Boots – fractured %Evasion/ES",
+   "base": "Assassin's Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Assassin's Boots",
+   "mod": "#% increased Evasion and Energy Shield (Local)",
+   "min": 80,
+   "short": "%Evasion/ES (80–100)",
+   "target": {
+    "stat": "local_evasion_and_energy_shield_+%",
+    "min": 80,
+    "type": "LocalEvasionAndEnergyShield"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 9.1,
+   "baseListings": 262
+  },
+  {
+   "id": "fs-assassin-s-boots-hybrid",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Evasion/ES",
+   "name": "Assassin's Boots – fractured %Evasion/ES + Stun Recovery",
+   "base": "Assassin's Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Assassin's Boots",
+   "mod": "#% increased Evasion and Energy Shield (Local)",
+   "min": 39,
+   "short": "%Evasion/ES + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_evasion_and_energy_shield_+%",
+    "min": 39,
+    "type": "LocalEvasionAndEnergyShieldAndStunRecovery"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 9.1,
+   "baseListings": 262
+  },
+  {
+   "id": "fs-assassin-s-boots-fire",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Evasion/ES",
+   "name": "Assassin's Boots – fractured Fire Res",
+   "base": "Assassin's Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Assassin's Boots",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 9.1,
+   "baseListings": 262
+  },
+  {
+   "id": "fs-assassin-s-boots-cold",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Evasion/ES",
+   "name": "Assassin's Boots – fractured Cold Res",
+   "base": "Assassin's Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Assassin's Boots",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 9.1,
+   "baseListings": 262
+  },
+  {
+   "id": "fs-assassin-s-boots-light",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Evasion/ES",
+   "name": "Assassin's Boots – fractured Lightning Res",
+   "base": "Assassin's Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Assassin's Boots",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 9.1,
+   "baseListings": 262
+  },
+  {
+   "id": "fs-assassin-s-boots-chaos",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Evasion/ES",
+   "name": "Assassin's Boots – fractured Chaos Res",
+   "base": "Assassin's Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Assassin's Boots",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 9.1,
+   "baseListings": 262
+  },
+  {
+   "id": "fs-assassin-s-boots-suppress",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Evasion/ES",
+   "name": "Assassin's Boots – fractured Suppress",
+   "base": "Assassin's Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Assassin's Boots",
+   "mod": "+#% chance to Suppress Spell Damage",
+   "min": 11,
+   "short": "Suppress (11–14)",
+   "target": {
+    "stat": "base_spell_suppression_chance_%",
+    "min": 11,
+    "type": "ChanceToSuppressSpells"
+   },
+   "helpers": [
+    []
+   ],
+   "basePrice": 9.1,
+   "baseListings": 262
+  },
+  {
+   "id": "fs-assassin-s-boots-ms",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Evasion/ES",
+   "name": "Assassin's Boots – fractured Movement Speed",
+   "base": "Assassin's Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Assassin's Boots",
+   "mod": "#% increased Movement Speed",
+   "min": 30,
+   "short": "Movement Speed (30–35)",
+   "target": {
+    "stat": "base_movement_velocity_+%",
+    "min": 30,
+    "type": "MovementVelocity"
+   },
+   "essence": "Deafening Essence of Zeal",
+   "helpers": [
+    []
+   ],
+   "basePrice": 9.1,
+   "baseListings": 262
+  },
+  {
+   "id": "fs-assassin-s-boots-abyss",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Evasion/ES",
+   "name": "Assassin's Boots – fractured Abyssal Socket",
+   "base": "Assassin's Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Assassin's Boots",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 9.1,
+   "baseListings": 262
+  },
+  {
+   "id": "fs-warlock-boots-life",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Energy Shield",
+   "name": "Warlock Boots – fractured Life",
+   "base": "Warlock Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Warlock Boots",
+   "mod": "+# to maximum Life",
+   "min": 100,
+   "short": "Life (100–129)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 100,
+    "type": "IncreasedLife"
+   },
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 3125
+  },
+  {
+   "id": "fs-warlock-boots-def",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Energy Shield",
+   "name": "Warlock Boots – fractured %Energy Shield",
+   "base": "Warlock Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Warlock Boots",
+   "mod": "#% increased Energy Shield (Local)",
+   "min": 80,
+   "short": "%Energy Shield (80–100)",
+   "target": {
+    "stat": "local_energy_shield_+%",
+    "min": 80,
+    "type": "LocalEnergyShieldPercent"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 3125
+  },
+  {
+   "id": "fs-warlock-boots-hybrid",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Energy Shield",
+   "name": "Warlock Boots – fractured %Energy Shield + Stun Recovery",
+   "base": "Warlock Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Warlock Boots",
+   "mod": "#% increased Energy Shield (Local)",
+   "min": 39,
+   "short": "%Energy Shield + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_energy_shield_+%",
+    "min": 39,
+    "type": "LocalEnergyShieldAndStunRecoveryPercent"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 3125
+  },
+  {
+   "id": "fs-warlock-boots-fire",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Energy Shield",
+   "name": "Warlock Boots – fractured Fire Res",
+   "base": "Warlock Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Warlock Boots",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 3125
+  },
+  {
+   "id": "fs-warlock-boots-cold",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Energy Shield",
+   "name": "Warlock Boots – fractured Cold Res",
+   "base": "Warlock Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Warlock Boots",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 3125
+  },
+  {
+   "id": "fs-warlock-boots-light",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Energy Shield",
+   "name": "Warlock Boots – fractured Lightning Res",
+   "base": "Warlock Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Warlock Boots",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 3125
+  },
+  {
+   "id": "fs-warlock-boots-chaos",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Energy Shield",
+   "name": "Warlock Boots – fractured Chaos Res",
+   "base": "Warlock Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Warlock Boots",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 3125
+  },
+  {
+   "id": "fs-warlock-boots-ms",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Energy Shield",
+   "name": "Warlock Boots – fractured Movement Speed",
+   "base": "Warlock Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Warlock Boots",
+   "mod": "#% increased Movement Speed",
+   "min": 30,
+   "short": "Movement Speed (30–35)",
+   "target": {
+    "stat": "base_movement_velocity_+%",
+    "min": 30,
+    "type": "MovementVelocity"
+   },
+   "essence": "Deafening Essence of Zeal",
+   "helpers": [
+    []
+   ],
+   "basePrice": 20,
+   "baseListings": 3125
+  },
+  {
+   "id": "fs-warlock-boots-abyss",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Energy Shield",
+   "name": "Warlock Boots – fractured Abyssal Socket",
+   "base": "Warlock Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Warlock Boots",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 3125
+  },
+  {
+   "id": "fs-leviathan-greaves-life",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour",
+   "name": "Leviathan Greaves – fractured Life",
+   "base": "Leviathan Greaves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Leviathan Greaves",
+   "mod": "+# to maximum Life",
+   "min": 100,
+   "short": "Life (100–129)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 100,
+    "type": "IncreasedLife"
+   },
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3631
+  },
+  {
+   "id": "fs-leviathan-greaves-def",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour",
+   "name": "Leviathan Greaves – fractured %Armour",
+   "base": "Leviathan Greaves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Leviathan Greaves",
+   "mod": "#% increased Armour (Local)",
+   "min": 80,
+   "short": "%Armour (80–100)",
+   "target": {
+    "stat": "local_physical_damage_reduction_rating_+%",
+    "min": 80,
+    "type": "LocalPhysicalDamageReductionRatingPercent"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3631
+  },
+  {
+   "id": "fs-leviathan-greaves-hybrid",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour",
+   "name": "Leviathan Greaves – fractured %Armour + Stun Recovery",
+   "base": "Leviathan Greaves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Leviathan Greaves",
+   "mod": "#% increased Armour (Local)",
+   "min": 39,
+   "short": "%Armour + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_physical_damage_reduction_rating_+%",
+    "min": 39,
+    "type": "LocalPhysicalDamageReductionRatingAndStunRecoveryPercent"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3631
+  },
+  {
+   "id": "fs-leviathan-greaves-fire",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour",
+   "name": "Leviathan Greaves – fractured Fire Res",
+   "base": "Leviathan Greaves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Leviathan Greaves",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3631
+  },
+  {
+   "id": "fs-leviathan-greaves-cold",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour",
+   "name": "Leviathan Greaves – fractured Cold Res",
+   "base": "Leviathan Greaves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Leviathan Greaves",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3631
+  },
+  {
+   "id": "fs-leviathan-greaves-light",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour",
+   "name": "Leviathan Greaves – fractured Lightning Res",
+   "base": "Leviathan Greaves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Leviathan Greaves",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3631
+  },
+  {
+   "id": "fs-leviathan-greaves-chaos",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour",
+   "name": "Leviathan Greaves – fractured Chaos Res",
+   "base": "Leviathan Greaves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Leviathan Greaves",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3631
+  },
+  {
+   "id": "fs-leviathan-greaves-ms",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour",
+   "name": "Leviathan Greaves – fractured Movement Speed",
+   "base": "Leviathan Greaves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Leviathan Greaves",
+   "mod": "#% increased Movement Speed",
+   "min": 30,
+   "short": "Movement Speed (30–35)",
+   "target": {
+    "stat": "base_movement_velocity_+%",
+    "min": 30,
+    "type": "MovementVelocity"
+   },
+   "essence": "Deafening Essence of Zeal",
+   "helpers": [
+    []
+   ],
+   "basePrice": 10,
+   "baseListings": 3631
+  },
+  {
+   "id": "fs-leviathan-greaves-abyss",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour",
+   "name": "Leviathan Greaves – fractured Abyssal Socket",
+   "base": "Leviathan Greaves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Leviathan Greaves",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3631
+  },
+  {
+   "id": "fs-wyvernscale-boots-life",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour/Evasion",
+   "name": "Wyvernscale Boots – fractured Life",
+   "base": "Wyvernscale Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Wyvernscale Boots",
+   "mod": "+# to maximum Life",
+   "min": 100,
+   "short": "Life (100–129)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 100,
+    "type": "IncreasedLife"
+   },
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 18.2,
+   "baseListings": 3019
+  },
+  {
+   "id": "fs-wyvernscale-boots-def",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour/Evasion",
+   "name": "Wyvernscale Boots – fractured %Armour/Evasion",
+   "base": "Wyvernscale Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Wyvernscale Boots",
+   "mod": "#% increased Armour and Evasion (Local)",
+   "min": 80,
+   "short": "%Armour/Evasion (80–100)",
+   "target": {
+    "stat": "local_armour_and_evasion_+%",
+    "min": 80,
+    "type": "LocalArmourAndEvasion"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 18.2,
+   "baseListings": 3019
+  },
+  {
+   "id": "fs-wyvernscale-boots-hybrid",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour/Evasion",
+   "name": "Wyvernscale Boots – fractured %Armour/Evasion + Stun Recovery",
+   "base": "Wyvernscale Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Wyvernscale Boots",
+   "mod": "#% increased Armour and Evasion (Local)",
+   "min": 39,
+   "short": "%Armour/Evasion + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_armour_and_evasion_+%",
+    "min": 39,
+    "type": "LocalArmourAndEvasionAndStunRecovery"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 18.2,
+   "baseListings": 3019
+  },
+  {
+   "id": "fs-wyvernscale-boots-fire",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour/Evasion",
+   "name": "Wyvernscale Boots – fractured Fire Res",
+   "base": "Wyvernscale Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Wyvernscale Boots",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 18.2,
+   "baseListings": 3019
+  },
+  {
+   "id": "fs-wyvernscale-boots-cold",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour/Evasion",
+   "name": "Wyvernscale Boots – fractured Cold Res",
+   "base": "Wyvernscale Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Wyvernscale Boots",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 18.2,
+   "baseListings": 3019
+  },
+  {
+   "id": "fs-wyvernscale-boots-light",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour/Evasion",
+   "name": "Wyvernscale Boots – fractured Lightning Res",
+   "base": "Wyvernscale Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Wyvernscale Boots",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 18.2,
+   "baseListings": 3019
+  },
+  {
+   "id": "fs-wyvernscale-boots-chaos",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour/Evasion",
+   "name": "Wyvernscale Boots – fractured Chaos Res",
+   "base": "Wyvernscale Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Wyvernscale Boots",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 18.2,
+   "baseListings": 3019
+  },
+  {
+   "id": "fs-wyvernscale-boots-suppress",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour/Evasion",
+   "name": "Wyvernscale Boots – fractured Suppress",
+   "base": "Wyvernscale Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Wyvernscale Boots",
+   "mod": "+#% chance to Suppress Spell Damage",
+   "min": 11,
+   "short": "Suppress (11–14)",
+   "target": {
+    "stat": "base_spell_suppression_chance_%",
+    "min": 11,
+    "type": "ChanceToSuppressSpells"
+   },
+   "helpers": [
+    []
+   ],
+   "basePrice": 18.2,
+   "baseListings": 3019
+  },
+  {
+   "id": "fs-wyvernscale-boots-ms",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour/Evasion",
+   "name": "Wyvernscale Boots – fractured Movement Speed",
+   "base": "Wyvernscale Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Wyvernscale Boots",
+   "mod": "#% increased Movement Speed",
+   "min": 30,
+   "short": "Movement Speed (30–35)",
+   "target": {
+    "stat": "base_movement_velocity_+%",
+    "min": 30,
+    "type": "MovementVelocity"
+   },
+   "essence": "Deafening Essence of Zeal",
+   "helpers": [
+    []
+   ],
+   "basePrice": 18.2,
+   "baseListings": 3019
+  },
+  {
+   "id": "fs-wyvernscale-boots-abyss",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour/Evasion",
+   "name": "Wyvernscale Boots – fractured Abyssal Socket",
+   "base": "Wyvernscale Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Wyvernscale Boots",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 18.2,
+   "baseListings": 3019
+  },
+  {
+   "id": "fs-paladin-boots-life",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour/ES",
+   "name": "Paladin Boots – fractured Life",
+   "base": "Paladin Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Paladin Boots",
+   "mod": "+# to maximum Life",
+   "min": 100,
+   "short": "Life (100–129)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 100,
+    "type": "IncreasedLife"
+   },
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3003
+  },
+  {
+   "id": "fs-paladin-boots-def",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour/ES",
+   "name": "Paladin Boots – fractured %Armour/ES",
+   "base": "Paladin Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Paladin Boots",
+   "mod": "#% increased Armour and Energy Shield (Local)",
+   "min": 80,
+   "short": "%Armour/ES (80–100)",
+   "target": {
+    "stat": "local_armour_and_energy_shield_+%",
+    "min": 80,
+    "type": "LocalArmourAndEnergyShield"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3003
+  },
+  {
+   "id": "fs-paladin-boots-hybrid",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour/ES",
+   "name": "Paladin Boots – fractured %Armour/ES + Stun Recovery",
+   "base": "Paladin Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Paladin Boots",
+   "mod": "#% increased Armour and Energy Shield (Local)",
+   "min": 39,
+   "short": "%Armour/ES + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_armour_and_energy_shield_+%",
+    "min": 39,
+    "type": "LocalArmourAndEnergyShieldAndStunRecovery"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3003
+  },
+  {
+   "id": "fs-paladin-boots-fire",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour/ES",
+   "name": "Paladin Boots – fractured Fire Res",
+   "base": "Paladin Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Paladin Boots",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3003
+  },
+  {
+   "id": "fs-paladin-boots-cold",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour/ES",
+   "name": "Paladin Boots – fractured Cold Res",
+   "base": "Paladin Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Paladin Boots",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3003
+  },
+  {
+   "id": "fs-paladin-boots-light",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour/ES",
+   "name": "Paladin Boots – fractured Lightning Res",
+   "base": "Paladin Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Paladin Boots",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3003
+  },
+  {
+   "id": "fs-paladin-boots-chaos",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour/ES",
+   "name": "Paladin Boots – fractured Chaos Res",
+   "base": "Paladin Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Paladin Boots",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3003
+  },
+  {
+   "id": "fs-paladin-boots-ms",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour/ES",
+   "name": "Paladin Boots – fractured Movement Speed",
+   "base": "Paladin Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Paladin Boots",
+   "mod": "#% increased Movement Speed",
+   "min": 30,
+   "short": "Movement Speed (30–35)",
+   "target": {
+    "stat": "base_movement_velocity_+%",
+    "min": 30,
+    "type": "MovementVelocity"
+   },
+   "essence": "Deafening Essence of Zeal",
+   "helpers": [
+    []
+   ],
+   "basePrice": 10,
+   "baseListings": 3003
+  },
+  {
+   "id": "fs-paladin-boots-abyss",
+   "scan": true,
+   "slot": "Boots",
+   "defence": "Armour/ES",
+   "name": "Paladin Boots – fractured Abyssal Socket",
+   "base": "Paladin Boots",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Paladin Boots",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3003
+  },
+  {
+   "id": "fs-velour-gloves-life",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Evasion",
+   "name": "Velour Gloves – fractured Life",
+   "base": "Velour Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Velour Gloves",
+   "mod": "+# to maximum Life",
+   "min": 100,
+   "short": "Life (100–129)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 100,
+    "type": "IncreasedLife"
+   },
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2306
+  },
+  {
+   "id": "fs-velour-gloves-def",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Evasion",
+   "name": "Velour Gloves – fractured %Evasion",
+   "base": "Velour Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Velour Gloves",
+   "mod": "#% increased Evasion Rating (Local)",
+   "min": 80,
+   "short": "%Evasion (80–100)",
+   "target": {
+    "stat": "local_evasion_rating_+%",
+    "min": 80,
+    "type": "LocalEvasionRatingIncreasePercent"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2306
+  },
+  {
+   "id": "fs-velour-gloves-hybrid",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Evasion",
+   "name": "Velour Gloves – fractured %Evasion + Stun Recovery",
+   "base": "Velour Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Velour Gloves",
+   "mod": "#% increased Evasion Rating (Local)",
+   "min": 39,
+   "short": "%Evasion + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_evasion_rating_+%",
+    "min": 39,
+    "type": "LocalEvasionRatingAndStunRecoveryIncreasePercent"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2306
+  },
+  {
+   "id": "fs-velour-gloves-fire",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Evasion",
+   "name": "Velour Gloves – fractured Fire Res",
+   "base": "Velour Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Velour Gloves",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2306
+  },
+  {
+   "id": "fs-velour-gloves-cold",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Evasion",
+   "name": "Velour Gloves – fractured Cold Res",
+   "base": "Velour Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Velour Gloves",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2306
+  },
+  {
+   "id": "fs-velour-gloves-light",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Evasion",
+   "name": "Velour Gloves – fractured Lightning Res",
+   "base": "Velour Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Velour Gloves",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2306
+  },
+  {
+   "id": "fs-velour-gloves-chaos",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Evasion",
+   "name": "Velour Gloves – fractured Chaos Res",
+   "base": "Velour Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Velour Gloves",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2306
+  },
+  {
+   "id": "fs-velour-gloves-suppress",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Evasion",
+   "name": "Velour Gloves – fractured Suppress",
+   "base": "Velour Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Velour Gloves",
+   "mod": "+#% chance to Suppress Spell Damage",
+   "min": 11,
+   "short": "Suppress (11–14)",
+   "target": {
+    "stat": "base_spell_suppression_chance_%",
+    "min": 11,
+    "type": "ChanceToSuppressSpells"
+   },
+   "helpers": [
+    []
+   ],
+   "basePrice": 10,
+   "baseListings": 2306
+  },
+  {
+   "id": "fs-velour-gloves-abyss",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Evasion",
+   "name": "Velour Gloves – fractured Abyssal Socket",
+   "base": "Velour Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Velour Gloves",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2306
+  },
+  {
+   "id": "fs-phantom-mitts-life",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Evasion/ES",
+   "name": "Phantom Mitts – fractured Life",
+   "base": "Phantom Mitts",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Phantom Mitts",
+   "mod": "+# to maximum Life",
+   "min": 100,
+   "short": "Life (100–129)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 100,
+    "type": "IncreasedLife"
+   },
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 1895
+  },
+  {
+   "id": "fs-phantom-mitts-def",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Evasion/ES",
+   "name": "Phantom Mitts – fractured %Evasion/ES",
+   "base": "Phantom Mitts",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Phantom Mitts",
+   "mod": "#% increased Evasion and Energy Shield (Local)",
+   "min": 80,
+   "short": "%Evasion/ES (80–100)",
+   "target": {
+    "stat": "local_evasion_and_energy_shield_+%",
+    "min": 80,
+    "type": "LocalEvasionAndEnergyShield"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 1895
+  },
+  {
+   "id": "fs-phantom-mitts-hybrid",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Evasion/ES",
+   "name": "Phantom Mitts – fractured %Evasion/ES + Stun Recovery",
+   "base": "Phantom Mitts",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Phantom Mitts",
+   "mod": "#% increased Evasion and Energy Shield (Local)",
+   "min": 39,
+   "short": "%Evasion/ES + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_evasion_and_energy_shield_+%",
+    "min": 39,
+    "type": "LocalEvasionAndEnergyShieldAndStunRecovery"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 1895
+  },
+  {
+   "id": "fs-phantom-mitts-fire",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Evasion/ES",
+   "name": "Phantom Mitts – fractured Fire Res",
+   "base": "Phantom Mitts",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Phantom Mitts",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 1895
+  },
+  {
+   "id": "fs-phantom-mitts-cold",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Evasion/ES",
+   "name": "Phantom Mitts – fractured Cold Res",
+   "base": "Phantom Mitts",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Phantom Mitts",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 1895
+  },
+  {
+   "id": "fs-phantom-mitts-light",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Evasion/ES",
+   "name": "Phantom Mitts – fractured Lightning Res",
+   "base": "Phantom Mitts",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Phantom Mitts",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 1895
+  },
+  {
+   "id": "fs-phantom-mitts-chaos",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Evasion/ES",
+   "name": "Phantom Mitts – fractured Chaos Res",
+   "base": "Phantom Mitts",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Phantom Mitts",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 1895
+  },
+  {
+   "id": "fs-phantom-mitts-suppress",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Evasion/ES",
+   "name": "Phantom Mitts – fractured Suppress",
+   "base": "Phantom Mitts",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Phantom Mitts",
+   "mod": "+#% chance to Suppress Spell Damage",
+   "min": 11,
+   "short": "Suppress (11–14)",
+   "target": {
+    "stat": "base_spell_suppression_chance_%",
+    "min": 11,
+    "type": "ChanceToSuppressSpells"
+   },
+   "helpers": [
+    []
+   ],
+   "basePrice": 10,
+   "baseListings": 1895
+  },
+  {
+   "id": "fs-phantom-mitts-abyss",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Evasion/ES",
+   "name": "Phantom Mitts – fractured Abyssal Socket",
+   "base": "Phantom Mitts",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Phantom Mitts",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 1895
+  },
+  {
+   "id": "fs-warlock-gloves-life",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Energy Shield",
+   "name": "Warlock Gloves – fractured Life",
+   "base": "Warlock Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Warlock Gloves",
+   "mod": "+# to maximum Life",
+   "min": 100,
+   "short": "Life (100–129)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 100,
+    "type": "IncreasedLife"
+   },
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 27.8,
+   "baseListings": 2257
+  },
+  {
+   "id": "fs-warlock-gloves-def",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Energy Shield",
+   "name": "Warlock Gloves – fractured %Energy Shield",
+   "base": "Warlock Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Warlock Gloves",
+   "mod": "#% increased Energy Shield (Local)",
+   "min": 80,
+   "short": "%Energy Shield (80–100)",
+   "target": {
+    "stat": "local_energy_shield_+%",
+    "min": 80,
+    "type": "LocalEnergyShieldPercent"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 27.8,
+   "baseListings": 2257
+  },
+  {
+   "id": "fs-warlock-gloves-hybrid",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Energy Shield",
+   "name": "Warlock Gloves – fractured %Energy Shield + Stun Recovery",
+   "base": "Warlock Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Warlock Gloves",
+   "mod": "#% increased Energy Shield (Local)",
+   "min": 39,
+   "short": "%Energy Shield + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_energy_shield_+%",
+    "min": 39,
+    "type": "LocalEnergyShieldAndStunRecoveryPercent"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 27.8,
+   "baseListings": 2257
+  },
+  {
+   "id": "fs-warlock-gloves-fire",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Energy Shield",
+   "name": "Warlock Gloves – fractured Fire Res",
+   "base": "Warlock Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Warlock Gloves",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 27.8,
+   "baseListings": 2257
+  },
+  {
+   "id": "fs-warlock-gloves-cold",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Energy Shield",
+   "name": "Warlock Gloves – fractured Cold Res",
+   "base": "Warlock Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Warlock Gloves",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 27.8,
+   "baseListings": 2257
+  },
+  {
+   "id": "fs-warlock-gloves-light",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Energy Shield",
+   "name": "Warlock Gloves – fractured Lightning Res",
+   "base": "Warlock Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Warlock Gloves",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 27.8,
+   "baseListings": 2257
+  },
+  {
+   "id": "fs-warlock-gloves-chaos",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Energy Shield",
+   "name": "Warlock Gloves – fractured Chaos Res",
+   "base": "Warlock Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Warlock Gloves",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 27.8,
+   "baseListings": 2257
+  },
+  {
+   "id": "fs-warlock-gloves-abyss",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Energy Shield",
+   "name": "Warlock Gloves – fractured Abyssal Socket",
+   "base": "Warlock Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Warlock Gloves",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 27.8,
+   "baseListings": 2257
+  },
+  {
+   "id": "fs-leviathan-gauntlets-life",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour",
+   "name": "Leviathan Gauntlets – fractured Life",
+   "base": "Leviathan Gauntlets",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Leviathan Gauntlets",
+   "mod": "+# to maximum Life",
+   "min": 100,
+   "short": "Life (100–129)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 100,
+    "type": "IncreasedLife"
+   },
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 2327
+  },
+  {
+   "id": "fs-leviathan-gauntlets-def",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour",
+   "name": "Leviathan Gauntlets – fractured %Armour",
+   "base": "Leviathan Gauntlets",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Leviathan Gauntlets",
+   "mod": "#% increased Armour (Local)",
+   "min": 80,
+   "short": "%Armour (80–100)",
+   "target": {
+    "stat": "local_physical_damage_reduction_rating_+%",
+    "min": 80,
+    "type": "LocalPhysicalDamageReductionRatingPercent"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 2327
+  },
+  {
+   "id": "fs-leviathan-gauntlets-hybrid",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour",
+   "name": "Leviathan Gauntlets – fractured %Armour + Stun Recovery",
+   "base": "Leviathan Gauntlets",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Leviathan Gauntlets",
+   "mod": "#% increased Armour (Local)",
+   "min": 39,
+   "short": "%Armour + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_physical_damage_reduction_rating_+%",
+    "min": 39,
+    "type": "LocalPhysicalDamageReductionRatingAndStunRecoveryPercent"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 2327
+  },
+  {
+   "id": "fs-leviathan-gauntlets-fire",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour",
+   "name": "Leviathan Gauntlets – fractured Fire Res",
+   "base": "Leviathan Gauntlets",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Leviathan Gauntlets",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 2327
+  },
+  {
+   "id": "fs-leviathan-gauntlets-cold",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour",
+   "name": "Leviathan Gauntlets – fractured Cold Res",
+   "base": "Leviathan Gauntlets",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Leviathan Gauntlets",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 2327
+  },
+  {
+   "id": "fs-leviathan-gauntlets-light",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour",
+   "name": "Leviathan Gauntlets – fractured Lightning Res",
+   "base": "Leviathan Gauntlets",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Leviathan Gauntlets",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 2327
+  },
+  {
+   "id": "fs-leviathan-gauntlets-chaos",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour",
+   "name": "Leviathan Gauntlets – fractured Chaos Res",
+   "base": "Leviathan Gauntlets",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Leviathan Gauntlets",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 2327
+  },
+  {
+   "id": "fs-leviathan-gauntlets-abyss",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour",
+   "name": "Leviathan Gauntlets – fractured Abyssal Socket",
+   "base": "Leviathan Gauntlets",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Leviathan Gauntlets",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 2327
+  },
+  {
+   "id": "fs-wyvernscale-gauntlets-life",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour/Evasion",
+   "name": "Wyvernscale Gauntlets – fractured Life",
+   "base": "Wyvernscale Gauntlets",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Wyvernscale Gauntlets",
+   "mod": "+# to maximum Life",
+   "min": 100,
+   "short": "Life (100–129)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 100,
+    "type": "IncreasedLife"
+   },
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 17,
+   "baseListings": 2033
+  },
+  {
+   "id": "fs-wyvernscale-gauntlets-def",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour/Evasion",
+   "name": "Wyvernscale Gauntlets – fractured %Armour/Evasion",
+   "base": "Wyvernscale Gauntlets",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Wyvernscale Gauntlets",
+   "mod": "#% increased Armour and Evasion (Local)",
+   "min": 80,
+   "short": "%Armour/Evasion (80–100)",
+   "target": {
+    "stat": "local_armour_and_evasion_+%",
+    "min": 80,
+    "type": "LocalArmourAndEvasion"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 17,
+   "baseListings": 2033
+  },
+  {
+   "id": "fs-wyvernscale-gauntlets-hybrid",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour/Evasion",
+   "name": "Wyvernscale Gauntlets – fractured %Armour/Evasion + Stun Recovery",
+   "base": "Wyvernscale Gauntlets",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Wyvernscale Gauntlets",
+   "mod": "#% increased Armour and Evasion (Local)",
+   "min": 39,
+   "short": "%Armour/Evasion + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_armour_and_evasion_+%",
+    "min": 39,
+    "type": "LocalArmourAndEvasionAndStunRecovery"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 17,
+   "baseListings": 2033
+  },
+  {
+   "id": "fs-wyvernscale-gauntlets-fire",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour/Evasion",
+   "name": "Wyvernscale Gauntlets – fractured Fire Res",
+   "base": "Wyvernscale Gauntlets",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Wyvernscale Gauntlets",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 17,
+   "baseListings": 2033
+  },
+  {
+   "id": "fs-wyvernscale-gauntlets-cold",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour/Evasion",
+   "name": "Wyvernscale Gauntlets – fractured Cold Res",
+   "base": "Wyvernscale Gauntlets",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Wyvernscale Gauntlets",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 17,
+   "baseListings": 2033
+  },
+  {
+   "id": "fs-wyvernscale-gauntlets-light",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour/Evasion",
+   "name": "Wyvernscale Gauntlets – fractured Lightning Res",
+   "base": "Wyvernscale Gauntlets",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Wyvernscale Gauntlets",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 17,
+   "baseListings": 2033
+  },
+  {
+   "id": "fs-wyvernscale-gauntlets-chaos",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour/Evasion",
+   "name": "Wyvernscale Gauntlets – fractured Chaos Res",
+   "base": "Wyvernscale Gauntlets",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Wyvernscale Gauntlets",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 17,
+   "baseListings": 2033
+  },
+  {
+   "id": "fs-wyvernscale-gauntlets-suppress",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour/Evasion",
+   "name": "Wyvernscale Gauntlets – fractured Suppress",
+   "base": "Wyvernscale Gauntlets",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Wyvernscale Gauntlets",
+   "mod": "+#% chance to Suppress Spell Damage",
+   "min": 11,
+   "short": "Suppress (11–14)",
+   "target": {
+    "stat": "base_spell_suppression_chance_%",
+    "min": 11,
+    "type": "ChanceToSuppressSpells"
+   },
+   "helpers": [
+    []
+   ],
+   "basePrice": 17,
+   "baseListings": 2033
+  },
+  {
+   "id": "fs-wyvernscale-gauntlets-abyss",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour/Evasion",
+   "name": "Wyvernscale Gauntlets – fractured Abyssal Socket",
+   "base": "Wyvernscale Gauntlets",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Wyvernscale Gauntlets",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 17,
+   "baseListings": 2033
+  },
+  {
+   "id": "fs-paladin-gloves-life",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour/ES",
+   "name": "Paladin Gloves – fractured Life",
+   "base": "Paladin Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Paladin Gloves",
+   "mod": "+# to maximum Life",
+   "min": 100,
+   "short": "Life (100–129)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 100,
+    "type": "IncreasedLife"
+   },
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 18.7,
+   "baseListings": 2238
+  },
+  {
+   "id": "fs-paladin-gloves-def",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour/ES",
+   "name": "Paladin Gloves – fractured %Armour/ES",
+   "base": "Paladin Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Paladin Gloves",
+   "mod": "#% increased Armour and Energy Shield (Local)",
+   "min": 80,
+   "short": "%Armour/ES (80–100)",
+   "target": {
+    "stat": "local_armour_and_energy_shield_+%",
+    "min": 80,
+    "type": "LocalArmourAndEnergyShield"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 18.7,
+   "baseListings": 2238
+  },
+  {
+   "id": "fs-paladin-gloves-hybrid",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour/ES",
+   "name": "Paladin Gloves – fractured %Armour/ES + Stun Recovery",
+   "base": "Paladin Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Paladin Gloves",
+   "mod": "#% increased Armour and Energy Shield (Local)",
+   "min": 39,
+   "short": "%Armour/ES + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_armour_and_energy_shield_+%",
+    "min": 39,
+    "type": "LocalArmourAndEnergyShieldAndStunRecovery"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 18.7,
+   "baseListings": 2238
+  },
+  {
+   "id": "fs-paladin-gloves-fire",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour/ES",
+   "name": "Paladin Gloves – fractured Fire Res",
+   "base": "Paladin Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Paladin Gloves",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 18.7,
+   "baseListings": 2238
+  },
+  {
+   "id": "fs-paladin-gloves-cold",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour/ES",
+   "name": "Paladin Gloves – fractured Cold Res",
+   "base": "Paladin Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Paladin Gloves",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 18.7,
+   "baseListings": 2238
+  },
+  {
+   "id": "fs-paladin-gloves-light",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour/ES",
+   "name": "Paladin Gloves – fractured Lightning Res",
+   "base": "Paladin Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Paladin Gloves",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 18.7,
+   "baseListings": 2238
+  },
+  {
+   "id": "fs-paladin-gloves-chaos",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour/ES",
+   "name": "Paladin Gloves – fractured Chaos Res",
+   "base": "Paladin Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Paladin Gloves",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 18.7,
+   "baseListings": 2238
+  },
+  {
+   "id": "fs-paladin-gloves-abyss",
+   "scan": true,
+   "slot": "Gloves",
+   "defence": "Armour/ES",
+   "name": "Paladin Gloves – fractured Abyssal Socket",
+   "base": "Paladin Gloves",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Paladin Gloves",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 18.7,
+   "baseListings": 2238
+  },
+  {
+   "id": "fs-majestic-pelt-life",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Evasion",
+   "name": "Majestic Pelt – fractured Life",
+   "base": "Majestic Pelt",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Majestic Pelt",
+   "mod": "+# to maximum Life",
+   "min": 115,
+   "short": "Life (115–144)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 115,
+    "type": "IncreasedLife"
+   },
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1944
+  },
+  {
+   "id": "fs-majestic-pelt-def",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Evasion",
+   "name": "Majestic Pelt – fractured %Evasion",
+   "base": "Majestic Pelt",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Majestic Pelt",
+   "mod": "#% increased Evasion Rating (Local)",
+   "min": 80,
+   "short": "%Evasion (80–100)",
+   "target": {
+    "stat": "local_evasion_rating_+%",
+    "min": 80,
+    "type": "LocalEvasionRatingIncreasePercent"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1944
+  },
+  {
+   "id": "fs-majestic-pelt-hybrid",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Evasion",
+   "name": "Majestic Pelt – fractured %Evasion + Stun Recovery",
+   "base": "Majestic Pelt",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Majestic Pelt",
+   "mod": "#% increased Evasion Rating (Local)",
+   "min": 39,
+   "short": "%Evasion + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_evasion_rating_+%",
+    "min": 39,
+    "type": "LocalEvasionRatingAndStunRecoveryIncreasePercent"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1944
+  },
+  {
+   "id": "fs-majestic-pelt-fire",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Evasion",
+   "name": "Majestic Pelt – fractured Fire Res",
+   "base": "Majestic Pelt",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Majestic Pelt",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1944
+  },
+  {
+   "id": "fs-majestic-pelt-cold",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Evasion",
+   "name": "Majestic Pelt – fractured Cold Res",
+   "base": "Majestic Pelt",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Majestic Pelt",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1944
+  },
+  {
+   "id": "fs-majestic-pelt-light",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Evasion",
+   "name": "Majestic Pelt – fractured Lightning Res",
+   "base": "Majestic Pelt",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Majestic Pelt",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1944
+  },
+  {
+   "id": "fs-majestic-pelt-chaos",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Evasion",
+   "name": "Majestic Pelt – fractured Chaos Res",
+   "base": "Majestic Pelt",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Majestic Pelt",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1944
+  },
+  {
+   "id": "fs-majestic-pelt-suppress",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Evasion",
+   "name": "Majestic Pelt – fractured Suppress",
+   "base": "Majestic Pelt",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Majestic Pelt",
+   "mod": "+#% chance to Suppress Spell Damage",
+   "min": 11,
+   "short": "Suppress (11–14)",
+   "target": {
+    "stat": "base_spell_suppression_chance_%",
+    "min": 11,
+    "type": "ChanceToSuppressSpells"
+   },
+   "helpers": [
+    []
+   ],
+   "basePrice": 5,
+   "baseListings": 1944
+  },
+  {
+   "id": "fs-majestic-pelt-abyss",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Evasion",
+   "name": "Majestic Pelt – fractured Abyssal Socket",
+   "base": "Majestic Pelt",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Majestic Pelt",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1944
+  },
+  {
+   "id": "fs-torturer-s-mask-life",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Evasion/ES",
+   "name": "Torturer's Mask – fractured Life",
+   "base": "Torturer's Mask",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Torturer's Mask",
+   "mod": "+# to maximum Life",
+   "min": 115,
+   "short": "Life (115–144)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 115,
+    "type": "IncreasedLife"
+   },
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1854
+  },
+  {
+   "id": "fs-torturer-s-mask-def",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Evasion/ES",
+   "name": "Torturer's Mask – fractured %Evasion/ES",
+   "base": "Torturer's Mask",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Torturer's Mask",
+   "mod": "#% increased Evasion and Energy Shield (Local)",
+   "min": 80,
+   "short": "%Evasion/ES (80–100)",
+   "target": {
+    "stat": "local_evasion_and_energy_shield_+%",
+    "min": 80,
+    "type": "LocalEvasionAndEnergyShield"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1854
+  },
+  {
+   "id": "fs-torturer-s-mask-hybrid",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Evasion/ES",
+   "name": "Torturer's Mask – fractured %Evasion/ES + Stun Recovery",
+   "base": "Torturer's Mask",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Torturer's Mask",
+   "mod": "#% increased Evasion and Energy Shield (Local)",
+   "min": 39,
+   "short": "%Evasion/ES + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_evasion_and_energy_shield_+%",
+    "min": 39,
+    "type": "LocalEvasionAndEnergyShieldAndStunRecovery"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1854
+  },
+  {
+   "id": "fs-torturer-s-mask-fire",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Evasion/ES",
+   "name": "Torturer's Mask – fractured Fire Res",
+   "base": "Torturer's Mask",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Torturer's Mask",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1854
+  },
+  {
+   "id": "fs-torturer-s-mask-cold",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Evasion/ES",
+   "name": "Torturer's Mask – fractured Cold Res",
+   "base": "Torturer's Mask",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Torturer's Mask",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1854
+  },
+  {
+   "id": "fs-torturer-s-mask-light",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Evasion/ES",
+   "name": "Torturer's Mask – fractured Lightning Res",
+   "base": "Torturer's Mask",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Torturer's Mask",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1854
+  },
+  {
+   "id": "fs-torturer-s-mask-chaos",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Evasion/ES",
+   "name": "Torturer's Mask – fractured Chaos Res",
+   "base": "Torturer's Mask",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Torturer's Mask",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1854
+  },
+  {
+   "id": "fs-torturer-s-mask-suppress",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Evasion/ES",
+   "name": "Torturer's Mask – fractured Suppress",
+   "base": "Torturer's Mask",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Torturer's Mask",
+   "mod": "+#% chance to Suppress Spell Damage",
+   "min": 11,
+   "short": "Suppress (11–14)",
+   "target": {
+    "stat": "base_spell_suppression_chance_%",
+    "min": 11,
+    "type": "ChanceToSuppressSpells"
+   },
+   "helpers": [
+    []
+   ],
+   "basePrice": 5,
+   "baseListings": 1854
+  },
+  {
+   "id": "fs-torturer-s-mask-abyss",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Evasion/ES",
+   "name": "Torturer's Mask – fractured Abyssal Socket",
+   "base": "Torturer's Mask",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Torturer's Mask",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 5,
+   "baseListings": 1854
+  },
+  {
+   "id": "fs-lich-s-circlet-life",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Energy Shield",
+   "name": "Lich's Circlet – fractured Life",
+   "base": "Lich's Circlet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Lich's Circlet",
+   "mod": "+# to maximum Life",
+   "min": 115,
+   "short": "Life (115–144)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 115,
+    "type": "IncreasedLife"
+   },
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2244
+  },
+  {
+   "id": "fs-lich-s-circlet-def",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Energy Shield",
+   "name": "Lich's Circlet – fractured %Energy Shield",
+   "base": "Lich's Circlet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Lich's Circlet",
+   "mod": "#% increased Energy Shield (Local)",
+   "min": 80,
+   "short": "%Energy Shield (80–100)",
+   "target": {
+    "stat": "local_energy_shield_+%",
+    "min": 80,
+    "type": "LocalEnergyShieldPercent"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2244
+  },
+  {
+   "id": "fs-lich-s-circlet-hybrid",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Energy Shield",
+   "name": "Lich's Circlet – fractured %Energy Shield + Stun Recovery",
+   "base": "Lich's Circlet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Lich's Circlet",
+   "mod": "#% increased Energy Shield (Local)",
+   "min": 39,
+   "short": "%Energy Shield + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_energy_shield_+%",
+    "min": 39,
+    "type": "LocalEnergyShieldAndStunRecoveryPercent"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2244
+  },
+  {
+   "id": "fs-lich-s-circlet-fire",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Energy Shield",
+   "name": "Lich's Circlet – fractured Fire Res",
+   "base": "Lich's Circlet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Lich's Circlet",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2244
+  },
+  {
+   "id": "fs-lich-s-circlet-cold",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Energy Shield",
+   "name": "Lich's Circlet – fractured Cold Res",
+   "base": "Lich's Circlet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Lich's Circlet",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2244
+  },
+  {
+   "id": "fs-lich-s-circlet-light",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Energy Shield",
+   "name": "Lich's Circlet – fractured Lightning Res",
+   "base": "Lich's Circlet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Lich's Circlet",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2244
+  },
+  {
+   "id": "fs-lich-s-circlet-chaos",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Energy Shield",
+   "name": "Lich's Circlet – fractured Chaos Res",
+   "base": "Lich's Circlet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Lich's Circlet",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2244
+  },
+  {
+   "id": "fs-lich-s-circlet-abyss",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Energy Shield",
+   "name": "Lich's Circlet – fractured Abyssal Socket",
+   "base": "Lich's Circlet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Lich's Circlet",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2244
+  },
+  {
+   "id": "fs-royal-burgonet-life",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour",
+   "name": "Royal Burgonet – fractured Life",
+   "base": "Royal Burgonet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Royal Burgonet",
+   "mod": "+# to maximum Life",
+   "min": 115,
+   "short": "Life (115–144)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 115,
+    "type": "IncreasedLife"
+   },
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 15,
+   "baseListings": 236
+  },
+  {
+   "id": "fs-royal-burgonet-def",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour",
+   "name": "Royal Burgonet – fractured %Armour",
+   "base": "Royal Burgonet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Royal Burgonet",
+   "mod": "#% increased Armour (Local)",
+   "min": 80,
+   "short": "%Armour (80–100)",
+   "target": {
+    "stat": "local_physical_damage_reduction_rating_+%",
+    "min": 80,
+    "type": "LocalPhysicalDamageReductionRatingPercent"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 15,
+   "baseListings": 236
+  },
+  {
+   "id": "fs-royal-burgonet-hybrid",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour",
+   "name": "Royal Burgonet – fractured %Armour + Stun Recovery",
+   "base": "Royal Burgonet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Royal Burgonet",
+   "mod": "#% increased Armour (Local)",
+   "min": 39,
+   "short": "%Armour + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_physical_damage_reduction_rating_+%",
+    "min": 39,
+    "type": "LocalPhysicalDamageReductionRatingAndStunRecoveryPercent"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 15,
+   "baseListings": 236
+  },
+  {
+   "id": "fs-royal-burgonet-fire",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour",
+   "name": "Royal Burgonet – fractured Fire Res",
+   "base": "Royal Burgonet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Royal Burgonet",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 15,
+   "baseListings": 236
+  },
+  {
+   "id": "fs-royal-burgonet-cold",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour",
+   "name": "Royal Burgonet – fractured Cold Res",
+   "base": "Royal Burgonet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Royal Burgonet",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 15,
+   "baseListings": 236
+  },
+  {
+   "id": "fs-royal-burgonet-light",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour",
+   "name": "Royal Burgonet – fractured Lightning Res",
+   "base": "Royal Burgonet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Royal Burgonet",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 15,
+   "baseListings": 236
+  },
+  {
+   "id": "fs-royal-burgonet-chaos",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour",
+   "name": "Royal Burgonet – fractured Chaos Res",
+   "base": "Royal Burgonet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Royal Burgonet",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 15,
+   "baseListings": 236
+  },
+  {
+   "id": "fs-royal-burgonet-abyss",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour",
+   "name": "Royal Burgonet – fractured Abyssal Socket",
+   "base": "Royal Burgonet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Royal Burgonet",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 15,
+   "baseListings": 236
+  },
+  {
+   "id": "fs-haunted-bascinet-life",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour/Evasion",
+   "name": "Haunted Bascinet – fractured Life",
+   "base": "Haunted Bascinet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Haunted Bascinet",
+   "mod": "+# to maximum Life",
+   "min": 115,
+   "short": "Life (115–144)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 115,
+    "type": "IncreasedLife"
+   },
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 6,
+   "baseListings": 1874
+  },
+  {
+   "id": "fs-haunted-bascinet-def",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour/Evasion",
+   "name": "Haunted Bascinet – fractured %Armour/Evasion",
+   "base": "Haunted Bascinet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Haunted Bascinet",
+   "mod": "#% increased Armour and Evasion (Local)",
+   "min": 80,
+   "short": "%Armour/Evasion (80–100)",
+   "target": {
+    "stat": "local_armour_and_evasion_+%",
+    "min": 80,
+    "type": "LocalArmourAndEvasion"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 6,
+   "baseListings": 1874
+  },
+  {
+   "id": "fs-haunted-bascinet-hybrid",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour/Evasion",
+   "name": "Haunted Bascinet – fractured %Armour/Evasion + Stun Recovery",
+   "base": "Haunted Bascinet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Haunted Bascinet",
+   "mod": "#% increased Armour and Evasion (Local)",
+   "min": 39,
+   "short": "%Armour/Evasion + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_armour_and_evasion_+%",
+    "min": 39,
+    "type": "LocalArmourAndEvasionAndStunRecovery"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 6,
+   "baseListings": 1874
+  },
+  {
+   "id": "fs-haunted-bascinet-fire",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour/Evasion",
+   "name": "Haunted Bascinet – fractured Fire Res",
+   "base": "Haunted Bascinet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Haunted Bascinet",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 6,
+   "baseListings": 1874
+  },
+  {
+   "id": "fs-haunted-bascinet-cold",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour/Evasion",
+   "name": "Haunted Bascinet – fractured Cold Res",
+   "base": "Haunted Bascinet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Haunted Bascinet",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 6,
+   "baseListings": 1874
+  },
+  {
+   "id": "fs-haunted-bascinet-light",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour/Evasion",
+   "name": "Haunted Bascinet – fractured Lightning Res",
+   "base": "Haunted Bascinet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Haunted Bascinet",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 6,
+   "baseListings": 1874
+  },
+  {
+   "id": "fs-haunted-bascinet-chaos",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour/Evasion",
+   "name": "Haunted Bascinet – fractured Chaos Res",
+   "base": "Haunted Bascinet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Haunted Bascinet",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 6,
+   "baseListings": 1874
+  },
+  {
+   "id": "fs-haunted-bascinet-suppress",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour/Evasion",
+   "name": "Haunted Bascinet – fractured Suppress",
+   "base": "Haunted Bascinet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Haunted Bascinet",
+   "mod": "+#% chance to Suppress Spell Damage",
+   "min": 11,
+   "short": "Suppress (11–14)",
+   "target": {
+    "stat": "base_spell_suppression_chance_%",
+    "min": 11,
+    "type": "ChanceToSuppressSpells"
+   },
+   "helpers": [
+    []
+   ],
+   "basePrice": 6,
+   "baseListings": 1874
+  },
+  {
+   "id": "fs-haunted-bascinet-abyss",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour/Evasion",
+   "name": "Haunted Bascinet – fractured Abyssal Socket",
+   "base": "Haunted Bascinet",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Haunted Bascinet",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 6,
+   "baseListings": 1874
+  },
+  {
+   "id": "fs-divine-crown-life",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour/ES",
+   "name": "Divine Crown – fractured Life",
+   "base": "Divine Crown",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Divine Crown",
+   "mod": "+# to maximum Life",
+   "min": 115,
+   "short": "Life (115–144)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 115,
+    "type": "IncreasedLife"
+   },
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2102
+  },
+  {
+   "id": "fs-divine-crown-def",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour/ES",
+   "name": "Divine Crown – fractured %Armour/ES",
+   "base": "Divine Crown",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Divine Crown",
+   "mod": "#% increased Armour and Energy Shield (Local)",
+   "min": 80,
+   "short": "%Armour/ES (80–100)",
+   "target": {
+    "stat": "local_armour_and_energy_shield_+%",
+    "min": 80,
+    "type": "LocalArmourAndEnergyShield"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2102
+  },
+  {
+   "id": "fs-divine-crown-hybrid",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour/ES",
+   "name": "Divine Crown – fractured %Armour/ES + Stun Recovery",
+   "base": "Divine Crown",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Divine Crown",
+   "mod": "#% increased Armour and Energy Shield (Local)",
+   "min": 39,
+   "short": "%Armour/ES + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_armour_and_energy_shield_+%",
+    "min": 39,
+    "type": "LocalArmourAndEnergyShieldAndStunRecovery"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2102
+  },
+  {
+   "id": "fs-divine-crown-fire",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour/ES",
+   "name": "Divine Crown – fractured Fire Res",
+   "base": "Divine Crown",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Divine Crown",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2102
+  },
+  {
+   "id": "fs-divine-crown-cold",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour/ES",
+   "name": "Divine Crown – fractured Cold Res",
+   "base": "Divine Crown",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Divine Crown",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2102
+  },
+  {
+   "id": "fs-divine-crown-light",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour/ES",
+   "name": "Divine Crown – fractured Lightning Res",
+   "base": "Divine Crown",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Divine Crown",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2102
+  },
+  {
+   "id": "fs-divine-crown-chaos",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour/ES",
+   "name": "Divine Crown – fractured Chaos Res",
+   "base": "Divine Crown",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Divine Crown",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2102
+  },
+  {
+   "id": "fs-divine-crown-abyss",
+   "scan": true,
+   "slot": "Helmet",
+   "defence": "Armour/ES",
+   "name": "Divine Crown – fractured Abyssal Socket",
+   "base": "Divine Crown",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Divine Crown",
+   "mod": "Has # Abyssal Sockets",
+   "min": 1,
+   "short": "the Abyssal Socket",
+   "hollow": true,
+   "helpers": [
+    [
+     "Hollow Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 2102
+  },
+  {
+   "id": "fs-imperial-buckler-life",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Evasion",
+   "name": "Imperial Buckler – fractured Life",
+   "base": "Imperial Buckler",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Imperial Buckler",
+   "mod": "+# to maximum Life",
+   "min": 130,
+   "short": "Life (130–159)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 130,
+    "type": "IncreasedLife"
+   },
+   "essence": "Deafening Essence of Greed",
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 803
+  },
+  {
+   "id": "fs-imperial-buckler-def",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Evasion",
+   "name": "Imperial Buckler – fractured %Evasion",
+   "base": "Imperial Buckler",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Imperial Buckler",
+   "mod": "#% increased Evasion Rating (Local)",
+   "min": 92,
+   "short": "%Evasion (92–110)",
+   "target": {
+    "stat": "local_evasion_rating_+%",
+    "min": 92,
+    "type": "LocalEvasionRatingIncreasePercent"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 803
+  },
+  {
+   "id": "fs-imperial-buckler-hybrid",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Evasion",
+   "name": "Imperial Buckler – fractured %Evasion + Stun Recovery",
+   "base": "Imperial Buckler",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Imperial Buckler",
+   "mod": "#% increased Evasion Rating (Local)",
+   "min": 39,
+   "short": "%Evasion + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_evasion_rating_+%",
+    "min": 39,
+    "type": "LocalEvasionRatingAndStunRecoveryIncreasePercent"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 803
+  },
+  {
+   "id": "fs-imperial-buckler-fire",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Evasion",
+   "name": "Imperial Buckler – fractured Fire Res",
+   "base": "Imperial Buckler",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Imperial Buckler",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 803
+  },
+  {
+   "id": "fs-imperial-buckler-cold",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Evasion",
+   "name": "Imperial Buckler – fractured Cold Res",
+   "base": "Imperial Buckler",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Imperial Buckler",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 803
+  },
+  {
+   "id": "fs-imperial-buckler-light",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Evasion",
+   "name": "Imperial Buckler – fractured Lightning Res",
+   "base": "Imperial Buckler",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Imperial Buckler",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 803
+  },
+  {
+   "id": "fs-imperial-buckler-chaos",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Evasion",
+   "name": "Imperial Buckler – fractured Chaos Res",
+   "base": "Imperial Buckler",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Imperial Buckler",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 803
+  },
+  {
+   "id": "fs-imperial-buckler-suppress",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Evasion",
+   "name": "Imperial Buckler – fractured Suppress",
+   "base": "Imperial Buckler",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Imperial Buckler",
+   "mod": "+#% chance to Suppress Spell Damage",
+   "min": 17,
+   "short": "Suppress (17–22)",
+   "target": {
+    "stat": "base_spell_suppression_chance_%",
+    "min": 17,
+    "type": "ChanceToSuppressSpells"
+   },
+   "helpers": [
+    []
+   ],
+   "basePrice": 10,
+   "baseListings": 803
+  },
+  {
+   "id": "fs-supreme-spiked-shield-life",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Evasion/ES",
+   "name": "Supreme Spiked Shield – fractured Life",
+   "base": "Supreme Spiked Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Supreme Spiked Shield",
+   "mod": "+# to maximum Life",
+   "min": 130,
+   "short": "Life (130–159)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 130,
+    "type": "IncreasedLife"
+   },
+   "essence": "Deafening Essence of Greed",
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 5.7,
+   "baseListings": 2260
+  },
+  {
+   "id": "fs-supreme-spiked-shield-def",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Evasion/ES",
+   "name": "Supreme Spiked Shield – fractured %Evasion/ES",
+   "base": "Supreme Spiked Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Supreme Spiked Shield",
+   "mod": "#% increased Evasion and Energy Shield (Local)",
+   "min": 92,
+   "short": "%Evasion/ES (92–110)",
+   "target": {
+    "stat": "local_evasion_and_energy_shield_+%",
+    "min": 92,
+    "type": "LocalEvasionAndEnergyShield"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 5.7,
+   "baseListings": 2260
+  },
+  {
+   "id": "fs-supreme-spiked-shield-hybrid",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Evasion/ES",
+   "name": "Supreme Spiked Shield – fractured %Evasion/ES + Stun Recovery",
+   "base": "Supreme Spiked Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Supreme Spiked Shield",
+   "mod": "#% increased Evasion and Energy Shield (Local)",
+   "min": 39,
+   "short": "%Evasion/ES + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_evasion_and_energy_shield_+%",
+    "min": 39,
+    "type": "LocalEvasionAndEnergyShieldAndStunRecovery"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 5.7,
+   "baseListings": 2260
+  },
+  {
+   "id": "fs-supreme-spiked-shield-fire",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Evasion/ES",
+   "name": "Supreme Spiked Shield – fractured Fire Res",
+   "base": "Supreme Spiked Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Supreme Spiked Shield",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 5.7,
+   "baseListings": 2260
+  },
+  {
+   "id": "fs-supreme-spiked-shield-cold",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Evasion/ES",
+   "name": "Supreme Spiked Shield – fractured Cold Res",
+   "base": "Supreme Spiked Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Supreme Spiked Shield",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 5.7,
+   "baseListings": 2260
+  },
+  {
+   "id": "fs-supreme-spiked-shield-light",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Evasion/ES",
+   "name": "Supreme Spiked Shield – fractured Lightning Res",
+   "base": "Supreme Spiked Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Supreme Spiked Shield",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 5.7,
+   "baseListings": 2260
+  },
+  {
+   "id": "fs-supreme-spiked-shield-chaos",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Evasion/ES",
+   "name": "Supreme Spiked Shield – fractured Chaos Res",
+   "base": "Supreme Spiked Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Supreme Spiked Shield",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 5.7,
+   "baseListings": 2260
+  },
+  {
+   "id": "fs-supreme-spiked-shield-suppress",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Evasion/ES",
+   "name": "Supreme Spiked Shield – fractured Suppress",
+   "base": "Supreme Spiked Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Supreme Spiked Shield",
+   "mod": "+#% chance to Suppress Spell Damage",
+   "min": 17,
+   "short": "Suppress (17–22)",
+   "target": {
+    "stat": "base_spell_suppression_chance_%",
+    "min": 17,
+    "type": "ChanceToSuppressSpells"
+   },
+   "helpers": [
+    []
+   ],
+   "basePrice": 5.7,
+   "baseListings": 2260
+  },
+  {
+   "id": "fs-titanium-spirit-shield-life",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Energy Shield",
+   "name": "Titanium Spirit Shield – fractured Life",
+   "base": "Titanium Spirit Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Titanium Spirit Shield",
+   "mod": "+# to maximum Life",
+   "min": 130,
+   "short": "Life (130–159)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 130,
+    "type": "IncreasedLife"
+   },
+   "essence": "Deafening Essence of Greed",
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3758
+  },
+  {
+   "id": "fs-titanium-spirit-shield-def",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Energy Shield",
+   "name": "Titanium Spirit Shield – fractured %Energy Shield",
+   "base": "Titanium Spirit Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Titanium Spirit Shield",
+   "mod": "#% increased Energy Shield (Local)",
+   "min": 92,
+   "short": "%Energy Shield (92–110)",
+   "target": {
+    "stat": "local_energy_shield_+%",
+    "min": 92,
+    "type": "LocalEnergyShieldPercent"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3758
+  },
+  {
+   "id": "fs-titanium-spirit-shield-hybrid",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Energy Shield",
+   "name": "Titanium Spirit Shield – fractured %Energy Shield + Stun Recovery",
+   "base": "Titanium Spirit Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Titanium Spirit Shield",
+   "mod": "#% increased Energy Shield (Local)",
+   "min": 39,
+   "short": "%Energy Shield + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_energy_shield_+%",
+    "min": 39,
+    "type": "LocalEnergyShieldAndStunRecoveryPercent"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3758
+  },
+  {
+   "id": "fs-titanium-spirit-shield-fire",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Energy Shield",
+   "name": "Titanium Spirit Shield – fractured Fire Res",
+   "base": "Titanium Spirit Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Titanium Spirit Shield",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3758
+  },
+  {
+   "id": "fs-titanium-spirit-shield-cold",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Energy Shield",
+   "name": "Titanium Spirit Shield – fractured Cold Res",
+   "base": "Titanium Spirit Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Titanium Spirit Shield",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3758
+  },
+  {
+   "id": "fs-titanium-spirit-shield-light",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Energy Shield",
+   "name": "Titanium Spirit Shield – fractured Lightning Res",
+   "base": "Titanium Spirit Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Titanium Spirit Shield",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3758
+  },
+  {
+   "id": "fs-titanium-spirit-shield-chaos",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Energy Shield",
+   "name": "Titanium Spirit Shield – fractured Chaos Res",
+   "base": "Titanium Spirit Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Titanium Spirit Shield",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 3758
+  },
+  {
+   "id": "fs-pinnacle-tower-shield-life",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour",
+   "name": "Pinnacle Tower Shield – fractured Life",
+   "base": "Pinnacle Tower Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Pinnacle Tower Shield",
+   "mod": "+# to maximum Life",
+   "min": 130,
+   "short": "Life (130–159)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 130,
+    "type": "IncreasedLife"
+   },
+   "essence": "Deafening Essence of Greed",
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 30,
+   "baseListings": 797
+  },
+  {
+   "id": "fs-pinnacle-tower-shield-def",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour",
+   "name": "Pinnacle Tower Shield – fractured %Armour",
+   "base": "Pinnacle Tower Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Pinnacle Tower Shield",
+   "mod": "#% increased Armour (Local)",
+   "min": 92,
+   "short": "%Armour (92–110)",
+   "target": {
+    "stat": "local_physical_damage_reduction_rating_+%",
+    "min": 92,
+    "type": "LocalPhysicalDamageReductionRatingPercent"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 30,
+   "baseListings": 797
+  },
+  {
+   "id": "fs-pinnacle-tower-shield-hybrid",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour",
+   "name": "Pinnacle Tower Shield – fractured %Armour + Stun Recovery",
+   "base": "Pinnacle Tower Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Pinnacle Tower Shield",
+   "mod": "#% increased Armour (Local)",
+   "min": 39,
+   "short": "%Armour + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_physical_damage_reduction_rating_+%",
+    "min": 39,
+    "type": "LocalPhysicalDamageReductionRatingAndStunRecoveryPercent"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 30,
+   "baseListings": 797
+  },
+  {
+   "id": "fs-pinnacle-tower-shield-fire",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour",
+   "name": "Pinnacle Tower Shield – fractured Fire Res",
+   "base": "Pinnacle Tower Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Pinnacle Tower Shield",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 30,
+   "baseListings": 797
+  },
+  {
+   "id": "fs-pinnacle-tower-shield-cold",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour",
+   "name": "Pinnacle Tower Shield – fractured Cold Res",
+   "base": "Pinnacle Tower Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Pinnacle Tower Shield",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 30,
+   "baseListings": 797
+  },
+  {
+   "id": "fs-pinnacle-tower-shield-light",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour",
+   "name": "Pinnacle Tower Shield – fractured Lightning Res",
+   "base": "Pinnacle Tower Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Pinnacle Tower Shield",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 30,
+   "baseListings": 797
+  },
+  {
+   "id": "fs-pinnacle-tower-shield-chaos",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour",
+   "name": "Pinnacle Tower Shield – fractured Chaos Res",
+   "base": "Pinnacle Tower Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Pinnacle Tower Shield",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 30,
+   "baseListings": 797
+  },
+  {
+   "id": "fs-spiny-round-shield-life",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour/Evasion",
+   "name": "Spiny Round Shield – fractured Life",
+   "base": "Spiny Round Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Spiny Round Shield",
+   "mod": "+# to maximum Life",
+   "min": 130,
+   "short": "Life (130–159)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 130,
+    "type": "IncreasedLife"
+   },
+   "essence": "Deafening Essence of Greed",
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 686
+  },
+  {
+   "id": "fs-spiny-round-shield-def",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour/Evasion",
+   "name": "Spiny Round Shield – fractured %Armour/Evasion",
+   "base": "Spiny Round Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Spiny Round Shield",
+   "mod": "#% increased Armour and Evasion (Local)",
+   "min": 92,
+   "short": "%Armour/Evasion (92–110)",
+   "target": {
+    "stat": "local_armour_and_evasion_+%",
+    "min": 92,
+    "type": "LocalArmourAndEvasion"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 686
+  },
+  {
+   "id": "fs-spiny-round-shield-hybrid",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour/Evasion",
+   "name": "Spiny Round Shield – fractured %Armour/Evasion + Stun Recovery",
+   "base": "Spiny Round Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Spiny Round Shield",
+   "mod": "#% increased Armour and Evasion (Local)",
+   "min": 39,
+   "short": "%Armour/Evasion + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_armour_and_evasion_+%",
+    "min": 39,
+    "type": "LocalArmourAndEvasionAndStunRecovery"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 686
+  },
+  {
+   "id": "fs-spiny-round-shield-fire",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour/Evasion",
+   "name": "Spiny Round Shield – fractured Fire Res",
+   "base": "Spiny Round Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Spiny Round Shield",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 686
+  },
+  {
+   "id": "fs-spiny-round-shield-cold",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour/Evasion",
+   "name": "Spiny Round Shield – fractured Cold Res",
+   "base": "Spiny Round Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Spiny Round Shield",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 686
+  },
+  {
+   "id": "fs-spiny-round-shield-light",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour/Evasion",
+   "name": "Spiny Round Shield – fractured Lightning Res",
+   "base": "Spiny Round Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Spiny Round Shield",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 686
+  },
+  {
+   "id": "fs-spiny-round-shield-chaos",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour/Evasion",
+   "name": "Spiny Round Shield – fractured Chaos Res",
+   "base": "Spiny Round Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Spiny Round Shield",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 10,
+   "baseListings": 686
+  },
+  {
+   "id": "fs-spiny-round-shield-suppress",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour/Evasion",
+   "name": "Spiny Round Shield – fractured Suppress",
+   "base": "Spiny Round Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Spiny Round Shield",
+   "mod": "+#% chance to Suppress Spell Damage",
+   "min": 17,
+   "short": "Suppress (17–22)",
+   "target": {
+    "stat": "base_spell_suppression_chance_%",
+    "min": 17,
+    "type": "ChanceToSuppressSpells"
+   },
+   "helpers": [
+    []
+   ],
+   "basePrice": 10,
+   "baseListings": 686
+  },
+  {
+   "id": "fs-champion-kite-shield-life",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour/ES",
+   "name": "Champion Kite Shield – fractured Life",
+   "base": "Champion Kite Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Champion Kite Shield",
+   "mod": "+# to maximum Life",
+   "min": 130,
+   "short": "Life (130–159)",
+   "target": {
+    "stat": "base_maximum_life",
+    "min": 130,
+    "type": "IncreasedLife"
+   },
+   "essence": "Deafening Essence of Greed",
+   "helpers": [
+    [],
+    [
+     "Pristine Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 586
+  },
+  {
+   "id": "fs-champion-kite-shield-def",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour/ES",
+   "name": "Champion Kite Shield – fractured %Armour/ES",
+   "base": "Champion Kite Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Champion Kite Shield",
+   "mod": "#% increased Armour and Energy Shield (Local)",
+   "min": 92,
+   "short": "%Armour/ES (92–110)",
+   "target": {
+    "stat": "local_armour_and_energy_shield_+%",
+    "min": 92,
+    "type": "LocalArmourAndEnergyShield"
+   },
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 586
+  },
+  {
+   "id": "fs-champion-kite-shield-hybrid",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour/ES",
+   "name": "Champion Kite Shield – fractured %Armour/ES + Stun Recovery",
+   "base": "Champion Kite Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Champion Kite Shield",
+   "mod": "#% increased Armour and Energy Shield (Local)",
+   "min": 39,
+   "short": "%Armour/ES + Stun Recovery (39–42)",
+   "target": {
+    "stat": "local_armour_and_energy_shield_+%",
+    "min": 39,
+    "type": "LocalArmourAndEnergyShieldAndStunRecovery"
+   },
+   "extraMods": [
+    {
+     "text": "#% increased Stun and Block Recovery",
+     "min": 6
+    }
+   ],
+   "helpers": [
+    [],
+    [
+     "Dense Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 586
+  },
+  {
+   "id": "fs-champion-kite-shield-fire",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour/ES",
+   "name": "Champion Kite Shield – fractured Fire Res",
+   "base": "Champion Kite Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Champion Kite Shield",
+   "mod": "+#% to Fire Resistance",
+   "min": 42,
+   "short": "Fire Res (42–48)",
+   "target": {
+    "stat": "base_fire_damage_resistance_%",
+    "min": 42,
+    "type": "FireResistance"
+   },
+   "essence": "Deafening Essence of Anger",
+   "helpers": [
+    [],
+    [
+     "Scorched Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 586
+  },
+  {
+   "id": "fs-champion-kite-shield-cold",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour/ES",
+   "name": "Champion Kite Shield – fractured Cold Res",
+   "base": "Champion Kite Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Champion Kite Shield",
+   "mod": "+#% to Cold Resistance",
+   "min": 42,
+   "short": "Cold Res (42–48)",
+   "target": {
+    "stat": "base_cold_damage_resistance_%",
+    "min": 42,
+    "type": "ColdResistance"
+   },
+   "essence": "Deafening Essence of Hatred",
+   "helpers": [
+    [],
+    [
+     "Frigid Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 586
+  },
+  {
+   "id": "fs-champion-kite-shield-light",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour/ES",
+   "name": "Champion Kite Shield – fractured Lightning Res",
+   "base": "Champion Kite Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Champion Kite Shield",
+   "mod": "+#% to Lightning Resistance",
+   "min": 42,
+   "short": "Lightning Res (42–48)",
+   "target": {
+    "stat": "base_lightning_damage_resistance_%",
+    "min": 42,
+    "type": "LightningResistance"
+   },
+   "essence": "Deafening Essence of Wrath",
+   "helpers": [
+    [],
+    [
+     "Metallic Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 586
+  },
+  {
+   "id": "fs-champion-kite-shield-chaos",
+   "scan": true,
+   "slot": "Shield",
+   "defence": "Armour/ES",
+   "name": "Champion Kite Shield – fractured Chaos Res",
+   "base": "Champion Kite Shield",
+   "baseIlvl": [
+    86,
+    86
+   ],
+   "type": "Champion Kite Shield",
+   "mod": "+#% to Chaos Resistance",
+   "min": 26,
+   "short": "Chaos Res (26–35)",
+   "target": {
+    "stat": "base_chaos_damage_resistance_%",
+    "min": 26,
+    "type": "ChaosResistance"
+   },
+   "essence": "Deafening Essence of Envy",
+   "helpers": [
+    [],
+    [
+     "Aberrant Fossil"
+    ]
+   ],
+   "basePrice": 20,
+   "baseListings": 586
+  }
+ ]
+}

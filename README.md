@@ -11,6 +11,7 @@ Two tabs:
 
 - **Crafts** – gear and cluster jewel crafts.
 - **Fractured Bases** – which bases are worth fracturing, priced both with a **Fracturing Orb** (get the mod on a 4+ mod rare, then 1/4–1/4.3) and with a **Fractured Fossil** (the mod has to roll and be the fractured one). "Used by" links each base to the crafts that start from it, and those crafts show whether fracturing your own base beats buying one.
+  - **Fracture scan** – on top of the hand-picked bases, `scripts/gen-scan.mjs` generates candidates weekly: for every armour slot (helmet, body, gloves, boots, shield) and defence type (Ar, Ev, ES and the three hybrids) the top-tier base crafters pay most for at ilvl 86 on poe.ninja (100+ listings), combined with every mod worth fracturing that can roll on it – life, pure % defence, the % defence + stun recovery hybrid, fire/cold/lightning/chaos resistance, suppress, movement speed and the Hollow Fossil abyssal socket – at their top two tiers. Flat defence only exists as hybrids on armour and is left out. Where a Deafening essence guarantees the mod, the Fracturing Orb route uses it; the Fractured Fossil route is priced alone and with the matching helper fossil. That is ~250 trade searches, so they get their own quota (10 per run) and refresh once a day. Filter them with *Source* and *Defence*.
 
 Per craft the page also shows:
 
@@ -20,7 +21,7 @@ Per craft the page also shows:
 
 **Settings** (saved in your browser): treat lifeforce as free if you farm Harvest, sell at a % of market (undercutting), and override the price of any currency/essence/fossil/beast. Filters, tab and sort are remembered too.
 
-Methods and guide probabilities come from WizChamp's *League Start Wealth Plan* (3.30), Pohx's Righteous Fire crafting guides ([pohx.net/crafts](https://pohx.net/crafts), 3.30) and Maxroll's Crafting Resources. Each entry shows its source. Where the target is a specific mod, chances are **computed from real mod weights** (RePoE game data) and marked **data**: alt odds analytically, Fractured Fossil rerolls by simulation. The rest are the guide's numbers, or my estimates marked **≈** where neither exists.
+Methods and guide probabilities come from WizChamp's *League Start Wealth Plan* (3.30), Pohx's Righteous Fire crafting guides ([pohx.net/crafts](https://pohx.net/crafts), 3.30), Maxroll's Crafting Resources and xTheFarmerX (Vaal Axe alt spam). Each entry shows its source. Where the target is a specific mod, chances are **computed from real mod weights** (RePoE game data) and marked **data**: alt odds analytically, Fractured Fossil rerolls by simulation. The rest are the guide's numbers, or my estimates marked **≈** where neither exists.
 
 ## How updating works
 
@@ -31,7 +32,7 @@ poe.ninja and the trade API don't allow calls straight from a web page (CORS), s
 3. A daily snapshot of the prices is added to `site/data/history.json` (last 60 days) for the trend graphs.
 4. `site/` is published to GitHub Pages.
 
-A second workflow (`.github/workflows/odds.yml`, weekly + manual) runs `scripts/compute-odds.mjs`, which downloads RePoE mod weights and recomputes `data/odds.json`. Run it after a game patch.
+A second workflow (`.github/workflows/odds.yml`, weekly + manual) runs `scripts/gen-scan.mjs` (picks the fracture-scan bases and mods → `data/scan.json`) and `scripts/compute-odds.mjs`, which downloads RePoE mod weights and recomputes `data/odds.json` (~15 min with the scan). Run it after a game patch. `ONLY_MISSING=1` computes only odds that are not in `data/odds.json` yet.
 
 The page shows in red if the poe.ninja prices are older than 90 minutes.
 
@@ -46,12 +47,12 @@ Note: GitHub disables scheduled runs in repos with no activity for 60 days – a
 
 ## Adding or changing an entry
 
-Edit `data/crafts.src.mjs` (WizChamp crafts), `data/pohx.src.mjs` (Pohx/Maxroll crafts) or `data/fractured.src.mjs` (fractured bases). Fodder bases bought for a step can be cost items named `base:<name>|<influence>|<ilvl from>-<ilvl to>` (priced from poe.ninja). Beastcraft Hinekora's Lock on a magic item = recipe `Beast: Hinekora Lock` (Craicic Croaker + Black Mórrigan). Each craft has:
+Edit `data/crafts.src.mjs` (WizChamp crafts), `data/pohx.src.mjs` (Pohx/Maxroll crafts), `data/community.src.mjs` (other creators) or `data/fractured.src.mjs` (hand-picked fractured bases; the scan is generated). Fodder bases bought for a step can be cost items named `base:<name>|<influence>|<ilvl from>-<ilvl to>` (priced from poe.ninja). Beastcraft Hinekora's Lock on a magic item = recipe `Beast: Hinekora Lock` (Craicic Croaker + Black Mórrigan). Each craft has:
 
 - `sell` – trade search for the finished item (mod texts exactly as in the trade API, e.g. `+# to Level of all Minion Skill Gems`; weapon mods are often `... (Local)`).
 - `methods[].base` – `ninjaBase`, `ninjaCluster`, `trade` (fractured bases) or a fixed `chaos`.
 - `methods[].stages` – cost per attempt + chance (`"1/98"`). `restart: true` if a miss destroys the item, `est: true` if the chance is an estimate.
-- `odds` on a stage (optional) – `{ kind: "alt" | "fossil" | "reforge" | "essence", base, ilvl, target(s): { stat, min }, fossils, tag, essence, influences }` makes `compute-odds.mjs` compute the chance from game data (RePoE stat ids).
+- `odds` on a stage (optional) – `{ kind: "alt" | "fossil" | "reforge" | "essence", base, ilvl, target(s): { stat, min, type? }, anyOf (alt), fossils, tag, essence, influences }` makes `compute-odds.mjs` compute the chance from game data (RePoE stat ids).
 - `phases` – `start`, `v1`, `mid`, `late`.
 - `usage` – `keypassives` / `skills` for the poe.ninja Builds link.
 

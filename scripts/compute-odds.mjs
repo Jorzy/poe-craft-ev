@@ -2,14 +2,16 @@
 // Mod weights only change with game patches, so run this after a patch, not on every price update:
 //   node scripts/compute-odds.mjs                  (downloads RePoE)
 //   REPOE_DIR=path node scripts/compute-odds.mjs   (uses local mods.json, base_items.json, fossils.json, essences.json)
+//   ONLY_MISSING=1 node scripts/compute-odds.mjs   (keeps data/odds.json entries, computes only new specs)
 //
 // Odds specs (attached to a stage as `odds` in data/*.src.mjs):
-//   { kind: "alt", base, ilvl, target, influences? }           – Alt (+Aug when needed) hits the target mod
+//   { kind: "alt", base, ilvl, target | anyOf: [targets], influences? } – Alt (+Aug when needed) hits the target (or any of anyOf)
 //   { kind: "fossil", base, ilvl, fossils, targets, fracture? } – one fossil reroll hits every target;
 //                                                                with fracture:true one target must also be the fractured mod
 //   { kind: "reforge", base, ilvl, tag, targets, influences? }  – Harvest "reforge with a <tag> modifier" hits every target
 //   { kind: "essence", base, ilvl, essence, targets, influences? } – essence reroll hits every target
-// target = { stat: "<RePoE stat id>", min: <value> }; `target` is shorthand for `targets: [target]`.
+// target = { stat: "<RePoE stat id>", min: <value>, type?: "<RePoE mod type>" }; `target` is shorthand for `targets: [target]`.
+// type limits the hit to one mod group (e.g. the % defence + stun recovery hybrid, not the pure % mod).
 // influences: ["shaper" | "elder" | "crusader" | "redeemer" | "hunter" | "warlord"] adds those influenced mods to the pool.
 
 import { readFile, writeFile } from "node:fs/promises";
@@ -38,6 +40,7 @@ async function load(name) {
 
 function rollFraction(mod, target) {
   // Chance that the mod rolls target.stat >= target.min (0 if the mod does not have the stat)
+  if (target.type && mod.type !== target.type) return 0;
   const s = mod.stats.find((x) => x.id === target.stat);
   if (!s) return 0;
   const min = target.min ?? -Infinity;
@@ -46,7 +49,7 @@ function rollFraction(mod, target) {
   return (s.max - min + 1) / (s.max - s.min + 1);
 }
 
-function main(data) {
+function main(data, keep = {}) {
   const { mods, bases, fossils, essences } = data;
   const fossilByName = Object.fromEntries(Object.values(fossils).map((f) => [f.name, f]));
   const essenceByName = Object.fromEntries(Object.values(essences).map((e) => [e.name, e]));
@@ -83,7 +86,7 @@ function main(data) {
     let best = 0, side = null;
     for (const s of ["prefix", "suffix"]) {
       const W = p.mods.filter((x) => x.m.generation_type === s).reduce((a, x) => a + x.w, 0);
-      const hit = p.mods.filter((x) => x.m.generation_type === s).reduce((a, x) => a + x.w * rollFraction(x.m, o.target), 0);
+      const hit = p.mods.filter((x) => x.m.generation_type === s).reduce((a, x) => a + x.w * Math.max(...(o.anyOf || [o.target]).map((t) => rollFraction(x.m, t))), 0);
       if (W && hit / W > best) { best = hit / W; side = s; }
     }
     return { p: best, note: `alt+aug: weight share among ${side}es` };
@@ -159,12 +162,13 @@ function main(data) {
   for (const c of crafts) for (const m of c.methods) for (const s of m.stages) if (s.odds) specs.set(oddsKey(s.odds), s.odds);
   const out = {};
   for (const [key, o] of specs) {
+    if (keep[key]) { out[key] = keep[key]; continue; }
     try {
       const fn = { alt, fossil, reforge, essence }[o.kind];
       if (!fn) throw new Error(`unknown kind ${o.kind}`);
       const r = fn(o);
       out[key] = { ...r, p: Number(r.p.toPrecision(4)) };
-      const tg = targetsOf(o).map((t) => `${t.stat}>=${t.min ?? "any"}`).join(" & ");
+      const tg = (o.anyOf || targetsOf(o)).map((t) => `${t.stat}>=${t.min ?? "any"}`).join(o.anyOf ? " | " : " & ");
       console.log(`${(r.p ? `1/${(1 / r.p).toFixed(1)}` : "0").padEnd(10)} ${o.kind} ${o.base} ${(o.influences || []).join("+")} ${tg} ${(o.fossils || []).join("+")}${o.tag || ""}${o.essence || ""}`);
     } catch (e) {
       console.log(`ERROR ${key}: ${e.message}`);
@@ -177,6 +181,7 @@ const [mods, bases, fossils, essences, version] = await Promise.all([
   load("mods"), load("base_items"), load("fossils"), load("essences"),
   process.env.REPOE_DIR ? Promise.resolve(process.env.REPOE_VERSION || "local") : fetch(`${REPOE}/version.txt`).then((r) => r.text()),
 ]);
-const odds = main({ mods, bases, fossils, essences });
+const keep = process.env.ONLY_MISSING ? JSON.parse(await readFile(path.join(ROOT, "data", "odds.json"), "utf8")).odds : {};
+const odds = main({ mods, bases, fossils, essences }, keep);
 await writeFile(path.join(ROOT, "data", "odds.json"), JSON.stringify({ source: `RePoE ${version.trim()}`, generatedAt: new Date().toISOString(), odds }, null, 1));
 console.log(`data/odds.json: ${Object.keys(odds).length} odds`);

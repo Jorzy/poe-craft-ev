@@ -18,7 +18,8 @@ const state = { tab: "crafts", sort: "profit", asc: false, open: new Set() };
 // ---------- settings (saved in this browser) ----------
 
 const FILTERS = ["q", "group", "category", "phase", "tier", "maxcost", "minlist", "hideloss", "hidenosell", "unit"];
-let SETTINGS = { freeLifeforce: false, sellPct: 100, overrides: {}, ui: {} };
+const DEFAULTS = { freeLifeforce: false, sellPct: 100, maxAge: 5, overrides: {} };
+let SETTINGS = { ...DEFAULTS, ui: {} };
 try { SETTINGS = { ...SETTINGS, ...JSON.parse(localStorage.getItem(STORE) || "{}") }; } catch {}
 const saveSettings = () => localStorage.setItem(STORE, JSON.stringify(SETTINGS));
 
@@ -65,11 +66,28 @@ function entryVals(e) {
 }
 
 // A price context: everything a craft's cost/profit depends on. The live one, or one per history day.
+// Same rule as scripts/update.mjs listingStats: listings older than maxAge days have usually not sold
+// at that price, so when at least MIN_FRESH newer listings exist only those set the price.
+const MIN_FRESH = 3;
+const ageDays = (iso) => (iso ? (Date.now() - Date.parse(iso)) / 864e5 : null);
+function listingStats(vals, indexed, maxAge) {
+  const hasAge = maxAge > 0 && indexed?.length === vals.length;
+  const freshIdx = hasAge ? vals.map((_, i) => i).filter((i) => indexed[i] && ageDays(indexed[i]) <= maxAge) : vals.map((_, i) => i);
+  const usedFresh = hasAge && freshIdx.length >= MIN_FRESH;
+  const v = usedFresh ? freshIdx.map((i) => vals[i]) : vals;
+  if (!v.length) return null;
+  const pool = v.length >= 4 ? v.slice(1) : v;
+  return { median: pool[Math.floor(pool.length / 2)], low: v.length >= 3 ? v[1] : v[0], fresh: hasAge ? freshIdx.length : null, usedFresh };
+}
+
 function liveContext() {
   const trade = {};
   for (const [key, e] of Object.entries(DATA.trade.entries || {})) {
     const vals = entryVals(e);
-    trade[key] = { median: e.chaos, low: e.low ?? (vals.length >= 3 ? vals[1] : vals[0] ?? e.chaos), entry: e, vals };
+    const st = e.indexed?.length ? listingStats(vals, e.indexed, SETTINGS.maxAge) : null;
+    trade[key] = st
+      ? { median: st.median, low: st.low, entry: e, vals, fresh: st.fresh, usedFresh: st.usedFresh, fetched: vals.length }
+      : { median: e.chaos, low: e.low ?? (vals.length >= 3 ? vals[1] : vals[0] ?? e.chaos), entry: e, vals };
   }
   return { prices: Object.fromEntries(Object.entries(DATA.prices.prices).map(([k, v]) => [k, v.c])), bases: Object.fromEntries(Object.entries(DATA.prices.bases || {}).map(([k, v]) => [k, v?.c ?? null])), trade, live: true };
 }
@@ -218,7 +236,12 @@ function confidence(r) {
   if (r.sellC == null) return { level: 0, label: "–", reasons: ["no sell price"] };
   if (n != null && n < 5) { score -= 2; reasons.push(`only ${n} listed`); }
   else if (n != null && n < 15) { score -= 1; reasons.push(`${n} listed`); }
-  const vals = t?.vals || [];
+  if (t?.fresh != null && SETTINGS.maxAge > 0 && t.fetched) {
+    const old = t.fetched - t.fresh;
+    if (!t.usedFresh) { score -= 1; reasons.push(`only ${t.fresh} of the ${t.fetched} cheapest listed in the last ${SETTINGS.maxAge} days – price from old listings`); }
+    else if (old / t.fetched >= 0.5) { score -= 1; reasons.push(`${old} of the ${t.fetched} cheapest are ${SETTINGS.maxAge}+ days old – slow to sell`); }
+  }
+  const vals = t?.usedFresh ? t.vals.filter((_, i) => ageDays(t.entry.indexed[i]) <= SETTINGS.maxAge) : t?.vals || [];
   if (vals.length >= 4) {
     const v = vals.slice(1), med = v[Math.floor(v.length / 2)];
     const spread = (v[Math.floor(v.length * 0.75)] - v[Math.floor(v.length * 0.25)]) / med;
@@ -382,7 +405,7 @@ function renderStatus() {
   const entries = Object.values(DATA.trade.entries || {});
   const withData = entries.filter((e) => e.chaos != null).length;
   const oldest = entries.map((e) => e.updatedAt).filter(Boolean).sort()[0];
-  const custom = [SETTINGS.freeLifeforce && "free lifeforce", SETTINGS.sellPct !== 100 && `selling at ${SETTINGS.sellPct}%`, Object.keys(SETTINGS.overrides).length && `${Object.keys(SETTINGS.overrides).length} own prices`].filter(Boolean);
+  const custom = [SETTINGS.freeLifeforce && "free lifeforce", SETTINGS.sellPct !== 100 && `selling at ${SETTINGS.sellPct}%`, SETTINGS.maxAge !== DEFAULTS.maxAge && (SETTINGS.maxAge ? `listings up to ${SETTINGS.maxAge} days` : "listings of any age"), Object.keys(SETTINGS.overrides).length && `${Object.keys(SETTINGS.overrides).length} own prices`].filter(Boolean);
   $("status").innerHTML = `
     <div>League <strong>${esc(p.league)}</strong> · 1 div = ${Math.round(p.divine)}c</div>
     <div>poe.ninja: <span class="${min > STALE_MIN ? "bad" : "ok"}">${ago(p.updatedAt)}</span>${min > STALE_MIN ? " – prices are stale!" : ""}</div>
@@ -464,7 +487,7 @@ function rowHtml(r) {
     <td class="num ${lossCls}" title="Share of simulated runs that cost more than the sell price">${risk?.loss == null ? '<span class="muted">–</span>' : pct(risk.loss)}</td>
     <td><span class="conf conf${r.conf.level}" title="${esc(r.conf.reasons.join("\n"))}">${r.conf.label}</span></td>
     <td class="trendcell">${sparkline(r.trend)}</td>
-    <td class="num">${r.listings ?? '<span class="muted">–</span>'}</td>
+    <td class="num">${r.listings ?? '<span class="muted">–</span>'}${staleHtml(r.t)}</td>
     <td class="links">
       ${sellUrl ? `<a href="${esc(sellUrl)}" target="_blank" rel="noopener">${c.group === "Fractured" ? "Fractured base" : "Finished item"} ↗</a>` : ""}
       ${baseUrl ? `<a href="${esc(baseUrl)}" target="_blank" rel="noopener">${c.group === "Fractured" ? "Plain base" : "Base"} ↗</a>` : ""}
@@ -501,10 +524,25 @@ function methodHtml(r, x) {
   </div>`;
 }
 
+function staleHtml(t) {
+  if (t?.fresh == null || !t.fetched || SETTINGS.maxAge <= 0) return "";
+  const old = t.fetched - t.fresh;
+  if (!old) return "";
+  return `<div class="small ${old / t.fetched >= 0.5 ? "warn" : "muted"}" title="${old} of the ${t.fetched} cheapest listings were listed ${SETTINGS.maxAge}+ days ago${t.usedFresh ? " and are left out of the price" : ""}">${old}/${t.fetched} old</div>`;
+}
+
+const ageTxt = (d) => (d == null ? "" : d < 1 ? `${Math.max(1, Math.round(d * 24))}h` : `${Math.round(d)}d`);
+
 function detailHtml(r) {
   const c = r.c;
   const e = r.t?.entry;
-  const sample = e?.sample?.length ? `<p class="sample">Cheapest listings: ${e.sample.map(esc).join(", ")}</p>` : "";
+  const sample = e?.indexed?.length === r.t.vals.length
+    ? `<p class="sample">Cheapest listings (age): ${r.t.vals.slice(0, 12).map((v, i) => {
+        const d = ageDays(e.indexed[i]);
+        const old = SETTINGS.maxAge > 0 && d > SETTINGS.maxAge;
+        return `<span class="${old ? "stale" : ""}" title="listed ${esc(e.indexed[i] || "?")}">${money(v, false, true)} (${ageTxt(d)})</span>`;
+      }).join(", ")}${SETTINGS.maxAge > 0 ? ` <span class="muted">– struck-through listings are ${SETTINGS.maxAge}+ days old${r.t.usedFresh ? " and left out" : ", but too few newer ones to leave them out"}</span>` : ""}</p>`
+    : e?.sample?.length ? `<p class="sample">Cheapest listings: ${e.sample.map(esc).join(", ")}</p>` : "";
   const err = e?.error ? `<p class="small neg">Trade error: ${esc(e.error)}</p>` : "";
   const usedBy = (c.usedBy || []).map((id) => BY_ID[id]).filter(Boolean);
   const usedHtml = usedBy.length
@@ -520,7 +558,8 @@ function detailHtml(r) {
       <div><span class="muted small">Loss risk</span><strong>${risk.loss == null ? "–" : pct(risk.loss)}</strong></div>
     </div>
     <p class="small muted">Have the 90% budget before you start; a run that costs more than the sell price is a loss.</p>` : "";
-  const sellNote = c.group === "Fractured" ? "2nd cheapest listing (the search also matches finished items on this base)" : "median of the cheapest listings";
+  const recent = r.t?.usedFresh ? ` listed in the last ${SETTINGS.maxAge} days` : "";
+  const sellNote = c.group === "Fractured" ? `2nd cheapest listing${recent} (the search also matches finished items on this base)` : `median of the cheapest listings${recent}`;
   return `
   <tr class="detail"><td colspan="11">
     <div class="detail-grid detail">
@@ -592,6 +631,7 @@ function leafItems() {
 function renderSettings() {
   $("setFreeLife").checked = SETTINGS.freeLifeforce;
   $("setSellPct").value = SETTINGS.sellPct;
+  $("setMaxAge").value = SETTINGS.maxAge;
   const q = $("setSearch").value.trim().toLowerCase();
   const live = DATA.prices.prices;
   $("setItems").innerHTML = leafItems().filter((n) => !q || n.toLowerCase().includes(q)).map((n) => {
@@ -640,6 +680,7 @@ function init() {
   $("setSearch").addEventListener("input", renderSettings);
   $("setFreeLife").addEventListener("change", (e) => { SETTINGS.freeLifeforce = e.target.checked; applySettings(); });
   $("setSellPct").addEventListener("change", (e) => { SETTINGS.sellPct = Math.max(1, Math.min(200, Number(e.target.value) || 100)); applySettings(); });
+  $("setMaxAge").addEventListener("change", (e) => { SETTINGS.maxAge = Math.max(0, Math.min(60, Number(e.target.value) || 0)); applySettings(); });
   $("setItems").addEventListener("change", (e) => {
     const n = e.target.dataset.item;
     if (!n) return;
@@ -647,7 +688,7 @@ function init() {
     applySettings();
   });
   $("resetSettings").addEventListener("click", () => {
-    SETTINGS = { freeLifeforce: false, sellPct: 100, overrides: {}, ui: SETTINGS.ui };
+    SETTINGS = { ...DEFAULTS, overrides: {}, ui: SETTINGS.ui };
     renderSettings();
     applySettings();
   });

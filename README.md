@@ -3,7 +3,7 @@
 A static page (GitHub Pages) that lists profit crafts for Path of Exile 1 with **expected cost, sell price and expected profit**, based on the current economy.
 
 - **Costs** (currency, essences, fossils, lifeforce, beasts, bases, cluster bases) come from **poe.ninja**.
-- **Sell prices of finished items** and **prices of fractured bases** come from the **official trade API** (median of the cheapest listings, the very cheapest skipped).
+- **Sell prices of finished items** and **prices of fractured bases** come from the **official trade API** (median of the 20 cheapest listings, the very cheapest skipped). Listings older than 5 days are left out when at least 3 newer ones exist – an item listed for a week has usually not sold at that price. The age limit can be changed in ⚙ Settings, and the Supply column shows how many of the cheapest listings are old.
 - Every entry links to the trade search for the finished item, the base, and **poe.ninja Builds** filtered on the relevant notable/skill (so you can see how many people use something similar).
 - Sort by profit, cost, 90% budget, margin, loss risk, confidence, trend or supply; filter by league phase, budget and slot. Click a row for the step-by-step process and a cost breakdown per method.
 
@@ -15,7 +15,7 @@ Two tabs:
 Per craft the page also shows:
 
 - **90% budget** and **loss risk** – each craft is simulated thousands of times: the budget that finishes it in 90% of runs, and how often a run costs more than the item sells for. Expected value alone hides that a 1/591 craft can take 1 500 tries.
-- **Confidence** (High/Medium/Low) – based on number of listings, price spread, age of the sell price, estimated chances, approximate trade searches and missing prices. Hover for the reasons.
+- **Confidence** (High/Medium/Low) – based on number of listings, how many of the cheapest are 5+ days old, price spread, age of the sell price, estimated chances, approximate trade searches and missing prices. Hover for the reasons.
 - **Trend** – expected profit per day for the last 30 days (from daily price snapshots in `history.json`), sorted by 7-day change.
 
 **Settings** (saved in your browser): treat lifeforce as free if you farm Harvest, sell at a % of market (undercutting), and override the price of any currency/essence/fossil/beast. Filters, tab and sort are remembered too.

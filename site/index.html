@@ -75,7 +75,7 @@
           <th data-sort="loss" class="num" title="Share of simulated runs that cost more than the sell price">Loss risk</th>
           <th data-sort="conf" title="How much to trust the profit number – hover a value for the reasons">Confidence</th>
           <th data-sort="trend" title="Expected profit per day, last 30 days; sorted by 7-day change">Trend</th>
-          <th data-sort="listings" class="num" title="Similar items listed on trade">Supply</th>
+          <th data-sort="listings" class="num" title="Similar items listed on trade; 'old' = how many of the cheapest were listed 5+ days ago">Supply</th>
           <th>Links</th>
         </tr>
       </thead>
@@ -93,6 +93,8 @@
     <label class="check"><input id="setFreeLife" type="checkbox"> Lifeforce is free – I farm Harvest myself</label>
     <label class="row">I sell at <input id="setSellPct" type="number" min="1" max="200" step="1"> % of the market price
       <span class="small muted">(e.g. 90 if you undercut to sell fast)</span></label>
+    <label class="row">Ignore listings older than <input id="setMaxAge" type="number" min="0" max="60" step="1"> days
+      <span class="small muted">(they have usually not sold at that price; used when at least 3 newer listings exist; 0 = use all)</span></label>
     <h3>My own prices (chaos)</h3>
     <p class="small muted">Override any currency, essence, fossil or beast – e.g. what you value your own stash at. Leave empty to use poe.ninja.</p>
     <input id="setSearch" type="search" placeholder="Filter items…" aria-label="Filter items">

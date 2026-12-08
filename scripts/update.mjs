@@ -9,6 +9,7 @@
 //   PREV_HISTORY_URL URL of the previous run's history.json (daily snapshots for trend graphs).
 //   TRADE_MAX_MINUTES  Stop trade searches after this many minutes (default 15).
 //   SKIP_TRADE=1    Skip the trade API entirely (poe.ninja only).
+//   MAX_LISTING_AGE_DAYS  Listings older than this are ignored for prices when enough newer ones exist (default 5).
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
@@ -24,6 +25,9 @@ const TRADE_BUDGET = Number(process.env.TRADE_BUDGET || 40);
 const TRADE_MAX_MINUTES = Number(process.env.TRADE_MAX_MINUTES || 15); // stop early so the page always gets published
 const SEARCH_SPACING_MS = 11_000; // 30 searches / 300 s => at most one per 10 s
 const FETCH_SPACING_MS = 2_000;
+const FETCH_LISTINGS = 20; // cheapest listings fetched per search (2 fetch calls of 10)
+const MAX_LISTING_AGE_DAYS = Number(process.env.MAX_LISTING_AGE_DAYS ?? 5);
+const MIN_FRESH = 3; // need this many recent listings to price from recent ones only
 
 const EXCHANGE_TYPES = [
   "Currency", "Fragment", "Essence", "Fossil", "Resonator", "Omen", "DeliriumOrb",
@@ -229,17 +233,31 @@ async function tradeCurrencyMap(chaosOf) {
   return map;
 }
 
+// Price from listings sorted cheapest first. Old listings (indexed more than maxAgeDays ago) have
+// usually not sold at that price, so when at least MIN_FRESH recent listings exist only those count.
+// Sell price: skip the cheapest (often price fixers / mispriced), take the median of the rest.
+// Base price ("low"): 2nd cheapest – the search also matches finished items on that base.
+// The page repeats this logic (site/app.js, listingStats) so the age limit can be changed there.
+export function listingStats(vals, indexed, maxAgeDays = MAX_LISTING_AGE_DAYS, now = Date.now()) {
+  if (!vals.length) return { chaos: null, low: null, fresh: 0, usedFresh: false };
+  const hasAge = maxAgeDays > 0 && indexed?.length === vals.length;
+  const fresh = hasAge ? vals.filter((_, i) => indexed[i] && (now - Date.parse(indexed[i])) / 864e5 <= maxAgeDays) : vals;
+  const usedFresh = hasAge && fresh.length >= MIN_FRESH;
+  const v = usedFresh ? fresh : vals;
+  const pool = v.length >= 4 ? v.slice(1) : v;
+  return { chaos: round(pool[Math.floor(pool.length / 2)]), low: round(v.length >= 3 ? v[1] : v[0]), fresh: fresh.length, usedFresh };
+}
+
 function priceFromListings(listings, curMap) {
-  const vals = listings
-    .map((l) => l?.listing?.price)
-    .filter((p) => p && p.amount > 0 && curMap[p.currency] != null)
-    .map((p) => p.amount * curMap[p.currency])
-    .sort((a, b) => a - b);
-  if (!vals.length) return { chaos: null, low: null, vals: [] };
-  // Sell price: skip the cheapest (often price fixers / mispriced), take the median of the rest.
-  // Base price ("low"): 2nd cheapest – the search also matches finished items on that base.
-  const pool = vals.length >= 4 ? vals.slice(1) : vals;
-  return { chaos: round(pool[Math.floor(pool.length / 2)]), low: round(vals.length >= 3 ? vals[1] : vals[0]), vals: vals.map(round) };
+  const rows = listings
+    .map((l) => ({ p: l?.listing?.price, t: l?.listing?.indexed || null }))
+    .filter(({ p }) => p && p.amount > 0 && curMap[p.currency] != null)
+    .map(({ p, t }) => ({ c: p.amount * curMap[p.currency], t }))
+    .sort((a, b) => a.c - b.c);
+  const vals = rows.map((r) => round(r.c));
+  const indexed = rows.map((r) => r.t);
+  const st = listingStats(vals, indexed);
+  return { chaos: st.chaos, low: st.low, vals, indexed, fresh: st.fresh, usedFresh: st.usedFresh };
 }
 
 async function runTradeSearch(league, body, curMap) {
@@ -260,13 +278,17 @@ async function runTradeSearch(league, body, curMap) {
     throw e;
   }
   const s = await res.json();
-  const out = { total: s.total ?? s.result?.length ?? 0, chaos: null, low: null, vals: [], sample: [] };
+  const out = { total: s.total ?? s.result?.length ?? 0, chaos: null, low: null, vals: [], indexed: [], sample: [] };
   if (s.result?.length) {
-    await sleep(FETCH_SPACING_MS);
-    const ids = s.result.slice(0, 10).join(",");
-    const { json } = await getJson(`${TRADE}/fetch/${ids}?query=${s.id}`);
-    Object.assign(out, priceFromListings(json.result || [], curMap));
-    out.sample = (json.result || []).slice(0, 10).map((l) => l?.listing?.price).filter(Boolean).map((p) => `${p.amount} ${p.currency}`);
+    const listings = [];
+    const ids = s.result.slice(0, FETCH_LISTINGS);
+    for (let i = 0; i < ids.length; i += 10) {
+      await sleep(FETCH_SPACING_MS);
+      const { json } = await getJson(`${TRADE}/fetch/${ids.slice(i, i + 10).join(",")}?query=${s.id}`);
+      listings.push(...(json.result || []));
+    }
+    Object.assign(out, priceFromListings(listings, curMap));
+    out.sample = listings.slice(0, 10).map((l) => l?.listing?.price).filter(Boolean).map((p) => `${p.amount} ${p.currency}`);
   }
   return out;
 }
@@ -371,7 +393,8 @@ async function main() {
           const old = prevEntries[key];
           entries[key] = {
             body, uses: [],
-            chaos: old?.chaos ?? null, low: old?.low ?? null, vals: old?.vals ?? [], total: old?.total ?? null, sample: old?.sample ?? [],
+            chaos: old?.chaos ?? null, low: old?.low ?? null, vals: old?.vals ?? [], indexed: old?.indexed ?? [], fresh: old?.fresh ?? null, usedFresh: old?.usedFresh ?? null,
+            total: old?.total ?? null, sample: old?.sample ?? [],
             updatedAt: old?.updatedAt ?? null, error: old?.error ?? null,
           };
         }
@@ -400,7 +423,7 @@ async function main() {
       try {
         const r = await runTradeSearch(league, e.body, curMap);
         Object.assign(e, r, { updatedAt: new Date().toISOString(), error: null });
-        log(`  ${label}: ${r.total} listed, ${r.chaos ?? "-"}c`);
+        log(`  ${label}: ${r.total} listed, ${r.chaos ?? "-"}c (${r.fresh ?? 0}/${r.vals.length} cheapest listed within ${MAX_LISTING_AGE_DAYS} d)`);
       } catch (err) {
         e.error = err.message;
         log(`  ${label}: ${err.message}`);

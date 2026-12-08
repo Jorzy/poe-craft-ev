@@ -12,7 +12,13 @@
       <h1>PoE Craft EV</h1>
       <p class="sub">Expected cost, risk and profit per craft – live prices from poe.ninja and trade</p>
     </div>
-    <div id="status" class="status" aria-live="polite">Loading prices…</div>
+    <div class="headright">
+      <div id="status" class="status" aria-live="polite">Loading prices…</div>
+      <div class="runbox">
+        <button id="runUpdate" type="button" class="settingsbtn" title="Start the GitHub Action that fetches new prices">↻ Update prices</button>
+        <div id="runStatus" class="small muted" aria-live="polite"></div>
+      </div>
+    </div>
   </header>
 
   <nav class="tabs" aria-label="Views">
@@ -72,6 +78,7 @@
   </p>
 
   <main>
+    <nav class="pager" id="pagerTop" aria-label="Pages"></nav>
     <table id="tbl">
       <thead>
         <tr>
@@ -91,6 +98,7 @@
       <tbody id="rows"></tbody>
     </table>
     <p id="empty" class="empty" hidden>No entries match the filters.</p>
+    <nav class="pager" id="pagerBottom" aria-label="Pages"></nav>
   </main>
 
   <dialog id="settings" aria-labelledby="settingsTitle">
@@ -104,6 +112,15 @@
       <span class="small muted">(e.g. 90 if you undercut to sell fast)</span></label>
     <label class="row">Ignore listings older than <input id="setMaxAge" type="number" min="0" max="60" step="1"> days
       <span class="small muted">(they have usually not sold at that price; used when at least 3 newer listings exist; 0 = use all)</span></label>
+    <h3 id="tokenHead">Update prices from this page</h3>
+    <p class="small muted">The <strong>↻ Update prices</strong> button starts the GitHub Action directly. A static page needs a GitHub token for that:
+      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">create a fine-grained token ↗</a>
+      with <em>Repository access → Only select repositories → poe-craft-ev</em> and <em>Permissions → Actions: Read and write</em> (nothing else).
+      It is saved in this browser only and sent only to api.github.com. Without a token the button opens the workflow on GitHub instead.</p>
+    <label class="row">GitHub token <input id="setToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+      <button id="clearToken" type="button" class="linkbtn">Remove</button> <span id="tokenState" class="small"></span></label>
+    <label class="row">Each run: <input id="setRunBudget" type="number" min="1" max="60" step="1"> trade searches, of which at most
+      <input id="setRunScan" type="number" min="0" max="60" step="1"> fracture scan <span class="small muted">(~60 fit in one run, ~15 min)</span></label>
     <h3>My own prices (chaos)</h3>
     <p class="small muted">Override any currency, essence, fossil or beast – e.g. what you value your own stash at. Leave empty to use poe.ninja.</p>
     <input id="setSearch" type="search" placeholder="Filter items…" aria-label="Filter items">

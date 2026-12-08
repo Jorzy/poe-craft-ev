@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       trade_budget:
-        description: "Trade searches this run (max ~70 fit in the 15 min trade window)"
+        description: "Trade searches this run (max ~60 fit in the 15 min trade window)"
         default: "40"
       scan_budget:
         description: "Of those, at most this many fracture-scan searches (raise both for a quick first fill)"

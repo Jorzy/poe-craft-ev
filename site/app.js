@@ -13,18 +13,19 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 let DATA = null;
 let ROWS = [];
 let BY_ID = {};
-const state = { tab: "crafts", sort: "profit", asc: false, open: new Set() };
+const state = { tab: "crafts", sort: "profit", asc: false, open: new Set(), page: 1 };
+const PAGE_SIZES = [25, 50, 100, 0]; // 0 = all
 
 // ---------- settings (saved in this browser) ----------
 
 const FILTERS = ["q", "group", "source", "defence", "category", "phase", "tier", "maxcost", "minlist", "hideloss", "hidenosell", "unit"];
-const DEFAULTS = { freeLifeforce: false, sellPct: 100, maxAge: 5, overrides: {} };
+const DEFAULTS = { freeLifeforce: false, sellPct: 100, maxAge: 5, runBudget: 60, runScan: 30, overrides: {} };
 let SETTINGS = { ...DEFAULTS, ui: {} };
 try { SETTINGS = { ...SETTINGS, ...JSON.parse(localStorage.getItem(STORE) || "{}") }; } catch {}
 const saveSettings = () => localStorage.setItem(STORE, JSON.stringify(SETTINGS));
 
 function saveUi() {
-  SETTINGS.ui = { tab: state.tab, sort: state.sort, asc: state.asc, filters: Object.fromEntries(FILTERS.map((f) => [f, $(f).type === "checkbox" ? $(f).checked : $(f).value])) };
+  SETTINGS.ui = { tab: state.tab, sort: state.sort, asc: state.asc, pageSize: pageSize(), filters: Object.fromEntries(FILTERS.map((f) => [f, $(f).type === "checkbox" ? $(f).checked : $(f).value])) };
   saveSettings();
 }
 function restoreUi() {
@@ -590,10 +591,36 @@ function detailHtml(r) {
   </td></tr>`;
 }
 
+// ---------- pagination ----------
+
+const pageSize = () => (PAGE_SIZES.includes(SETTINGS.ui?.pageSize) ? SETTINGS.ui.pageSize : 50);
+
+function pagerHtml(total, pages) {
+  if (!total) return "";
+  const size = pageSize(), p = state.page;
+  const from = size ? (p - 1) * size + 1 : 1, to = size ? Math.min(total, p * size) : total;
+  // page links: first, last, and two around the current page
+  const nums = [...new Set([1, p - 2, p - 1, p, p + 1, p + 2, pages])].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
+  let links = "", prev = 0;
+  for (const n of nums) {
+    if (n - prev > 1) links += '<span class="muted">…</span>';
+    links += `<button type="button" data-page="${n}"${n === p ? ' aria-current="page"' : ""}>${n}</button>`;
+    prev = n;
+  }
+  return `<span class="muted">${from}–${to} of ${total}</span>
+    ${pages > 1 ? `<button type="button" data-page="${p - 1}"${p <= 1 ? " disabled" : ""} aria-label="Previous page">‹</button>${links}<button type="button" data-page="${p + 1}"${p >= pages ? " disabled" : ""} aria-label="Next page">›</button>` : ""}
+    <label>Per page <select data-pagesize>${PAGE_SIZES.map((n) => `<option value="${n}"${n === size ? " selected" : ""}>${n || "All"}</option>`).join("")}</select></label>`;
+}
+
 function render() {
-  const rows = sortRows(filterRows());
+  const all = sortRows(filterRows());
+  const size = pageSize();
+  const pages = size ? Math.max(1, Math.ceil(all.length / size)) : 1;
+  state.page = Math.min(Math.max(1, state.page), pages);
+  const rows = size ? all.slice((state.page - 1) * size, state.page * size) : all;
   $("rows").innerHTML = rows.map(rowHtml).join("");
-  $("empty").hidden = rows.length > 0;
+  $("empty").hidden = all.length > 0;
+  $("pagerTop").innerHTML = $("pagerBottom").innerHTML = pagerHtml(all.length, pages);
   document.querySelectorAll("th[data-sort]").forEach((th) => {
     th.classList.toggle("sorted", th.dataset.sort === state.sort);
     th.classList.toggle("asc", th.dataset.sort === state.sort && state.asc);
@@ -603,6 +630,7 @@ function render() {
 
 function setTab(tab) {
   state.tab = tab;
+  state.page = 1;
   history.replaceState(null, "", tab === "fractured" ? "#fractured" : location.pathname);
   $("category").value = "";
   renderTabChrome();
@@ -619,8 +647,86 @@ function goTo(id) {
   $("minlist").value = 0;
   $("hideloss").checked = $("hidenosell").checked = false;
   state.open.add(id);
+  const size = pageSize();
+  const idx = sortRows(filterRows()).findIndex((x) => x.c.id === id);
+  if (size && idx >= 0) state.page = Math.floor(idx / size) + 1;
   render();
   document.querySelector(`tr.craft[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "center" });
+}
+
+// ---------- start the price update (GitHub Action) from the page ----------
+
+const REPO = "Jorzy/poe-craft-ev";
+const WORKFLOW = "update.yml";
+const TOKEN_KEY = "poe-craft-ev.github-token"; // kept apart from SETTINGS so "Reset to defaults" keeps it
+const ghToken = () => localStorage.getItem(TOKEN_KEY) || "";
+const workflowUrl = `https://github.com/${REPO}/actions/workflows/${WORKFLOW}`;
+let runPoll = null, lastRunId = null;
+
+function gh(pathname, opts = {}) {
+  const headers = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opts.headers || {}) };
+  if (ghToken()) headers.Authorization = `Bearer ${ghToken()}`;
+  return fetch(`https://api.github.com/repos/${REPO}${pathname}`, { ...opts, headers });
+}
+
+function openTokenSettings() {
+  renderSettings();
+  $("settings").showModal();
+  $("tokenHead").scrollIntoView({ block: "start" });
+  $("setToken").focus();
+}
+
+async function refreshRunStatus() {
+  clearTimeout(runPoll);
+  let run;
+  try {
+    const r = await gh(`/actions/workflows/${WORKFLOW}/runs?per_page=1`);
+    if (!r.ok) throw new Error(r.status === 401 ? "GitHub token rejected" : `GitHub ${r.status}`);
+    run = (await r.json()).workflow_runs?.[0];
+  } catch (e) {
+    $("runStatus").textContent = e.message;
+    return;
+  }
+  if (!run) { $("runStatus").textContent = ""; return; }
+  const active = run.status !== "completed";
+  const label = active ? (run.status === "queued" ? "queued" : "running") : run.conclusion === "success" ? "done" : run.conclusion;
+  const cls = active ? "warn" : run.conclusion === "success" ? "pos" : "neg";
+  $("runStatus").innerHTML = `Last update: <a href="${esc(run.html_url)}" target="_blank" rel="noopener" class="${cls}">${esc(label)}</a> · started ${ago(run.run_started_at || run.created_at)}`;
+  $("runUpdate").disabled = active;
+  if (active) {
+    lastRunId = run.id;
+    // poll only with a token (60 unauthenticated API calls per hour is too few)
+    if (ghToken()) runPoll = setTimeout(refreshRunStatus, 20_000);
+    else $("runStatus").innerHTML += " – reload the page when it is done";
+  } else if (lastRunId != null && run.conclusion === "success") {
+    lastRunId = null;
+    $("runStatus").innerHTML += ' · <span class="pos">new prices loaded</span>';
+    try { await load(); buildRows(); renderStatus(); renderTabChrome(); render(); } catch (e) { console.error(e); }
+  } else {
+    lastRunId = null;
+  }
+}
+
+async function startUpdate() {
+  if (!ghToken()) {
+    $("runStatus").innerHTML = `Needs a GitHub token – <a href="#" data-opentoken>add one in Settings</a> or <a href="${workflowUrl}" target="_blank" rel="noopener">run it on GitHub ↗</a>`;
+    return;
+  }
+  $("runUpdate").disabled = true;
+  $("runStatus").textContent = "Starting…";
+  const r = await gh(`/actions/workflows/${WORKFLOW}/dispatches`, {
+    method: "POST",
+    body: JSON.stringify({ ref: "main", inputs: { trade_budget: String(SETTINGS.runBudget), scan_budget: String(Math.min(SETTINGS.runScan, SETTINGS.runBudget)) } }),
+  }).catch((e) => ({ ok: false, status: e.message }));
+  if (!r.ok) {
+    $("runUpdate").disabled = false;
+    $("runStatus").innerHTML = r.status === 401 || r.status === 403 || r.status === 404
+      ? `GitHub refused (${r.status}) – the token needs <em>Actions: Read and write</em> on ${REPO}. <a href="#" data-opentoken>Settings</a>`
+      : `Could not start (${esc(String(r.status))}). <a href="${workflowUrl}" target="_blank" rel="noopener">Run it on GitHub ↗</a>`;
+    return;
+  }
+  $("runStatus").textContent = `Started – about 15–20 min for ${SETTINGS.runBudget} trade searches. New prices load here when it is done.`;
+  setTimeout(refreshRunStatus, 6000);
 }
 
 // ---------- settings dialog ----------
@@ -637,6 +743,10 @@ function renderSettings() {
   $("setFreeLife").checked = SETTINGS.freeLifeforce;
   $("setSellPct").value = SETTINGS.sellPct;
   $("setMaxAge").value = SETTINGS.maxAge;
+  $("setRunBudget").value = SETTINGS.runBudget;
+  $("setRunScan").value = SETTINGS.runScan;
+  $("tokenState").innerHTML = ghToken() ? '<span class="pos">token saved</span>' : '<span class="muted">no token</span>';
+  $("setToken").value = "";
   const q = $("setSearch").value.trim().toLowerCase();
   const live = DATA.prices.prices;
   $("setItems").innerHTML = leafItems().filter((n) => !q || n.toLowerCase().includes(q)).map((n) => {
@@ -662,11 +772,27 @@ function init() {
   render();
 
   document.querySelectorAll(".tabs button[data-tab]").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
-  document.querySelectorAll(".controls input, .controls select").forEach((el) => el.addEventListener("input", render));
+  document.querySelectorAll(".controls input, .controls select").forEach((el) => el.addEventListener("input", () => { state.page = 1; render(); }));
+  for (const id of ["pagerTop", "pagerBottom"]) {
+    $(id).addEventListener("click", (ev) => {
+      const b = ev.target.closest("button[data-page]");
+      if (!b || b.disabled) return;
+      state.page = Number(b.dataset.page);
+      render();
+      if (id === "pagerBottom") $("pagerTop").scrollIntoView({ block: "start" });
+    });
+    $(id).addEventListener("change", (ev) => {
+      if (!ev.target.matches("select[data-pagesize]")) return;
+      SETTINGS.ui.pageSize = Number(ev.target.value);
+      state.page = 1;
+      render();
+    });
+  }
   document.querySelectorAll("th[data-sort]").forEach((th) => th.addEventListener("click", () => {
     const k = th.dataset.sort;
     if (state.sort === k) state.asc = !state.asc;
     else { state.sort = k; state.asc = ["name", "cost", "budget", "loss"].includes(k); }
+    state.page = 1;
     render();
   }));
   $("rows").addEventListener("click", (ev) => {
@@ -685,6 +811,18 @@ function init() {
   $("setSearch").addEventListener("input", renderSettings);
   $("setFreeLife").addEventListener("change", (e) => { SETTINGS.freeLifeforce = e.target.checked; applySettings(); });
   $("setSellPct").addEventListener("change", (e) => { SETTINGS.sellPct = Math.max(1, Math.min(200, Number(e.target.value) || 100)); applySettings(); });
+  $("setRunBudget").addEventListener("change", (e) => { SETTINGS.runBudget = Math.max(1, Math.min(60, Number(e.target.value) || 60)); saveSettings(); });
+  $("setRunScan").addEventListener("change", (e) => { SETTINGS.runScan = Math.max(0, Math.min(60, Number(e.target.value) || 0)); saveSettings(); });
+  $("setToken").addEventListener("change", (e) => {
+    const t = e.target.value.trim();
+    if (t) localStorage.setItem(TOKEN_KEY, t);
+    renderSettings();
+    refreshRunStatus();
+  });
+  $("clearToken").addEventListener("click", () => { localStorage.removeItem(TOKEN_KEY); renderSettings(); refreshRunStatus(); });
+  $("runUpdate").addEventListener("click", startUpdate);
+  $("runStatus").addEventListener("click", (ev) => { if (ev.target.closest("[data-opentoken]")) { ev.preventDefault(); openTokenSettings(); } });
+  refreshRunStatus();
   $("setMaxAge").addEventListener("change", (e) => { SETTINGS.maxAge = Math.max(0, Math.min(60, Number(e.target.value) || 0)); applySettings(); });
   $("setItems").addEventListener("change", (e) => {
     const n = e.target.dataset.item;

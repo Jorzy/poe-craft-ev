@@ -137,3 +137,16 @@ dialog input[type=search] { width: 100%; margin: 6px 0; }
 .sample .stale { text-decoration: line-through; color: var(--muted); }
 .scantag { font-size: 10px; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; color: var(--muted); }
 #sourceWrap[hidden], #defenceWrap[hidden] { display: none; }
+.pager { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 0; font-size: 13px; }
+.pager button { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; min-width: 30px; padding: 3px 8px; font: inherit; cursor: pointer; }
+.pager button:hover:not([disabled]) { border-color: var(--accent); }
+.pager button[aria-current] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.pager button[disabled] { opacity: .4; cursor: default; }
+.pager label { margin-left: auto; color: var(--muted); }
+.pager select { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; font: inherit; }
+.headright { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
+.runbox { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; max-width: 320px; text-align: right; }
+.runbox .settingsbtn { margin-bottom: 0; }
+.runbox .settingsbtn[disabled] { opacity: .5; cursor: default; }
+.linkbtn { background: none; border: none; color: var(--link); cursor: pointer; font: inherit; padding: 0 4px; }
+dialog input[type=password] { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; font: inherit; width: 260px; }

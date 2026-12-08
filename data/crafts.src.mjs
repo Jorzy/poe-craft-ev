@@ -14,6 +14,7 @@
 // Methods and probabilities: WizChamp's "League Start Wealth Plan" (3.30).
 
 import { fractured } from "./fractured.src.mjs";
+import { pohx } from "./pohx.src.mjs";
 
 export const recipes = {
   // Pseudo-items expanded into real prices on the page
@@ -32,26 +33,32 @@ export const recipes = {
   "Harvest: Reforge Speed": [["Vivid Crystallised Lifeforce", 150]],
   "Harvest: Reforge Critical": [["Primal Crystallised Lifeforce", 150]],
   "Harvest: Reforge Minion": [["Primal Crystallised Lifeforce", 200], ["Crystallised Rancour", 1]],
-  "Harvest: Reforge Influence": [["Primal Crystallised Lifeforce", 5000]],
+  "Harvest: Reforge Influence": [["Primal Crystallised Lifeforce", 5000], ["Sacred Crystallised Lifeforce", 1]],
   "Harvest: Reforge More Likely": [["Wild Crystallised Lifeforce", 200]],
   "Harvest: Add/Remove Physical": [["Vivid Crystallised Lifeforce", 15000]],
   "Harvest: Add/Remove Chaos": [["Vivid Crystallised Lifeforce", 17500]],
   "Harvest: Add/Remove Cold": [["Vivid Crystallised Lifeforce", 15000]],
-  "Bench: Prefixes Cannot Be Changed": [["Divine Orb", 2]],
-  "Bench: Suffixes Cannot Be Changed": [["Divine Orb", 2]],
+  "Harvest: Add/Remove Fire": [["Wild Crystallised Lifeforce", 15000]],
+  // 3.30 bench locks: one mod 1 div, two mods 2 div, a whole side 4 div (+ a small item-type cost, ignored)
+  "Bench: Prefixes Cannot Be Changed": [["Divine Orb", 4]],
+  "Bench: Suffixes Cannot Be Changed": [["Divine Orb", 4]],
+  "Bench: 1 Prefix Cannot Be Changed": [["Divine Orb", 1]],
+  "Bench: 2 Prefixes Cannot Be Changed": [["Divine Orb", 2]],
   "Bench: Multimod": [["Divine Orb", 2]],
   "Bench: Cannot Roll Attack Modifiers": [["Divine Orb", 1]],
   "Bench: mod": [["Chaos Orb", 2]],
-  "Beast: Suffixes/Prefixes Cannot Be Changed": [["Wild Bristle Matron", 1]],
-  "Beast: Imprint": [["Craicic Chimeral", 1]],
+  // A Wild Bristle Matron forces "cannot be changed" on an item with one full side; Pohx: ~3 per success
+  "Beast: Suffixes/Prefixes Cannot Be Changed": [["Wild Bristle Matron", 3]],
+  "Beast: Imprint": [["Craicic Croaker", 1]],
+  // Hinekora's Lock effect on a magic item via beastcraft – does not consume a Hinekora's Lock
+  "Beast: Hinekora Lock": [["Craicic Croaker", 1], ["Black Mórrigan", 1]],
+  "Beast: Aspect of the Spider": [["Fenumus, First of the Night", 1], ["Black Mórrigan", 1]],
   "Eldritch finish": [["Eldritch Chaos Orb", 4], ["Eldritch Orb of Annulment", 2]],
   "Exalt/Annul finish": [["Exalted Orb", 3], ["Orb of Annulment", 2]],
 };
 
 // Chaos price for things poe.ninja does not list (shown as "estimated")
 export const fallbackPrices = {
-  "Craicic Chimeral": 20,
-  "Black Morrigan": 300,
   "Conqueror's Orb": 40,
   "Ukatoa's Ducat": 300,
 };
@@ -540,7 +547,7 @@ const gear = [
   {
     id: "g-tailwind-boots", name: "Elevated Tailwind + Onslaught + Elusive (Fugitive Boots)", group: "Gear", category: "Boots", tier: "$$$", phases: ["mid", "late"],
     summary: "Very expensive: Remembrance + imprint, Redeemer + Harvest for Onslaught, Dominance ×2, Hinekora's Lock preview of the Awakener slam.",
-    steps: ["ilvl 85+ Fugitive Boots, Orbs of Remembrance to 50–60 strands, imprint.", "Redeemer + Harvest Reforge Physical until T1 Onslaught + a Redeemer mod (~1/60). Dominance 50/50.", "Hunter fodder with Tailwind + a Hunter mod, Dominance 50/50.", "Hinekora's Lock via beast, preview the Awakener until a good 3rd suffix + open prefix.", "Harvest Reforge Critical for Elusive, veiled/exalt for the last prefix."],
+    steps: ["ilvl 85+ Fugitive Boots, Orbs of Remembrance to 50–60 strands, imprint.", "Redeemer + Harvest Reforge Physical until T1 Onslaught + a Redeemer mod (~1/60). Dominance 50/50.", "Hunter fodder with Tailwind + a Hunter mod, Dominance 50/50.", "Hinekora's Lock effect via beastcraft (Craicic Croaker + Black Mórrigan), preview the Awakener until a good 3rd suffix + open prefix.", "Harvest Reforge Critical for Elusive, veiled/exalt for the last prefix."],
     sell: { type: "Fugitive Boots", rarity: "rare", mods: [{ text: "#% increased Effect of Tailwind on you", min: 1 }] },
     usage: { skills: ["Lightning Strike"] },
     methods: [{ id: "m0", name: "Lock + Awakener", base: { ninjaBase: { name: "Fugitive Boots", influence: "", ilvl: [85, 86] }, note: "Fugitive Boots ilvl 85+" },
@@ -549,7 +556,7 @@ const gear = [
         { label: "Redeemer + Harvest Physical until T1 Onslaught", cost: [["Harvest: Reforge Physical", 1]], chance: "1/60" },
         { label: "Dominance (Onslaught)", cost: [["Orb of Dominance", 1]], chance: "1/2" },
         { label: "Hunter fodder with Tailwind + Dominance", cost: [["Hunter's Exalted Orb", 1], ["Orb of Dominance", 1]], chance: "1/2" },
-        { label: "Hinekora's Lock + Awakener's Orb", cost: [["Hinekora's Lock", 1], ["Black Morrigan", 1], ["Awakener's Orb", 1]], chance: 1 },
+        { label: "Beast Hinekora's Lock (Croaker + Mórrigan) + Awakener's Orb", cost: [["Beast: Hinekora Lock", 1], ["Awakener's Orb", 1]], chance: 1 },
         { label: "Harvest Reforge Critical (Elusive) + veiled exalt", cost: [["Beast: Suffixes/Prefixes Cannot Be Changed", 1], ["Harvest: Reforge Critical", 1], ["Veiled Exalted Orb", 1]], chance: 1 },
       ] }],
   },
@@ -939,4 +946,6 @@ const RESULTS = {
 };
 for (const g of gear) g.result = RESULTS[g.id] || [];
 
-export const crafts = [...gear, ...clusters, ...fractured];
+for (const c of [...gear, ...clusters, ...fractured]) c.source ||= "WizChamp's League Start Wealth Plan";
+
+export const crafts = [...gear, ...pohx, ...clusters, ...fractured];

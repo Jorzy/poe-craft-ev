@@ -101,11 +101,22 @@ function priceOf(ctx, name, seen = new Set()) {
     }
     return { c, flags };
   }
+  if (name.startsWith("base:")) {
+    const c = ctx.bases[name];
+    return c != null ? { c, flags: new Set() } : { c: null, flags: new Set([`no price: ${prettyItem(name)}`]) };
+  }
   if (SETTINGS.overrides[name] != null && SETTINGS.overrides[name] !== "") return { c: Number(SETTINGS.overrides[name]), flags: new Set([`your price: ${name}`]) };
   if (SETTINGS.freeLifeforce && LIFEFORCE.includes(name)) return { c: 0, flags: new Set() };
   if (ctx.prices[name] != null) return { c: ctx.prices[name], flags: new Set() };
   if (fallbackPrices[name] != null) return { c: fallbackPrices[name], flags: new Set([`estimated price: ${name}`]) };
   return { c: null, flags: new Set([`no price: ${name}`]) };
+}
+
+// "base:Colossal Tower Shield|Hunter|84-86" -> "Hunter Colossal Tower Shield (ilvl 84+)"
+function prettyItem(name) {
+  if (!name.startsWith("base:")) return name;
+  const [n, inf, range] = name.slice(5).split("|");
+  return `${inf ? inf + " " : ""}${n} (ilvl ${range.split("-")[0]}+)`;
 }
 
 const baseKey = (b) => `base:${b.name}|${b.influence || ""}|${(b.ilvl || [0, 100]).join("-")}`;
@@ -176,8 +187,8 @@ function evalCraft(ctx, c) {
 
 function simulate(best, sellC) {
   if (!best.complete) return null;
-  let seed = 987654321;
-  const rnd = () => ((seed = (seed * 1103515245 + 12345) >>> 0) / 4294967296);
+  // mulberry32 – a proper 32-bit PRNG (plain LCG math overflows double precision)
+  const rnd = (() => { let a = 987654321 >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
   const geom = (p) => (p >= 1 ? 1 : Math.max(1, Math.ceil(Math.log(1 - rnd()) / Math.log(1 - p))));
   const base = best.base.c, st = best.stages;
   const totals = new Float64Array(SIMS);
@@ -472,7 +483,7 @@ function methodHtml(r, x) {
   const rows = x.stages.map((s) => `
     <tr>
       <td>${esc(s.label)}${s.est ? ' <span class="badge est" title="Estimated chance">≈</span>' : ""}${s.computed ? ` <span class="badge data" title="${esc(s.computed)}">data</span>` : ""}${s.restart ? ' <span class="muted small">(miss = start over)</span>' : ""}
-        <div class="small muted">${s.parts.map((p) => `${p.q}× ${esc(p.it)} = ${p.c == null ? "?" : money(p.c)}`).join(" · ")}</div></td>
+        <div class="small muted">${s.parts.map((p) => `${p.q}× ${esc(prettyItem(p.it))} = ${p.c == null ? "?" : money(p.c)}`).join(" · ")}</div></td>
       <td class="num">${money(s.cost)}</td>
       <td class="num">${chanceTxt(s.p)}</td>
       <td class="num">${s.tries < 1.05 ? "1" : s.tries.toFixed(1)}</td>
@@ -517,6 +528,7 @@ function detailHtml(r) {
         <h3>Expected item</h3>
         ${itemHtml(c)}
         <h3>Process</h3>
+        <p class="small muted">Source: ${esc(c.source || "–")}</p>
         <p>${esc(c.summary)}</p>
         <ol>${c.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
         <h3>Sell price</h3>
@@ -574,7 +586,7 @@ function leafItems() {
   const items = new Set();
   const add = (it) => (recipes[it] ? recipes[it].forEach(([x]) => add(x)) : items.add(it));
   for (const c of DATA.crafts.crafts) for (const m of c.methods) for (const s of m.stages) for (const [it] of s.cost) add(it);
-  return [...items].sort();
+  return [...items].filter((n) => !n.startsWith("base:")).sort();
 }
 
 function renderSettings() {

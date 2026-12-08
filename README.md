@@ -20,7 +20,7 @@ Per craft the page also shows:
 
 **Settings** (saved in your browser): treat lifeforce as free if you farm Harvest, sell at a % of market (undercutting), and override the price of any currency/essence/fossil/beast. Filters, tab and sort are remembered too.
 
-Methods and guide probabilities come from WizChamp's *League Start Wealth Plan* (3.30). Where the target is a specific mod, chances are **computed from real mod weights** (RePoE game data) and marked **data**: alt odds analytically, Fractured Fossil rerolls by simulation. The rest are the guide's numbers, or my estimates marked **≈** where neither exists.
+Methods and guide probabilities come from WizChamp's *League Start Wealth Plan* (3.30), Pohx's Righteous Fire crafting guides ([pohx.net/crafts](https://pohx.net/crafts), 3.30) and Maxroll's Crafting Resources. Each entry shows its source. Where the target is a specific mod, chances are **computed from real mod weights** (RePoE game data) and marked **data**: alt odds analytically, Fractured Fossil rerolls by simulation. The rest are the guide's numbers, or my estimates marked **≈** where neither exists.
 
 ## How updating works
 
@@ -46,12 +46,12 @@ Note: GitHub disables scheduled runs in repos with no activity for 60 days – a
 
 ## Adding or changing an entry
 
-Edit `data/crafts.src.mjs` (crafts) or `data/fractured.src.mjs` (fractured bases). Each craft has:
+Edit `data/crafts.src.mjs` (WizChamp crafts), `data/pohx.src.mjs` (Pohx/Maxroll crafts) or `data/fractured.src.mjs` (fractured bases). Fodder bases bought for a step can be cost items named `base:<name>|<influence>|<ilvl from>-<ilvl to>` (priced from poe.ninja). Beastcraft Hinekora's Lock on a magic item = recipe `Beast: Hinekora Lock` (Craicic Croaker + Black Mórrigan). Each craft has:
 
 - `sell` – trade search for the finished item (mod texts exactly as in the trade API, e.g. `+# to Level of all Minion Skill Gems`; weapon mods are often `... (Local)`).
 - `methods[].base` – `ninjaBase`, `ninjaCluster`, `trade` (fractured bases) or a fixed `chaos`.
 - `methods[].stages` – cost per attempt + chance (`"1/98"`). `restart: true` if a miss destroys the item, `est: true` if the chance is an estimate.
-- `odds` on a stage (optional) – `{ kind: "alt" | "fossil", base, ilvl, target: { stat, min }, fossils }` makes `compute-odds.mjs` compute the chance from game data (RePoE stat ids).
+- `odds` on a stage (optional) – `{ kind: "alt" | "fossil" | "reforge" | "essence", base, ilvl, target(s): { stat, min }, fossils, tag, essence, influences }` makes `compute-odds.mjs` compute the chance from game data (RePoE stat ids).
 - `phases` – `start`, `v1`, `mid`, `late`.
 - `usage` – `keypassives` / `skills` for the poe.ninja Builds link.
 

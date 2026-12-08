@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T10:22:29.440Z",
+ "generatedAt": "2026-12-08T10:54:39.991Z",
  "recipes": {
   "Alt+Aug": [
    [
@@ -101,6 +101,10 @@
    [
     "Primal Crystallised Lifeforce",
     5000
+   ],
+   [
+    "Sacred Crystallised Lifeforce",
+    1
    ]
   ],
   "Harvest: Reforge More Likely": [
@@ -127,13 +131,31 @@
     15000
    ]
   ],
+  "Harvest: Add/Remove Fire": [
+   [
+    "Wild Crystallised Lifeforce",
+    15000
+   ]
+  ],
   "Bench: Prefixes Cannot Be Changed": [
    [
     "Divine Orb",
-    2
+    4
    ]
   ],
   "Bench: Suffixes Cannot Be Changed": [
+   [
+    "Divine Orb",
+    4
+   ]
+  ],
+  "Bench: 1 Prefix Cannot Be Changed": [
+   [
+    "Divine Orb",
+    1
+   ]
+  ],
+  "Bench: 2 Prefixes Cannot Be Changed": [
    [
     "Divine Orb",
     2
@@ -160,12 +182,32 @@
   "Beast: Suffixes/Prefixes Cannot Be Changed": [
    [
     "Wild Bristle Matron",
-    1
+    3
    ]
   ],
   "Beast: Imprint": [
    [
-    "Craicic Chimeral",
+    "Craicic Croaker",
+    1
+   ]
+  ],
+  "Beast: Hinekora Lock": [
+   [
+    "Craicic Croaker",
+    1
+   ],
+   [
+    "Black Mórrigan",
+    1
+   ]
+  ],
+  "Beast: Aspect of the Spider": [
+   [
+    "Fenumus, First of the Night",
+    1
+   ],
+   [
+    "Black Mórrigan",
     1
    ]
   ],
@@ -191,8 +233,6 @@
   ]
  },
  "fallbackPrices": {
-  "Craicic Chimeral": 20,
-  "Black Morrigan": 300,
   "Conqueror's Orb": 40,
   "Ukatoa's Ducat": 300
  },
@@ -294,7 +334,8 @@
     "High-tier life (Essence of Greed)",
     "Two or three good resistances",
     "Crafted mod"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-dense-armour",
@@ -389,7 +430,8 @@
     "Tier 1-2 flat, % and hybrid % ES prefixes",
     "Good suffixes from eldritch chaos/annul",
     "Crafted mod"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-archdemon",
@@ -513,7 +555,8 @@
     "Socketed Gems are Supported by Level 20 Concentrated Effect",
     "+3% to Critical Strike Chance (base crit)",
     "+1 to Level of Socketed AoE Gems (crafted)"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-8link-gloves",
@@ -634,7 +677,8 @@
     "High-tier Cast Speed (Essence of Horror)",
     "+% to Critical Strike Multiplier for Spells",
     "Projectile speed (crafted)"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-strike-gloves",
@@ -769,7 +813,8 @@
     "Elevated: Non-Vaal Strike Skills target 2 additional nearby Enemies",
     "+1 to Maximum Frenzy Charges",
     "Open suffix for Level 30 Aspect of the Cat (crafted)"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-accuracy-boots",
@@ -875,7 +920,8 @@
     "High-tier Spell Suppression + a resistance",
     "Redeemer prefix (accuracy/movement)",
     "Crafted mod"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-tailwind-boots",
@@ -892,7 +938,7 @@
     "ilvl 85+ Fugitive Boots, Orbs of Remembrance to 50–60 strands, imprint.",
     "Redeemer + Harvest Reforge Physical until T1 Onslaught + a Redeemer mod (~1/60). Dominance 50/50.",
     "Hunter fodder with Tailwind + a Hunter mod, Dominance 50/50.",
-    "Hinekora's Lock via beast, preview the Awakener until a good 3rd suffix + open prefix.",
+    "Hinekora's Lock effect via beastcraft (Craicic Croaker + Black Mórrigan), preview the Awakener until a good 3rd suffix + open prefix.",
     "Harvest Reforge Critical for Elusive, veiled/exalt for the last prefix."
    ],
    "sell": {
@@ -976,14 +1022,10 @@
        "chance": "1/2"
       },
       {
-       "label": "Hinekora's Lock + Awakener's Orb",
+       "label": "Beast Hinekora's Lock (Croaker + Mórrigan) + Awakener's Orb",
        "cost": [
         [
-         "Hinekora's Lock",
-         1
-        ],
-        [
-         "Black Morrigan",
+         "Beast: Hinekora Lock",
          1
         ],
         [
@@ -1021,7 +1063,8 @@
     "Elusive (Redeemer prefix)",
     "Spell Suppression or high resistance",
     "Movement Speed or Life"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-shaper-shield",
@@ -1109,7 +1152,8 @@
     "Recover % of Life on Block (or ES on Block)",
     "Resistances",
     "Crafted mod"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-caster-shield",
@@ -1198,7 +1242,8 @@
     "Spell damage",
     "Resistances",
     "Crafted mod"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-ele-shield",
@@ -1306,7 +1351,8 @@
     "+1 to Level of all Fire/Cold/Lightning Spell Skill Gems",
     "Spell crit chance/multi or resistances",
     "Crafted prefix"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-phys-spell-shield",
@@ -1408,7 +1454,8 @@
     "Spell Critical Strike Chance",
     "Life or Chance to Block",
     "Double damage (crafted)"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-block-shield",
@@ -1500,7 +1547,8 @@
    "result": [
     "Double damage (crafted)",
     "Resistance (crafted)"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-phys-weapon",
@@ -1605,7 +1653,8 @@
     "Good attack speed (Reforge Speed)",
     "Warlord suffix",
     "Crit chance or double damage (crafted)"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-triele-weapon",
@@ -1703,7 +1752,8 @@
    "result": [
     "All three flat elements tier 1",
     "Attack speed + crit (multimod)"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-dot-wand",
@@ -1792,7 +1842,8 @@
     "Generic Damage over Time Multiplier",
     "Good suffixes",
     "DoT prefix (crafted)"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-phys-spell-wand",
@@ -1919,7 +1970,8 @@
     "Critical Strike Multiplier",
     "Cast Speed",
     "Crafted last mod"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-chaos-kinetic",
@@ -2027,7 +2079,8 @@
    "result": [
     "High-tier crit chance or multi",
     "Chaos penetration or spell damage"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-plus2-chaos-wand",
@@ -2168,7 +2221,8 @@
     "Chaos spell damage",
     "Cast speed, crit multi or double damage",
     "Crafted suffixes (multimod)"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-plus2-minion-wand",
@@ -2285,7 +2339,8 @@
     "Minion attack and cast speed",
     "Trigger a socketed spell every 8 seconds (crafted)",
     "Or crit chance/multi via Reforge Minion"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-plus2-bow",
@@ -2400,7 +2455,8 @@
     "Tier 1 hybrid + % physical damage",
     "Good attack speed",
     "Critical strike chance (crafted)"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-quiver",
@@ -2510,7 +2566,8 @@
     "Essence mod (e.g. lightning/physical damage to attacks)",
     "Damage with bows",
     "Attack speed (crafted)"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-generic-amulet",
@@ -2607,7 +2664,8 @@
    "result": [
     "Crit multi / ele damage with attacks",
     "Crafted mod"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-simplex",
@@ -2740,7 +2798,8 @@
    "result": [
     "Damage per 15 attribute (Reforge Influence)",
     "Open prefix or crafted mod"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-plus2-amulet",
@@ -2887,7 +2946,8 @@
    ],
    "result": [
     "Crafted suffixes or veiled chaos/elemental resistance"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-focused-4",
@@ -2995,7 +3055,8 @@
    "result": [
     "+2 to a specific spell type (Harvest augment)",
     "Cast speed / minimum charges / crit multi"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-talisman",
@@ -3162,7 +3223,8 @@
     "Eldritch/Influence implicit (Ducat)",
     "Life",
     "Crit, cast speed or mine throwing speed"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-chaos-ring",
@@ -3253,7 +3315,8 @@
    ],
    "result": [
     "Elemental + chaos resistance (crafted)"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-curse-ring",
@@ -3338,7 +3401,8 @@
     "Warlord influence",
     "Life",
     "Resistances"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-bone-ring",
@@ -3444,7 +3508,8 @@
    ],
    "result": [
     "Life or -mana cost"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-dot-ring",
@@ -3532,7 +3597,8 @@
    ],
    "result": [
     "Strength for some DoT builds"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-helical",
@@ -3615,7 +3681,8 @@
    ],
    "result": [
     "All attributes (crafted)"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-belt",
@@ -3707,7 +3774,8 @@
    "result": [
     "Chaos + ele res (crafted)",
     "Bonus: flask effect duration/charges, armour"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-dot-jewel",
@@ -3793,7 +3861,8 @@
    ],
    "result": [
     "Second damage mod"
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "g-crit-jewel",
@@ -3882,6 +3951,1845 @@
    ],
    "result": [
     "Second crit multiplier mod"
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
+  },
+  {
+   "id": "px-elder-ft-helmet",
+   "name": "Elder FT Helmet (Burning Damage + Conc Effect)",
+   "group": "Gear",
+   "category": "Helmet",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "Pohx (pohx.net/crafts)",
+   "summary": "Elder Archdemon Crown, Harvest Reforge Fire until Burning Damage + Concentrated Effect supports, then +1 AoE gems.",
+   "steps": [
+    "Buy an ilvl 82+ Elder Archdemon Crown (or an Elder pure armour helmet at low budget).",
+    "Harvest Reforge Fire until both Burning Damage and Concentrated Effect support (any level).",
+    "Burning without Conc: craft flat mana and exalt for Conc.",
+    "Craft +1 AoE gems (Farric Lynx Alpha or annul to free a prefix), or a hybrid fire/chaos res suffix."
+   ],
+   "sell": {
+    "category": "armour.helmet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "Socketed Gems are Supported by Level # Burning Damage",
+      "min": 1
+     },
+     {
+      "text": "Socketed Gems are Supported by Level # Concentrated Effect",
+      "min": 1
+     }
+    ],
+    "anyKind": []
+   },
+   "result": [
+    "+1 to Level of Socketed AoE Gems (crafted)",
+    "Or hybrid fire/chaos resistance (crafted)"
+   ],
+   "usage": {
+    "skills": [
+     "Fire Trap"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Harvest Reforge Fire",
+     "base": {
+      "ninjaBase": {
+       "name": "Archdemon Crown",
+       "influence": "Elder",
+       "ilvl": [
+        82,
+        86
+       ]
+      },
+      "note": "Elder Archdemon Crown ilvl 82+ (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Reforge Fire until Burning Damage + Concentrated Effect",
+       "cost": [
+        [
+         "Harvest: Reforge Fire",
+         1
+        ]
+       ],
+       "chance": 0.01494,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated Harvest fire reforges"
+      },
+      {
+       "label": "Craft +1 AoE gems (free a prefix if needed)",
+       "cost": [
+        [
+         "Farric Lynx Alpha",
+         0.5
+        ],
+        [
+         "Bench: mod",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "px-elder-rf-helmet",
+   "name": "Elder RF Helmet (30% more Ele + Burning Damage)",
+   "group": "Gear",
+   "category": "Helmet",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "Pohx (pohx.net/crafts)",
+   "summary": "Elder pure armour helmet, Essence of Horror (forces 30% more elemental damage) until Burning Damage support, then Reforge Life.",
+   "steps": [
+    "Buy an ilvl 82+ Elder pure armour helmet.",
+    "Essence of Horror until any tier of Burning Damage support (bench a prefix and exalt open suffixes each time).",
+    "Fill suffixes (Farric Lynx Alpha), Wild Bristle Matron for 'suffixes cannot be changed', Harvest Reforge Life – settle for 70+ life (~3% brick each time).",
+    "Craft +1 AoE gems."
+   ],
+   "sell": {
+    "category": "armour.helmet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "Socketed Gems deal #% more Elemental Damage",
+      "min": 30
+     },
+     {
+      "text": "Socketed Gems are Supported by Level # Burning Damage",
+      "min": 1
+     }
+    ],
+    "anyKind": []
+   },
+   "result": [
+    "+70 or more to maximum Life",
+    "+1 to Level of Socketed AoE Gems (crafted)"
+   ],
+   "usage": {
+    "skills": [
+     "Righteous Fire"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Essence of Horror",
+     "base": {
+      "ninjaBase": {
+       "name": "Eternal Burgonet",
+       "influence": "Elder",
+       "ilvl": [
+        82,
+        86
+       ]
+      },
+      "note": "Elder Eternal Burgonet ilvl 82+ (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Essence of Horror until Burning Damage support",
+       "cost": [
+        [
+         "Essence of Horror",
+         1
+        ],
+        [
+         "Bench: mod",
+         1
+        ],
+        [
+         "Exalted Orb",
+         0.5
+        ]
+       ],
+       "chance": 0.04995,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated Essence of Horror rerolls (forces: Socketed Gems deal 30% more Elemental Damage)"
+      },
+      {
+       "label": "Matron lock + Reforge Life until 70+ life",
+       "cost": [
+        [
+         "Farric Lynx Alpha",
+         1
+        ],
+        [
+         "Beast: Suffixes/Prefixes Cannot Be Changed",
+         1
+        ],
+        [
+         "Harvest: Reforge Life",
+         1
+        ]
+       ],
+       "chance": "1/3",
+       "est": true
+      },
+      {
+       "label": "Craft +1 AoE gems",
+       "cost": [
+        [
+         "Bench: mod",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "px-elevated-ft-helmet",
+   "name": "Elevated FT Helmet (lvl 25 Burning + Trap and Mine)",
+   "group": "Gear",
+   "category": "Helmet",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "Pohx (pohx.net/crafts)",
+   "summary": "Elder Archdemon Crown with elevated lvl 25 Burning Damage + Shaper fodder with elevated lvl 25 Trap and Mine Damage, Awakener's Orb, veiled chaos for +2 AoE.",
+   "steps": [
+    "ilvl 82+ Archdemon Crown + Elder's Exalted Orb.",
+    "Harvest Reforge Fire until lvl 20 Burning Damage + one other influenced mod; Orb of Dominance to elevate it to lvl 25.",
+    "Shaper helmet with lvl 20 Trap and Mine Damage + a second influenced mod; Dominance to elevate it.",
+    "Awakener's Orb: Shaper helmet first, then the Archdemon Crown.",
+    "Suffixes cannot be changed + Veiled Chaos; craft 'physical damage reduction while focused' and unveil until +2 AoE gems.",
+    "Craft +70 life."
+   ],
+   "sell": {
+    "category": "armour.helmet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "Socketed Gems are Supported by Level # Burning Damage",
+      "min": 25
+     },
+     {
+      "text": "Socketed Gems are Supported by Level # Trap and Mine Damage",
+      "min": 25
+     }
+    ],
+    "anyKind": []
+   },
+   "result": [
+    "+2 to Level of Socketed AoE Gems (unveiled)",
+    "+70 to maximum Life (crafted)"
+   ],
+   "usage": {
+    "skills": [
+     "Fire Trap"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Dominance ×2 + Awakener",
+     "base": {
+      "ninjaBase": {
+       "name": "Archdemon Crown",
+       "influence": "",
+       "ilvl": [
+        82,
+        86
+       ]
+      },
+      "note": "Archdemon Crown ilvl 82+ (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Elder's Exalted Orb",
+       "cost": [
+        [
+         "Elder's Exalted Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Reforge Fire until lvl 20 Burning Damage + another influenced mod",
+       "cost": [
+        [
+         "Harvest: Reforge Fire",
+         1
+        ]
+       ],
+       "chance": "1/40",
+       "est": true
+      },
+      {
+       "label": "Orb of Dominance elevates Burning Damage",
+       "cost": [
+        [
+         "Orb of Dominance",
+         1
+        ]
+       ],
+       "chance": "1/2"
+      },
+      {
+       "label": "Shaper fodder: alt for lvl 20 Trap and Mine, regal, exalt a 2nd Shaper mod",
+       "cost": [
+        [
+         "Alt+Aug",
+         1
+        ]
+       ],
+       "chance": 0.008711,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among suffixes"
+      },
+      {
+       "label": "Regal + Shaper's Exalted Orb on the fodder, Dominance",
+       "cost": [
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Shaper's Exalted Orb",
+         1
+        ],
+        [
+         "Orb of Dominance",
+         1
+        ]
+       ],
+       "chance": "1/2"
+      },
+      {
+       "label": "Awakener's Orb (Shaper fodder helmet consumed)",
+       "cost": [
+        [
+         "Awakener's Orb",
+         1
+        ],
+        [
+         "base:Eternal Burgonet|Shaper|82-86",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Lock suffixes + Veiled Chaos, unveil until +2 AoE gems",
+       "cost": [
+        [
+         "Bench: Suffixes Cannot Be Changed",
+         1
+        ],
+        [
+         "Veiled Chaos Orb",
+         1
+        ],
+        [
+         "Bench: mod",
+         1
+        ]
+       ],
+       "chance": "1/6",
+       "est": true
+      },
+      {
+       "label": "Craft +70 life",
+       "cost": [
+        [
+         "Bench: mod",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "px-reservation-shield",
+   "name": "30% Reservation Shield (Shaper + Hunter)",
+   "group": "Gear",
+   "category": "Shield",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "Pohx (pohx.net/crafts)",
+   "summary": "Shaper shield with life on block + Hunter shield with 30% reservation efficiency, Awakener's Orb, then Harvest Reforge Life for 100+ life.",
+   "steps": [
+    "Buy two ilvl 84+ shields: Shaper (the good armour base) and Hunter.",
+    "Alt/aug the Shaper shield for 'recover % of life when you block' and the Hunter shield for 'socketed gems have 30% increased reservation efficiency' – no other influenced mods.",
+    "Awakener's Orb: click the bad base, then the good base.",
+    "Fill suffixes (bench a prefix + exalt), then 'suffixes cannot be changed' (bench or ~3 Wild Bristle Matron).",
+    "Harvest Reforge Life for 100+ life (annul a prefix and repeat if it fills).",
+    "Craft hybrid life or increased armour."
+   ],
+   "sell": {
+    "category": "armour.shield",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "Recover #% of Life when you Block",
+      "min": 3
+     },
+     {
+      "text": "Socketed Gems have #% increased Reservation Efficiency",
+      "min": 30
+     },
+     {
+      "kind": "pseudo",
+      "text": "+# total maximum Life",
+      "min": 100
+     }
+    ],
+    "anyKind": []
+   },
+   "result": [
+    "Shaper + Hunter influence",
+    "Hybrid life or increased armour (crafted)"
+   ],
+   "usage": {
+    "skills": [
+     "Righteous Fire"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Awakener + Reforge Life",
+     "base": {
+      "ninjaBase": {
+       "name": "Colossal Tower Shield",
+       "influence": "Shaper",
+       "ilvl": [
+        84,
+        86
+       ]
+      },
+      "note": "Shaper Colossal Tower Shield ilvl 84+ (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Alt + Aug the Shaper shield until life on block",
+       "cost": [
+        [
+         "Alt+Aug",
+         1
+        ]
+       ],
+       "chance": 0.01002,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among suffixes"
+      },
+      {
+       "label": "Hunter fodder shield: alt + aug until 30% reservation efficiency",
+       "cost": [
+        [
+         "Alt+Aug",
+         1
+        ]
+       ],
+       "chance": 0.01331,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among suffixes"
+      },
+      {
+       "label": "Awakener's Orb",
+       "cost": [
+        [
+         "Awakener's Orb",
+         1
+        ],
+        [
+         "base:Colossal Tower Shield|Hunter|84-86",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Fill suffixes + lock suffixes",
+       "cost": [
+        [
+         "Bench: mod",
+         1
+        ],
+        [
+         "Exalted Orb",
+         1
+        ],
+        [
+         "Beast: Suffixes/Prefixes Cannot Be Changed",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Reforge Life until 100+ life",
+       "cost": [
+        [
+         "Harvest: Reforge Life",
+         1
+        ],
+        [
+         "Beast: Suffixes/Prefixes Cannot Be Changed",
+         0.5
+        ]
+       ],
+       "chance": "1/4",
+       "est": true
+      },
+      {
+       "label": "Craft hybrid life / armour",
+       "cost": [
+        [
+         "Bench: mod",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "px-endgame-ft-shield",
+   "name": "Endgame FT Shield (5% life on block + 125 life)",
+   "group": "Gear",
+   "category": "Shield",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "Pohx (pohx.net/crafts)",
+   "summary": "Like the 30% reservation shield, but the Awakener slam is previewed with a beastcraft Hinekora's Lock, a defensive suffix is Harvested in, and the shield is divined to 5% life on block.",
+   "steps": [
+    "Shaper shield with life on block + Hunter shield with 30% reservation (alt/aug).",
+    "Craicic Croaker + Black Mórrigan beastcraft: Hinekora's Lock effect on the magic output base; preview the Awakener's Orb until ≤2 prefixes/suffixes (reset with a Chromatic Orb).",
+    "Craft '2 suffixes cannot be changed', Harvest Reforge Critical/Physical/Chaos for a defensive suffix.",
+    "Lock suffixes, Harvest Reforge Life for 100+ life.",
+    "Divine Orb until 5% life on block, craft hybrid life or armour."
+   ],
+   "sell": {
+    "category": "armour.shield",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "Recover #% of Life when you Block",
+      "min": 5
+     },
+     {
+      "text": "Socketed Gems have #% increased Reservation Efficiency",
+      "min": 30
+     },
+     {
+      "kind": "pseudo",
+      "text": "+# total maximum Life",
+      "min": 125
+     }
+    ],
+    "anyKind": []
+   },
+   "result": [
+    "Reduced extra crit damage, phys damage reduction or chaos res (Harvest)",
+    "Hybrid life or increased armour (crafted)"
+   ],
+   "usage": {
+    "skills": [
+     "Fire Trap"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Hinekora preview + Harvest",
+     "base": {
+      "ninjaBase": {
+       "name": "Colossal Tower Shield",
+       "influence": "Shaper",
+       "ilvl": [
+        84,
+        86
+       ]
+      },
+      "note": "Shaper Colossal Tower Shield ilvl 84+ (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Alt + Aug the Shaper shield until life on block",
+       "cost": [
+        [
+         "Alt+Aug",
+         1
+        ]
+       ],
+       "chance": 0.01002,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among suffixes"
+      },
+      {
+       "label": "Hunter fodder: alt + aug until 30% reservation",
+       "cost": [
+        [
+         "Alt+Aug",
+         1
+        ]
+       ],
+       "chance": 0.01331,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among suffixes"
+      },
+      {
+       "label": "Beast Hinekora's Lock + preview Awakener until ≤2 prefixes/suffixes",
+       "cost": [
+        [
+         "Beast: Hinekora Lock",
+         1
+        ],
+        [
+         "Chromatic Orb",
+         1
+        ]
+       ],
+       "chance": "1/2",
+       "est": true
+      },
+      {
+       "label": "Awakener's Orb (fodder shield consumed)",
+       "cost": [
+        [
+         "Awakener's Orb",
+         1
+        ],
+        [
+         "base:Colossal Tower Shield|Hunter|84-86",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "2 suffixes cannot be changed + Harvest Reforge Chaos",
+       "cost": [
+        [
+         "Bench: 2 Prefixes Cannot Be Changed",
+         1
+        ],
+        [
+         "Harvest: Reforge Chaos",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Lock suffixes + Reforge Life until 100+ life",
+       "cost": [
+        [
+         "Beast: Suffixes/Prefixes Cannot Be Changed",
+         1
+        ],
+        [
+         "Harvest: Reforge Life",
+         1
+        ]
+       ],
+       "chance": "1/4",
+       "est": true
+      },
+      {
+       "label": "Divine Orb until 5% life on block",
+       "cost": [
+        [
+         "Divine Orb",
+         1
+        ]
+       ],
+       "chance": "1/3",
+       "est": true
+      },
+      {
+       "label": "Craft final mod",
+       "cost": [
+        [
+         "Bench: mod",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "px-awakener-totem-shield",
+   "name": "Awakener Totem Shield (+1 Totem + Life on Block)",
+   "group": "Gear",
+   "category": "Shield",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "Pohx (pohx.net/crafts)",
+   "summary": "Shaper shield alted for +1 maximum totems, Warlord shield alted for life on block, combined with an Awakener's Orb.",
+   "steps": [
+    "Buy two ilvl 84+ shields: Shaper and Warlord; one of them a good pure armour base.",
+    "Alt/aug the Shaper shield for +1 maximum number of Summoned Totems, the Warlord shield for 'recover % of life when you block' – no other influenced mods.",
+    "Awakener's Orb: bad base first, then the good base.",
+    "Craft max life or fire/chaos res. If all affixes fill (~10%), settle, annul, or Farric Lynx Alpha (33% brick)."
+   ],
+   "sell": {
+    "category": "armour.shield",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "+# to maximum number of Summoned Totems",
+      "min": 1
+     },
+     {
+      "text": "Recover #% of Life when you Block",
+      "min": 3
+     }
+    ],
+    "anyKind": []
+   },
+   "result": [
+    "Shaper + Warlord influence",
+    "Maximum life or fire/chaos resistance (crafted)"
+   ],
+   "usage": {
+    "skills": [
+     "Righteous Fire",
+     "Scorching Ray"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Awakener",
+     "base": {
+      "ninjaBase": {
+       "name": "Colossal Tower Shield",
+       "influence": "Shaper",
+       "ilvl": [
+        84,
+        86
+       ]
+      },
+      "note": "Shaper Colossal Tower Shield ilvl 84+ (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Alt + Aug the Shaper shield until +1 totem",
+       "cost": [
+        [
+         "Alt+Aug",
+         1
+        ]
+       ],
+       "chance": 0.01515,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among prefixes"
+      },
+      {
+       "label": "Warlord fodder: alt + aug until life on block",
+       "cost": [
+        [
+         "Alt+Aug",
+         1
+        ]
+       ],
+       "chance": 0.003241,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among suffixes"
+      },
+      {
+       "label": "Awakener's Orb (fodder consumed), no full affixes",
+       "cost": [
+        [
+         "Awakener's Orb",
+         1
+        ],
+        [
+         "base:Colossal Tower Shield|Warlord|84-86",
+         1
+        ]
+       ],
+       "chance": "9/10"
+      },
+      {
+       "label": "Craft final mod",
+       "cost": [
+        [
+         "Bench: mod",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "px-totem-shield",
+   "name": "Totem Shield (Reforge Influence)",
+   "group": "Gear",
+   "category": "Shield",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "Pohx (pohx.net/crafts)",
+   "summary": "Shaper shield, Reforge Life (or Pristine Fossil) until life on block, lock suffixes, Harvest Reforge Influence guarantees +1 totem.",
+   "steps": [
+    "Buy an ilvl 84+ (86+ ideal) Shaper pure armour shield (Pinnacle, Colossal, Ezomyte).",
+    "Pristine Fossil or Harvest Reforge Life until 'recover % of life when you block'.",
+    "Fill suffixes with Farric Lynx Alpha, then 'suffixes cannot be changed' (bench or ~3 Wild Bristle Matron).",
+    "Reforge Influence (5,000 Primal + 1 Sacred lifeforce) – guarantees +1 totem. Annul if it fills prefixes.",
+    "Craft +70 life."
+   ],
+   "sell": {
+    "category": "armour.shield",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "+# to maximum number of Summoned Totems",
+      "min": 1
+     },
+     {
+      "text": "Recover #% of Life when you Block",
+      "min": 3
+     }
+    ],
+    "anyKind": []
+   },
+   "result": [
+    "Shaper influence",
+    "+70 to maximum Life (crafted)"
+   ],
+   "usage": {
+    "skills": [
+     "Righteous Fire",
+     "Scorching Ray"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Reforge Life + Reforge Influence",
+     "base": {
+      "ninjaBase": {
+       "name": "Colossal Tower Shield",
+       "influence": "Shaper",
+       "ilvl": [
+        84,
+        86
+       ]
+      },
+      "note": "Shaper Colossal Tower Shield ilvl 84+ (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Reforge Life until life on block",
+       "cost": [
+        [
+         "Harvest: Reforge Life",
+         1
+        ]
+       ],
+       "chance": 0.05401,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated Harvest life reforges"
+      },
+      {
+       "label": "Fill suffixes + lock suffixes",
+       "cost": [
+        [
+         "Farric Lynx Alpha",
+         1
+        ],
+        [
+         "Beast: Suffixes/Prefixes Cannot Be Changed",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Reforge Influence (+1 totem), no full prefixes",
+       "cost": [
+        [
+         "Harvest: Reforge Influence",
+         1
+        ]
+       ],
+       "chance": "9/10",
+       "est": true
+      },
+      {
+       "label": "Craft +70 life",
+       "cost": [
+        [
+         "Bench: mod",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "px-recomb-sceptre",
+   "name": "Recomb Sceptre (+1 Fire + DoT Multi)",
+   "group": "Gear",
+   "category": "Weapon",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "Pohx (pohx.net/crafts)",
+   "summary": "Alt many ilvl 84 Void Sceptres for +1 fire spells and for DoT multi, recombine them (≈22% in 3.30), then multimod fire DoT multi + fire damage.",
+   "steps": [
+    "Alt/aug ilvl 84 Void Sceptres with Pohx's regex until you have one with +1 fire spells (open suffix) and one with DoT multi (open prefix).",
+    "Recombinate (unpredictable): ≈22% in 3.30 (was 33%). The recombinator costs gold only.",
+    "Craft: multimod, +% fire DoT multiplier, % fire damage and chance to ignite.",
+    "Optional: Harvest enchant for elemental damage or area of effect."
+   ],
+   "sell": {
+    "type": "Void Sceptre",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "+# to Level of all Fire Spell Skill Gems",
+      "min": 1
+     },
+     {
+      "text": "+#% to Damage over Time Multiplier",
+      "min": 20
+     }
+    ],
+    "anyKind": []
+   },
+   "result": [
+    "+% to Fire Damage over Time Multiplier (crafted)",
+    "% increased Fire Damage and chance to Ignite (crafted)"
+   ],
+   "usage": {
+    "skills": [
+     "Righteous Fire"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Alt + recombinator",
+     "base": {
+      "ninjaBase": {
+       "name": "Void Sceptre",
+       "influence": "",
+       "ilvl": [
+        84,
+        86
+       ]
+      },
+      "note": "Void Sceptre ilvl 84 (poe.ninja); a second one is bought for the other half"
+     },
+     "stages": [
+      {
+       "label": "Alt + Aug until +1 fire spells",
+       "cost": [
+        [
+         "Alt+Aug",
+         1
+        ]
+       ],
+       "chance": 0.00286,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among prefixes"
+      },
+      {
+       "label": "Second sceptre: alt + aug until 20%+ DoT multi",
+       "cost": [
+        [
+         "Alt+Aug",
+         1
+        ]
+       ],
+       "chance": 0.007337,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among suffixes"
+      },
+      {
+       "label": "Recombinate (≈22%, gold only) – a miss loses both",
+       "cost": [
+        [
+         "base:Void Sceptre||84-86",
+         1
+        ]
+       ],
+       "chance": "22/100",
+       "restart": true
+      },
+      {
+       "label": "Multimod + fire DoT multi + fire damage",
+       "cost": [
+        [
+         "Bench: Multimod",
+         1
+        ],
+        [
+         "Bench: mod",
+         2
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "px-cogwork-ring",
+   "name": "RF Cogwork Ring (fractured 18% DoT Multi)",
+   "group": "Gear",
+   "category": "Ring",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "Pohx (pohx.net/crafts)",
+   "summary": "Essence of Delirium (forces 18% DoT multi) until exactly 4 mods, Fracturing Orb the DoT multi, then Anger essence, Reforge Chaos and Reforge Life.",
+   "steps": [
+    "Buy an ilvl 84+ Cogwork Ring (no fractures/influence).",
+    "Essence of Delirium (+ annul) until 18% DoT multi and exactly 3 other mods.",
+    "Fracturing Orb – 1/4 to fracture the DoT multi.",
+    "Deafening Essence of Anger until a T2+ elemental resistance (Harvest swap to fire later); annul down.",
+    "Suffixes cannot be changed + Reforge Chaos for T2+ chaos res; lock suffixes + Reforge Life until happy.",
+    "Craft 17% increased damage; suffix catalysts."
+   ],
+   "sell": {
+    "type": "Cogwork Ring",
+    "rarity": "rare",
+    "anyKind": [
+     {
+      "text": "+#% to Damage over Time Multiplier",
+      "min": 18
+     }
+    ],
+    "mods": [
+     {
+      "kind": "pseudo",
+      "text": "+# total maximum Life",
+      "min": 50
+     },
+     {
+      "kind": "pseudo",
+      "text": "+#% total to Chaos Resistance",
+      "min": 20
+     }
+    ]
+   },
+   "result": [
+    "T2+ fire resistance",
+    "17% increased Damage (crafted)",
+    "Catalyst quality"
+   ],
+   "usage": {
+    "skills": [
+     "Righteous Fire"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Delirium + fracture",
+     "base": {
+      "ninjaBase": {
+       "name": "Cogwork Ring",
+       "influence": "",
+       "ilvl": [
+        84,
+        86
+       ]
+      },
+      "note": "Cogwork Ring ilvl 84+ (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Essence of Delirium until 4 mods (annul extras)",
+       "cost": [
+        [
+         "Essence of Delirium",
+         1
+        ],
+        [
+         "Orb of Annulment",
+         0.5
+        ]
+       ],
+       "chance": "8/12"
+      },
+      {
+       "label": "Fracturing Orb hits the DoT multi",
+       "cost": [
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": "1/4",
+       "restart": true
+      },
+      {
+       "label": "Deafening Essence of Anger until T2+ ele res, annul down",
+       "cost": [
+        [
+         "Deafening Essence of Anger",
+         1
+        ],
+        [
+         "Orb of Annulment",
+         1
+        ]
+       ],
+       "chance": "1/6",
+       "est": true
+      },
+      {
+       "label": "Lock suffixes + Reforge Chaos until T2+ chaos res",
+       "cost": [
+        [
+         "Bench: Suffixes Cannot Be Changed",
+         1
+        ],
+        [
+         "Harvest: Reforge Chaos",
+         1
+        ]
+       ],
+       "chance": "1/3",
+       "est": true
+      },
+      {
+       "label": "Lock suffixes + Reforge Life until good life",
+       "cost": [
+        [
+         "Beast: Suffixes/Prefixes Cannot Be Changed",
+         1
+        ],
+        [
+         "Harvest: Reforge Life",
+         1
+        ]
+       ],
+       "chance": "1/3",
+       "est": true
+      },
+      {
+       "label": "Craft increased damage",
+       "cost": [
+        [
+         "Bench: mod",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "px-fractured-2-amulet",
+   "name": "RF Fractured +2 Amulet (+1 all + +1 fire)",
+   "group": "Gear",
+   "category": "Amulet",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "Pohx (pohx.net/crafts)",
+   "summary": "Fractured T1 DoT multi amulet, alt for +1 all skill gems, beast Hinekora's Lock to preview a suffix regal, Harvest add fire for +1 fire gems, veiled exalt, Aspect of the Spider.",
+   "steps": [
+    "Buy an ilvl 82+ amulet with fractured T1 DoT multi.",
+    "Alt/aug until +1 to level of all skill gems.",
+    "Craicic Croaker + Black Mórrigan: Hinekora's Lock effect; preview Regal and Foulborn Regal, take one that adds a suffix (Blessed Orb resets).",
+    "Craft '1 prefix cannot be changed', scour the suffix; multimod + 2 prefixes cannot be changed + fire attack damage, Harvest add/remove fire for +1 fire gems.",
+    "2 prefixes cannot be changed + Veiled Exalt; unveil life (prefix) or your suffix.",
+    "Fenumus + Black Mórrigan for Aspect of the Spider, craft, anoint, catalysts."
+   ],
+   "sell": {
+    "category": "accessory.amulet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "+# to Level of all Skill Gems",
+      "min": 1
+     },
+     {
+      "text": "+# to Level of all Fire Skill Gems",
+      "min": 1
+     }
+    ],
+    "anyKind": [
+     {
+      "text": "+#% to Damage over Time Multiplier",
+      "min": 20
+     }
+    ]
+   },
+   "result": [
+    "Life or charge/res suffix (veiled)",
+    "Grants Level 30 Aspect of the Spider",
+    "Anointment + catalysts"
+   ],
+   "usage": {
+    "skills": [
+     "Righteous Fire"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Hinekora preview + Harvest add fire",
+     "base": {
+      "trade": {
+       "category": "accessory.amulet",
+       "mods": [
+        {
+         "kind": "fractured",
+         "text": "+#% to Damage over Time Multiplier",
+         "min": 20
+        }
+       ],
+       "ilvl": [
+        82
+       ]
+      },
+      "note": "Amulet ilvl 82+ with fractured T1 DoT multi"
+     },
+     "stages": [
+      {
+       "label": "Alt + Aug until +1 to all skill gems",
+       "cost": [
+        [
+         "Alt+Aug",
+         1
+        ]
+       ],
+       "chance": 0.0005727,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among prefixes"
+      },
+      {
+       "label": "Beast Hinekora's Lock, preview Regal/Foulborn Regal until a suffix",
+       "cost": [
+        [
+         "Beast: Hinekora Lock",
+         1
+        ],
+        [
+         "Blessed Orb",
+         1
+        ]
+       ],
+       "chance": "3/4",
+       "est": true
+      },
+      {
+       "label": "Regal + lock prefix + scour",
+       "cost": [
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Bench: 1 Prefix Cannot Be Changed",
+         1
+        ],
+        [
+         "Orb of Scouring",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Multimod + 2 prefixes locked + Harvest add/remove fire (+1 fire gems)",
+       "cost": [
+        [
+         "Bench: Multimod",
+         1
+        ],
+        [
+         "Bench: 2 Prefixes Cannot Be Changed",
+         1
+        ],
+        [
+         "Harvest: Add/Remove Fire",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "2 prefixes locked + Veiled Exalt, unveil",
+       "cost": [
+        [
+         "Bench: 2 Prefixes Cannot Be Changed",
+         1
+        ],
+        [
+         "Veiled Exalted Orb",
+         1
+        ]
+       ],
+       "chance": "1/2",
+       "est": true
+      },
+      {
+       "label": "Aspect of the Spider (beast) + final craft",
+       "cost": [
+        [
+         "Beast: Aspect of the Spider",
+         1
+        ],
+        [
+         "Bench: mod",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "px-recomb-2-amulet",
+   "name": "RF Recomb +2 Amulet (+1 all + +1 fire)",
+   "group": "Gear",
+   "category": "Amulet",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "Pohx (pohx.net/crafts)",
+   "summary": "Alt amulets for +1 all skill gems and for DoT multi, recombine them, Harvest add fire for +1 fire gems, Hunter's exalt, Aspect of the Spider.",
+   "steps": [
+    "Alt/aug many ilvl 82+ amulets: one with +1 all skill gems (open suffix), one with DoT multi (open prefix); annul bad mods.",
+    "Recombinate (unpredictable) for +1 all + DoT multi (gold only).",
+    "Multimod + 2 prefixes cannot be changed + fire attack damage, Harvest add/remove fire (always +1 fire; may remove DoT multi).",
+    "Remove crafts, craft +55 life, Hunter's Exalted Orb.",
+    "Fenumus + Black Mórrigan for Aspect of the Spider, anoint, catalysts."
+   ],
+   "sell": {
+    "category": "accessory.amulet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "+# to Level of all Skill Gems",
+      "min": 1
+     },
+     {
+      "text": "+# to Level of all Fire Skill Gems",
+      "min": 1
+     },
+     {
+      "text": "+#% to Damage over Time Multiplier",
+      "min": 15
+     }
+    ],
+    "anyKind": []
+   },
+   "result": [
+    "Hunter mod (e.g. Malevolence reservation, charge on kill)",
+    "Grants Level 30 Aspect of the Spider",
+    "+55 to maximum Life (crafted)"
+   ],
+   "usage": {
+    "skills": [
+     "Righteous Fire"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Alt + recombinator",
+     "base": {
+      "ninjaBase": {
+       "name": "Onyx Amulet",
+       "influence": "",
+       "ilvl": [
+        82,
+        86
+       ]
+      },
+      "note": "Onyx Amulet ilvl 82+ (poe.ninja); a second one for the DoT multi half"
+     },
+     "stages": [
+      {
+       "label": "Alt + Aug until +1 to all skill gems",
+       "cost": [
+        [
+         "Alt+Aug",
+         1
+        ]
+       ],
+       "chance": 0.0005727,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among prefixes"
+      },
+      {
+       "label": "Second amulet: alt + aug until 15%+ DoT multi",
+       "cost": [
+        [
+         "Alt+Aug",
+         1
+        ]
+       ],
+       "chance": 0.007847,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among suffixes"
+      },
+      {
+       "label": "Recombinate (≈22%, gold only) – a miss loses both",
+       "cost": [
+        [
+         "base:Onyx Amulet||82-86",
+         1
+        ]
+       ],
+       "chance": "22/100",
+       "restart": true,
+       "est": true
+      },
+      {
+       "label": "Multimod + lock + Harvest add/remove fire (may remove DoT multi)",
+       "cost": [
+        [
+         "Bench: Multimod",
+         1
+        ],
+        [
+         "Bench: 2 Prefixes Cannot Be Changed",
+         1
+        ],
+        [
+         "Harvest: Add/Remove Fire",
+         1
+        ]
+       ],
+       "chance": "3/4",
+       "est": true
+      },
+      {
+       "label": "Craft life + Hunter's Exalted Orb + Aspect of the Spider",
+       "cost": [
+        [
+         "Bench: mod",
+         1
+        ],
+        [
+         "Hunter's Exalted Orb",
+         1
+        ],
+        [
+         "Beast: Aspect of the Spider",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "px-endgame-boots",
+   "name": "RF Endgame Boots (fractured life, regen, veiled MS)",
+   "group": "Gear",
+   "category": "Boots",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "Pohx (pohx.net/crafts)",
+   "summary": "Fractured life pure armour boots, Deafening Essence of Envy until chaos res + % regen + ele res, lock suffixes, Veiled Chaos for a movement speed unveil.",
+   "steps": [
+    "Buy ilvl 85+ pure armour boots (Titan Greaves or better) with fractured life (110+ preferred).",
+    "Deafening Essence of Envy + exalt/annul until chaos res + % life regen + an elemental res (Harvest swap to fire).",
+    "'Suffixes cannot be changed' (bench or ~3 Wild Bristle Matron) + Veiled Chaos; craft evasion while focused and unveil movement speed (+ chill avoid).",
+    "Craft final mod; Grand/Exceptional eldritch embers + ichors and Orb of Conflict."
+   ],
+   "sell": {
+    "category": "armour.boots",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "#% increased Life Regeneration rate",
+      "min": 15
+     },
+     {
+      "kind": "pseudo",
+      "text": "+#% total to Chaos Resistance",
+      "min": 20
+     },
+     {
+      "text": "#% increased Movement Speed",
+      "min": 25
+     }
+    ],
+    "anyKind": [
+     {
+      "text": "+# to maximum Life",
+      "min": 80
+     }
+    ]
+   },
+   "result": [
+    "Fire resistance (Harvest swapped)",
+    "Veiled movement speed + chill/freeze avoidance",
+    "Eldritch implicits: max fire res, regen"
+   ],
+   "usage": {
+    "skills": [
+     "Righteous Fire"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Envy + Veiled Chaos",
+     "base": {
+      "trade": {
+       "type": "Titan Greaves",
+       "mods": [
+        {
+         "kind": "fractured",
+         "text": "+# to maximum Life",
+         "min": 80
+        }
+       ],
+       "ilvl": [
+        85
+       ]
+      },
+      "note": "Titan Greaves ilvl 85+ with fractured life"
+     },
+     "stages": [
+      {
+       "label": "Deafening Essence of Envy + exalt/annul until chaos res + regen + ele res",
+       "cost": [
+        [
+         "Deafening Essence of Envy",
+         1
+        ],
+        [
+         "Exalted Orb",
+         0.5
+        ],
+        [
+         "Orb of Annulment",
+         0.3
+        ]
+       ],
+       "chance": "1/25",
+       "est": true
+      },
+      {
+       "label": "Lock suffixes + Veiled Chaos, unveil movement speed",
+       "cost": [
+        [
+         "Beast: Suffixes/Prefixes Cannot Be Changed",
+         1
+        ],
+        [
+         "Veiled Chaos Orb",
+         1
+        ],
+        [
+         "Bench: mod",
+         1
+        ]
+       ],
+       "chance": "1/3",
+       "est": true
+      },
+      {
+       "label": "Final craft + eldritch implicits",
+       "cost": [
+        [
+         "Bench: mod",
+         1
+        ],
+        [
+         "Grand Eldritch Ember",
+         2
+        ],
+        [
+         "Grand Eldritch Ichor",
+         2
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "px-double-veiled-mittens",
+   "name": "RF Double-Veiled Mittens (regen, AoE + area damage)",
+   "group": "Gear",
+   "category": "Gloves",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "Pohx (pohx.net/crafts)",
+   "summary": "Fractured life pure armour gloves, Envy essence until chaos res + % regen + dex/ele res, then two veiled unveils for area of effect and area damage.",
+   "steps": [
+    "Buy ilvl 85+ pure armour gloves (Titan or better) with fractured life (110+ preferred).",
+    "Deafening Essence of Envy + exalt/annul until chaos res + % regen + dex or ele res.",
+    "Wild Bristle Matron + Veiled Chaos; craft phys damage reduction while focused and unveil – repeat until % area of effect and % area damage.",
+    "Craft damage during any flask effect; eldritch implicits."
+   ],
+   "sell": {
+    "category": "armour.gloves",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "#% increased Life Regeneration rate",
+      "min": 15
+     },
+     {
+      "text": "#% increased Area of Effect",
+      "min": 1
+     },
+     {
+      "kind": "pseudo",
+      "text": "+#% total to Chaos Resistance",
+      "min": 20
+     }
+    ],
+    "anyKind": [
+     {
+      "text": "+# to maximum Life",
+      "min": 80
+     }
+    ]
+   },
+   "result": [
+    "#% increased Area Damage (veiled)",
+    "Damage during any flask effect (crafted)",
+    "Eldritch implicits"
+   ],
+   "usage": {
+    "skills": [
+     "Righteous Fire"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Envy + double veiled",
+     "base": {
+      "trade": {
+       "type": "Titan Gauntlets",
+       "mods": [
+        {
+         "kind": "fractured",
+         "text": "+# to maximum Life",
+         "min": 80
+        }
+       ],
+       "ilvl": [
+        85
+       ]
+      },
+      "note": "Titan Gauntlets ilvl 85+ with fractured life"
+     },
+     "stages": [
+      {
+       "label": "Deafening Essence of Envy + exalt/annul until chaos res + regen + dex/res",
+       "cost": [
+        [
+         "Deafening Essence of Envy",
+         1
+        ],
+        [
+         "Exalted Orb",
+         0.5
+        ],
+        [
+         "Orb of Annulment",
+         0.3
+        ]
+       ],
+       "chance": "1/25",
+       "est": true
+      },
+      {
+       "label": "Matron + Veiled Chaos, unveil AoE + area damage",
+       "cost": [
+        [
+         "Beast: Suffixes/Prefixes Cannot Be Changed",
+         1
+        ],
+        [
+         "Veiled Chaos Orb",
+         1
+        ],
+        [
+         "Bench: mod",
+         1
+        ]
+       ],
+       "chance": "1/5",
+       "est": true
+      },
+      {
+       "label": "Craft + eldritch implicits",
+       "cost": [
+        [
+         "Bench: mod",
+         1
+        ],
+        [
+         "Grand Eldritch Ember",
+         2
+        ],
+        [
+         "Grand Eldritch Ichor",
+         2
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mx-socketed-bow",
+   "name": "Socketed gems bow (+2 bow gems, +1 gems)",
+   "group": "Gear",
+   "category": "Weapon",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1"
+   ],
+   "source": "Maxroll Crafting Resources",
+   "summary": "Corroded + Jagged + Metallic fossils on an ilvl 64+ bow: about 1/8 to land both +2 to Level of Socketed Bow Gems and +1 to Level of Socketed Gems.",
+   "steps": [
+    "Buy an ilvl 64+ bow base (6-link if you sell it as a levelling/support bow).",
+    "Corroded + Jagged + Metallic Fossil in a Powerful Chaotic Resonator until both socketed gem level mods (~1/8 per Maxroll)."
+   ],
+   "sell": {
+    "category": "weapon.bow",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "+# to Level of Socketed Bow Gems",
+      "min": 2
+     },
+     {
+      "text": "+# to Level of Socketed Gems",
+      "min": 1
+     }
+    ],
+    "anyKind": []
+   },
+   "result": [
+    "Any other mods – sells on the two gem levels"
+   ],
+   "usage": {
+    "skills": [
+     "Lightning Arrow"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Fossil: Corroded + Jagged + Metallic",
+     "base": {
+      "ninjaBase": {
+       "name": "Spine Bow",
+       "influence": "",
+       "ilvl": [
+        82,
+        86
+       ]
+      },
+      "note": "Spine Bow (poe.ninja); any ilvl 64+ bow works"
+     },
+     "stages": [
+      {
+       "label": "Corroded + Jagged + Metallic until +2 bow gems & +1 gems",
+       "cost": [
+        [
+         "Corroded Fossil",
+         1
+        ],
+        [
+         "Jagged Fossil",
+         1
+        ],
+        [
+         "Metallic Fossil",
+         1
+        ],
+        [
+         "Powerful Chaotic Resonator",
+         1
+        ]
+       ],
+       "chance": 0.1699,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
+      }
+     ]
+    }
    ]
   },
   {
@@ -3972,7 +5880,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-chaos",
@@ -4047,7 +5956,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-claw",
@@ -4170,7 +6080,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-cold",
@@ -4339,7 +6250,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-shield",
@@ -4503,7 +6415,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-dual",
@@ -4583,7 +6496,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-ele",
@@ -4689,7 +6603,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-fire",
@@ -4856,7 +6771,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-light",
@@ -5015,7 +6931,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-mace",
@@ -5113,7 +7030,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-minion",
@@ -5236,7 +7154,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-phys",
@@ -5342,7 +7261,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-spell",
@@ -5454,7 +7374,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-spell-both",
@@ -5523,7 +7444,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-sword",
@@ -5621,7 +7543,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-2h",
@@ -5787,7 +7710,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-wand",
@@ -5893,7 +7817,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-area",
@@ -6021,7 +7946,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-brand",
@@ -6091,7 +8017,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-burn",
@@ -6264,7 +8191,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-channel",
@@ -6340,7 +8268,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-chaosdot",
@@ -6464,7 +8393,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-crit",
@@ -6570,7 +8500,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-exert",
@@ -6681,7 +8612,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-flask",
@@ -6805,7 +8737,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-herald",
@@ -6926,7 +8859,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-minherald",
@@ -7034,7 +8968,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-minlife",
@@ -7108,7 +9043,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-physdot",
@@ -7225,7 +9161,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-proj-repeater",
@@ -7307,7 +9244,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-proj-stream",
@@ -7416,7 +9354,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-totem-echo",
@@ -7491,7 +9430,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-totem-sentries",
@@ -7603,7 +9543,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-trap",
@@ -7756,7 +9697,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-armour",
@@ -7819,7 +9761,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-chaosres",
@@ -7882,7 +9825,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-84-manares",
@@ -7972,7 +9916,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-84-bow",
@@ -8068,7 +10013,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-84-minion",
@@ -8164,7 +10110,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-84-shield",
@@ -8260,7 +10207,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "cl-84-spell",
@@ -8356,7 +10304,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "fr-spine-arrows",
@@ -8472,14 +10421,15 @@
          1
         ]
        ],
-       "chance": 0.0016,
+       "chance": 0.0008625,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "fr-necrotic-suppress",
@@ -8593,14 +10543,15 @@
          1
         ]
        ],
-       "chance": 0.0032,
+       "chance": 0.001488,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "fr-convoking-minion",
@@ -8723,14 +10674,15 @@
          1
         ]
        ],
-       "chance": 0.08528,
+       "chance": 0.08431,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "fr-convoking-chaosdot",
@@ -8850,14 +10802,15 @@
          1
         ]
        ],
-       "chance": 0.006437,
+       "chance": 0.0033,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "fr-profane-projspeed",
@@ -8973,14 +10926,15 @@
          1
         ]
        ],
-       "chance": 0.01606,
+       "chance": 0.006213,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "fr-kinetic-critmulti",
@@ -9098,14 +11052,15 @@
          1
         ]
        ],
-       "chance": 0.06885,
+       "chance": 0.07272,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "fr-wand-spelldmg",
@@ -9225,14 +11180,15 @@
          1
         ]
        ],
-       "chance": 0.02697,
+       "chance": 0.03121,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "fr-tss-spelldmg",
@@ -9352,14 +11308,15 @@
          1
         ]
        ],
-       "chance": 0.07736,
+       "chance": 0.07644,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "fr-boots-suppress",
@@ -9478,14 +11435,15 @@
          1
         ]
        ],
-       "chance": 0.02239,
+       "chance": 0.01798,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "fr-boots-abyss",
@@ -9609,7 +11567,8 @@
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "fr-amethyst-life",
@@ -9725,14 +11684,15 @@
          1
         ]
        ],
-       "chance": 0.1265,
+       "chance": 0.1216,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "fr-bone-life",
@@ -9850,14 +11810,15 @@
          1
         ]
        ],
-       "chance": 0.1553,
+       "chance": 0.1304,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "fr-vermillion-life",
@@ -9973,14 +11934,15 @@
          1
         ]
        ],
-       "chance": 0.1265,
+       "chance": 0.1216,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "fr-amulet-dotmulti",
@@ -10094,14 +12056,15 @@
          1
         ]
        ],
-       "chance": 0.004837,
+       "chance": 0.004638,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "fr-amulet-life",
@@ -10217,14 +12180,15 @@
          1
         ]
        ],
-       "chance": 0.09225,
+       "chance": 0.09965,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "fr-quiver-bowcrit",
@@ -10344,14 +12308,15 @@
          1
         ]
        ],
-       "chance": 0.1603,
+       "chance": 0.1457,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "fr-regalia-es",
@@ -10474,14 +12439,15 @@
          1
         ]
        ],
-       "chance": 0.2287,
+       "chance": 0.2147,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "fr-axe-phys",
@@ -10604,14 +12570,15 @@
          1
         ]
        ],
-       "chance": 0.0048,
+       "chance": 0.0024,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "fr-sword-cold",
@@ -10732,14 +12699,15 @@
          1
         ]
        ],
-       "chance": 0.2239,
+       "chance": 0.2285,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "fr-jewel-life",
@@ -10857,14 +12825,15 @@
          1
         ]
        ],
-       "chance": 0.0851,
+       "chance": 0.06742,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   },
   {
    "id": "fr-jewel-dotmulti",
@@ -10978,14 +12947,15 @@
          1
         ]
        ],
-       "chance": 0.01057,
+       "chance": 0.007675,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     }
-   ]
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
   }
  ]
 }

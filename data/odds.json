@@ -1,126 +1,178 @@
 {
  "source": "RePoE 3.30.0.6",
- "generatedAt": "2026-12-08T10:22:29.188Z",
+ "generatedAt": "2026-12-08T10:46:38.970Z",
  "odds": {
+  "{\"base\":\"Archdemon Crown\",\"ilvl\":84,\"influences\":[\"elder\"],\"kind\":\"reforge\",\"tag\":\"fire\",\"targets\":[{\"stat\":\"local_display_socketed_gems_supported_by_level_x_increased_burning_damage\"},{\"stat\":\"local_display_socketed_gems_get_concentrated_area_level\"}]}": {
+   "p": 0.01494,
+   "note": "80,000 simulated Harvest fire reforges"
+  },
+  "{\"base\":\"Eternal Burgonet\",\"essence\":\"Essence of Horror\",\"ilvl\":84,\"influences\":[\"elder\"],\"kind\":\"essence\",\"targets\":[{\"stat\":\"local_display_socketed_gems_supported_by_level_x_increased_burning_damage\"}]}": {
+   "p": 0.04995,
+   "note": "80,000 simulated Essence of Horror rerolls (forces: Socketed Gems deal 30% more Elemental Damage)"
+  },
+  "{\"base\":\"Eternal Burgonet\",\"ilvl\":84,\"influences\":[\"shaper\"],\"kind\":\"alt\",\"target\":{\"stat\":\"local_display_socketed_gems_supported_by_level_x_trap_and_mine_damage\"}}": {
+   "p": 0.008711,
+   "note": "alt+aug: weight share among suffixes"
+  },
+  "{\"base\":\"Colossal Tower Shield\",\"ilvl\":84,\"influences\":[\"shaper\"],\"kind\":\"alt\",\"target\":{\"min\":3,\"stat\":\"recover_%_of_maximum_life_on_block\"}}": {
+   "p": 0.01002,
+   "note": "alt+aug: weight share among suffixes"
+  },
+  "{\"base\":\"Colossal Tower Shield\",\"ilvl\":84,\"influences\":[\"hunter\"],\"kind\":\"alt\",\"target\":{\"stat\":\"local_display_socketed_gems_have_mana_reservation_+%\"}}": {
+   "p": 0.01331,
+   "note": "alt+aug: weight share among suffixes"
+  },
+  "{\"base\":\"Colossal Tower Shield\",\"ilvl\":84,\"influences\":[\"shaper\"],\"kind\":\"alt\",\"target\":{\"min\":1,\"stat\":\"number_of_additional_totems_allowed\"}}": {
+   "p": 0.01515,
+   "note": "alt+aug: weight share among prefixes"
+  },
+  "{\"base\":\"Colossal Tower Shield\",\"ilvl\":84,\"influences\":[\"warlord\"],\"kind\":\"alt\",\"target\":{\"min\":3,\"stat\":\"recover_%_of_maximum_life_on_block\"}}": {
+   "p": 0.003241,
+   "note": "alt+aug: weight share among suffixes"
+  },
+  "{\"base\":\"Colossal Tower Shield\",\"ilvl\":84,\"influences\":[\"shaper\"],\"kind\":\"reforge\",\"tag\":\"life\",\"targets\":[{\"min\":3,\"stat\":\"recover_%_of_maximum_life_on_block\"}]}": {
+   "p": 0.05401,
+   "note": "80,000 simulated Harvest life reforges"
+  },
+  "{\"base\":\"Void Sceptre\",\"ilvl\":84,\"kind\":\"alt\",\"target\":{\"min\":1,\"stat\":\"fire_spell_skill_gem_level_+\"}}": {
+   "p": 0.00286,
+   "note": "alt+aug: weight share among prefixes"
+  },
+  "{\"base\":\"Void Sceptre\",\"ilvl\":84,\"kind\":\"alt\",\"target\":{\"min\":20,\"stat\":\"dot_multiplier_+\"}}": {
+   "p": 0.007337,
+   "note": "alt+aug: weight share among suffixes"
+  },
+  "{\"base\":\"Onyx Amulet\",\"ilvl\":84,\"kind\":\"alt\",\"target\":{\"min\":1,\"stat\":\"all_skill_gem_level_+\"}}": {
+   "p": 0.0005727,
+   "note": "alt+aug: weight share among prefixes"
+  },
+  "{\"base\":\"Onyx Amulet\",\"ilvl\":84,\"kind\":\"alt\",\"target\":{\"min\":15,\"stat\":\"dot_multiplier_+\"}}": {
+   "p": 0.007847,
+   "note": "alt+aug: weight share among suffixes"
+  },
+  "{\"base\":\"Spine Bow\",\"fossils\":[\"Corroded Fossil\",\"Jagged Fossil\",\"Metallic Fossil\"],\"ilvl\":84,\"kind\":\"fossil\",\"targets\":[{\"min\":2,\"stat\":\"local_socketed_bow_gem_level_+\"},{\"min\":1,\"stat\":\"local_socketed_gem_level_+\"}]}": {
+   "p": 0.1699,
+   "note": "80,000 simulated fossil rerolls"
+  },
   "{\"base\":\"Spine Bow\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":2,\"stat\":\"number_of_additional_arrows\"}}": {
-   "p": 0.0016,
-   "note": "80,000 simulated rerolls"
+   "p": 0.0008625,
+   "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Necrotic Armour\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":22,\"stat\":\"base_spell_suppression_chance_%\"}}": {
-   "p": 0.0032,
-   "note": "80,000 simulated rerolls"
+   "p": 0.001488,
+   "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Convoking Wand\",\"fossils\":[\"Fractured Fossil\",\"Bound Fossil\"],\"fracture\":true,\"ilvl\":82,\"kind\":\"fossil\",\"target\":{\"min\":30,\"stat\":\"minion_damage_+%\"}}": {
-   "p": 0.08528,
-   "note": "80,000 simulated rerolls"
+   "p": 0.08431,
+   "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Convoking Wand\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":20,\"stat\":\"chaos_dot_multiplier_+\"}}": {
    "p": 0.005115,
    "note": "alt+aug: weight share among suffixes"
   },
   "{\"base\":\"Convoking Wand\",\"fossils\":[\"Fractured Fossil\",\"Corroded Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":20,\"stat\":\"chaos_dot_multiplier_+\"}}": {
-   "p": 0.006437,
-   "note": "80,000 simulated rerolls"
+   "p": 0.0033,
+   "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Profane Wand\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":42,\"stat\":\"base_projectile_speed_+%\"}}": {
    "p": 0.01268,
    "note": "alt+aug: weight share among suffixes"
   },
   "{\"base\":\"Profane Wand\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":42,\"stat\":\"base_projectile_speed_+%\"}}": {
-   "p": 0.01606,
-   "note": "80,000 simulated rerolls"
+   "p": 0.006213,
+   "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Kinetic Wand\",\"fossils\":[\"Fractured Fossil\",\"Deft Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":25,\"stat\":\"base_critical_strike_multiplier_+\"}}": {
-   "p": 0.06885,
-   "note": "80,000 simulated rerolls"
+   "p": 0.07272,
+   "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Profane Wand\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":60,\"stat\":\"spell_damage_+%\"}}": {
    "p": 0.02127,
    "note": "alt+aug: weight share among prefixes"
   },
   "{\"base\":\"Profane Wand\",\"fossils\":[\"Fractured Fossil\",\"Aetheric Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":60,\"stat\":\"spell_damage_+%\"}}": {
-   "p": 0.02697,
-   "note": "80,000 simulated rerolls"
+   "p": 0.03121,
+   "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Titanium Spirit Shield\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":40,\"stat\":\"spell_damage_+%\"}}": {
    "p": 0.04396,
    "note": "alt+aug: weight share among prefixes"
   },
   "{\"base\":\"Titanium Spirit Shield\",\"fossils\":[\"Fractured Fossil\",\"Aetheric Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":40,\"stat\":\"spell_damage_+%\"}}": {
-   "p": 0.07736,
-   "note": "80,000 simulated rerolls"
+   "p": 0.07644,
+   "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Two-Toned Boots\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":8,\"stat\":\"base_spell_suppression_chance_%\"}}": {
    "p": 0.03092,
    "note": "alt+aug: weight share among suffixes"
   },
   "{\"base\":\"Two-Toned Boots\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":8,\"stat\":\"base_spell_suppression_chance_%\"}}": {
-   "p": 0.02239,
-   "note": "80,000 simulated rerolls"
+   "p": 0.01798,
+   "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Amethyst Ring\",\"fossils\":[\"Fractured Fossil\",\"Pristine Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":40,\"stat\":\"base_maximum_life\"}}": {
-   "p": 0.1265,
-   "note": "80,000 simulated rerolls"
+   "p": 0.1216,
+   "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Bone Ring\",\"fossils\":[\"Fractured Fossil\",\"Pristine Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":30,\"stat\":\"base_maximum_life\"}}": {
-   "p": 0.1553,
-   "note": "80,000 simulated rerolls"
+   "p": 0.1304,
+   "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Vermillion Ring\",\"fossils\":[\"Fractured Fossil\",\"Pristine Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":40,\"stat\":\"base_maximum_life\"}}": {
-   "p": 0.1265,
-   "note": "80,000 simulated rerolls"
+   "p": 0.1216,
+   "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Onyx Amulet\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":15,\"stat\":\"dot_multiplier_+\"}}": {
-   "p": 0.004837,
-   "note": "80,000 simulated rerolls"
+   "p": 0.004638,
+   "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Onyx Amulet\",\"fossils\":[\"Fractured Fossil\",\"Pristine Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":60,\"stat\":\"base_maximum_life\"}}": {
-   "p": 0.09225,
-   "note": "80,000 simulated rerolls"
+   "p": 0.09965,
+   "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Primal Arrow Quiver\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":15,\"stat\":\"bow_critical_strike_multiplier_+\"}}": {
    "p": 0.06175,
    "note": "alt+aug: weight share among suffixes"
   },
   "{\"base\":\"Primal Arrow Quiver\",\"fossils\":[\"Fractured Fossil\",\"Deft Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":15,\"stat\":\"bow_critical_strike_multiplier_+\"}}": {
-   "p": 0.1603,
-   "note": "80,000 simulated rerolls"
+   "p": 0.1457,
+   "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Vaal Regalia\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":1,\"stat\":\"local_energy_shield_+%\"}}": {
    "p": 0.2295,
    "note": "alt+aug: weight share among prefixes"
   },
   "{\"base\":\"Vaal Regalia\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":1,\"stat\":\"local_energy_shield_+%\"}}": {
-   "p": 0.2287,
-   "note": "80,000 simulated rerolls"
+   "p": 0.2147,
+   "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Vaal Axe\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":155,\"stat\":\"local_physical_damage_+%\"}}": {
    "p": 0.001512,
    "note": "alt+aug: weight share among prefixes"
   },
   "{\"base\":\"Vaal Axe\",\"fossils\":[\"Fractured Fossil\",\"Jagged Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":155,\"stat\":\"local_physical_damage_+%\"}}": {
-   "p": 0.0048,
-   "note": "80,000 simulated rerolls"
+   "p": 0.0024,
+   "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Jewelled Foil\",\"fossils\":[\"Fractured Fossil\",\"Frigid Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":1,\"stat\":\"local_minimum_added_cold_damage\"}}": {
-   "p": 0.2239,
-   "note": "80,000 simulated rerolls"
+   "p": 0.2285,
+   "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Cobalt Jewel\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":5,\"stat\":\"maximum_life_+%\"}}": {
    "p": 0.01918,
    "note": "alt+aug: weight share among prefixes"
   },
   "{\"base\":\"Cobalt Jewel\",\"fossils\":[\"Fractured Fossil\",\"Pristine Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":5,\"stat\":\"maximum_life_+%\"}}": {
-   "p": 0.0851,
-   "note": "80,000 simulated rerolls"
+   "p": 0.06742,
+   "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Viridian Jewel\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":1,\"stat\":\"dot_multiplier_+\"}}": {
    "p": 0.01549,
    "note": "alt+aug: weight share among suffixes"
   },
   "{\"base\":\"Viridian Jewel\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":1,\"stat\":\"dot_multiplier_+\"}}": {
-   "p": 0.01057,
-   "note": "80,000 simulated rerolls"
+   "p": 0.007675,
+   "note": "80,000 simulated fossil rerolls"
   }
  }
 }

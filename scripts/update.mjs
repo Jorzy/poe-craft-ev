@@ -102,6 +102,11 @@ async function ninjaBases(league, crafts) {
       const b = m.base;
       if (b?.ninjaBase) wantBases.set(baseKey(b.ninjaBase), b.ninjaBase);
       if (b?.ninjaCluster) wantClusters.set(clusterKey(b.ninjaCluster), b.ninjaCluster);
+      for (const st of m.stages) for (const [it] of st.cost) {
+        if (!it.startsWith("base:")) continue;
+        const [name, influence, range] = it.slice(5).split("|");
+        wantBases.set(it, { name, influence, ilvl: range.split("-").map(Number) });
+      }
     }
   }
   const bases = {};

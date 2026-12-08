@@ -1,13 +1,16 @@
 // Computes crafting odds from real mod weights (RePoE game data) and writes data/odds.json.
 // Mod weights only change with game patches, so run this after a patch, not on every price update:
-//   node scripts/compute-odds.mjs            (downloads RePoE)
-//   REPOE_DIR=path node scripts/compute-odds.mjs   (uses local mods.json, base_items.json, fossils.json)
+//   node scripts/compute-odds.mjs                  (downloads RePoE)
+//   REPOE_DIR=path node scripts/compute-odds.mjs   (uses local mods.json, base_items.json, fossils.json, essences.json)
 //
-// Supported odds specs (attached to a stage as `odds` in data/*.src.mjs):
-//   { kind: "alt", base, ilvl, target }                  – Alt (+Aug when needed) hits the target mod
-//   { kind: "fossil", base, ilvl, fossils, target, fracture } – one fossil reroll; with fracture:true the
-//                                                           target must also be the mod that gets fractured
-// target = { stat: "<RePoE stat id>", min: <value> } – the roll must be at least `min`.
+// Odds specs (attached to a stage as `odds` in data/*.src.mjs):
+//   { kind: "alt", base, ilvl, target, influences? }           – Alt (+Aug when needed) hits the target mod
+//   { kind: "fossil", base, ilvl, fossils, targets, fracture? } – one fossil reroll hits every target;
+//                                                                with fracture:true one target must also be the fractured mod
+//   { kind: "reforge", base, ilvl, tag, targets, influences? }  – Harvest "reforge with a <tag> modifier" hits every target
+//   { kind: "essence", base, ilvl, essence, targets, influences? } – essence reroll hits every target
+// target = { stat: "<RePoE stat id>", min: <value> }; `target` is shorthand for `targets: [target]`.
+// influences: ["shaper" | "elder" | "crusader" | "redeemer" | "hunter" | "warlord"] adds those influenced mods to the pool.
 
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -22,6 +25,9 @@ const SIMS = Number(process.env.SIMS || 80000);
 // Rare mod-count distribution (community-measured): items 4/5/6 mods, jewels 3/4.
 const RARE_COUNTS = { item: [[4, 8 / 12], [5, 3 / 12], [6, 1 / 12]], jewel: [[3, 0.5], [4, 0.5]] };
 const AFFIX_CAP = { item: 3, jewel: 2, abyss_jewel: 2 };
+const INFLUENCE_TAG = { shaper: "shaper", elder: "elder", crusader: "crusader", redeemer: "eyrie", hunter: "basilisk", warlord: "adjudicator" };
+const SLOT_TAGS = ["shield", "helmet", "gloves", "boots", "body_armour", "amulet", "ring", "belt", "quiver", "bow", "wand", "sceptre", "rune_dagger", "dagger", "claw", "staff", "warstaff",
+  "2h_sword", "2h_axe", "2h_mace", "sword", "axe", "mace"];
 
 async function load(name) {
   if (process.env.REPOE_DIR) return JSON.parse(await readFile(path.join(process.env.REPOE_DIR, `${name}.json`), "utf8"));
@@ -29,7 +35,6 @@ async function load(name) {
   if (!r.ok) throw new Error(`RePoE ${name}: ${r.status}`);
   return r.json();
 }
-
 
 function rollFraction(mod, target) {
   // Chance that the mod rolls target.stat >= target.min (0 if the mod does not have the stat)
@@ -42,18 +47,24 @@ function rollFraction(mod, target) {
 }
 
 function main(data) {
-  const { mods, bases, fossils } = data;
+  const { mods, bases, fossils, essences } = data;
   const fossilByName = Object.fromEntries(Object.values(fossils).map((f) => [f.name, f]));
+  const essenceByName = Object.fromEntries(Object.values(essences).map((e) => [e.name, e]));
   const baseByName = {};
   for (const b of Object.values(bases)) if (!baseByName[b.name] && b.release_state !== "unreleased") baseByName[b.name] = b;
 
   const poolCache = {};
-  function pool(baseName, ilvl) {
-    const key = `${baseName}|${ilvl}`;
+  function pool(baseName, ilvl, influences = []) {
+    const key = `${baseName}|${ilvl}|${influences.join(",")}`;
     if (poolCache[key]) return poolCache[key];
     const b = baseByName[baseName];
     if (!b) throw new Error(`Unknown base ${baseName}`);
     const tags = new Set(b.tags);
+    const slot = SLOT_TAGS.find((t) => b.tags.includes(t));
+    for (const inf of influences) {
+      if (!INFLUENCE_TAG[inf] || !slot) throw new Error(`Can't add ${inf} influence to ${baseName}`);
+      tags.add(`${slot}_${INFLUENCE_TAG[inf]}`);
+    }
     const out = [];
     for (const m of Object.values(mods)) {
       if (m.domain !== b.domain || !["prefix", "suffix"].includes(m.generation_type)) continue;
@@ -65,8 +76,10 @@ function main(data) {
     return (poolCache[key] = { base: b, mods: out });
   }
 
+  const targetsOf = (o) => o.targets || [o.target];
+
   function alt(o) {
-    const p = pool(o.base, o.ilvl);
+    const p = pool(o.base, o.ilvl, o.influences);
     let best = 0, side = null;
     for (const s of ["prefix", "suffix"]) {
       const W = p.mods.filter((x) => x.m.generation_type === s).reduce((a, x) => a + x.w, 0);
@@ -76,42 +89,70 @@ function main(data) {
     return { p: best, note: `alt+aug: weight share among ${side}es` };
   }
 
-  function fossil(o) {
-    const p = pool(o.base, o.ilvl);
-    const mults = (o.fossils || []).map((n) => {
-      const f = fossilByName[n];
-      if (!f) throw new Error(`Unknown fossil ${n}`);
-      return [...(f.positive_mod_weights || []), ...(f.negative_mod_weights || [])];
-    });
+  // Monte Carlo rare reroll. `first` optionally forces/limits the first mod (essence or Harvest tag).
+  function rare(o, { mult = [], first = null } = {}) {
+    const p = pool(o.base, o.ilvl, o.influences);
+    const targets = targetsOf(o);
     const cand = p.mods.map(({ m, w }) => {
       let ww = w;
-      for (const list of mults) for (const { tag, weight } of list) if ((m.implicit_tags || []).includes(tag)) ww *= weight / 100;
-      return { m, w: ww, groups: new Set(m.groups), hit: rollFraction(m, o.target) };
+      for (const list of mult) for (const { tag, weight } of list) if ((m.implicit_tags || []).includes(tag)) ww *= weight / 100;
+      return { m, w: ww, groups: new Set(m.groups), hit: targets.map((t) => rollFraction(m, t)) };
     }).filter((x) => x.w > 0);
     const kind = p.base.domain === "item" ? "item" : "jewel";
     const counts = RARE_COUNTS[kind];
     const cap = AFFIX_CAP[p.base.domain] ?? 3;
-    let rngState = 12345;
-    const rnd = () => ((rngState = (rngState * 1103515245 + 12345) >>> 0) / 4294967296);
+    // mulberry32 – a proper 32-bit PRNG (plain LCG math overflows double precision)
+    const rnd = (() => { let a = 12345 >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
+    const pick = (list) => {
+      const W = list.reduce((a, x) => a + x.w, 0);
+      if (!W) return null;
+      let t = rnd() * W;
+      for (const x of list) { if (t < x.w) return x; t -= x.w; }
+      return list[list.length - 1];
+    };
     let success = 0;
     for (let i = 0; i < SIMS; i++) {
       let r = rnd(), n = counts[counts.length - 1][0];
       for (const [c, pc] of counts) { if (r < pc) { n = c; break; } r -= pc; }
-      const used = new Set(); let pre = 0, suf = 0, hit = false, picked = 0;
+      const used = new Set(); let pre = 0, suf = 0, picked = 0;
+      const got = targets.map(() => false); const hitIdx = [];
       for (let k = 0; k < n; k++) {
-        const ok = cand.filter((x) => (x.m.generation_type === "prefix" ? pre < cap : suf < cap) && ![...x.groups].some((g) => used.has(g)));
-        const W = ok.reduce((a, x) => a + x.w, 0);
-        if (!W) break;
-        let t = rnd() * W, chosen = ok[ok.length - 1];
-        for (const x of ok) { if (t < x.w) { chosen = x; break; } t -= x.w; }
+        let chosen;
+        if (k === 0 && first) chosen = first.fixed ? { m: first.fixed, groups: new Set(first.fixed.groups), hit: targets.map((t) => rollFraction(first.fixed, t)) } : pick(cand.filter(first.filter));
+        else chosen = pick(cand.filter((x) => (x.m.generation_type === "prefix" ? pre < cap : suf < cap) && ![...x.groups].some((g) => used.has(g))));
+        if (!chosen) break;
         chosen.groups.forEach((g) => used.add(g));
         chosen.m.generation_type === "prefix" ? pre++ : suf++;
         picked++;
-        if (!hit && rnd() < chosen.hit) hit = true;
+        chosen.hit.forEach((h, ti) => { if (!got[ti] && h && rnd() < h) { got[ti] = true; hitIdx.push(picked); } });
       }
-      if (hit && (!o.fracture || rnd() < 1 / picked)) success++;
+      if (got.every(Boolean) && (!o.fracture || rnd() < 1 / picked)) success++;
     }
-    return { p: success / SIMS, note: `${SIMS.toLocaleString("en-US")} simulated rerolls` };
+    return success / SIMS;
+  }
+
+  function fossil(o) {
+    const mult = (o.fossils || []).map((n) => {
+      const f = fossilByName[n];
+      if (!f) throw new Error(`Unknown fossil ${n}`);
+      return [...(f.positive_mod_weights || []), ...(f.negative_mod_weights || [])];
+    });
+    return { p: rare(o, { mult }), note: `${SIMS.toLocaleString("en-US")} simulated fossil rerolls` };
+  }
+
+  function reforge(o) {
+    // Harvest "Reforge ... including a <tag> modifier": the first mod is drawn from mods with that tag
+    const filter = (x) => (x.m.implicit_tags || []).includes(o.tag);
+    return { p: rare(o, { first: { filter } }), note: `${SIMS.toLocaleString("en-US")} simulated Harvest ${o.tag} reforges` };
+  }
+
+  function essence(o) {
+    const e = essenceByName[o.essence];
+    if (!e) throw new Error(`Unknown essence ${o.essence}`);
+    const cls = baseByName[o.base].item_class;
+    const modId = e.mods[cls];
+    if (!modId || !mods[modId]) throw new Error(`${o.essence} has no mod for ${cls}`);
+    return { p: rare(o, { first: { fixed: mods[modId] } }), note: `${SIMS.toLocaleString("en-US")} simulated ${o.essence} rerolls (forces: ${mods[modId].text?.split("\n")[0]})` };
   }
 
   const specs = new Map();
@@ -119,10 +160,12 @@ function main(data) {
   const out = {};
   for (const [key, o] of specs) {
     try {
-      const r = o.kind === "alt" ? alt(o) : o.kind === "fossil" ? fossil(o) : null;
-      if (!r) throw new Error(`unknown kind ${o.kind}`);
+      const fn = { alt, fossil, reforge, essence }[o.kind];
+      if (!fn) throw new Error(`unknown kind ${o.kind}`);
+      const r = fn(o);
       out[key] = { ...r, p: Number(r.p.toPrecision(4)) };
-      console.log(`${(r.p ? `1/${(1 / r.p).toFixed(1)}` : "0").padEnd(10)} ${o.kind} ${o.base} ${o.target.stat}>=${o.target.min ?? "any"} ${(o.fossils || []).join("+")}`);
+      const tg = targetsOf(o).map((t) => `${t.stat}>=${t.min ?? "any"}`).join(" & ");
+      console.log(`${(r.p ? `1/${(1 / r.p).toFixed(1)}` : "0").padEnd(10)} ${o.kind} ${o.base} ${(o.influences || []).join("+")} ${tg} ${(o.fossils || []).join("+")}${o.tag || ""}${o.essence || ""}`);
     } catch (e) {
       console.log(`ERROR ${key}: ${e.message}`);
     }
@@ -130,10 +173,10 @@ function main(data) {
   return out;
 }
 
-const [mods, bases, fossils, version] = await Promise.all([
-  load("mods"), load("base_items"), load("fossils"),
+const [mods, bases, fossils, essences, version] = await Promise.all([
+  load("mods"), load("base_items"), load("fossils"), load("essences"),
   process.env.REPOE_DIR ? Promise.resolve(process.env.REPOE_VERSION || "local") : fetch(`${REPOE}/version.txt`).then((r) => r.text()),
 ]);
-const odds = main({ mods, bases, fossils });
+const odds = main({ mods, bases, fossils, essences });
 await writeFile(path.join(ROOT, "data", "odds.json"), JSON.stringify({ source: `RePoE ${version.trim()}`, generatedAt: new Date().toISOString(), odds }, null, 1));
 console.log(`data/odds.json: ${Object.keys(odds).length} odds`);

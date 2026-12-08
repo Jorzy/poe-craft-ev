@@ -1,7 +1,27 @@
 {
  "source": "RePoE 3.30.0.6",
- "generatedAt": "2026-12-08T14:41:13.618Z",
+ "generatedAt": "2026-12-08T15:03:10.436Z",
  "odds": {
+  "{\"annul\":true,\"base\":\"Titanium Spirit Shield\",\"ilvl\":84,\"keep\":{\"type\":\"WeaponSpellDamage\"},\"kind\":\"reforge\",\"open\":{\"suffix\":1},\"tag\":\"physical\",\"targets\":[{\"min\":1,\"stat\":\"physical_spell_skill_gem_level_+\"}]}": {
+   "p": 0.04806,
+   "note": "200,000 simulated Harvest physical reforges; annul to free slots (0.01 annuls per attempt)",
+   "extraCost": [
+    [
+     "Orb of Annulment",
+     0.007
+    ]
+   ]
+  },
+  "{\"annul\":true,\"base\":\"Profane Wand\",\"fossils\":[\"Corroded Fossil\",\"Shuddering Fossil\",\"Aetheric Fossil\"],\"ilvl\":84,\"keep\":{\"type\":\"ProjectileSpeed\"},\"kind\":\"fossil\",\"open\":{\"prefix\":1,\"suffix\":1},\"targets\":[{\"min\":1,\"stat\":\"spell_skill_gem_level_+\"}]}": {
+   "p": 0.02684,
+   "note": "200,000 simulated fossil rerolls; annul to free slots (0.06 annuls per attempt)",
+   "extraCost": [
+    [
+     "Orb of Annulment",
+     0.062
+    ]
+   ]
+  },
   "{\"base\":\"Archdemon Crown\",\"ilvl\":84,\"influences\":[\"elder\"],\"kind\":\"reforge\",\"tag\":\"fire\",\"targets\":[{\"stat\":\"local_display_socketed_gems_supported_by_level_x_increased_burning_damage\"},{\"stat\":\"local_display_socketed_gems_get_concentrated_area_level\"}]}": {
    "p": 0.01494,
    "note": "80,000 simulated Harvest fire reforges"

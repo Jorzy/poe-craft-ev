@@ -70,7 +70,11 @@ try { oddsFile = JSON.parse(await readFile(path.join(ROOT, "data", "odds.json"),
 let applied = 0;
 for (const c of crafts) for (const m of c.methods) for (const s of m.stages) {
   const o = s.odds && oddsFile.odds[oddsKey(s.odds)];
-  if (o && o.p > 0) { s.chance = o.p; s.est = false; s.computed = `${oddsFile.source}: ${o.note}`; applied++; }
+  if (o && o.p > 0) {
+    s.chance = o.p; s.est = false; s.computed = `${oddsFile.source}: ${o.note}`; applied++;
+    // e.g. the Orbs of Annulment an attempt uses on average to free affix slots
+    for (const [item, n] of o.extraCost || []) s.cost = [...s.cost.filter(([x]) => x !== item), [item, n]];
+  }
   delete s.odds;
 }
 console.log(`odds applied: ${applied}`);

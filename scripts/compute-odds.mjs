@@ -13,6 +13,14 @@
 // target = { stat: "<RePoE stat id>", min: <value>, type?: "<RePoE mod type>" }; `target` is shorthand for `targets: [target]`.
 // type limits the hit to one mod group (e.g. the % defence + stun recovery hybrid, not the pure % mod).
 // influences: ["shaper" | "elder" | "crusader" | "redeemer" | "hunter" | "warlord"] adds those influenced mods to the pool.
+// Rerolls (fossil / reforge / essence) also take:
+//   keep: { type: "<RePoE mod type>" } – a fractured mod already on the item: it stays, takes its prefix/suffix
+//         slot and counts towards the item's 4–6 mods, and nothing of its group can roll
+//   open: { prefix: n, suffix: n } – the roll only counts when at least that many prefixes/suffixes stay
+//         free, e.g. for a following Harvest "Add" (needs a free prefix) or a bench metamod (needs a free suffix)
+//   annul: true – a hit without the free slots is annulled (random non-fractured mod) until the slots are
+//         free; an annul that removes a target mod loses the attempt. The average number of Orbs of
+//         Annulment per attempt is returned as extraCost and added to the stage's cost.
 
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -104,6 +112,12 @@ function main(data, keep = {}) {
     const kind = p.base.domain === "item" ? "item" : "jewel";
     const counts = RARE_COUNTS[kind];
     const cap = AFFIX_CAP[p.base.domain] ?? 3;
+    let kept = null;
+    if (o.keep) {
+      const km = p.mods.find((x) => x.m.type === o.keep.type)?.m;
+      if (!km) throw new Error(`keep: no ${o.keep.type} mod on ${o.base}`);
+      kept = { side: km.generation_type, groups: new Set(km.groups) };
+    }
     // mulberry32 – a proper 32-bit PRNG (plain LCG math overflows double precision)
     const rnd = (() => { let a = 12345 >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
     const pick = (list) => {
@@ -113,26 +127,48 @@ function main(data, keep = {}) {
       for (const x of list) { if (t < x.w) return x; t -= x.w; }
       return list[list.length - 1];
     };
-    let success = 0;
+    let success = 0, annuls = 0;
     for (let i = 0; i < SIMS; i++) {
       let r = rnd(), n = counts[counts.length - 1][0];
       for (const [c, pc] of counts) { if (r < pc) { n = c; break; } r -= pc; }
       const used = new Set(); let pre = 0, suf = 0, picked = 0;
       const got = targets.map(() => false); const hitIdx = [];
-      for (let k = 0; k < n; k++) {
+      const rolled = []; // non-fractured mods on the item: { side, targets: number of targets it gave }
+      if (kept) { kept.groups.forEach((g) => used.add(g)); kept.side === "prefix" ? pre++ : suf++; picked++; }
+      for (let k = kept ? 1 : 0; k < n; k++) {
         let chosen;
-        if (k === 0 && first) chosen = first.fixed ? { m: first.fixed, groups: new Set(first.fixed.groups), hit: targets.map((t) => rollFraction(first.fixed, t)) } : pick(cand.filter(first.filter));
+        if (k === (kept ? 1 : 0) && first) chosen = first.fixed ? { m: first.fixed, groups: new Set(first.fixed.groups), hit: targets.map((t) => rollFraction(first.fixed, t)) } : pick(cand.filter(first.filter));
         else chosen = pick(cand.filter((x) => (x.m.generation_type === "prefix" ? pre < cap : suf < cap) && ![...x.groups].some((g) => used.has(g))));
         if (!chosen) break;
         chosen.groups.forEach((g) => used.add(g));
         chosen.m.generation_type === "prefix" ? pre++ : suf++;
         picked++;
-        chosen.hit.forEach((h, ti) => { if (!got[ti] && h && rnd() < h) { got[ti] = true; hitIdx.push(picked); } });
+        const entry = { side: chosen.m.generation_type, targets: 0 };
+        chosen.hit.forEach((h, ti) => { if (!got[ti] && h && rnd() < h) { got[ti] = true; hitIdx.push(picked); entry.targets++; } });
+        rolled.push(entry);
       }
-      if (got.every(Boolean) && (!o.fracture || rnd() < 1 / picked)) success++;
+      const isOpen = () => !o.open || (cap - pre >= (o.open.prefix || 0) && cap - suf >= (o.open.suffix || 0));
+      let ok = got.every(Boolean);
+      if (ok && !isOpen()) {
+        if (!o.annul) ok = false;
+        while (ok && !isOpen()) {
+          const r = rolled.splice(Math.floor(rnd() * rolled.length), 1)[0];
+          annuls++;
+          r.side === "prefix" ? pre-- : suf--;
+          if (r.targets) ok = false;
+        }
+      }
+      if (ok && (!o.fracture || rnd() < 1 / picked)) success++;
     }
-    return success / SIMS;
+    const res = success / SIMS;
+    if (o.annul) return { p: res, annulsPerAttempt: annuls / SIMS };
+    return res;
   }
+
+  // rare() returns a number, or { p, annulsPerAttempt } with annul:true – turn either into an odds result
+  const result = (r, note) => typeof r === "number"
+    ? { p: r, note }
+    : { p: r.p, note: `${note}; annul to free slots (${r.annulsPerAttempt.toFixed(2)} annuls per attempt)`, extraCost: [["Orb of Annulment", Number(r.annulsPerAttempt.toFixed(3))]] };
 
   function fossil(o) {
     const mult = (o.fossils || []).map((n) => {
@@ -140,13 +176,13 @@ function main(data, keep = {}) {
       if (!f) throw new Error(`Unknown fossil ${n}`);
       return [...(f.positive_mod_weights || []), ...(f.negative_mod_weights || [])];
     });
-    return { p: rare(o, { mult }), note: `${SIMS.toLocaleString("en-US")} simulated fossil rerolls` };
+    return result(rare(o, { mult }), `${SIMS.toLocaleString("en-US")} simulated fossil rerolls`);
   }
 
   function reforge(o) {
     // Harvest "Reforge ... including a <tag> modifier": the first mod is drawn from mods with that tag
     const filter = (x) => (x.m.implicit_tags || []).includes(o.tag);
-    return { p: rare(o, { first: { filter } }), note: `${SIMS.toLocaleString("en-US")} simulated Harvest ${o.tag} reforges` };
+    return result(rare(o, { first: { filter } }), `${SIMS.toLocaleString("en-US")} simulated Harvest ${o.tag} reforges`);
   }
 
   function essence(o) {
@@ -155,7 +191,7 @@ function main(data, keep = {}) {
     const cls = baseByName[o.base].item_class;
     const modId = e.mods[cls];
     if (!modId || !mods[modId]) throw new Error(`${o.essence} has no mod for ${cls}`);
-    return { p: rare(o, { first: { fixed: mods[modId] } }), note: `${SIMS.toLocaleString("en-US")} simulated ${o.essence} rerolls (forces: ${mods[modId].text?.split("\n")[0]})` };
+    return result(rare(o, { first: { fixed: mods[modId] } }), `${SIMS.toLocaleString("en-US")} simulated ${o.essence} rerolls (forces: ${mods[modId].text?.split("\n")[0]})`);
   }
 
   const specs = new Map();

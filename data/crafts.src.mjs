@@ -602,12 +602,13 @@ const gear = [
   {
     id: "g-phys-spell-shield", name: "+1 Physical Spell shield", group: "Gear", category: "Shield", tier: "$$", phases: ["v1", "mid"],
     summary: "Fractured spell damage, Harvest Reforge Physical until +1 phys spells (~1/20), then crit + double damage.",
-    steps: ["Buy a shield with fractured high spell damage.", "Harvest Reforge Physical until +1 Physical Spell Skills (~1/20).", "Prefixes Cannot Be Changed + Reforge Caster (spell crit), exalt + bench double damage."],
+    steps: ["Buy a shield with fractured high spell damage.", "Harvest Reforge Physical until +1 Physical Spell Skills with a free suffix (for Prefixes Cannot Be Changed) – annul when the suffixes are full; an annul that hits +1 Physical Spells means starting over.", "Prefixes Cannot Be Changed + Reforge Caster (spell crit), exalt + bench double damage."],
     sell: { category: "armour.shield", rarity: "rare", mods: [{ text: "+# to Level of all Physical Spell Skill Gems", min: 1 }] },
     usage: { skills: ["Exsanguinate"] },
     methods: [{ id: "m0", name: "Harvest Physical", base: { trade: { category: "armour.shield", mods: [{ kind: "fractured", text: "#% increased Spell Damage", min: 40 }] }, note: "Fractured spell damage shield" },
       stages: [
-        { label: "Reforge Physical until +1 Physical Spells", cost: [["Harvest: Reforge Physical", 1]], chance: "1/20" },
+        { label: "Reforge Physical until +1 Physical Spells, annul until a suffix is free", cost: [["Harvest: Reforge Physical", 1]], chance: "1/20", est: true,
+          odds: { kind: "reforge", base: "Titanium Spirit Shield", ilvl: 84, tag: "physical", targets: [{ stat: "physical_spell_skill_gem_level_+", min: 1 }], keep: { type: "WeaponSpellDamage" }, open: { suffix: 1 }, annul: true } },
         { label: "Prefixes Cannot Be Changed + Reforge Caster", cost: [["Bench: Prefixes Cannot Be Changed", 1], ["Harvest: Reforge Caster", 1]], chance: 1 },
         { label: "Exalt + bench double damage", cost: [["Exalted Orb", 1], ["Bench: mod", 1]], chance: 1 },
       ] }],
@@ -664,12 +665,13 @@ const gear = [
   {
     id: "g-phys-spell-wand", name: "+2 Physical Spells + Proj Speed wand (Profane)", group: "Gear", category: "Weapon", tier: "$$$", phases: ["v1", "mid", "late"],
     summary: "Profane Wand with fractured proj speed, Corroded + Shuddering + Aetheric for +1 all spells, Cannot Roll Attacks + Add/Remove Physical.",
-    steps: ["Profane Wand with fractured T1 Projectile Speed (42-46%).", "3-socket resonator: Corroded + Shuddering + Aetheric until +1 Spell Skills + spell damage.", "Cannot Roll Attack Modifiers + Harvest Add/Remove Physical for +1 Physical Spells.", "Prefixes Cannot Be Changed + Reforge Critical/Caster, bench the last."],
+    steps: ["Profane Wand with fractured T1 Projectile Speed (42-46%).", "3-socket resonator: Corroded + Shuddering + Aetheric until +1 Spell Skills with a free prefix (for Add Physical) and a free suffix (for the bench metamod) – the fractured projectile speed takes one suffix. Annul when the slots are full; an annul that hits +1 Spells means starting over.", "Cannot Roll Attack Modifiers + Harvest Add/Remove Physical for +1 Physical Spells.", "Prefixes Cannot Be Changed + Reforge Critical/Caster, bench the last."],
     sell: { type: "Profane Wand", rarity: "rare", mods: [{ text: "+# to Level of all Spell Skill Gems", min: 1 }, { text: "+# to Level of all Physical Spell Skill Gems", min: 1 }] },
     usage: { skills: ["Exsanguinate"] },
     methods: [{ id: "m0", name: "Fossil + Add/Remove", base: { trade: { type: "Profane Wand", mods: [{ kind: "fractured", text: "#% increased Projectile Speed", min: 42 }] }, note: "Profane Wand with fractured T1 projectile speed (42-46%)" },
       stages: [
-        { label: "Corroded + Shuddering + Aetheric until +1 Spells", cost: [["Corroded Fossil", 1], ["Shuddering Fossil", 1], ["Aetheric Fossil", 1], ["Powerful Chaotic Resonator", 1]], chance: "1/20", est: true },
+        { label: "Corroded + Shuddering + Aetheric until +1 Spells, annul until a prefix and a suffix are free", cost: [["Corroded Fossil", 1], ["Shuddering Fossil", 1], ["Aetheric Fossil", 1], ["Powerful Chaotic Resonator", 1]], chance: "1/20", est: true,
+          odds: { kind: "fossil", base: "Profane Wand", ilvl: 84, fossils: ["Corroded Fossil", "Shuddering Fossil", "Aetheric Fossil"], targets: [{ stat: "spell_skill_gem_level_+", min: 1 }], keep: { type: "ProjectileSpeed" }, open: { prefix: 1, suffix: 1 }, annul: true } },
         { label: "Cannot Roll Attacks + Add/Remove Physical", cost: [["Bench: Cannot Roll Attack Modifiers", 1], ["Harvest: Add/Remove Physical", 1]], chance: 1 },
         { label: "Prefixes Cannot Be Changed + Reforge Critical + bench", cost: [["Bench: Prefixes Cannot Be Changed", 1], ["Harvest: Reforge Critical", 1], ["Bench: mod", 1]], chance: "1/2", est: true },
       ] }],

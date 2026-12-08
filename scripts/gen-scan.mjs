@@ -8,7 +8,7 @@
 //   life, pure % defence, % defence + stun recovery hybrid, fire/cold/lightning/chaos resistance,
 //   spell suppression, movement speed (boots) and the Hollow Fossil abyssal socket.
 //   Flat defence only exists as hybrids on armour and is left out.
-// Each candidate needs its top two tiers (top tier only for the hybrid).
+// Only the top tier (T1) is worth fracturing, so each candidate requires T1.
 //
 // Mod weights and bases only change with patches, so this runs weekly with compute-odds:
 //   node scripts/gen-scan.mjs                 (downloads RePoE + poe.ninja)
@@ -41,7 +41,7 @@ const STUN = { stat: "base_stun_recovery_+%", text: "#% increased Stun and Block
 const KINDS = [
   { key: "life", label: "Life", type: "IncreasedLife", stat: "base_maximum_life", text: "+# to maximum Life", helper: "Pristine Fossil" },
   { key: "def", label: "% Defence", pure: true, helper: "Dense Fossil" },
-  { key: "hybrid", label: "% Defence + Stun Recovery", hybrid: true, tiers: 1, helper: "Dense Fossil" },
+  { key: "hybrid", label: "% Defence + Stun Recovery", hybrid: true, helper: "Dense Fossil" },
   { key: "fire", label: "Fire Res", type: "FireResistance", stat: "base_fire_damage_resistance_%", text: "+#% to Fire Resistance", helper: "Scorched Fossil" },
   { key: "cold", label: "Cold Res", type: "ColdResistance", stat: "base_cold_damage_resistance_%", text: "+#% to Cold Resistance", helper: "Frigid Fossil" },
   { key: "light", label: "Lightning Res", type: "LightningResistance", stat: "base_lightning_damage_resistance_%", text: "+#% to Lightning Resistance", helper: "Metallic Fossil" },
@@ -106,7 +106,7 @@ function main({ mods, bases, essences, ninja }) {
       group = group.filter(([, m]) => m.type === type);
       const stat = k.stat || group[0][1].stats.find((s) => DEF_PCT_TEXT[s.id]).id;
       const tiers = group.map(([, m]) => m.stats.find((s) => s.id === stat)).sort((x, y) => y.min - x.min);
-      const min = tiers[Math.min((k.tiers || 2) - 1, tiers.length - 1)].min;
+      const min = tiers[0].min; // T1 only
       const top = tiers[0];
       const text = k.text || DEF_PCT_TEXT[stat];
       const label = k.pure ? `%${DEFENCE[def]}` : k.hybrid ? `%${DEFENCE[def]} + Stun Recovery` : k.label;

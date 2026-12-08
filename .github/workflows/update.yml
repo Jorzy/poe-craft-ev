@@ -2,7 +2,7 @@ name: Update prices and publish
 
 on:
   schedule:
-    - cron: "7,37 * * * *" # every 30 minutes
+    - cron: "12,42 * * * *" # every 30 minutes (UTC), away from the busy top of the hour
   push:
     branches: [main]
   workflow_dispatch:

@@ -292,6 +292,54 @@ function ninjaBaseUrl(base) {
   return null;
 }
 
+// ---------- expected item ----------
+
+const CATEGORY_NAMES = {
+  "armour.boots": "Boots", "armour.chest": "Body Armour", "armour.shield": "Shield", "armour.quiver": "Quiver",
+  "accessory.amulet": "Amulet", "accessory.ring": "Ring", "weapon.wand": "Wand", "weapon.twoaxe": "Two Hand Axe",
+  "weapon.onesword": "One Hand Sword", jewel: "Jewel",
+};
+
+// "+# to Level of all Spell Skill Gems", min 1 -> "+1 to Level of all Spell Skill Gems";
+// "#% increased Projectile Speed", min 42 -> "42% increased Projectile Speed" + a "min" tag
+function modLine(m) {
+  const text = m.text.replace(/ \(Local\)$/, "");
+  if (m.min == null || (m.text.match(/#/g) || []).length > 1) return text;
+  return text.replace("#", String(m.min));
+}
+const hasMin = (m) => m.min != null && m.min > 1 && (m.text.match(/#/g) || []).length === 1;
+
+// Lines for the item tooltip: [text, kind] where kind = searched | fractured | either | notable | expected
+function describeItem(c) {
+  const s = c.sell || {};
+  const lines = [];
+  const header = s.type || CATEGORY_NAMES[s.category] || c.category;
+  const rarity = c.group === "Fractured" ? "Fractured base" : c.group === "Cluster" ? "Rare" : "Rare";
+  if (s.influences?.length) lines.push([s.influences.map((x) => x[0].toUpperCase() + x.slice(1)).join(" + ") + " influenced", "searched"]);
+  if (s.enchant) lines.push([`Adds ${s.passives?.[0]} Passive Skills`, "enchant"], [`Added Small Passive Skills grant: ${s.enchant}`, "enchant"]);
+  if (s.pdps) lines.push([`Physical DPS ${s.pdps}+`, "searched"]);
+  if (s.es) lines.push([`Energy Shield ${s.es}+`, "searched"]);
+  for (const m of s.anyKind || []) lines.push([modLine(m), "either", hasMin(m)]);
+  for (const m of s.mods || []) lines.push([modLine(m) + (m.kind === "crafted" ? " (crafted)" : ""), m.kind === "fractured" ? "fractured" : "searched", hasMin(m)]);
+  for (const n of s.notables || []) lines.push([`1 Added Passive Skill is ${n}`, "notable"]);
+  if (s.anyOf?.length) {
+    const names = s.anyOf.map((x) => modLine(x).replace("1 Added Passive Skill is ", ""));
+    lines.push([`${s.anyOfMin > 1 ? `At least ${s.anyOfMin} of` : "One of"}: ${names.join(" / ")}`, "searched"]);
+  }
+  for (const r of c.result || []) lines.push([r, "expected"]);
+  return { header, rarity, lines };
+}
+
+function itemHtml(c) {
+  const d = describeItem(c);
+  const tag = { either: "fractured or normal", fractured: "fractured", expected: "expected, not in search" };
+  return `<div class="itembox">
+    <div class="itemhead"><span class="muted small">${esc(d.rarity)}</span><div>${esc(d.header)}</div></div>
+    ${d.lines.map(([t, k, min]) => `<div class="mod ${k}">${esc(t)}${min ? ' <span class="modtag">or more</span>' : ""}${tag[k] ? ` <span class="modtag">${tag[k]}</span>` : ""}</div>`).join("")}
+  </div>
+  <p class="small muted">Coloured lines are required by the "Finished item" trade search. Grey lines are what the craft normally also gives – not searched, so the sell price reflects the required mods only.</p>`;
+}
+
 // ---------- rows ----------
 
 function buildRows() {
@@ -466,6 +514,8 @@ function detailHtml(r) {
   <tr class="detail"><td colspan="11">
     <div class="detail-grid detail">
       <div>
+        <h3>Expected item</h3>
+        ${itemHtml(c)}
         <h3>Process</h3>
         <p>${esc(c.summary)}</p>
         <ol>${c.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>

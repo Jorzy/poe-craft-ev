@@ -655,10 +655,10 @@ const gear = [
   {
     id: "g-phys-spell-wand", name: "+2 Physical Spells + Proj Speed wand (Profane)", group: "Gear", category: "Weapon", tier: "$$$", phases: ["v1", "mid", "late"],
     summary: "Profane Wand with fractured proj speed, Corroded + Shuddering + Aetheric for +1 all spells, Cannot Roll Attacks + Add/Remove Physical.",
-    steps: ["Profane Wand with fractured Projectile Speed.", "3-socket resonator: Corroded + Shuddering + Aetheric until +1 Spell Skills + spell damage.", "Cannot Roll Attack Modifiers + Harvest Add/Remove Physical for +1 Physical Spells.", "Prefixes Cannot Be Changed + Reforge Critical/Caster, bench the last."],
+    steps: ["Profane Wand with fractured T1 Projectile Speed (42-46%).", "3-socket resonator: Corroded + Shuddering + Aetheric until +1 Spell Skills + spell damage.", "Cannot Roll Attack Modifiers + Harvest Add/Remove Physical for +1 Physical Spells.", "Prefixes Cannot Be Changed + Reforge Critical/Caster, bench the last."],
     sell: { type: "Profane Wand", rarity: "rare", mods: [{ text: "+# to Level of all Spell Skill Gems", min: 1 }, { text: "+# to Level of all Physical Spell Skill Gems", min: 1 }] },
     usage: { skills: ["Exsanguinate"] },
-    methods: [{ id: "m0", name: "Fossil + Add/Remove", base: { trade: { type: "Profane Wand", mods: [{ kind: "fractured", text: "#% increased Projectile Speed", min: 20 }] }, note: "Profane Wand with fractured projectile speed" },
+    methods: [{ id: "m0", name: "Fossil + Add/Remove", base: { trade: { type: "Profane Wand", mods: [{ kind: "fractured", text: "#% increased Projectile Speed", min: 42 }] }, note: "Profane Wand with fractured T1 projectile speed (42-46%)" },
       stages: [
         { label: "Corroded + Shuddering + Aetheric until +1 Spells", cost: [["Corroded Fossil", 1], ["Shuddering Fossil", 1], ["Aetheric Fossil", 1], ["Powerful Chaotic Resonator", 1]], chance: "1/20", est: true },
         { label: "Cannot Roll Attacks + Add/Remove Physical", cost: [["Bench: Cannot Roll Attack Modifiers", 1], ["Harvest: Add/Remove Physical", 1]], chance: 1 },
@@ -898,5 +898,45 @@ const gear = [
       ] }],
   },
 ];
+
+// What the finished item is expected to look like, beyond what the trade search requires.
+// (Search mods, the base's fractured mod, notables etc. are listed automatically.)
+const RESULTS = {
+  "g-suppress": ["High-tier life (Essence of Greed)", "Two or three good resistances", "Crafted mod"],
+  "g-dense-armour": ["Tier 1-2 flat, % and hybrid % ES prefixes", "Good suffixes from eldritch chaos/annul", "Crafted mod"],
+  "g-archdemon": ["Shaper + Elder influence", "Socketed Gems are Supported by Level 20 Concentrated Effect", "+3% to Critical Strike Chance (base crit)", "+1 to Level of Socketed AoE Gems (crafted)"],
+  "g-8link-gloves": ["Shaper + Elder influence", "High-tier Cast Speed (Essence of Horror)", "+% to Critical Strike Multiplier for Spells", "Projectile speed (crafted)"],
+  "g-strike-gloves": ["Warlord + Hunter influence", "Elevated: Non-Vaal Strike Skills target 2 additional nearby Enemies", "+1 to Maximum Frenzy Charges", "Open suffix for Level 30 Aspect of the Cat (crafted)"],
+  "g-accuracy-boots": ["Redeemer influence", "High-tier Spell Suppression + a resistance", "Redeemer prefix (accuracy/movement)", "Crafted mod"],
+  "g-tailwind-boots": ["Redeemer + Hunter influence", "Elevated Tailwind", "Elevated Onslaught", "Elusive (Redeemer prefix)", "Spell Suppression or high resistance", "Movement Speed or Life"],
+  "g-shaper-shield": ["Shaper influence", "Recover % of Life on Block (or ES on Block)", "Resistances", "Crafted mod"],
+  "g-caster-shield": ["Spell damage", "Resistances", "Crafted mod"],
+  "g-ele-shield": ["+1 to Level of all Fire/Cold/Lightning Spell Skill Gems", "Spell crit chance/multi or resistances", "Crafted prefix"],
+  "g-phys-spell-shield": ["Spell Critical Strike Chance", "Life or Chance to Block", "Double damage (crafted)"],
+  "g-block-shield": ["Double damage (crafted)", "Resistance (crafted)"],
+  "g-phys-weapon": ["Tier 1-2 flat + % + hybrid physical", "Good attack speed (Reforge Speed)", "Warlord suffix", "Crit chance or double damage (crafted)"],
+  "g-triele-weapon": ["All three flat elements tier 1", "Attack speed + crit (multimod)"],
+  "g-dot-wand": ["Generic Damage over Time Multiplier", "Good suffixes", "DoT prefix (crafted)"],
+  "g-phys-spell-wand": ["Spell damage", "Critical Strike Multiplier", "Cast Speed", "Crafted last mod"],
+  "g-chaos-kinetic": ["High-tier crit chance or multi", "Chaos penetration or spell damage"],
+  "g-plus2-chaos-wand": ["Chaos spell damage", "Cast speed, crit multi or double damage", "Crafted suffixes (multimod)"],
+  "g-plus2-minion-wand": ["Minion attack and cast speed", "Trigger a socketed spell every 8 seconds (crafted)", "Or crit chance/multi via Reforge Minion"],
+  "g-plus2-bow": ["Tier 1 hybrid + % physical damage", "Good attack speed", "Critical strike chance (crafted)"],
+  "g-quiver": ["Essence mod (e.g. lightning/physical damage to attacks)", "Damage with bows", "Attack speed (crafted)"],
+  "g-generic-amulet": ["Crit multi / ele damage with attacks", "Crafted mod"],
+  "g-simplex": ["Damage per 15 attribute (Reforge Influence)", "Open prefix or crafted mod"],
+  "g-plus2-amulet": ["Crafted suffixes or veiled chaos/elemental resistance"],
+  "g-focused-4": ["+2 to a specific spell type (Harvest augment)", "Cast speed / minimum charges / crit multi"],
+  "g-talisman": ["Eldritch/Influence implicit (Ducat)", "Life", "Crit, cast speed or mine throwing speed"],
+  "g-chaos-ring": ["Elemental + chaos resistance (crafted)"],
+  "g-curse-ring": ["Warlord influence", "Life", "Resistances"],
+  "g-bone-ring": ["Life or -mana cost"],
+  "g-dot-ring": ["Strength for some DoT builds"],
+  "g-helical": ["All attributes (crafted)"],
+  "g-belt": ["Chaos + ele res (crafted)", "Bonus: flask effect duration/charges, armour"],
+  "g-dot-jewel": ["Second damage mod"],
+  "g-crit-jewel": ["Second crit multiplier mod"],
+};
+for (const g of gear) g.result = RESULTS[g.id] || [];
 
 export const crafts = [...gear, ...clusters, ...fractured];

@@ -107,8 +107,8 @@ export const fractured = [
     usedBy: ["g-dot-wand"], usage: { skills: ["Summon Raging Spirit"] },
   }),
   fracture({
-    id: "fr-profane-projspeed", target: { stat: "base_projectile_speed_+%", min: 20 }, name: "Profane Wand – fractured Projectile Speed", slot: "Wand",
-    base: "Profane Wand", baseIlvl: [83, 86], type: "Profane Wand", mod: "#% increased Projectile Speed", min: 20, short: "Projectile Speed",
+    id: "fr-profane-projspeed", target: { stat: "base_projectile_speed_+%", min: 42 }, name: "Profane Wand – fractured T1 Projectile Speed", slot: "Wand",
+    base: "Profane Wand", baseIlvl: [83, 86], type: "Profane Wand", mod: "#% increased Projectile Speed", min: 42, short: "T1 Projectile Speed (42-46%)",
     alt: "1/25", pModOnRare: 0.2,
     usedBy: ["g-phys-spell-wand"], usage: { skills: ["Exsanguinate"] },
   }),

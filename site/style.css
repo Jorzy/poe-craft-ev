@@ -124,3 +124,13 @@ dialog input[type=search] { width: 100%; margin: 6px 0; }
 .itemlist table td, .itemlist table th { padding: 4px 8px; font-size: 12px; }
 .itemlist thead th { position: sticky; top: 0; background: var(--panel); }
 .dlgfoot { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+/* --- expected item tooltip --- */
+.itembox { background: #0c0c0e; border: 1px solid #6b5a33; border-radius: 4px; max-width: 420px; text-align: center; padding: 0 0 8px; font-size: 13px; }
+.itemhead { background: linear-gradient(#2a2416, #17140d); border-bottom: 1px solid #6b5a33; color: #e8d38a; padding: 4px 8px 6px; margin-bottom: 6px; font-weight: 600; }
+.itembox .mod { color: #8888ff; padding: 1px 10px; }
+.itembox .mod.searched, .itembox .mod.notable { color: #b8b8ff; }
+.itembox .mod.fractured, .itembox .mod.either { color: #a29162; }
+.itembox .mod.enchant { color: #b4b4ff; font-style: italic; }
+.itembox .mod.expected { color: var(--muted); }
+.modtag { font-size: 10px; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 0 3px; margin-left: 4px; white-space: nowrap; }

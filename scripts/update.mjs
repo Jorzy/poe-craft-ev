@@ -183,6 +183,13 @@ export function buildQuery(spec) {
     });
     stats.push({ type: "count", value: { min: spec.anyOfMin || 1 }, filters });
   }
+  for (const m of spec.anyKind || []) {
+    const value = {};
+    if (m.min != null) value.min = m.min;
+    if (m.max != null) value.max = m.max;
+    const v = Object.keys(value).length ? { value } : {};
+    stats.push({ type: "count", value: { min: 1 }, filters: [{ id: statId("explicit", m.text), ...v }, { id: statId("fractured", m.text), ...v }] });
+  }
   for (const n of spec.notables || []) and.push({ id: statId("explicit", `1 Added Passive Skill is ${n}`) });
   if (spec.enchant) and.push({ id: clusterEnchantId(spec.enchant) });
   if (spec.passives) and.push({ id: statId("enchant", "Adds # Passive Skills"), value: { min: spec.passives[0], max: spec.passives[1] } });

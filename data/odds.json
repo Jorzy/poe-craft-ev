@@ -1,6 +1,6 @@
 {
  "source": "RePoE 3.30.0.6",
- "generatedAt": "2026-12-08T09:29:55.751Z",
+ "generatedAt": "2026-12-08T10:22:29.188Z",
  "odds": {
   "{\"base\":\"Spine Bow\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":2,\"stat\":\"number_of_additional_arrows\"}}": {
    "p": 0.0016,
@@ -22,12 +22,12 @@
    "p": 0.006437,
    "note": "80,000 simulated rerolls"
   },
-  "{\"base\":\"Profane Wand\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":20,\"stat\":\"base_projectile_speed_+%\"}}": {
-   "p": 0.04756,
+  "{\"base\":\"Profane Wand\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":42,\"stat\":\"base_projectile_speed_+%\"}}": {
+   "p": 0.01268,
    "note": "alt+aug: weight share among suffixes"
   },
-  "{\"base\":\"Profane Wand\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":20,\"stat\":\"base_projectile_speed_+%\"}}": {
-   "p": 0.02743,
+  "{\"base\":\"Profane Wand\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":42,\"stat\":\"base_projectile_speed_+%\"}}": {
+   "p": 0.01606,
    "note": "80,000 simulated rerolls"
   },
   "{\"base\":\"Kinetic Wand\",\"fossils\":[\"Fractured Fossil\",\"Deft Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":25,\"stat\":\"base_critical_strike_multiplier_+\"}}": {

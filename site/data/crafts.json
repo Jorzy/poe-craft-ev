@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T09:36:56.887Z",
+ "generatedAt": "2026-12-08T10:22:29.440Z",
  "recipes": {
   "Alt+Aug": [
    [
@@ -218,11 +218,6 @@
     "rarity": "rare",
     "mods": [
      {
-      "kind": "fractured",
-      "text": "+#% chance to Suppress Spell Damage",
-      "min": 8
-     },
-     {
       "kind": "pseudo",
       "text": "+# total maximum Life",
       "min": 70
@@ -231,6 +226,12 @@
       "kind": "pseudo",
       "text": "+#% total Elemental Resistance",
       "min": 70
+     }
+    ],
+    "anyKind": [
+     {
+      "text": "+#% chance to Suppress Spell Damage",
+      "min": 8
      }
     ]
    },
@@ -288,6 +289,11 @@
       }
      ]
     }
+   ],
+   "result": [
+    "High-tier life (Essence of Greed)",
+    "Two or three good resistances",
+    "Crafted mod"
    ]
   },
   {
@@ -312,7 +318,13 @@
     "type": "Vaal Regalia",
     "rarity": "rare",
     "es": 700,
-    "mods": []
+    "mods": [],
+    "anyKind": [
+     {
+      "text": "#% increased Energy Shield (Local)",
+      "min": 1
+     }
+    ]
    },
    "usage": {
     "keypassives": [
@@ -372,6 +384,11 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Tier 1-2 flat, % and hybrid % ES prefixes",
+    "Good suffixes from eldritch chaos/annul",
+    "Crafted mod"
    ]
   },
   {
@@ -406,7 +423,8 @@
      {
       "text": "Skills Socketed in your Helmet are Supported by level # Hypothermia"
      }
-    ]
+    ],
+    "anyKind": []
    },
    "usage": {
     "skills": [
@@ -489,6 +507,12 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Shaper + Elder influence",
+    "Socketed Gems are Supported by Level 20 Concentrated Effect",
+    "+3% to Critical Strike Chance (base crit)",
+    "+1 to Level of Socketed AoE Gems (crafted)"
    ]
   },
   {
@@ -528,7 +552,8 @@
       "kind": "crafted",
       "min": 1
      }
-    ]
+    ],
+    "anyKind": []
    },
    "usage": {
     "skills": [
@@ -603,6 +628,12 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Shaper + Elder influence",
+    "High-tier Cast Speed (Essence of Horror)",
+    "+% to Critical Strike Multiplier for Spells",
+    "Projectile speed (crafted)"
    ]
   },
   {
@@ -636,7 +667,8 @@
       "text": "Non-Vaal Strike Skills target # additional nearby Enemy",
       "min": 2
      }
-    ]
+    ],
+    "anyKind": []
    },
    "usage": {
     "skills": [
@@ -731,6 +763,12 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Warlord + Hunter influence",
+    "Elevated: Non-Vaal Strike Skills target 2 additional nearby Enemies",
+    "+1 to Maximum Frenzy Charges",
+    "Open suffix for Level 30 Aspect of the Cat (crafted)"
    ]
   },
   {
@@ -765,7 +803,8 @@
       "text": "+#% total Elemental Resistance",
       "min": 50
      }
-    ]
+    ],
+    "anyKind": []
    },
    "usage": {
     "keypassives": [
@@ -830,6 +869,12 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Redeemer influence",
+    "High-tier Spell Suppression + a resistance",
+    "Redeemer prefix (accuracy/movement)",
+    "Crafted mod"
    ]
   },
   {
@@ -858,7 +903,8 @@
       "text": "#% increased Effect of Tailwind on you",
       "min": 1
      }
-    ]
+    ],
+    "anyKind": []
    },
    "usage": {
     "skills": [
@@ -967,6 +1013,14 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Redeemer + Hunter influence",
+    "Elevated Tailwind",
+    "Elevated Onslaught",
+    "Elusive (Redeemer prefix)",
+    "Spell Suppression or high resistance",
+    "Movement Speed or Life"
    ]
   },
   {
@@ -996,7 +1050,8 @@
       "text": "Recover #% of Life when you Block",
       "min": 3
      }
-    ]
+    ],
+    "anyKind": []
    },
    "usage": {
     "keypassives": [
@@ -1048,6 +1103,12 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Shaper influence",
+    "Recover % of Life on Block (or ES on Block)",
+    "Resistances",
+    "Crafted mod"
    ]
   },
   {
@@ -1071,12 +1132,13 @@
     "rarity": "rare",
     "mods": [
      {
-      "kind": "fractured",
-      "text": "#% increased Spell Critical Strike Chance",
-      "min": 60
-     },
-     {
       "text": "#% increased Spell Damage",
+      "min": 60
+     }
+    ],
+    "anyKind": [
+     {
+      "text": "#% increased Spell Critical Strike Chance",
       "min": 60
      }
     ]
@@ -1131,6 +1193,11 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Spell damage",
+    "Resistances",
+    "Crafted mod"
    ]
   },
   {
@@ -1164,6 +1231,12 @@
      },
      {
       "text": "+# to Level of all Lightning Spell Skill Gems",
+      "min": 1
+     }
+    ],
+    "anyKind": [
+     {
+      "text": "#% increased Lightning Damage",
       "min": 1
      }
     ]
@@ -1228,6 +1301,11 @@
       }
      ]
     }
+   ],
+   "result": [
+    "+1 to Level of all Fire/Cold/Lightning Spell Skill Gems",
+    "Spell crit chance/multi or resistances",
+    "Crafted prefix"
    ]
   },
   {
@@ -1253,6 +1331,12 @@
      {
       "text": "+# to Level of all Physical Spell Skill Gems",
       "min": 1
+     }
+    ],
+    "anyKind": [
+     {
+      "text": "#% increased Spell Damage",
+      "min": 40
      }
     ]
    },
@@ -1319,6 +1403,11 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Spell Critical Strike Chance",
+    "Life or Chance to Block",
+    "Double damage (crafted)"
    ]
   },
   {
@@ -1345,6 +1434,12 @@
       "text": "#% Chance to Block Spell Damage",
       "min": 8
      },
+     {
+      "text": "#% increased Spell Damage",
+      "min": 40
+     }
+    ],
+    "anyKind": [
      {
       "text": "#% increased Spell Damage",
       "min": 40
@@ -1401,6 +1496,10 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Double damage (crafted)",
+    "Resistance (crafted)"
    ]
   },
   {
@@ -1424,7 +1523,13 @@
     "category": "weapon.twoaxe",
     "rarity": "rare",
     "pdps": 550,
-    "mods": []
+    "mods": [],
+    "anyKind": [
+     {
+      "text": "#% increased Physical Damage",
+      "min": 155
+     }
+    ]
    },
    "usage": {
     "skills": [
@@ -1494,6 +1599,12 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Tier 1-2 flat + % + hybrid physical",
+    "Good attack speed (Reforge Speed)",
+    "Warlord suffix",
+    "Crit chance or double damage (crafted)"
    ]
   },
   {
@@ -1526,6 +1637,12 @@
      },
      {
       "text": "Adds # to # Lightning Damage (Local)",
+      "min": 1
+     }
+    ],
+    "anyKind": [
+     {
+      "text": "Adds # to # Cold Damage (Local)",
       "min": 1
      }
     ]
@@ -1582,6 +1699,10 @@
       }
      ]
     }
+   ],
+   "result": [
+    "All three flat elements tier 1",
+    "Attack speed + crit (multimod)"
    ]
   },
   {
@@ -1610,6 +1731,12 @@
      },
      {
       "text": "Minions deal #% increased Damage",
+      "min": 20
+     }
+    ],
+    "anyKind": [
+     {
+      "text": "+#% to Chaos Damage over Time Multiplier",
       "min": 20
      }
     ]
@@ -1660,6 +1787,11 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Generic Damage over Time Multiplier",
+    "Good suffixes",
+    "DoT prefix (crafted)"
    ]
   },
   {
@@ -1675,7 +1807,7 @@
    ],
    "summary": "Profane Wand with fractured proj speed, Corroded + Shuddering + Aetheric for +1 all spells, Cannot Roll Attacks + Add/Remove Physical.",
    "steps": [
-    "Profane Wand with fractured Projectile Speed.",
+    "Profane Wand with fractured T1 Projectile Speed (42-46%).",
     "3-socket resonator: Corroded + Shuddering + Aetheric until +1 Spell Skills + spell damage.",
     "Cannot Roll Attack Modifiers + Harvest Add/Remove Physical for +1 Physical Spells.",
     "Prefixes Cannot Be Changed + Reforge Critical/Caster, bench the last."
@@ -1691,6 +1823,12 @@
      {
       "text": "+# to Level of all Physical Spell Skill Gems",
       "min": 1
+     }
+    ],
+    "anyKind": [
+     {
+      "text": "#% increased Projectile Speed",
+      "min": 42
      }
     ]
    },
@@ -1710,11 +1848,11 @@
         {
          "kind": "fractured",
          "text": "#% increased Projectile Speed",
-         "min": 20
+         "min": 42
         }
        ]
       },
-      "note": "Profane Wand with fractured projectile speed"
+      "note": "Profane Wand with fractured T1 projectile speed (42-46%)"
      },
      "stages": [
       {
@@ -1775,6 +1913,12 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Spell damage",
+    "Critical Strike Multiplier",
+    "Cast Speed",
+    "Crafted last mod"
    ]
   },
   {
@@ -1806,6 +1950,12 @@
       "kind": "pseudo",
       "text": "+#% total Attack Speed",
       "min": 15
+     }
+    ],
+    "anyKind": [
+     {
+      "text": "+#% to Global Critical Strike Multiplier",
+      "min": 25
      }
     ]
    },
@@ -1873,6 +2023,10 @@
       }
      ]
     }
+   ],
+   "result": [
+    "High-tier crit chance or multi",
+    "Chaos penetration or spell damage"
    ]
   },
   {
@@ -1905,6 +2059,12 @@
      {
       "text": "+# to Level of all Chaos Spell Skill Gems",
       "min": 1
+     }
+    ],
+    "anyKind": [
+     {
+      "text": "#% increased Spell Damage",
+      "min": 60
      }
     ]
    },
@@ -2003,6 +2163,11 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Chaos spell damage",
+    "Cast speed, crit multi or double damage",
+    "Crafted suffixes (multimod)"
    ]
   },
   {
@@ -2033,6 +2198,12 @@
      {
       "text": "+# to Level of all Minion Skill Gems",
       "min": 1
+     }
+    ],
+    "anyKind": [
+     {
+      "text": "Minions deal #% increased Damage",
+      "min": 30
      }
     ]
    },
@@ -2109,6 +2280,11 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Minion attack and cast speed",
+    "Trigger a socketed spell every 8 seconds (crafted)",
+    "Or crit chance/multi via Reforge Minion"
    ]
   },
   {
@@ -2134,6 +2310,12 @@
     "rarity": "rare",
     "pdps": 380,
     "mods": [
+     {
+      "text": "Bow Attacks fire # additional Arrows",
+      "min": 2
+     }
+    ],
+    "anyKind": [
      {
       "text": "Bow Attacks fire # additional Arrows",
       "min": 2
@@ -2213,6 +2395,11 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Tier 1 hybrid + % physical damage",
+    "Good attack speed",
+    "Critical strike chance (crafted)"
    ]
   },
   {
@@ -2244,6 +2431,12 @@
       "kind": "pseudo",
       "text": "+# total maximum Life",
       "min": 60
+     }
+    ],
+    "anyKind": [
+     {
+      "text": "+#% to Critical Strike Multiplier with Bows",
+      "min": 15
      }
     ]
    },
@@ -2312,6 +2505,11 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Essence mod (e.g. lightning/physical damage to attacks)",
+    "Damage with bows",
+    "Attack speed (crafted)"
    ]
   },
   {
@@ -2348,6 +2546,12 @@
       "kind": "pseudo",
       "text": "+#% total Elemental Resistance",
       "min": 40
+     }
+    ],
+    "anyKind": [
+     {
+      "text": "+# to maximum Life",
+      "min": 60
      }
     ]
    },
@@ -2399,6 +2603,10 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Crit multi / ele damage with attacks",
+    "Crafted mod"
    ]
   },
   {
@@ -2442,7 +2650,8 @@
       "text": "#% increased Intelligence",
       "min": 1
      }
-    ]
+    ],
+    "anyKind": []
    },
    "usage": {
     "keypassives": []
@@ -2527,6 +2736,10 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Damage per 15 attribute (Reforge Influence)",
+    "Open prefix or crafted mod"
    ]
   },
   {
@@ -2595,6 +2808,12 @@
      {
       "text": "+# to Level of all Lightning Skill Gems",
       "min": 1
+     }
+    ],
+    "anyKind": [
+     {
+      "text": "+#% to Damage over Time Multiplier",
+      "min": 15
      }
     ]
    },
@@ -2665,6 +2884,9 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Crafted suffixes or veiled chaos/elemental resistance"
    ]
   },
   {
@@ -2697,7 +2919,8 @@
       "text": "+# to Level of all Skill Gems",
       "min": 2
      }
-    ]
+    ],
+    "anyKind": []
    },
    "usage": {
     "skills": [
@@ -2768,6 +2991,10 @@
       }
      ]
     }
+   ],
+   "result": [
+    "+2 to a specific spell type (Harvest augment)",
+    "Cast speed / minimum charges / crit multi"
    ]
   },
   {
@@ -2837,7 +3064,8 @@
       "text": "+# to Level of all Lightning Skill Gems",
       "min": 1
      }
-    ]
+    ],
+    "anyKind": []
    },
    "usage": {
     "skills": [
@@ -2929,6 +3157,11 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Eldritch/Influence implicit (Ducat)",
+    "Life",
+    "Crit, cast speed or mine throwing speed"
    ]
   },
   {
@@ -2959,6 +3192,12 @@
      {
       "kind": "pseudo",
       "text": "+#% total to Chaos Resistance",
+      "min": 40
+     }
+    ],
+    "anyKind": [
+     {
+      "text": "+# to maximum Life",
       "min": 40
      }
     ]
@@ -3011,6 +3250,9 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Elemental + chaos resistance (crafted)"
    ]
   },
   {
@@ -3040,7 +3282,8 @@
      {
       "text": "Curse Enemies with Vulnerability on Hit"
      }
-    ]
+    ],
+    "anyKind": []
    },
    "usage": {
     "skills": [
@@ -3090,6 +3333,11 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Warlord influence",
+    "Life",
+    "Resistances"
    ]
   },
   {
@@ -3120,6 +3368,12 @@
      {
       "text": "Minions have #% increased Attack and Cast Speed",
       "min": 5
+     }
+    ],
+    "anyKind": [
+     {
+      "text": "+# to maximum Life",
+      "min": 30
      }
     ]
    },
@@ -3187,6 +3441,9 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Life or -mana cost"
    ]
   },
   {
@@ -3217,6 +3474,12 @@
       "kind": "pseudo",
       "text": "+#% total Elemental Resistance",
       "min": 50
+     }
+    ],
+    "anyKind": [
+     {
+      "text": "+# to maximum Life",
+      "min": 40
      }
     ]
    },
@@ -3266,6 +3529,9 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Strength for some DoT builds"
    ]
   },
   {
@@ -3301,7 +3567,8 @@
       "text": "+# to Intelligence",
       "min": 50
      }
-    ]
+    ],
+    "anyKind": []
    },
    "usage": {
     "keypassives": []
@@ -3345,6 +3612,9 @@
       }
      ]
     }
+   ],
+   "result": [
+    "All attributes (crafted)"
    ]
   },
   {
@@ -3383,7 +3653,8 @@
       "text": "+#% total Elemental Resistance",
       "min": 60
      }
-    ]
+    ],
+    "anyKind": []
    },
    "usage": {
     "keypassives": []
@@ -3432,6 +3703,10 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Chaos + ele res (crafted)",
+    "Bonus: flask effect duration/charges, armour"
    ]
   },
   {
@@ -3462,6 +3737,12 @@
      {
       "kind": "pseudo",
       "text": "+# total maximum Life"
+     }
+    ],
+    "anyKind": [
+     {
+      "text": "+#% to Damage over Time Multiplier",
+      "min": 1
      }
     ]
    },
@@ -3509,6 +3790,9 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Second damage mod"
    ]
   },
   {
@@ -3538,6 +3822,12 @@
      {
       "text": "+#% to Global Critical Strike Multiplier",
       "min": 12
+     }
+    ],
+    "anyKind": [
+     {
+      "text": "#% increased maximum Life",
+      "min": 5
      }
     ]
    },
@@ -3589,6 +3879,9 @@
       }
      ]
     }
+   ],
+   "result": [
+    "Second crit multiplier mod"
    ]
   },
   {
@@ -8568,7 +8861,7 @@
   },
   {
    "id": "fr-profane-projspeed",
-   "name": "Profane Wand – fractured Projectile Speed",
+   "name": "Profane Wand – fractured T1 Projectile Speed",
    "group": "Fractured",
    "category": "Wand",
    "tier": "$$",
@@ -8577,10 +8870,10 @@
     "mid",
     "late"
    ],
-   "summary": "Fractured Projectile Speed on Profane Wand. Used as the starting point for other crafts, so demand follows the meta.",
+   "summary": "Fractured T1 Projectile Speed (42-46%) on Profane Wand. Used as the starting point for other crafts, so demand follows the meta.",
    "steps": [
     "Buy Profane Wand (ilvl 83+).",
-    "Alt + Aug until Projectile Speed, then Regal + Exalt to reach 4 mods.",
+    "Alt + Aug until T1 Projectile Speed (42-46%), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil on a fresh base – the mod must roll and be the fractured one."
    ],
@@ -8593,7 +8886,7 @@
      {
       "kind": "fractured",
       "text": "#% increased Projectile Speed",
-      "min": 20
+      "min": 42
      }
     ]
    },
@@ -8619,14 +8912,14 @@
      },
      "stages": [
       {
-       "label": "Alt + Aug until Projectile Speed",
+       "label": "Alt + Aug until T1 Projectile Speed (42-46%)",
        "cost": [
         [
          "Alt+Aug",
          1
         ]
        ],
-       "chance": 0.04756,
+       "chance": 0.01268,
        "est": false,
        "computed": "RePoE 3.30.0.6: alt+aug: weight share among suffixes"
       },
@@ -8641,7 +8934,7 @@
        "chance": 1
       },
       {
-       "label": "Fracturing Orb hits Projectile Speed",
+       "label": "Fracturing Orb hits T1 Projectile Speed (42-46%)",
        "cost": [
         [
          "Fracturing Orb",
@@ -8669,7 +8962,7 @@
      },
      "stages": [
       {
-       "label": "Fractured Fossil until Projectile Speed rolls and is the fractured mod",
+       "label": "Fractured Fossil until T1 Projectile Speed (42-46%) rolls and is the fractured mod",
        "cost": [
         [
          "Fractured Fossil",
@@ -8680,7 +8973,7 @@
          1
         ]
        ],
-       "chance": 0.02743,
+       "chance": 0.01606,
        "restart": true,
        "est": false,
        "computed": "RePoE 3.30.0.6: 80,000 simulated rerolls"

@@ -17,6 +17,21 @@ for (const c of crafts) {
 }
 for (const c of crafts) for (const u of c.usedBy || []) if (!ids.has(u)) throw new Error(`${c.id}: usedBy unknown craft ${u}`);
 
+// A gear craft that starts from a fractured base keeps that mod, so the finished-item search
+// requires it too – as a normal or fractured mod (either counts).
+for (const c of crafts) {
+  if (c.group !== "Gear" || !c.sell) continue;
+  c.sell.anyKind ||= [];
+  for (const x of (c.sell.mods || []).filter((x) => x.kind === "fractured")) c.sell.anyKind.push({ text: x.text, min: x.min, max: x.max });
+  if (c.sell.mods) c.sell.mods = c.sell.mods.filter((x) => x.kind !== "fractured");
+  for (const m of c.methods) for (const mod of m.base?.trade?.mods || []) {
+    if (mod.kind !== "fractured") continue;
+    c.sell.anyKind ||= [];
+    const dup = c.sell.anyKind.some((x) => x.text === mod.text) || (c.sell.mods || []).some((x) => x.text === mod.text && x.kind === "fractured");
+    if (!dup) c.sell.anyKind.push({ text: mod.text, min: mod.min, max: mod.max });
+  }
+}
+
 // Replace estimated chances with odds computed from game data (data/odds.json, see compute-odds.mjs)
 let oddsFile = { odds: {} };
 try { oddsFile = JSON.parse(await readFile(path.join(ROOT, "data", "odds.json"), "utf8")); } catch {}

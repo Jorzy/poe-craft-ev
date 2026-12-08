@@ -27,6 +27,8 @@ Methods and guide probabilities come from WizChamp's *League Start Wealth Plan* 
 
 poe.ninja and the trade API don't allow calls straight from a web page (CORS), so a GitHub Action (`.github/workflows/update.yml`) runs **every 30 minutes**:
 
+> GitHub's own schedule never fired for this repo, so `.github/workflows/ticker.yml` keeps the rhythm: it starts the price update, waits 30 minutes and starts itself again (a `workflow_dispatch` sent with the `GITHUB_TOKEN` may start new runs). Pushing that file starts the chain; *Actions → Price ticker → Disable workflow* stops it.
+
 1. `scripts/build-crafts.mjs` turns `data/crafts.src.mjs` (+ `data/fractured.src.mjs`) into `site/data/crafts.json`.
 2. `scripts/update.mjs` fetches all poe.ninja prices and runs up to 48 trade searches (oldest first; 12 runs × 48 = 576, just under GGG's 600 searches per 6 h per IP). Guide crafts refresh about every two hours, fracture-scan searches every 8 hours. Searches that have never run (new crafts, a new scan) are done in one long fill run of up to 300 searches. Identical searches are shared (most fractured bases use the same search as the craft that starts from them).
 3. A daily snapshot of the prices is added to `site/data/history.json` (last 60 days) for the trend graphs.

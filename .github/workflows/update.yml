@@ -9,10 +9,10 @@ on:
     inputs:
       trade_budget:
         description: "Trade searches this run (max ~60 fit in the 15 min trade window)"
-        default: "40"
+        default: "48"
       scan_budget:
         description: "Of those, at most this many fracture-scan searches (raise both for a quick first fill)"
-        default: "10"
+        default: "16"
 
 permissions:
   contents: read
@@ -46,8 +46,8 @@ jobs:
       - name: Fetch prices (poe.ninja + trade)
         env:
           LEAGUE: ${{ vars.LEAGUE }}
-          TRADE_BUDGET: ${{ github.event.inputs.trade_budget || '40' }}
-          SCAN_BUDGET: ${{ github.event.inputs.scan_budget || '10' }}
+          TRADE_BUDGET: ${{ github.event.inputs.trade_budget || '48' }}
+          SCAN_BUDGET: ${{ github.event.inputs.scan_budget || '16' }}
           PREV_TRADE_URL: ${{ steps.pages.outputs.base_url }}/data/trade.json
           PREV_HISTORY_URL: ${{ steps.pages.outputs.base_url }}/data/history.json
         run: node scripts/update.mjs

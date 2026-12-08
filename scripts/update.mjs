@@ -4,7 +4,7 @@
 //
 // Environment:
 //   LEAGUE          League name (e.g. "Covens"). Empty = current challenge league from poe.ninja.
-//   TRADE_BUDGET    Max trade searches per run (default 40; stay under GGG's ~600 per 6 h).
+//   TRADE_BUDGET    Max trade searches per run (default 48: 12 runs x 48 = 576, just under GGG's 600 per 6 h).
 //   PREV_TRADE_URL  URL of the previous run's trade.json (to rotate which searches get refreshed).
 //   PREV_HISTORY_URL URL of the previous run's history.json (daily snapshots for trend graphs).
 //   TRADE_MAX_MINUTES  Stop trade searches after this many minutes (default 15).
@@ -12,8 +12,8 @@
 //                   scan), one run does up to FILL_BUDGET searches (default 300) in FILL_MAX_MINUTES
 //                   (default 65) – as fast as GGG's limits allow. FILL=0 turns it off.
 //   SKIP_TRADE=1    Skip the trade API entirely (poe.ninja only).
-//   SCAN_BUDGET     Of TRADE_BUDGET, at most this many go to fracture-scan searches (default 10);
-//                   each scan search is refreshed at most once per SCAN_REFRESH_HOURS (default 24).
+//   SCAN_BUDGET     Of TRADE_BUDGET, at most this many go to fracture-scan searches (default 16);
+//                   each scan search is refreshed at most once per SCAN_REFRESH_HOURS (default 8).
 //   MAX_LISTING_AGE_DAYS  Listings older than this are ignored for prices when enough newer ones exist (default 5).
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -26,7 +26,7 @@ const SITE_DATA = path.join(ROOT, "site", "data");
 const UA = "poe-craft-ev/1.0 (static craft expected-value page; runs every 30 min)";
 const NINJA = "https://poe.ninja/poe1/api";
 const TRADE = "https://www.pathofexile.com/api/trade";
-const TRADE_BUDGET = Number(process.env.TRADE_BUDGET || 40);
+const TRADE_BUDGET = Number(process.env.TRADE_BUDGET || 48);
 const TRADE_MAX_MINUTES = Number(process.env.TRADE_MAX_MINUTES || 15); // stop early so the page always gets published
 const SEARCH_SPACING_MS = 10_500; // GGG: 5/10 s, 15/60 s, 30/300 s, 600/6 h per IP => one per 10 s, from search start
 const FILL_BUDGET = Number(process.env.FILL_BUDGET || 300);
@@ -34,9 +34,9 @@ const FILL_MAX_MINUTES = Number(process.env.FILL_MAX_MINUTES || 65);
 const FETCH_SPACING_MS = 2_000;
 const FETCH_LISTINGS = 20; // cheapest listings fetched per search (2 fetch calls of 10)
 const MAX_LISTING_AGE_DAYS = Number(process.env.MAX_LISTING_AGE_DAYS ?? 5);
-const MIN_FRESH = 3;
-const SCAN_BUDGET = Number(process.env.SCAN_BUDGET ?? 10);
-const SCAN_REFRESH_HOURS = Number(process.env.SCAN_REFRESH_HOURS ?? 24); // need this many recent listings to price from recent ones only
+const MIN_FRESH = 3; // need this many recent listings to price from recent ones only
+const SCAN_BUDGET = Number(process.env.SCAN_BUDGET ?? 16);
+const SCAN_REFRESH_HOURS = Number(process.env.SCAN_REFRESH_HOURS ?? 8);
 
 const EXCHANGE_TYPES = [
   "Currency", "Fragment", "Essence", "Fossil", "Resonator", "Omen", "DeliriumOrb",

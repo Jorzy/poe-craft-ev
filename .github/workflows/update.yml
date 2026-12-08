@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       trade_budget:
-        description: "Trade searches this run"
+        description: "Trade searches this run (max ~70 fit in the 15 min trade window)"
         default: "40"
 
 permissions:
@@ -23,7 +23,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}

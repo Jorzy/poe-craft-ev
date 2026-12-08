@@ -6,6 +6,7 @@
 //   LEAGUE          League name (e.g. "Covens"). Empty = current challenge league from poe.ninja.
 //   TRADE_BUDGET    Max trade searches per run (default 40; stay under GGG's ~600 per 6 h).
 //   PREV_TRADE_URL  URL of the previous run's trade.json (to rotate which searches get refreshed).
+//   TRADE_MAX_MINUTES  Stop trade searches after this many minutes (default 15).
 //   SKIP_TRADE=1    Skip the trade API entirely (poe.ninja only).
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -19,6 +20,7 @@ const UA = "poe-craft-ev/1.0 (static craft expected-value page; runs every 30 mi
 const NINJA = "https://poe.ninja/poe1/api";
 const TRADE = "https://www.pathofexile.com/api/trade";
 const TRADE_BUDGET = Number(process.env.TRADE_BUDGET || 40);
+const TRADE_MAX_MINUTES = Number(process.env.TRADE_MAX_MINUTES || 15); // stop early so the page always gets published
 const SEARCH_SPACING_MS = 11_000; // 30 searches / 300 s => at most one per 10 s
 const FETCH_SPACING_MS = 2_000;
 
@@ -331,7 +333,12 @@ async function main() {
       .sort(([, a], [, b]) => (a.updatedAt || "").localeCompare(b.updatedAt || ""))
       .slice(0, TRADE_BUDGET);
     log(`Trade: refreshing ${queue.length} of ${Object.keys(entries).length} searches`);
+    const deadline = Date.now() + TRADE_MAX_MINUTES * 60_000;
     for (const [, e] of queue) {
+      if (Date.now() > deadline) {
+        log(`Time limit of ${TRADE_MAX_MINUTES} min reached – the rest is refreshed next run`);
+        break;
+      }
       const label = e.uses.map((u) => `${u.craft}/${u.role}`).join(", ");
       try {
         const r = await runTradeSearch(league, e.body, curMap);

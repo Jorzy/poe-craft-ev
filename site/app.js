@@ -356,11 +356,23 @@ function ninjaBuildsUrl(usage) {
   return `https://poe.ninja/poe1/builds/${DATA.prices.leagueSlug}?${params.join("&")}`;
 }
 
+// Link for a base priced from poe.ninja: a trade search for the plain base (white, not fractured or
+// corrupted, the craft's ilvl range and influence), so you see what you can actually buy.
+// Cluster jewels keep their poe.ninja page – their enchants are awkward to search on trade.
+const INFLUENCE_FILTER = { shaper: "shaper_item", elder: "elder_item", crusader: "crusader_item", redeemer: "redeemer_item", hunter: "hunter_item", warlord: "warlord_item" };
 function ninjaBaseUrl(base) {
   const slug = DATA.prices.leagueSlug;
   if (base?.ninjaCluster) return `https://poe.ninja/poe1/economy/${slug}/cluster-jewels?name=${encodeURIComponent(base.ninjaCluster.enchant)}`;
-  if (base?.ninjaBase) return `https://poe.ninja/poe1/economy/${slug}/base-types?name=${encodeURIComponent(base.ninjaBase.name)}`;
-  return null;
+  if (!base?.ninjaBase) return null;
+  const nb = base.ninjaBase;
+  const misc = { fractured_item: { option: "false" }, corrupted: { option: "false" } };
+  if (nb.ilvl) misc.ilvl = { min: nb.ilvl[0], ...(nb.ilvl[1] && nb.ilvl[1] < 100 ? { max: nb.ilvl[1] } : {}) };
+  for (const inf of (nb.influence || "").toLowerCase().split("/").filter(Boolean)) if (INFLUENCE_FILTER[inf]) misc[INFLUENCE_FILTER[inf]] = { option: "true" };
+  return tradeUrl({
+    query: { status: { option: "available" }, type: nb.name, stats: [{ type: "and", filters: [] }],
+      filters: { type_filters: { filters: { rarity: { option: "normal" } } }, misc_filters: { filters: misc } } },
+    sort: { price: "asc" },
+  });
 }
 
 // ---------- expected item ----------

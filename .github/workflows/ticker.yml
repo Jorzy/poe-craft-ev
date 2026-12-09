@@ -8,6 +8,7 @@ name: Price ticker
 # Start: pushing this file starts it (or Actions → Price ticker → Run workflow).
 # Stop:  Actions → Price ticker → "…" → Disable workflow.
 # Only one tick runs at a time; extra starts wait in the "ticker" group and collapse into one chain.
+# Self-healing: every price update checks that a ticker is running and starts one if the chain broke.
 on:
   push:
     branches: [main]

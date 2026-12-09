@@ -18,6 +18,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write # to restart the price ticker if its chain broke
 
 concurrency:
   group: pages
@@ -76,3 +77,19 @@ jobs:
       - id: deploy3
         if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
         uses: actions/deploy-pages@v4
+
+      # The ticker (ticker.yml) starts this workflow every 30 minutes. If a ticker run dies (GitHub
+      # sometimes kills a sleeping runner), the chain would stop – so every run checks that a ticker
+      # is running or waiting, and starts one if not.
+      - name: Keep the price ticker alive
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          active=$(gh run list --repo "${{ github.repository }}" --workflow ticker.yml --limit 10 --json status --jq '[.[] | select(.status != "completed")] | length')
+          if [ "$active" = "0" ]; then
+            echo "No ticker running – starting one"
+            gh workflow run ticker.yml --repo "${{ github.repository }}" --ref main
+          else
+            echo "Ticker running ($active)"
+          fi

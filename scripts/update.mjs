@@ -12,8 +12,8 @@
 //                   scan), one run does up to FILL_BUDGET searches (default 300) in FILL_MAX_MINUTES
 //                   (default 65) – as fast as GGG's limits allow. FILL=0 turns it off.
 //   SKIP_TRADE=1    Skip the trade API entirely (poe.ninja only).
-//   SCAN_BUDGET     Of TRADE_BUDGET, at most this many go to fracture-scan searches (default 16);
-//                   each scan search is refreshed at most once per SCAN_REFRESH_HOURS (default 8).
+//   SCAN_BUDGET     Of TRADE_BUDGET, at most this many go to fracture-scan searches (default 20);
+//                   each scan search is refreshed at most once per SCAN_REFRESH_HOURS (default 12).
 //   MAX_LISTING_AGE_DAYS  Listings older than this are ignored for prices when enough newer ones exist (default 5).
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -39,8 +39,8 @@ const ENOUGH_FRESH = 5; // fetch listings 11-20 only when fewer of the first 10 
 const FETCH_LISTINGS = 20; // cheapest listings fetched per search (2 fetch calls of 10)
 const MAX_LISTING_AGE_DAYS = Number(process.env.MAX_LISTING_AGE_DAYS ?? 5);
 const MIN_FRESH = 3; // need this many recent listings to price from recent ones only
-const SCAN_BUDGET = Number(process.env.SCAN_BUDGET ?? 16);
-const SCAN_REFRESH_HOURS = Number(process.env.SCAN_REFRESH_HOURS ?? 8);
+const SCAN_BUDGET = Number(process.env.SCAN_BUDGET ?? 20);
+const SCAN_REFRESH_HOURS = Number(process.env.SCAN_REFRESH_HOURS ?? 12);
 
 const EXCHANGE_TYPES = [
   "Currency", "Fragment", "Essence", "Fossil", "Resonator", "Omen", "DeliriumOrb",
@@ -238,6 +238,13 @@ export function buildQuery(spec) {
   // Influence is a pseudo stat on the trade API ("Has Shaper Influence"); there is no misc filter for it
   for (const inf of spec.influences || []) and.push({ id: `pseudo.pseudo_has_${inf}_influence` });
   if (spec.fractured === true) misc.fractured_item = { option: "true" };
+  if (spec.fractured === false) misc.fractured_item = { option: "false" };
+  if (spec.mirrored === false) misc.mirrored = { option: "false" };
+  // noInfluence: none of the influences except those the spec asks for
+  if (spec.noInfluence) {
+    const others = ["shaper", "elder", "crusader", "redeemer", "hunter", "warlord"].filter((x) => !(spec.influences || []).includes(x));
+    stats.push({ type: "not", filters: others.map((x) => ({ id: `pseudo.pseudo_has_${x}_influence` })) });
+  }
 
   const query = { status: { option: TRADE_STATUS }, stats, filters: { misc_filters: { filters: misc } } };
   if (spec.pdps) query.filters.weapon_filters = { filters: { pdps: { min: spec.pdps } } };

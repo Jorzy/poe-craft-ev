@@ -12,7 +12,7 @@ on:
         default: "48"
       scan_budget:
         description: "Of those, at most this many fracture-scan searches (raise both for a quick first fill)"
-        default: "16"
+        default: "20"
 
 permissions:
   contents: read
@@ -48,7 +48,7 @@ jobs:
         env:
           LEAGUE: ${{ vars.LEAGUE }}
           TRADE_BUDGET: ${{ github.event.inputs.trade_budget || '48' }}
-          SCAN_BUDGET: ${{ github.event.inputs.scan_budget || '16' }}
+          SCAN_BUDGET: ${{ github.event.inputs.scan_budget || '20' }}
           PREV_TRADE_URL: ${{ steps.pages.outputs.base_url }}/data/trade.json
           PREV_HISTORY_URL: ${{ steps.pages.outputs.base_url }}/data/history.json
         run: node scripts/update.mjs

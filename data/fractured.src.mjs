@@ -55,6 +55,21 @@ export function fracture(o) {
     stages: [...prep, { label: `Fracturing Orb hits ${o.short}`, cost: [["Fracturing Orb", 1]], chance: 1 / k, restart: true }],
   };
 
+  // Buy instead of roll: an item that already has the mod (not fractured, corrupted, mirrored or influenced),
+  // then Fracturing Orb. A miss fractures the wrong mod, so every attempt buys a new item.
+  const buyMods = [{ text: o.mod, min: o.min }, ...(o.extraMods || []).map((m) => ({ text: m.text, min: m.min }))];
+  const buy = {
+    id: "buy", name: "Buy an item with the mod + Fracturing Orb",
+    base: {
+      trade: { ...(o.type ? { type: o.type } : {}), ...(o.category ? { category: o.category } : {}), rarity: "nonunique", mods: buyMods, fractured: false, mirrored: false, noInfluence: true, ...(o.sellIlvl ? { ilvl: o.sellIlvl } : {}) },
+      note: `${o.type || o.base} with ${o.short}, not fractured (trade, 2nd cheapest)`,
+    },
+    stages: [
+      { label: "Regal/Exalt up to 4 mods if it has fewer (the Fracturing Orb needs a rare with 4+)", cost: [["Regal+Exalt", 0.5]], chance: 1, est: true },
+      { label: `Fracturing Orb hits ${o.short} (a miss: buy another)`, cost: [["Fracturing Orb", 1]], chance: 1 / ESSENCE_K, restart: true },
+    ],
+  };
+
   // helpers: alternative helper-fossil sets, one Fractured Fossil method each (the page shows the cheapest)
   const helperSets = o.helpers || [o.helper ? [o.helper] : []];
   const fossilChance = o.fossilChance ?? (o.pModOnRare ? o.pModOnRare / 4.5 : 0.01);
@@ -76,12 +91,13 @@ export function fracture(o) {
       o.essence ? `Spam ${o.essence} – it guarantees ${o.short}.` : o.hollow ? "Hollow Fossil guarantees the abyssal socket." : `Alt + Aug until ${o.short}${o.altFromGuide ? ` (${o.alt}, from the guide)` : ""}, then Regal + Exalt to reach 4 mods.`,
       `Fracturing Orb: ${k === 4 ? "1/4" : "≈1/4.3"} to fracture the right mod – a miss means starting over.`,
       `Alternative: ${helperSets.map((hs) => ["Fractured Fossil", ...hs].join(" + ")).join(" or ")} on a fresh base – the mod must roll and be the fractured one.`,
+      ...(o.noBuy ? [] : [`Or skip the rolling: buy a ${o.type || o.base} that already has ${o.short} (not fractured) and Fracturing Orb it – often the cheapest.`]),
       ...(o.extraSteps || []),
     ],
     usedBy: o.usedBy || [],
     sell,
     usage: o.usage || { keypassives: [] },
-    methods: [orb, ...fossils],
+    methods: [orb, ...fossils, ...(o.noBuy ? [] : [buy])],
     ...(o.scan ? { scan: true, source: o.source, defence: o.defence } : {}),
   };
   OPTS.set(craft, o);

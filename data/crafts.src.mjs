@@ -531,7 +531,15 @@ const gear = [
         { label: "Orb of Dominance (Elevated Strike)", cost: [["Orb of Dominance", 1]], chance: "1/2" },
         { label: "Awakener's Orb", cost: [["Awakener's Orb", 1]], chance: 1 },
         { label: "Prefixes Cannot Be Changed + Reforge Chaos", cost: [["Bench: Prefixes Cannot Be Changed", 1], ["Harvest: Reforge Chaos", 1]], chance: "1/3", est: true },
-      ] }],
+      ] },
+      { id: "buy", name: "Buy Warlord gloves with +1 Frenzy + Dominance", base: { trade: { type: "Spiked Gloves", influences: ["warlord"], noInfluence: true, rarity: "nonunique", mods: [{ text: "+# to Maximum Frenzy Charges", min: 1 }], fractured: false, mirrored: false }, note: "Warlord Spiked Gloves that already have +1 Frenzy (trade, 2nd cheapest)" },
+        stages: [
+          { label: "Hunter fodder: Harvest Attack until the Strike mod", cost: [["Harvest: Reforge Attack", 1]], chance: "1/58" },
+          { label: "Exalt/annul until a second Hunter mod", cost: [["Exalted Orb", 1], ["Orb of Annulment", 0.5]], chance: "1/17" },
+          { label: "Orb of Dominance (Elevated Strike)", cost: [["Orb of Dominance", 1]], chance: "1/2" },
+          { label: "Awakener's Orb", cost: [["Awakener's Orb", 1]], chance: 1 },
+          { label: "Prefixes Cannot Be Changed + Reforge Chaos", cost: [["Bench: Prefixes Cannot Be Changed", 1], ["Harvest: Reforge Chaos", 1]], chance: "1/3", est: true },
+        ] }],
   },
   {
     id: "g-accuracy-boots", name: "Accuracy-stacking Stormrider Boots", group: "Gear", category: "Boots", tier: "$$", phases: ["v1", "mid"],
@@ -791,7 +799,12 @@ const gear = [
         { label: "Alt spam until +1 Spell Skills", cost: [["Orb of Alteration", 1]], chance: "1/1700" },
         { label: "Regal + multimod + Cannot Roll Attacks + Add/Remove Chaos", cost: [["Regal Orb", 1], ["Bench: Multimod", 1], ["Bench: Cannot Roll Attack Modifiers", 1], ["Harvest: Add/Remove Chaos", 1]], chance: 1 },
         { label: "Multimod finish", cost: [["Bench: mod", 2]], chance: 1 },
-      ] }],
+      ] },
+      { id: "buy", name: "Buy the fractured amulet with +1 Spells + Add/Remove", base: { trade: { category: "accessory.amulet", rarity: "nonunique", noInfluence: true, mirrored: false, mods: [{ kind: "fractured", text: "+#% to Damage over Time Multiplier", min: 15 }, { text: "+# to Level of all Spell Skill Gems", min: 1 }] }, note: "Fractured DoT multi amulet that already has +1 Spell Skills (trade, 2nd cheapest)" },
+        stages: [
+          { label: "Regal + multimod + Cannot Roll Attacks + Add/Remove Chaos", cost: [["Regal Orb", 1], ["Bench: Multimod", 1], ["Bench: Cannot Roll Attack Modifiers", 1], ["Harvest: Add/Remove Chaos", 1]], chance: 1 },
+          { label: "Multimod finish", cost: [["Bench: mod", 2]], chance: 1 },
+        ] }],
   },
   {
     id: "g-focused-4", name: "Focused +4 Amulet", group: "Gear", category: "Amulet", tier: "$$$", phases: ["mid", "late"],

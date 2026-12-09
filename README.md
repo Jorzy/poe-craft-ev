@@ -3,7 +3,7 @@
 A static page (GitHub Pages) that lists profit crafts for Path of Exile 1 with **expected cost, sell price and expected profit**, based on the current economy.
 
 - **Costs** (currency, essences, fossils, lifeforce, beasts, bases, cluster bases) come from **poe.ninja**.
-- **Sell prices of finished items** and **prices of fractured bases** come from the **official trade API**, instant-buyout listings only (median of the 20 cheapest listings, the very cheapest skipped). Listings older than 5 days are left out when at least 3 newer ones exist – an item listed for a week has usually not sold at that price. The age limit can be changed in ⚙ Settings, and the Supply column shows how many of the cheapest listings are old.
+- **Sell prices of finished items** and **prices of fractured bases** come from the **official trade API**, instant-buyout listings only. The sell price is a price that sells, not the median ask: the lower quartile of the cheapest listings when 8+ are listed, otherwise the 2nd cheapest – with only a few listings the median is set by a couple of hopeful asks. Listings older than 5 days are left out when at least 3 newer ones exist – an item listed for a week has usually not sold at that price. The age limit can be changed in ⚙ Settings, and the Supply column shows how many of the cheapest listings are old.
 - Every entry links to the trade search for the finished item, the base, and **poe.ninja Builds** filtered on the relevant notable/skill (so you can see how many people use something similar).
 - Sort by profit, cost, 90% budget, margin, loss risk, confidence, trend or supply; filter by league phase, budget and slot. Click a row for the step-by-step process and a cost breakdown per method.
 
@@ -16,6 +16,7 @@ Two tabs:
 Per craft the page also shows:
 
 - **90% budget** and **loss risk** – each craft is simulated thousands of times: the budget that finishes it in 90% of runs, and how often a run costs more than the item sells for. Expected value alone hides that a 1/591 craft can take 1 500 tries.
+- **Less noise** – *Min profit* (default 0.5 div; empty shows everything, losses included) and *Hide without sell price* are on by default. On the Fractured Bases tab, *One row per mod* shows each mod and slot once, the best base first and the others behind “N other bases”.
 - **Estimated sales** – sales are not public, so each search remembers the items among its cheapest listings; an item that is gone at the next look while it would still be in view (cheaper than the dearest listing seen) is counted as sold (a reprice keeps the item id; delistings count too, so it is an upper bound). From that the page shows **sold/day**, the **median sold price** (used as the sell price once 3+ sales were seen – switch off in ⚙ Settings) and, under *Market*, **how long 1, 5 or 10 copies take to sell** at the sell price with buyers taking the cheapest first – i.e. how many you can make before you flood the market. *Min sold/day* hides slow sellers.
 - **Confidence** (High/Medium/Low) – based on number of listings, how many of the cheapest are 5+ days old, price spread, age of the sell price, estimated chances, approximate trade searches and missing prices. Hover for the reasons.
 - **Trend** – expected profit per day for the last 30 days (from daily price snapshots in `history.json`), sorted by 7-day change.

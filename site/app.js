@@ -13,12 +13,12 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 let DATA = null;
 let ROWS = [];
 let BY_ID = {};
-const state = { tab: "crafts", sort: "profit", asc: false, open: new Set(), page: 1 };
+const state = { tab: "crafts", sort: "profit", asc: false, open: new Set(), openGroups: new Set(), page: 1 };
 const PAGE_SIZES = [25, 50, 100, 0]; // 0 = all
 
 // ---------- settings (saved in this browser) ----------
 
-const FILTERS = ["q", "group", "source", "defence", "category", "phase", "tier", "maxcost", "minlist", "minsales", "hideloss", "hidenosell", "unit"];
+const FILTERS = ["q", "group", "source", "defence", "category", "phase", "tier", "maxcost", "minlist", "minsales", "minprofit", "hidenosell", "groupmods", "unit"];
 const DEFAULTS = { freeLifeforce: false, sellPct: 100, maxAge: 5, useSold: true, runBudget: 60, runScan: 30, overrides: {}, tiers: {} };
 let SETTINGS = { ...DEFAULTS, ui: {} };
 try { SETTINGS = { ...SETTINGS, ...JSON.parse(localStorage.getItem(STORE) || "{}") }; } catch {}
@@ -106,6 +106,8 @@ function entryVals(e) {
 // Same rule as scripts/update.mjs listingStats: listings older than maxAge days have usually not sold
 // at that price, so when at least MIN_FRESH newer listings exist only those set the price.
 const MIN_FRESH = 3;
+// Sell price: a low listed price, not the median – see sellFrom in scripts/update.mjs
+const sellFrom = (v) => (v.length >= 8 ? v[Math.floor(v.length / 4)] : v.length >= 3 ? v[1] : v[0]);
 const ageDays = (iso) => (iso ? (Date.now() - Date.parse(iso)) / 864e5 : null);
 function listingStats(vals, indexed, maxAge) {
   const hasAge = maxAge > 0 && indexed?.length === vals.length;
@@ -113,8 +115,7 @@ function listingStats(vals, indexed, maxAge) {
   const usedFresh = hasAge && freshIdx.length >= MIN_FRESH;
   const v = usedFresh ? freshIdx.map((i) => vals[i]) : vals;
   if (!v.length) return null;
-  const pool = v.length >= 4 ? v.slice(1) : v;
-  return { median: pool[Math.floor(pool.length / 2)], low: v.length >= 3 ? v[1] : v[0], fresh: hasAge ? freshIdx.length : null, usedFresh };
+  return { sell: sellFrom(v), low: v.length >= 3 ? v[1] : v[0], fresh: hasAge ? freshIdx.length : null, usedFresh };
 }
 
 // Estimated sales (see detectSales in scripts/update.mjs): items that vanished from the cheapest
@@ -135,14 +136,14 @@ function liveContext() {
     const vals = entryVals(e);
     const st = e.indexed?.length ? listingStats(vals, e.indexed, SETTINGS.maxAge) : null;
     trade[key] = st
-      ? { median: st.median, low: st.low, entry: e, vals, fresh: st.fresh, usedFresh: st.usedFresh, fetched: vals.length }
-      : { median: e.chaos, low: e.low ?? (vals.length >= 3 ? vals[1] : vals[0] ?? e.chaos), entry: e, vals };
+      ? { sell: st.sell, low: st.low, entry: e, vals, fresh: st.fresh, usedFresh: st.usedFresh, fetched: vals.length }
+      : { sell: e.chaos, low: e.low ?? (vals.length >= 3 ? vals[1] : vals[0] ?? e.chaos), entry: e, vals };
     trade[key].sales = salesStats(e);
   }
   return { prices: Object.fromEntries(Object.entries(DATA.prices.prices).map(([k, v]) => [k, v.c])), bases: Object.fromEntries(Object.entries(DATA.prices.bases || {}).map(([k, v]) => [k, v?.c ?? null])), trade, live: true };
 }
 function dayContext(day) {
-  const trade = Object.fromEntries(Object.entries(day.trade || {}).map(([k, [median, low]]) => [k, { median, low: low ?? median }]));
+  const trade = Object.fromEntries(Object.entries(day.trade || {}).map(([k, [sell, low]]) => [k, { sell, low: low ?? sell }]));
   return { prices: day.prices || {}, bases: day.bases || {}, trade, live: false };
 }
 
@@ -245,7 +246,7 @@ function evalCraft(ctx, c) {
   const valid = methods.filter((x) => x.complete);
   const best = (valid.length ? valid : methods).reduce((a, b) => (a.total <= b.total ? a : b));
   const t = tradeOf(ctx, c.id, "sell");
-  const asking = c.group === "Fractured" ? t?.low : t?.median;
+  const asking = c.group === "Fractured" ? t?.low : t?.sell;
   // With enough estimated sales, price from what actually sold instead of what is listed
   const useSold = ctx.live && SETTINGS.useSold && t?.sales?.n >= MIN_SALES && t.sales.median != null;
   const raw = useSold ? t.sales.median : asking;
@@ -496,6 +497,7 @@ function renderTabChrome() {
   $("sourceWrap").hidden = !fr;
   $("defenceWrap").hidden = !fr;
   $("tabnote").hidden = !fr;
+  $("groupmodsWrap").hidden = !fr;
   $("colName").textContent = fr ? "Fractured base" : "Craft";
   const cats = [...new Set(ROWS.filter(inTab).map((r) => r.c.category))].sort();
   const cur = $("category").value || SETTINGS.ui?.filters?.category || "";
@@ -510,6 +512,7 @@ function filterRows() {
   const maxc = Number($("maxcost").value) * (DATA.prices.divine || 1);
   const minl = Number($("minlist").value) || 0;
   const mins = Number($("minsales").value) || 0;
+  const minp = $("minprofit").value === "" ? null : Number($("minprofit").value) * (DATA.prices.divine || 1);
   return ROWS.filter((r) =>
     inTab(r) &&
     (!q || r.search.includes(q)) &&
@@ -522,7 +525,7 @@ function filterRows() {
     (!maxc || (r.risk && r.risk.p90 <= maxc)) &&
     (!minl || (r.listings ?? 0) >= minl) &&
     (!mins || (r.t?.sales?.perDay ?? 0) >= mins) &&
-    (!$("hideloss").checked || (r.profit ?? 0) > 0) &&
+    (minp == null || (r.profit != null && r.profit >= minp)) &&
     (!$("hidenosell").checked || r.sellC != null));
 }
 
@@ -543,7 +546,7 @@ function sortRows(rows) {
   });
 }
 
-function rowHtml(r) {
+function rowHtml(r, group = null, sub = false) {
   const c = r.c, best = r.cur.best;
   const flags = [...best.flags];
   const warn = flags.length ? `<span class="badge warn" title="${esc(flags.join("\n"))}">!</span>` : "";
@@ -556,9 +559,10 @@ function rowHtml(r) {
   const risk = r.risk;
   const lossCls = risk?.loss == null ? "" : risk.loss > 0.5 ? "neg" : risk.loss > 0.25 ? "warn" : "pos";
   return `
-  <tr class="craft${open ? " open" : ""}" data-id="${esc(c.id)}">
+  <tr class="craft${open ? " open" : ""}${sub ? " sub" : ""}" data-id="${esc(c.id)}">
     <td><div class="cname"><span class="tier">${esc(c.tier)}</span>${esc(c.name)}</div>
         <div class="cmeta">${esc(c.category)} · ${esc(best.m.name)}${c.methods.length > 1 ? ` (best of ${c.methods.length})` : ""}${usedBy}${c.scan ? ` · <span class="scantag" title="Generated by the fracture scan">scan</span>` : ""}</div>
+        ${group ? `<button type="button" class="grouptoggle" data-group="${esc(group.key)}" aria-expanded="${group.open}">${group.open ? "▾ hide" : "▸"} ${group.n} other base${group.n > 1 ? "s" : ""}</button>` : ""}
         <div>${c.phases.map((p) => `<span class="phase">${PHASES[p] || p}</span>`).join("")}</div></td>
     <td class="num">${best.complete ? money(best.total) : '<span class="muted">–</span>'}${warn}${est}<div class="small muted">hardest step ${chanceTxt(best.minChance)}</div></td>
     <td class="num" title="Budget that finishes the craft in 90% of simulated runs (median ${risk ? money(risk.p50, false, true) : "–"})">${risk ? money(risk.p90) : '<span class="muted">–</span>'}</td>
@@ -668,8 +672,8 @@ function detailHtml(r) {
     </div>
     <p class="small muted">Have the 90% budget before you start; a run that costs more than the sell price is a loss.</p>` : "";
   const recent = r.t?.usedFresh ? ` listed in the last ${SETTINGS.maxAge} days` : "";
-  const soldNote = r.sellSrc === "sold" ? `<p class="small">Using the median <strong>sold</strong> price (${r.t.sales.n} estimated sales); listed price ${money(c.group === "Fractured" ? r.t.low : r.t.median)}.</p>` : "";
-  const sellNote = c.group === "Fractured" ? `2nd cheapest listing${recent} (the search also matches finished items on this base)` : `median of the cheapest listings${recent}`;
+  const soldNote = r.sellSrc === "sold" ? `<p class="small">Using the median <strong>sold</strong> price (${r.t.sales.n} estimated sales); listed price ${money(c.group === "Fractured" ? r.t.low : r.t.sell)}.</p>` : "";
+  const sellNote = c.group === "Fractured" ? `2nd cheapest listing${recent} (the search also matches finished items on this base)` : `${(r.t?.vals?.length ?? 0) >= 8 ? "lower quartile" : "2nd cheapest"} of the cheapest listings${recent} – a price that sells, not the median ask`;
   return `
   <tr class="detail"><td colspan="11">
     <div class="detail-grid detail">
@@ -702,7 +706,7 @@ function detailHtml(r) {
 
 const pageSize = () => (PAGE_SIZES.includes(SETTINGS.ui?.pageSize) ? SETTINGS.ui.pageSize : 50);
 
-function pagerHtml(total, pages) {
+function pagerHtml(total, pages, unit = "") {
   if (!total) return "";
   const size = pageSize(), p = state.page;
   const from = size ? (p - 1) * size + 1 : 1, to = size ? Math.min(total, p * size) : total;
@@ -714,20 +718,39 @@ function pagerHtml(total, pages) {
     links += `<button type="button" data-page="${n}"${n === p ? ' aria-current="page"' : ""}>${n}</button>`;
     prev = n;
   }
-  return `<span class="muted">${from}–${to} of ${total}</span>
+  return `<span class="muted">${from}–${to} of ${total}${unit}</span>
     ${pages > 1 ? `<button type="button" data-page="${p - 1}"${p <= 1 ? " disabled" : ""} aria-label="Previous page">‹</button>${links}<button type="button" data-page="${p + 1}"${p >= pages ? " disabled" : ""} aria-label="Next page">›</button>` : ""}
     <label>Per page <select data-pagesize>${PAGE_SIZES.map((n) => `<option value="${n}"${n === size ? " selected" : ""}>${n || "All"}</option>`).join("")}</select></label>`;
 }
 
+// Fractured tab: the same mod on 5–30 bases of one slot is one decision, so it is one row – the best
+// base by the current sort first, the rest behind "+N other bases".
+const grouped = () => state.tab === "fractured" && $("groupmods").checked;
+const groupKey = (c) => `${c.category}|${c.name.split(" – ").slice(1).join(" – ") || c.name}`;
+function groupRows(sorted) {
+  if (!grouped()) return sorted.map((r) => ({ lead: r, mates: [] }));
+  const byKey = new Map(), out = [];
+  for (const r of sorted) {
+    const k = groupKey(r.c);
+    if (byKey.has(k)) byKey.get(k).mates.push(r);
+    else { const g = { key: k, lead: r, mates: [] }; byKey.set(k, g); out.push(g); }
+  }
+  return out;
+}
+
 function render() {
-  const all = sortRows(filterRows());
+  const sorted = sortRows(filterRows());
+  const all = groupRows(sorted);
   const size = pageSize();
   const pages = size ? Math.max(1, Math.ceil(all.length / size)) : 1;
   state.page = Math.min(Math.max(1, state.page), pages);
-  const rows = size ? all.slice((state.page - 1) * size, state.page * size) : all;
-  $("rows").innerHTML = rows.map(rowHtml).join("");
+  const groups = size ? all.slice((state.page - 1) * size, state.page * size) : all;
+  $("rows").innerHTML = groups.map((g) => {
+    const open = g.mates.length && state.openGroups.has(g.key);
+    return rowHtml(g.lead, g.mates.length ? { key: g.key, n: g.mates.length, open } : null) + (open ? g.mates.map((m) => rowHtml(m, null, true)).join("") : "");
+  }).join("");
   $("empty").hidden = all.length > 0;
-  $("pagerTop").innerHTML = $("pagerBottom").innerHTML = pagerHtml(all.length, pages);
+  $("pagerTop").innerHTML = $("pagerBottom").innerHTML = pagerHtml(all.length, pages, grouped() ? ` mods (${sorted.length} bases)` : "");
   document.querySelectorAll("th[data-sort]").forEach((th) => {
     th.classList.toggle("sorted", th.dataset.sort === state.sort);
     th.classList.toggle("asc", th.dataset.sort === state.sort && state.asc);
@@ -753,10 +776,12 @@ function goTo(id) {
   $("group").value = "";
   $("minlist").value = 0;
   $("minsales").value = 0;
-  $("hideloss").checked = $("hidenosell").checked = false;
+  $("minprofit").value = "";
+  $("hidenosell").checked = false;
   state.open.add(id);
+  if (grouped()) state.openGroups.add(groupKey(r.c));
   const size = pageSize();
-  const idx = sortRows(filterRows()).findIndex((x) => x.c.id === id);
+  const idx = groupRows(sortRows(filterRows())).findIndex((g) => g.lead.c.id === id || g.mates.some((x) => x.c.id === id));
   if (size && idx >= 0) state.page = Math.floor(idx / size) + 1;
   render();
   document.querySelector(`tr.craft[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "center" });
@@ -920,6 +945,13 @@ function init() {
     render();
   }));
   $("rows").addEventListener("click", (ev) => {
+    const gt = ev.target.closest("button[data-group]");
+    if (gt) {
+      const k = gt.dataset.group;
+      if (state.openGroups.has(k)) state.openGroups.delete(k); else state.openGroups.add(k);
+      render();
+      return;
+    }
     const tb = ev.target.closest("button[data-tier]");
     if (tb) {
       if (tb.dataset.tier === "T2") SETTINGS.tiers[tb.dataset.tierkey] = "T2"; else delete SETTINGS.tiers[tb.dataset.tierkey];

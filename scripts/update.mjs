@@ -272,17 +272,19 @@ async function tradeCurrencyMap(chaosOf) {
 
 // Price from listings sorted cheapest first. Old listings (indexed more than maxAgeDays ago) have
 // usually not sold at that price, so when at least MIN_FRESH recent listings exist only those count.
-// Sell price: skip the cheapest (often price fixers / mispriced), take the median of the rest.
+// Sell price: what a seller can expect, so a low listed price rather than the median. With few
+// listings the median is set by a couple of hopeful asks (7 listed from 3 to 300 div gave a "sell price"
+// of 220 div). 8+ listings: the lower quartile; fewer: the 2nd cheapest (the cheapest is often a fixer).
 // Base price ("low"): 2nd cheapest – the search also matches finished items on that base.
 // The page repeats this logic (site/app.js, listingStats) so the age limit can be changed there.
+export const sellFrom = (v) => (v.length >= 8 ? v[Math.floor(v.length / 4)] : v.length >= 3 ? v[1] : v[0]);
 export function listingStats(vals, indexed, maxAgeDays = MAX_LISTING_AGE_DAYS, now = Date.now()) {
   if (!vals.length) return { chaos: null, low: null, fresh: 0, usedFresh: false };
   const hasAge = maxAgeDays > 0 && indexed?.length === vals.length;
   const fresh = hasAge ? vals.filter((_, i) => indexed[i] && (now - Date.parse(indexed[i])) / 864e5 <= maxAgeDays) : vals;
   const usedFresh = hasAge && fresh.length >= MIN_FRESH;
   const v = usedFresh ? fresh : vals;
-  const pool = v.length >= 4 ? v.slice(1) : v;
-  return { chaos: round(pool[Math.floor(pool.length / 2)]), low: round(v.length >= 3 ? v[1] : v[0]), fresh: fresh.length, usedFresh };
+  return { chaos: round(sellFrom(v)), low: round(v.length >= 3 ? v[1] : v[0]), fresh: fresh.length, usedFresh };
 }
 
 function priceFromListings(listings, curMap) {

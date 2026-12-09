@@ -191,7 +191,7 @@ export const fractured = [
     id: "fr-amulet-dotmulti", target: { stat: "dot_multiplier_+", min: 24 }, name: "Amulet – fractured T1 DoT Multi", slot: "Amulet",
     base: "Onyx Amulet", baseIlvl: [84, 86], category: "accessory.amulet", mod: "+#% to Damage over Time Multiplier", min: 24, short: "T1 DoT Multi (24–26)",
     pModOnRare: 0.15,
-    usedBy: ["g-plus2-amulet"], usage: { skills: ["Essence Drain"] },
+    usage: { skills: ["Essence Drain"] },
   }),
   fracture({
     id: "fr-amulet-life", target: { stat: "base_maximum_life", min: 115 }, name: "Amulet – fractured T1 Life", slot: "Amulet", tier: "$",

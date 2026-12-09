@@ -16,6 +16,7 @@ Two tabs:
 Per craft the page also shows:
 
 - **90% budget** and **loss risk** – each craft is simulated thousands of times: the budget that finishes it in 90% of runs, and how often a run costs more than the item sells for. Expected value alone hides that a 1/591 craft can take 1 500 tries.
+- **Estimated sales** – sales are not public, so each search remembers the items among its cheapest listings; an item that is gone at the next look while it would still be in view (cheaper than the dearest listing seen) is counted as sold (a reprice keeps the item id; delistings count too, so it is an upper bound). From that the page shows **sold/day**, the **median sold price** (used as the sell price once 3+ sales were seen – switch off in ⚙ Settings) and, under *Market*, **how long 1, 5 or 10 copies take to sell** at the sell price with buyers taking the cheapest first – i.e. how many you can make before you flood the market. *Min sold/day* hides slow sellers.
 - **Confidence** (High/Medium/Low) – based on number of listings, how many of the cheapest are 5+ days old, price spread, age of the sell price, estimated chances, approximate trade searches and missing prices. Hover for the reasons.
 - **Trend** – expected profit per day for the last 30 days (from daily price snapshots in `history.json`), sorted by 7-day change.
 

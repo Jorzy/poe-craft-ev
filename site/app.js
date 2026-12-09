@@ -18,8 +18,8 @@ const PAGE_SIZES = [25, 50, 100, 0]; // 0 = all
 
 // ---------- settings (saved in this browser) ----------
 
-const FILTERS = ["q", "group", "source", "defence", "category", "phase", "tier", "maxcost", "minlist", "hideloss", "hidenosell", "unit"];
-const DEFAULTS = { freeLifeforce: false, sellPct: 100, maxAge: 5, runBudget: 60, runScan: 30, overrides: {}, tiers: {} };
+const FILTERS = ["q", "group", "source", "defence", "category", "phase", "tier", "maxcost", "minlist", "minsales", "hideloss", "hidenosell", "unit"];
+const DEFAULTS = { freeLifeforce: false, sellPct: 100, maxAge: 5, useSold: true, runBudget: 60, runScan: 30, overrides: {}, tiers: {} };
 let SETTINGS = { ...DEFAULTS, ui: {} };
 try { SETTINGS = { ...SETTINGS, ...JSON.parse(localStorage.getItem(STORE) || "{}") }; } catch {}
 const saveSettings = () => localStorage.setItem(STORE, JSON.stringify(SETTINGS));
@@ -117,6 +117,18 @@ function listingStats(vals, indexed, maxAge) {
   return { median: pool[Math.floor(pool.length / 2)], low: v.length >= 3 ? v[1] : v[0], fresh: hasAge ? freshIdx.length : null, usedFresh };
 }
 
+// Estimated sales (see detectSales in scripts/update.mjs): items that vanished from the cheapest
+// listings between two looks. perDay is only given once a search has been watched for a few hours.
+const MIN_SALES = 3;
+function salesStats(e) {
+  if (!e.observedSince) return null;
+  const now = Date.now();
+  const days = Math.min(7, (now - Date.parse(e.observedSince)) / 864e5);
+  const s = (e.sales || []).filter(([, at]) => now - Date.parse(at) <= 7 * 864e5);
+  const prices = s.map(([c]) => c).sort((a, b) => a - b);
+  return { n: s.length, days, perDay: days >= 0.25 ? s.length / days : null, median: prices.length ? prices[Math.floor(prices.length / 2)] : null };
+}
+
 function liveContext() {
   const trade = {};
   for (const [key, e] of Object.entries(DATA.trade.entries || {})) {
@@ -125,6 +137,7 @@ function liveContext() {
     trade[key] = st
       ? { median: st.median, low: st.low, entry: e, vals, fresh: st.fresh, usedFresh: st.usedFresh, fetched: vals.length }
       : { median: e.chaos, low: e.low ?? (vals.length >= 3 ? vals[1] : vals[0] ?? e.chaos), entry: e, vals };
+    trade[key].sales = salesStats(e);
   }
   return { prices: Object.fromEntries(Object.entries(DATA.prices.prices).map(([k, v]) => [k, v.c])), bases: Object.fromEntries(Object.entries(DATA.prices.bases || {}).map(([k, v]) => [k, v?.c ?? null])), trade, live: true };
 }
@@ -232,10 +245,13 @@ function evalCraft(ctx, c) {
   const valid = methods.filter((x) => x.complete);
   const best = (valid.length ? valid : methods).reduce((a, b) => (a.total <= b.total ? a : b));
   const t = tradeOf(ctx, c.id, "sell");
-  const raw = c.group === "Fractured" ? t?.low : t?.median;
+  const asking = c.group === "Fractured" ? t?.low : t?.median;
+  // With enough estimated sales, price from what actually sold instead of what is listed
+  const useSold = ctx.live && SETTINGS.useSold && t?.sales?.n >= MIN_SALES && t.sales.median != null;
+  const raw = useSold ? t.sales.median : asking;
   const sellC = raw != null ? raw * (SETTINGS.sellPct / 100) : null;
   const profit = sellC != null && best.complete ? sellC - best.total : null;
-  return { methods, best, t, sellC, profit, margin: profit != null && best.total > 0 ? profit / best.total : null };
+  return { methods, best, t, sellC, sellSrc: useSold ? "sold" : "listed", asking, profit, margin: profit != null && best.total > 0 ? profit / best.total : null };
 }
 
 // ---------- risk (Monte Carlo over the cheapest method) ----------
@@ -286,6 +302,9 @@ function confidence(r) {
   }
   const age = t?.entry?.updatedAt ? (Date.now() - new Date(t.entry.updatedAt)) / 3600e3 : null;
   if (age != null && age > 6) { score -= 1; reasons.push(`sell price ${age.toFixed(0)} h old`); }
+  const sl = t?.sales;
+  if (sl && sl.days >= 1 && sl.n === 0) { score -= 1; reasons.push(`no sales seen in ${sl.days.toFixed(1)} days`); }
+  else if (sl?.perDay != null && sl.days >= 1 && sl.perDay < 0.5) { score -= 1; reasons.push(`sells slowly (~${sl.perDay.toFixed(1)}/day)`); }
   if (r.cur.best.est) { score -= 1; reasons.push("some chances are estimates"); }
   if (r.c.group === "Gear") { score -= 1; reasons.push("trade search matches key mods only"); }
   if ([...r.cur.best.flags].some((f) => f.startsWith("no price") || f.startsWith("estimated"))) { score -= 1; reasons.push("a cost item is missing or estimated"); }
@@ -430,7 +449,7 @@ function buildRows() {
   ROWS = DATA.crafts.crafts.map((c) => {
     const cur = evalCraft(ctx, c);
     const r = {
-      c, cur, t: cur.t, sellC: cur.sellC, profit: cur.profit, margin: cur.margin,
+      c, cur, t: cur.t, sellC: cur.sellC, sellSrc: cur.sellSrc, profit: cur.profit, margin: cur.margin,
       listings: cur.t?.entry?.total ?? null,
       search: [c.name, c.category, c.summary, ...(c.sell?.notables || []), ...((c.sell?.anyOf || []).map((x) => x.text))].join(" ").toLowerCase(),
     };
@@ -484,6 +503,7 @@ function filterRows() {
   const cat = $("category").value, ph = $("phase").value, tier = $("tier").value;
   const maxc = Number($("maxcost").value) * (DATA.prices.divine || 1);
   const minl = Number($("minlist").value) || 0;
+  const mins = Number($("minsales").value) || 0;
   return ROWS.filter((r) =>
     inTab(r) &&
     (!q || r.search.includes(q)) &&
@@ -495,6 +515,7 @@ function filterRows() {
     (!tier || r.c.tier === tier) &&
     (!maxc || (r.risk && r.risk.p90 <= maxc)) &&
     (!minl || (r.listings ?? 0) >= minl) &&
+    (!mins || (r.t?.sales?.perDay ?? 0) >= mins) &&
     (!$("hideloss").checked || (r.profit ?? 0) > 0) &&
     (!$("hidenosell").checked || r.sellC != null));
 }
@@ -535,13 +556,13 @@ function rowHtml(r) {
         <div>${c.phases.map((p) => `<span class="phase">${PHASES[p] || p}</span>`).join("")}</div></td>
     <td class="num">${best.complete ? money(best.total) : '<span class="muted">–</span>'}${warn}${est}<div class="small muted">hardest step ${chanceTxt(best.minChance)}</div></td>
     <td class="num" title="Budget that finishes the craft in 90% of simulated runs (median ${risk ? money(risk.p50, false, true) : "–"})">${risk ? money(risk.p90) : '<span class="muted">–</span>'}</td>
-    <td class="num">${money(r.sellC)}<div class="small muted">${r.t?.entry?.updatedAt ? ago(r.t.entry.updatedAt) : "not fetched"}</div></td>
+    <td class="num">${money(r.sellC)}${r.sellSrc === "sold" ? '<span class="badge data" title="Median estimated sold price">sold</span>' : ""}<div class="small muted">${r.t?.entry?.updatedAt ? ago(r.t.entry.updatedAt) : "not fetched"}</div></td>
     <td class="num ${r.profit > 0 ? "pos" : r.profit < 0 ? "neg" : ""}">${money(r.profit, true)}</td>
     <td class="num ${r.margin > 0 ? "pos" : r.margin < 0 ? "neg" : ""}">${pct(r.margin)}</td>
     <td class="num ${lossCls}" title="Share of simulated runs that cost more than the sell price">${risk?.loss == null ? '<span class="muted">–</span>' : pct(risk.loss)}</td>
     <td><span class="conf conf${r.conf.level}" title="${esc(r.conf.reasons.join("\n"))}">${r.conf.label}</span></td>
     <td class="trendcell">${sparkline(r.trend)}</td>
-    <td class="num">${r.listings ?? '<span class="muted">–</span>'}${staleHtml(r.t)}</td>
+    <td class="num">${r.listings ?? '<span class="muted">–</span>'}${staleHtml(r.t)}${salesCellHtml(r.t)}</td>
     <td class="links">
       ${sellUrl ? `<a href="${esc(sellUrl)}" target="_blank" rel="noopener">${c.group === "Fractured" ? "Fractured base" : "Finished item"} ↗</a>` : ""}
       ${baseUrl ? `<a href="${esc(baseUrl)}" target="_blank" rel="noopener">${c.group === "Fractured" ? "Plain base" : "Base"} ↗</a>` : ""}
@@ -576,6 +597,34 @@ function methodHtml(r, x) {
       ${rows}
     </table>
   </div>`;
+}
+
+function salesCellHtml(t) {
+  const s = t?.sales;
+  if (!s) return "";
+  if (s.perDay == null) return '<div class="small muted" title="Sales are estimated from listings that disappear between updates – needs a few hours of watching">measuring sales…</div>';
+  if (!s.n) return `<div class="small warn" title="No listing vanished from the cheapest in ${s.days.toFixed(1)} days">no sales seen</div>`;
+  const cls = s.perDay >= 2 ? "pos" : s.perDay >= 0.5 ? "" : "warn";
+  return `<div class="small ${cls}" title="${s.n} estimated sales in ${s.days.toFixed(1)} days (listings that disappeared from the cheapest – an upper bound, delistings count too)">~${s.perDay < 10 ? s.perDay.toFixed(1) : Math.round(s.perDay)}/day sold</div>`;
+}
+
+// Market depth: how long until your items sell at this price, assuming buyers take the cheapest
+// listings first and the estimated sales rate holds.
+function marketHtml(r) {
+  const t = r.t, s = t?.sales;
+  if (!t || !s) return "";
+  if (s.perDay == null) return `<h3>Market</h3><p class="small muted">Watching this search since ${ago(t.entry.observedSince)} – sales rate and time-to-sell appear after a few hours.</p>`;
+  const vals = t.vals || [];
+  const price = r.sellC;
+  const ahead = price == null ? null : vals.filter((v) => v < price).length;
+  const capped = price != null && ahead === vals.length && (t.entry.total ?? 0) > vals.length;
+  const days = (k) => (s.perDay > 0 && ahead != null ? (ahead + k) / s.perDay : Infinity);
+  const fmt = (d) => (!isFinite(d) ? "no sales seen" : d < 1 ? `~${Math.max(1, Math.round(d * 24))} h` : `~${d < 10 ? d.toFixed(1) : Math.round(d)} days`);
+  return `<h3>Market</h3>
+    <p>${s.n} estimated sales in the last ${s.days.toFixed(1)} days (~${s.perDay.toFixed(1)}/day)${s.median != null ? `, median sold price ${money(s.median)}` : ""}.
+      ${ahead != null ? `${capped ? `${ahead}+` : ahead} listings are cheaper than ${money(price)}.` : ""}</p>
+    ${ahead != null ? `<p>Time to sell at ${money(price)}: 1 item ${fmt(days(1))} · 5 items ${fmt(days(5))} · 10 items ${fmt(days(10))}.</p>` : ""}
+    <p class="small muted">Estimated from listings that vanished between updates (delistings count too, so treat it as an upper bound). More copies than the market takes per day push the price down – undercut or spread them out.</p>`;
 }
 
 function staleHtml(t) {
@@ -613,6 +662,7 @@ function detailHtml(r) {
     </div>
     <p class="small muted">Have the 90% budget before you start; a run that costs more than the sell price is a loss.</p>` : "";
   const recent = r.t?.usedFresh ? ` listed in the last ${SETTINGS.maxAge} days` : "";
+  const soldNote = r.sellSrc === "sold" ? `<p class="small">Using the median <strong>sold</strong> price (${r.t.sales.n} estimated sales); listed price ${money(c.group === "Fractured" ? r.t.low : r.t.median)}.</p>` : "";
   const sellNote = c.group === "Fractured" ? `2nd cheapest listing${recent} (the search also matches finished items on this base)` : `median of the cheapest listings${recent}`;
   return `
   <tr class="detail"><td colspan="11">
@@ -626,7 +676,9 @@ function detailHtml(r) {
         <p>${esc(c.summary)}</p>
         <ol>${c.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
         <h3>Sell price</h3>
-        <p>${money(r.sellC)} – ${sellNote}${SETTINGS.sellPct !== 100 ? `, at your ${SETTINGS.sellPct}%` : ""}, ${r.listings ?? "?"} listed. Updated ${ago(e?.updatedAt)}.</p>
+        <p>${money(r.sellC)} – ${r.sellSrc === "sold" ? "median estimated sold price" : sellNote}${SETTINGS.sellPct !== 100 ? `, at your ${SETTINGS.sellPct}%` : ""}, ${r.listings ?? "?"} listed. Updated ${ago(e?.updatedAt)}.</p>
+        ${soldNote}
+        ${marketHtml(r)}
         ${sample}${err}
         <p class="small">Confidence: <strong>${r.conf.label}</strong> – ${esc(r.conf.reasons.join("; "))}.</p>
         ${usedHtml}
@@ -792,6 +844,7 @@ function renderSettings() {
   $("setFreeLife").checked = SETTINGS.freeLifeforce;
   $("setSellPct").value = SETTINGS.sellPct;
   $("setMaxAge").value = SETTINGS.maxAge;
+  $("setUseSold").checked = SETTINGS.useSold;
   $("setRunBudget").value = SETTINGS.runBudget;
   $("setRunScan").value = SETTINGS.runScan;
   $("tokenState").innerHTML = ghToken() ? '<span class="pos">token saved</span>' : '<span class="muted">no token</span>';
@@ -883,6 +936,7 @@ function init() {
   $("runUpdate").addEventListener("click", startUpdate);
   $("runStatus").addEventListener("click", (ev) => { if (ev.target.closest("[data-opentoken]")) { ev.preventDefault(); openTokenSettings(); } });
   refreshRunStatus();
+  $("setUseSold").addEventListener("change", (e) => { SETTINGS.useSold = e.target.checked; applySettings(); });
   $("setMaxAge").addEventListener("change", (e) => { SETTINGS.maxAge = Math.max(0, Math.min(60, Number(e.target.value) || 0)); applySettings(); });
   $("setItems").addEventListener("change", (e) => {
     const n = e.target.dataset.item;

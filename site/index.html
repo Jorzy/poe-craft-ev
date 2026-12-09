@@ -61,6 +61,9 @@
     <label>Min listings
       <input id="minlist" type="number" min="0" step="1" value="0">
     </label>
+    <label title="Hide crafts whose item sells less often than this (estimated)">Min sold/day
+      <input id="minsales" type="number" min="0" step="0.5" value="0">
+    </label>
     <label class="check"><input id="hideloss" type="checkbox"> Hide losses</label>
     <label class="check"><input id="hidenosell" type="checkbox"> Hide without sell price</label>
     <label>Show in
@@ -91,7 +94,7 @@
           <th data-sort="loss" class="num" title="Share of simulated runs that cost more than the sell price">Loss risk</th>
           <th data-sort="conf" title="How much to trust the profit number – hover a value for the reasons">Confidence</th>
           <th data-sort="trend" title="Expected profit per day, last 30 days; sorted by 7-day change">Trend</th>
-          <th data-sort="listings" class="num" title="Similar items listed on trade; 'old' = how many of the cheapest were listed 5+ days ago">Supply</th>
+          <th data-sort="listings" class="num" title="Similar items listed on trade; 'old' = how many of the cheapest were listed 5+ days ago; sold/day = estimated sales">Supply</th>
           <th>Links</th>
         </tr>
       </thead>
@@ -110,6 +113,8 @@
     <label class="check"><input id="setFreeLife" type="checkbox"> Lifeforce is free – I farm Harvest myself</label>
     <label class="row">I sell at <input id="setSellPct" type="number" min="1" max="200" step="1"> % of the market price
       <span class="small muted">(e.g. 90 if you undercut to sell fast)</span></label>
+    <label class="check"><input id="setUseSold" type="checkbox"> Price from estimated <strong>sold</strong> prices when at least 3 sales were seen
+      <span class="small muted">(sales = items that vanished from the cheapest listings between updates)</span></label>
     <label class="row">Ignore listings older than <input id="setMaxAge" type="number" min="0" max="60" step="1"> days
       <span class="small muted">(they have usually not sold at that price; used when at least 3 newer listings exist; 0 = use all)</span></label>
     <h3 id="tokenHead">Update prices from this page</h3>

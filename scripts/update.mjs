@@ -277,14 +277,29 @@ export function listingStats(vals, indexed, maxAgeDays = MAX_LISTING_AGE_DAYS, n
 
 function priceFromListings(listings, curMap) {
   const rows = listings
-    .map((l) => ({ p: l?.listing?.price, t: l?.listing?.indexed || null }))
+    .map((l) => ({ p: l?.listing?.price, t: l?.listing?.indexed || null, id: (l?.item?.id || l?.id || "").slice(0, 16) }))
     .filter(({ p }) => p && p.amount > 0 && curMap[p.currency] != null)
-    .map(({ p, t }) => ({ c: p.amount * curMap[p.currency], t }))
+    .map(({ p, t, id }) => ({ c: p.amount * curMap[p.currency], t, id }))
     .sort((a, b) => a.c - b.c);
   const vals = rows.map((r) => round(r.c));
   const indexed = rows.map((r) => r.t);
   const st = listingStats(vals, indexed);
-  return { chaos: st.chaos, low: st.low, vals, indexed, fresh: st.fresh, usedFresh: st.usedFresh };
+  // items: the listed items we saw (short item id, price) – the next run compares them to spot sales
+  return { chaos: st.chaos, low: st.low, vals, indexed, fresh: st.fresh, usedFresh: st.usedFresh, items: rows.map((r) => [r.id, round(r.c)]) };
+}
+
+// Sales are not public, so they are estimated: an item that was among the cheapest listings last time
+// and is gone now – while it would still be inside the window we fetched (strictly cheaper than the
+// dearest listing we got, or we saw every listing) – was most likely bought. A reprice keeps the item id, so it
+// does not count. Delisted items do count, so this is an upper bound on sales.
+const SALES_DAYS = 7;
+export function detectSales(prevItems, curItems, total) {
+  if (!prevItems?.length || !curItems) return [];
+  const now = new Set(curItems.map(([id]) => id));
+  const sawAll = total != null && total <= curItems.length;
+  const maxC = curItems.length ? curItems[curItems.length - 1][1] : 0;
+  // strictly cheaper: an item at the window's edge may just have been pushed out by a new, cheaper listing
+  return prevItems.filter(([id, c]) => id && !now.has(id) && (sawAll || c < maxC)).map(([, c]) => c);
 }
 
 // Latest rate-limit headers per endpoint ("search", "fetch"): "max:period:penalty,..." and "used:period:penalty,..."
@@ -463,6 +478,7 @@ async function main() {
             chaos: old?.chaos ?? null, low: old?.low ?? null, vals: old?.vals ?? [], indexed: old?.indexed ?? [], fresh: old?.fresh ?? null, usedFresh: old?.usedFresh ?? null,
             total: old?.total ?? null, sample: old?.sample ?? [],
             updatedAt: legacy ? null : old?.updatedAt ?? null, error: old?.error ?? null,
+            items: legacy ? [] : old?.items ?? [], sales: legacy ? [] : old?.sales ?? [], observedSince: legacy ? null : old?.observedSince ?? null,
           };
         }
         entries[key].uses.push({ craft: c.id, role });
@@ -517,7 +533,15 @@ async function main() {
       const label = e.uses.map((u) => `${u.craft}/${u.role}`).join(", ");
       try {
         const r = await runTradeSearch(league, e.body, curMap);
-        Object.assign(e, r, { updatedAt: new Date().toISOString(), error: null });
+        const nowIso = new Date().toISOString();
+        // estimated sales since the last look (see detectSales), kept for SALES_DAYS
+        const sold = detectSales(e.items, r.items, r.total);
+        const keepAfter = Date.now() - SALES_DAYS * 864e5;
+        e.sales = [...(e.sales || []).filter(([, at]) => Date.parse(at) >= keepAfter), ...sold.map((c) => [c, nowIso])];
+        if (!e.observedSince && r.items?.length) e.observedSince = nowIso;
+        else if (e.observedSince && Date.parse(e.observedSince) < keepAfter) e.observedSince = new Date(keepAfter).toISOString();
+        Object.assign(e, r, { updatedAt: nowIso, error: null });
+        if (sold.length) log(`    ${sold.length} sold since last look (${sold.map((c) => `${c}c`).join(", ")})`);
         log(`  ${label}: ${r.total} listed, ${r.chaos ?? "-"}c (${r.fresh ?? 0}/${r.vals.length} cheapest listed within ${MAX_LISTING_AGE_DAYS} d)`);
       } catch (err) {
         e.error = err.message;

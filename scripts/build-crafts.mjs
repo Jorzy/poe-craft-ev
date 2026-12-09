@@ -59,8 +59,10 @@ for (const c of crafts) {
   for (const m of c.methods) for (const mod of m.base?.trade?.mods || []) {
     if (mod.kind !== "fractured") continue;
     c.sell.anyKind ||= [];
-    const dup = c.sell.anyKind.some((x) => x.text === mod.text) || (c.sell.mods || []).some((x) => x.text === mod.text && x.kind === "fractured");
-    if (!dup) c.sell.anyKind.push({ text: mod.text, min: mod.min, max: mod.max });
+    // the base's mod is at least as good on the finished item, so keep the stricter (base) minimum
+    const dup = c.sell.anyKind.find((x) => x.text === mod.text);
+    if (dup) { if (mod.min != null) dup.min = Math.max(dup.min ?? mod.min, mod.min); }
+    else c.sell.anyKind.push({ text: mod.text, min: mod.min, max: mod.max });
   }
 }
 

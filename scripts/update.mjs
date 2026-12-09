@@ -107,6 +107,7 @@ async function ninjaPrices(league) {
       if (json.core?.rates?.divine) divine = round(1 / json.core.rates.divine);
     } catch (e) {
       log(`poe.ninja ${type}: ${e.message}`);
+      if (type === "Currency") throw new Error(`poe.ninja currency prices unavailable (${e.message}) – not publishing a half-priced page`);
     }
   }
   for (const type of STASH_TYPES) {
@@ -120,6 +121,7 @@ async function ninjaPrices(league) {
     }
   }
   if (!divine && prices["Divine Orb"]) divine = prices["Divine Orb"].c;
+  if (!divine) throw new Error("poe.ninja gave no divine rate – not publishing a page with chaos shown as divines");
   prices["Chaos Orb"] = { c: 1, v: 0, t: "Currency" };
   return { prices, divine };
 }
@@ -279,13 +281,13 @@ function priceFromListings(listings, curMap) {
   const rows = listings
     .map((l) => ({ p: l?.listing?.price, t: l?.listing?.indexed || null, id: (l?.item?.id || l?.id || "").slice(0, 16) }))
     .filter(({ p }) => p && p.amount > 0 && curMap[p.currency] != null)
-    .map(({ p, t, id }) => ({ c: p.amount * curMap[p.currency], t, id }))
+    .map(({ p, t, id }) => ({ c: p.amount * curMap[p.currency], t, id, amount: p.amount, cur: p.currency }))
     .sort((a, b) => a.c - b.c);
   const vals = rows.map((r) => round(r.c));
   const indexed = rows.map((r) => r.t);
   const st = listingStats(vals, indexed);
   // items: the listed items we saw (short item id, price) – the next run compares them to spot sales
-  return { chaos: st.chaos, low: st.low, vals, indexed, fresh: st.fresh, usedFresh: st.usedFresh, items: rows.map((r) => [r.id, round(r.c)]) };
+  return { chaos: st.chaos, low: st.low, vals, indexed, fresh: st.fresh, usedFresh: st.usedFresh, items: rows.map((r) => [r.id, round(r.c), r.amount, r.cur]) };
 }
 
 // Sales are not public, so they are estimated: an item that was among the cheapest listings last time
@@ -293,11 +295,16 @@ function priceFromListings(listings, curMap) {
 // dearest listing we got, or we saw every listing) – was most likely bought. A reprice keeps the item id, so it
 // does not count. Delisted items do count, so this is an upper bound on sales.
 const SALES_DAYS = 7;
-export function detectSales(prevItems, curItems, total) {
+// Items carry their listed amount and currency, so the previous window is re-valued at today's rates
+// before comparing (an item listed in divines must not look "inside the window" just because the
+// divine rate moved).
+export function detectSales(prevItems, curItems, total, curMap = null) {
   if (!prevItems?.length || !curItems) return [];
   const now = new Set(curItems.map(([id]) => id));
   const sawAll = total != null && total <= curItems.length;
   const maxC = curItems.length ? curItems[curItems.length - 1][1] : 0;
+  const value = ([, c, amount, cur]) => (curMap && amount != null && curMap[cur] != null ? amount * curMap[cur] : c);
+  prevItems = prevItems.map((x) => [x[0], value(x)]);
   // strictly cheaper: an item at the window's edge may just have been pushed out by a new, cheaper listing
   return prevItems.filter(([id, c]) => id && !now.has(id) && (sawAll || c < maxC)).map(([, c]) => c);
 }
@@ -317,7 +324,8 @@ function rateWait(kind) {
     const used = st.find(([, p]) => p === period)?.[0] ?? 0;
     if (used < max - 1) continue;
     if (period >= 3600) return Infinity;
-    wait = Math.max(wait, period * 1000);
+    // roughly one slot frees every period/max seconds when calls are spread out like ours
+    wait = Math.max(wait, Math.ceil((period / max) * 1000) + 1000);
   }
   return wait;
 }
@@ -343,7 +351,7 @@ async function runTradeSearch(league, body, curMap) {
     throw e;
   }
   const s = await res.json();
-  const out = { total: s.total ?? s.result?.length ?? 0, chaos: null, low: null, vals: [], indexed: [], sample: [] };
+  const out = { total: s.total ?? s.result?.length ?? 0, chaos: null, low: null, vals: [], indexed: [], sample: [], items: [], fresh: 0, usedFresh: false };
   if (s.result?.length) {
     const listings = [];
     const ids = s.result.slice(0, FETCH_LISTINGS);
@@ -368,15 +376,25 @@ async function runTradeSearch(league, body, curMap) {
 
 const HISTORY_DAYS = 60;
 
+// The previous run's file (trade.json / history.json) from the live site. It carries history, sales and
+// refresh times, so a failed fetch must not silently fall back to the stale copy in the repo – that would
+// wipe them and publish the wipe. 404 = first run (use the local copy); other failures abort the run.
 async function loadJson(url, file) {
   if (url) {
-    try {
-      const r = await fetch(url, { headers: { "User-Agent": UA } });
-      if (r.ok) return await r.json();
-      log(`Previous ${path.basename(file)}: ${r.status}`);
-    } catch (e) {
-      log(`Previous ${path.basename(file)}: ${e.message}`);
+    let lastErr = "";
+    for (let i = 1; i <= 4; i++) {
+      try {
+        const r = await fetch(`${url}${url.includes("?") ? "&" : "?"}t=${Date.now()}`, { headers: { "User-Agent": UA } });
+        if (r.ok) return await r.json();
+        if (r.status === 404) { log(`Previous ${path.basename(file)}: 404 – first run, starting from the repo copy`); break; }
+        lastErr = String(r.status);
+      } catch (e) {
+        lastErr = e.message;
+      }
+      log(`Previous ${path.basename(file)}: ${lastErr} – retry ${i}`);
+      await sleep(5000 * i);
     }
+    if (lastErr) throw new Error(`Previous ${path.basename(file)} unavailable (${lastErr}) – aborting so its history isn't lost`);
   }
   try {
     return JSON.parse(await readFile(file, "utf8"));
@@ -387,9 +405,8 @@ async function loadJson(url, file) {
 
 // One snapshot per day (the day's latest run wins): just the prices the page needs to recompute
 // every craft's cost and profit for that day.
-async function writeHistory({ league, now, divine, prices, bases, entries, crafts }) {
+async function writeHistory({ league, now, divine, prices, bases, entries, crafts, prev }) {
   const file = path.join(SITE_DATA, "history.json");
-  const prev = await loadJson(process.env.PREV_HISTORY_URL, file);
   const days = prev && prev.league === league ? prev.days || [] : [];
   const { recipes } = JSON.parse(await readFile(path.join(SITE_DATA, "crafts.json"), "utf8"));
   const items = new Set();
@@ -409,23 +426,7 @@ async function writeHistory({ league, now, divine, prices, bases, entries, craft
 
 // ---------- main ----------
 
-async function loadPrevTrade() {
-  const url = process.env.PREV_TRADE_URL;
-  if (url) {
-    try {
-      const r = await fetch(url, { headers: { "User-Agent": UA } });
-      if (r.ok) return await r.json();
-      log(`Previous trade.json: ${r.status}`);
-    } catch (e) {
-      log(`Previous trade.json: ${e.message}`);
-    }
-  }
-  try {
-    return JSON.parse(await readFile(path.join(SITE_DATA, "trade.json"), "utf8"));
-  } catch {
-    return null;
-  }
-}
+const loadPrevTrade = () => loadJson(process.env.PREV_TRADE_URL, path.join(SITE_DATA, "trade.json"));
 
 async function main() {
   const crafts = JSON.parse(await readFile(path.join(SITE_DATA, "crafts.json"), "utf8")).crafts;
@@ -448,6 +449,7 @@ async function main() {
   // Trade searches. Identical searches (e.g. a fractured base and the craft that starts from it)
   // share one entry; `uses` lists every craft/role that reads it.
   const prev = await loadPrevTrade();
+  const prevHistory = await loadJson(process.env.PREV_HISTORY_URL, path.join(SITE_DATA, "history.json")); // early: abort before any work
   const prevEntries = prev && prev.league === league ? prev.entries || {} : {};
   // If the trade API is unreachable (e.g. it refuses this runner), keep the previous trade prices and
   // still publish the fresh poe.ninja prices instead of failing the whole run.
@@ -477,7 +479,7 @@ async function main() {
             body, uses: [],
             chaos: old?.chaos ?? null, low: old?.low ?? null, vals: old?.vals ?? [], indexed: old?.indexed ?? [], fresh: old?.fresh ?? null, usedFresh: old?.usedFresh ?? null,
             total: old?.total ?? null, sample: old?.sample ?? [],
-            updatedAt: legacy ? null : old?.updatedAt ?? null, error: old?.error ?? null,
+            updatedAt: legacy ? null : old?.updatedAt ?? null, error: old?.error ?? null, attemptedAt: legacy ? null : old?.attemptedAt ?? null,
             items: legacy ? [] : old?.items ?? [], sales: legacy ? [] : old?.sales ?? [], observedSince: legacy ? null : old?.observedSince ?? null,
           };
         }
@@ -500,16 +502,17 @@ async function main() {
   }
   if (curMap) {
     // Guide crafts: oldest first. Fracture scan: its own quota, and only once it is SCAN_REFRESH_HOURS old.
-    const oldest = ([, a], [, b]) => (a.updatedAt || "").localeCompare(b.updatedAt || "");
+    const seen = (e) => e.updatedAt || e.attemptedAt || "";
+    const oldest = ([, a], [, b]) => seen(a).localeCompare(seen(b));
     const all = Object.entries(entries);
     const dueBefore = new Date(Date.now() - SCAN_REFRESH_HOURS * 3600e3).toISOString();
     // Fill mode: searches that never ran get done in one long run instead of ~10 per run.
-    const never = all.filter(([, e]) => !e.updatedAt);
+    const never = all.filter(([, e]) => !e.updatedAt && !e.attemptedAt); // a search that errors is not "never run"
     const fill = never.length > 0 && process.env.FILL !== "0";
     const budget = fill ? Math.max(TRADE_BUDGET, Math.min(FILL_BUDGET, TRADE_BUDGET + never.length)) : TRADE_BUDGET;
     const maxMinutes = fill ? Math.max(TRADE_MAX_MINUTES, FILL_MAX_MINUTES) : TRADE_MAX_MINUTES;
     const neverScan = never.filter(([, e]) => e.scan).length;
-    const scanQ = all.filter(([, e]) => e.scan && (!e.updatedAt || e.updatedAt < dueBefore)).sort(oldest)
+    const scanQ = all.filter(([, e]) => e.scan && (!seen(e) || seen(e) < dueBefore)).sort(oldest)
       .slice(0, Math.min(SCAN_BUDGET + (fill ? neverScan : 0), budget));
     const mainQ = all.filter(([, e]) => !e.scan).sort(oldest).slice(0, budget - scanQ.length);
     const queue = [...mainQ, ...scanQ];
@@ -535,7 +538,7 @@ async function main() {
         const r = await runTradeSearch(league, e.body, curMap);
         const nowIso = new Date().toISOString();
         // estimated sales since the last look (see detectSales), kept for SALES_DAYS
-        const sold = detectSales(e.items, r.items, r.total);
+        const sold = detectSales(e.items, r.items, r.total, curMap).map(round);
         const keepAfter = Date.now() - SALES_DAYS * 864e5;
         e.sales = [...(e.sales || []).filter(([, at]) => Date.parse(at) >= keepAfter), ...sold.map((c) => [c, nowIso])];
         if (!e.observedSince && r.items?.length) e.observedSince = nowIso;
@@ -545,6 +548,7 @@ async function main() {
         log(`  ${label}: ${r.total} listed, ${r.chaos ?? "-"}c (${r.fresh ?? 0}/${r.vals.length} cheapest listed within ${MAX_LISTING_AGE_DAYS} d)`);
       } catch (err) {
         e.error = err.message;
+        e.attemptedAt = new Date().toISOString();
         log(`  ${label}: ${err.message}`);
         if (err.status === 429) {
           log(`Rate limited – stopping trade for this run (retry-after ${err.retryAfter}s)`);
@@ -559,7 +563,7 @@ async function main() {
     path.join(SITE_DATA, "trade.json"),
     JSON.stringify({ league, updatedAt: now, specErrors: errors, entries }),
   );
-  await writeHistory({ league, now, divine, prices, bases, entries, crafts });
+  await writeHistory({ league, now, divine, prices, bases, entries, crafts, prev: prevHistory });
   log("Done");
 }
 

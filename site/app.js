@@ -294,7 +294,7 @@ function confidence(r) {
     if (!t.usedFresh) { score -= 1; reasons.push(`only ${t.fresh} of the ${t.fetched} cheapest listed in the last ${SETTINGS.maxAge} days – price from old listings`); }
     else if (old / t.fetched >= 0.5) { score -= 1; reasons.push(`${old} of the ${t.fetched} cheapest are ${SETTINGS.maxAge}+ days old – slow to sell`); }
   }
-  const vals = t?.usedFresh ? t.vals.filter((_, i) => ageDays(t.entry.indexed[i]) <= SETTINGS.maxAge) : t?.vals || [];
+  const vals = t?.usedFresh ? t.vals.filter((_, i) => t.entry.indexed[i] && ageDays(t.entry.indexed[i]) <= SETTINGS.maxAge) : t?.vals || [];
   if (vals.length >= 4) {
     const v = vals.slice(1), med = v[Math.floor(v.length / 2)];
     const spread = (v[Math.floor(v.length * 0.75)] - v[Math.floor(v.length * 0.25)]) / med;
@@ -344,9 +344,9 @@ function sparkline(tr) {
 
 function money(chaos, signed = false, plain = false) {
   if (chaos == null || !isFinite(chaos)) return plain ? "–" : '<span class="muted">–</span>';
-  const div = DATA.prices.divine || 1;
+  const div = DATA.prices.divine;
   const sign = signed && chaos > 0 ? "+" : "";
-  if ($("unit").value === "c") return `${sign}${Math.round(chaos).toLocaleString("en-US")}c`;
+  if ($("unit").value === "c" || !div) return `${sign}${Math.round(chaos).toLocaleString("en-US")}c`;
   const d = chaos / div;
   const s = Math.abs(d) >= 100 ? d.toFixed(0) : Math.abs(d) >= 10 ? d.toFixed(1) : d.toFixed(2);
   return `${sign}${s} div`;
@@ -743,9 +743,10 @@ function goTo(id) {
   if (!r) return;
   const tab = r.c.group === "Fractured" ? "fractured" : "crafts";
   if (tab !== state.tab) setTab(tab);
-  for (const el of ["q", "category", "phase", "tier", "maxcost"]) $(el).value = "";
+  for (const el of ["q", "category", "phase", "tier", "maxcost", "source", "defence"]) $(el).value = "";
   $("group").value = "";
   $("minlist").value = 0;
+  $("minsales").value = 0;
   $("hideloss").checked = $("hidenosell").checked = false;
   state.open.add(id);
   const size = pageSize();
@@ -762,7 +763,7 @@ const WORKFLOW = "update.yml";
 const TOKEN_KEY = "poe-craft-ev.github-token"; // kept apart from SETTINGS so "Reset to defaults" keeps it
 const ghToken = () => localStorage.getItem(TOKEN_KEY) || "";
 const workflowUrl = `https://github.com/${REPO}/actions/workflows/${WORKFLOW}`;
-let runPoll = null, lastRunId = null;
+let runPoll = null, lastRunId = null, dispatchedAt = null, trackId = null;
 
 function gh(pathname, opts = {}) {
   const headers = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opts.headers || {}) };
@@ -781,15 +782,27 @@ async function refreshRunStatus() {
   clearTimeout(runPoll);
   let run;
   try {
-    const r = await gh(`/actions/workflows/${WORKFLOW}/runs?per_page=1`);
+    // After a click: wait for the run we dispatched to show up, then follow that run by id
+    const url = trackId ? `/actions/runs/${trackId}`
+      : dispatchedAt ? `/actions/workflows/${WORKFLOW}/runs?event=workflow_dispatch&per_page=1`
+      : `/actions/workflows/${WORKFLOW}/runs?per_page=1`;
+    const r = await gh(url);
     if (!r.ok) throw new Error(r.status === 401 ? "GitHub token rejected" : `GitHub ${r.status}`);
-    run = (await r.json()).workflow_runs?.[0];
+    const j = await r.json();
+    run = trackId ? j : j.workflow_runs?.[0];
   } catch (e) {
     $("runStatus").textContent = e.message;
     return;
   }
+  if (dispatchedAt && !trackId) {
+    if (!run || Date.parse(run.created_at) < dispatchedAt - 10_000) {
+      if (Date.now() - dispatchedAt < 180_000) { $("runStatus").textContent = "Starting…"; runPoll = setTimeout(refreshRunStatus, 5000); return; }
+      dispatchedAt = null; // gave up waiting – fall back to the latest run
+    } else { trackId = run.id; lastRunId = run.id; }
+  }
   if (!run) { $("runStatus").textContent = ""; return; }
   const active = run.status !== "completed";
+  if (!active) { trackId = null; dispatchedAt = null; }
   const label = active ? (run.status === "queued" ? "queued" : "running") : run.conclusion === "success" ? "done" : run.conclusion;
   const cls = active ? "warn" : run.conclusion === "success" ? "pos" : "neg";
   $("runStatus").innerHTML = `Last update: <a href="${esc(run.html_url)}" target="_blank" rel="noopener" class="${cls}">${esc(label)}</a> · started ${ago(run.run_started_at || run.created_at)}`;
@@ -827,7 +840,8 @@ async function startUpdate() {
     return;
   }
   $("runStatus").textContent = `Started – about 15–20 min for ${SETTINGS.runBudget} trade searches. New prices load here when it is done.`;
-  setTimeout(refreshRunStatus, 6000);
+  dispatchedAt = Date.now(); trackId = null;
+  runPoll = setTimeout(refreshRunStatus, 5000);
 }
 
 // ---------- settings dialog ----------

@@ -157,5 +157,11 @@ dialog input[type=password] { background: var(--panel-2); color: var(--text); bo
 /* Fractured tab: one row per mod, the other bases behind a toggle */
 .grouptoggle { margin-top: 4px; padding: 1px 8px; font-size: 12px; border: 1px solid var(--line, #3a3a3a); border-radius: 10px; background: transparent; color: inherit; cursor: pointer; }
 .grouptoggle:hover { border-color: currentColor; }
-tr.craft.sub td { background: rgba(127, 127, 127, 0.06); }
-tr.craft.sub td:first-child { padding-left: 22px; }
+tr.craft.lvl1 td:first-child { padding-left: 26px; }
+tr.craft.lvl2 td { background: rgba(127, 127, 127, 0.06); }
+tr.craft.lvl2 td:first-child { padding-left: 48px; }
+tr.slotrow { cursor: pointer; }
+tr.slotrow td { background: rgba(127, 127, 127, 0.1); border-top: 2px solid var(--line); }
+tr.slotrow:hover td { background: rgba(127, 127, 127, 0.16); }
+.slottoggle { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; }
+.slotbest { font-size: 13px; }

@@ -235,7 +235,8 @@ export function buildQuery(spec) {
   const misc = { corrupted: { option: String(!!spec.corrupted) } };
   if (spec.ilvl) misc.ilvl = { min: spec.ilvl[0], ...(spec.ilvl[1] ? { max: spec.ilvl[1] } : {}) };
   if (spec.quality) misc.quality = { min: spec.quality };
-  for (const inf of spec.influences || []) misc[`${inf}_item`] = { option: "true" };
+  // Influence is a pseudo stat on the trade API ("Has Shaper Influence"); there is no misc filter for it
+  for (const inf of spec.influences || []) and.push({ id: `pseudo.pseudo_has_${inf}_influence` });
   if (spec.fractured === true) misc.fractured_item = { option: "true" };
 
   const query = { status: { option: TRADE_STATUS }, stats, filters: { misc_filters: { filters: misc } } };

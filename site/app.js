@@ -375,21 +375,27 @@ function ninjaBuildsUrl(usage) {
   return `https://poe.ninja/poe1/builds/${DATA.prices.leagueSlug}?${params.join("&")}`;
 }
 
-// Link for a base priced from poe.ninja: a trade search for the plain base (white, not fractured or
-// corrupted, the craft's ilvl range and influence), so you see what you can actually buy.
+// Link for a base priced from poe.ninja: a trade search for a plain base you can craft on – any
+// non-unique rarity, but not fractured, corrupted, mirrored or influenced (unless the craft needs that
+// influence), in the craft's ilvl range – so you see what you can actually buy.
 // Cluster jewels keep their poe.ninja page – their enchants are awkward to search on trade.
-const INFLUENCE_FILTER = { shaper: "shaper_item", elder: "elder_item", crusader: "crusader_item", redeemer: "redeemer_item", hunter: "hunter_item", warlord: "warlord_item" };
+const INFLUENCES = ["shaper", "elder", "crusader", "redeemer", "hunter", "warlord"]; // trade: pseudo.pseudo_has_<x>_influence
 function ninjaBaseUrl(base) {
   const slug = DATA.prices.leagueSlug;
   if (base?.ninjaCluster) return `https://poe.ninja/poe1/economy/${slug}/cluster-jewels?name=${encodeURIComponent(base.ninjaCluster.enchant)}`;
   if (!base?.ninjaBase) return null;
   const nb = base.ninjaBase;
-  const misc = { fractured_item: { option: "false" }, corrupted: { option: "false" } };
+  const misc = { fractured_item: { option: "false" }, corrupted: { option: "false" }, mirrored: { option: "false" } };
   if (nb.ilvl) misc.ilvl = { min: nb.ilvl[0], ...(nb.ilvl[1] && nb.ilvl[1] < 100 ? { max: nb.ilvl[1] } : {}) };
-  for (const inf of (nb.influence || "").toLowerCase().split("/").filter(Boolean)) if (INFLUENCE_FILTER[inf]) misc[INFLUENCE_FILTER[inf]] = { option: "true" };
+  // exactly the influences the craft needs (usually none): each one required, and no others
+  const want = (nb.influence || "").toLowerCase().split("/").filter((x) => INFLUENCES.includes(x));
+  const stats = [
+    { type: "and", filters: want.map((inf) => ({ id: `pseudo.pseudo_has_${inf}_influence` })) },
+    { type: "not", filters: INFLUENCES.filter((inf) => !want.includes(inf)).map((inf) => ({ id: `pseudo.pseudo_has_${inf}_influence` })) },
+  ];
   return tradeUrl({
-    query: { status: { option: "securable" }, type: nb.name, stats: [{ type: "and", filters: [] }],
-      filters: { type_filters: { filters: { rarity: { option: "normal" } } }, misc_filters: { filters: misc } } },
+    query: { status: { option: "securable" }, type: nb.name, stats,
+      filters: { type_filters: { filters: { rarity: { option: "nonunique" } } }, misc_filters: { filters: misc } } },
     sort: { price: "asc" },
   });
 }

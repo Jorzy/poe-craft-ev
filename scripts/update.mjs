@@ -260,6 +260,7 @@ export function buildQuery(spec) {
   if (spec.fractured === true) misc.fractured_item = { option: "true" };
   if (spec.fractured === false) misc.fractured_item = { option: "false" };
   if (spec.mirrored === false) misc.mirrored = { option: "false" };
+  if (spec.mutated != null) misc.mutated = { option: String(!!spec.mutated) }; // Foulborn uniques
   // noInfluence: none of the influences except those the spec asks for
   if (spec.noInfluence) {
     const others = ["shaper", "elder", "crusader", "redeemer", "hunter", "warlord"].filter((x) => !(spec.influences || []).includes(x));
@@ -270,6 +271,7 @@ export function buildQuery(spec) {
   if (spec.pdps) query.filters.weapon_filters = { filters: { pdps: { min: spec.pdps } } };
   if (spec.es) query.filters.armour_filters = { filters: { es: { min: spec.es } } };
   if (spec.type) query.type = spec.type;
+  if (spec.name) query.name = spec.name; // a unique's name (with its base type in `type`)
   const typeFilters = { rarity: { option: spec.rarity || "nonunique" } };
   if (spec.category) typeFilters.category = { option: spec.category };
   query.filters.type_filters = { filters: typeFilters };

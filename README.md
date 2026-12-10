@@ -51,7 +51,7 @@ Note: GitHub disables scheduled runs in repos with no activity for 60 days – a
 
 ## Adding or changing an entry
 
-Edit `data/crafts.src.mjs` (WizChamp crafts), `data/pohx.src.mjs` (Pohx/Maxroll crafts), `data/community.src.mjs` (other creators) or `data/fractured.src.mjs` (hand-picked fractured bases; the scan is generated). Fodder bases bought for a step can be cost items named `base:<name>|<influence>|<ilvl from>-<ilvl to>` (priced from poe.ninja). Beastcraft Hinekora's Lock on a magic item = recipe `Beast: Hinekora Lock` (Craicic Croaker + Black Mórrigan). Each craft has:
+Edit `data/crafts.src.mjs` (WizChamp crafts), `data/pohx.src.mjs` (Pohx/Maxroll crafts), `data/community.src.mjs` (other creators), `data/vaal.src.mjs` (Vaal a unique for a corrupted implicit: chance = 1/4 × the implicit's weight in the slot's corrupted pool, a miss uses up the unique; `sell`/`base.trade` take `name` for the unique and `mutated: false` to leave out Foulborn) or `data/fractured.src.mjs` (hand-picked fractured bases; the scan is generated). Fodder bases bought for a step can be cost items named `base:<name>|<influence>|<ilvl from>-<ilvl to>` (priced from poe.ninja). Beastcraft Hinekora's Lock on a magic item = recipe `Beast: Hinekora Lock` (Craicic Croaker + Black Mórrigan). Each craft has:
 
 - `sell` – trade search for the finished item (mod texts exactly as in the trade API, e.g. `+# to Level of all Minion Skill Gems`; weapon mods are often `... (Local)`).
 - `methods[].base` – `ninjaBase`, `ninjaCluster`, `trade` (fractured bases) or a fixed `chaos`.

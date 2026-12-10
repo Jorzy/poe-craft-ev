@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T19:17:59.862Z",
+ "generatedAt": "2026-12-10T11:57:38.662Z",
  "recipes": {
   "Alt+Aug": [
    [
@@ -5381,6 +5381,73 @@
        "chance": 0.1699,
        "est": false,
        "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-aurseize-despair",
+   "name": "Aurseize with Despair on Hit (Vaal)",
+   "group": "Vaal",
+   "category": "Gloves",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "Own find (Vaal spam on a unique); odds from RePoE 3.30.0.6",
+   "summary": "Buy uncorrupted Aurseize (5–15c) and Vaal Orb them until the corrupted implicit is Curse Enemies with Despair on Hit (1/110). Every miss corrupts the gloves, so buy them in bulk.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Aurseize – the cheapest are 5–15c; ilvl 75+ keeps the chance at 1/110.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and Despair on Hit is 1 000 of the 27 500 weight in the gloves pool.",
+    "A miss (no change, other implicit, rare reroll or new sockets) corrupts the gloves – sell or vendor them, take the next pair."
+   ],
+   "sell": {
+    "name": "Aurseize",
+    "type": "Steelscale Gauntlets",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "mods": [
+     {
+      "kind": "implicit",
+      "text": "Curse Enemies with Despair on Hit"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Aurseize"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "trade": {
+       "name": "Aurseize",
+       "type": "Steelscale Gauntlets",
+       "rarity": "unique",
+       "corrupted": false,
+       "mutated": false
+      },
+      "note": "Uncorrupted, non-Foulborn Aurseize (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until Despair on Hit",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.00909090909090909,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1 000 / 27 500 (Despair on Hit in the gloves pool, ilvl 75+) = 1/110"
       }
      ]
     }

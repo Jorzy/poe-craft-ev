@@ -385,6 +385,7 @@ function ninjaBuildsUrl(usage) {
   const params = [];
   if (usage.keypassives?.length) params.push(`keypassives=${usage.keypassives.map(encodeURIComponent).join(",")}`);
   if (usage.skills?.length) params.push(`skills=${usage.skills.map(encodeURIComponent).join(",")}`);
+  if (usage.items?.length) params.push(`items=${usage.items.map(encodeURIComponent).join(",")}`);
   if (!params.length) return null;
   return `https://poe.ninja/${GAME}/builds/${DATA.prices.leagueSlug}?${params.join("&")}`;
 }
@@ -435,14 +436,14 @@ const hasMin = (m) => m.min != null && m.min > 1 && (m.text.match(/#/g) || []).l
 function describeItem(c) {
   const s = c.sell || {};
   const lines = [];
-  const header = s.type || CATEGORY_NAMES[s.category] || c.category;
-  const rarity = c.group === "Fractured" ? "Fractured base" : c.group === "Cluster" ? "Rare" : "Rare";
+  const header = [s.name, s.type].filter(Boolean).join(" ") || CATEGORY_NAMES[s.category] || c.category;
+  const rarity = c.group === "Fractured" ? "Fractured base" : s.rarity === "unique" ? (s.corrupted ? "Unique, corrupted" : "Unique") : "Rare";
   if (s.influences?.length) lines.push([s.influences.map((x) => x[0].toUpperCase() + x.slice(1)).join(" + ") + " influenced", "searched"]);
   if (s.enchant) lines.push([`Adds ${s.passives?.[0]} Passive Skills`, "enchant"], [`Added Small Passive Skills grant: ${s.enchant}`, "enchant"]);
   if (s.pdps) lines.push([`Physical DPS ${s.pdps}+`, "searched"]);
   if (s.es) lines.push([`Energy Shield ${s.es}+`, "searched"]);
   for (const m of s.anyKind || []) lines.push([modLine(m), "either", hasMin(m)]);
-  for (const m of s.mods || []) lines.push([modLine(m) + (m.kind === "crafted" ? " (crafted)" : ""), m.kind === "fractured" ? "fractured" : "searched", hasMin(m)]);
+  for (const m of s.mods || []) lines.push([modLine(m) + (m.kind === "crafted" ? " (crafted)" : m.kind === "implicit" ? " (corrupted implicit)" : ""), m.kind === "fractured" ? "fractured" : "searched", hasMin(m)]);
   for (const n of s.notables || []) lines.push([`1 Added Passive Skill is ${n}`, "notable"]);
   if (s.anyOf?.length) {
     const names = s.anyOf.map((x) => modLine(x).replace("1 Added Passive Skill is ", ""));

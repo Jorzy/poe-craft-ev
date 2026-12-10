@@ -17,6 +17,7 @@ import { fractured, fracturedT2 } from "./fractured.src.mjs";
 import { pohx } from "./pohx.src.mjs";
 import { scan } from "./scan.src.mjs";
 import { community } from "./community.src.mjs";
+import { vaal } from "./vaal.src.mjs";
 
 export const recipes = {
   // Pseudo-items expanded into real prices on the page
@@ -941,4 +942,4 @@ for (const g of gear) g.result = RESULTS[g.id] || [];
 
 for (const c of [...gear, ...clusters, ...fractured]) c.source ||= "WizChamp's League Start Wealth Plan";
 
-export const crafts = [...gear, ...pohx, ...community, ...clusters, ...fractured, ...fracturedT2, ...scan];
+export const crafts = [...gear, ...pohx, ...community, ...vaal, ...clusters, ...fractured, ...fracturedT2, ...scan];

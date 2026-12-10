@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-10T16:35:49.434Z",
+ "generatedAt": "2026-12-10T22:33:43.588Z",
  "candidates": 831,
- "covered": 14,
+ "covered": 34,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -92,9 +92,206 @@
    "total": 128,
    "min": 461,
    "hits": []
+  },
+  "Watcher's Eye": {
+   "at": "2026-12-10T22:12:47.698Z",
+   "total": 170,
+   "min": 6381,
+   "hits": []
+  },
+  "Forbidden Shako": {
+   "at": "2026-12-10T22:13:50.720Z",
+   "total": 35,
+   "min": 4469,
+   "hits": []
+  },
+  "Circle of Regret": {
+   "at": "2026-12-10T22:15:04.233Z",
+   "total": 111,
+   "min": 400,
+   "hits": []
+  },
+  "Circle of Fear": {
+   "at": "2026-12-10T22:16:17.758Z",
+   "total": 106,
+   "min": 400,
+   "hits": []
+  },
+  "Circle of Guilt": {
+   "at": "2026-12-10T22:17:31.900Z",
+   "total": 89,
+   "min": 855,
+   "hits": []
+  },
+  "Circle of Ambition": {
+   "at": "2026-12-10T22:18:45.421Z",
+   "total": 47,
+   "min": 1961,
+   "hits": []
+  },
+  "Immortal Flesh": {
+   "at": "2026-12-10T22:20:05.989Z",
+   "total": 1048,
+   "min": 182,
+   "hits": []
+  },
+  "Perepiteia": {
+   "at": "2026-12-10T22:21:19.511Z",
+   "total": 116,
+   "min": 557,
+   "hits": []
+  },
+  "Grace of the Goddess": {
+   "at": "2026-12-10T22:22:22.498Z",
+   "total": 67,
+   "min": 2965,
+   "hits": [
+    "EnemiesExplodeOnDeathPhysicalChance"
+   ]
+  },
+  "The Eternal Struggle": {
+   "at": "2026-12-10T22:22:53.995Z",
+   "total": 15,
+   "min": 3096,
+   "hits": []
+  },
+  "Dawnbreaker": {
+   "at": "2026-12-10T22:24:07.652Z",
+   "total": 561,
+   "min": 579,
+   "hits": []
+  },
+  "Split Personality": {
+   "at": "2026-12-10T22:24:24.455Z",
+   "total": 1008,
+   "min": 207,
+   "hits": []
+  },
+  "The Light of Meaning": {
+   "at": "2026-12-10T22:25:33.294Z",
+   "total": 607,
+   "min": 1341,
+   "hits": []
+  },
+  "Carnage Heart": {
+   "at": "2026-12-10T22:26:46.852Z",
+   "total": 681,
+   "min": 281,
+   "hits": []
+  },
+  "Offering to the Serpent": {
+   "at": "2026-12-10T22:28:07.437Z",
+   "total": 114,
+   "min": 609,
+   "hits": []
+  },
+  "Le Heup of All": {
+   "at": "2026-12-10T22:29:20.945Z",
+   "total": 1969,
+   "min": 1440,
+   "hits": []
+  },
+  "Thread of Hope": {
+   "at": "2026-12-10T22:30:34.476Z",
+   "total": 416,
+   "min": 1467,
+   "hits": []
+  },
+  "Mask of the Tribunal": {
+   "at": "2026-12-10T22:31:27.004Z",
+   "total": 37,
+   "min": 1127,
+   "hits": []
+  },
+  "Triumvirate Authority": {
+   "at": "2026-12-10T22:32:29.997Z",
+   "total": 57,
+   "min": 498,
+   "hits": [
+    "PrideReservationEfficiency",
+    "GraceReservationEfficiency"
+   ]
+  },
+  "Marylene's Fallacy": {
+   "at": "2026-12-10T22:33:43.588Z",
+   "total": 688,
+   "min": 1820,
+   "hits": []
   }
  },
  "pairs": [
+  {
+   "name": "Triumvirate Authority",
+   "type": "Unset Ring",
+   "slot": "Ring",
+   "sockets": false,
+   "basePrice": 2,
+   "baseListings": 5051,
+   "mod": "V2ManaReservationEfficiencyGraceCorrupted",
+   "modType": "GraceReservationEfficiency",
+   "text": "Grace has #% increased Mana Reservation Efficiency",
+   "tradeId": "implicit.stat_900639351",
+   "weight": 1000,
+   "pool": 31400,
+   "level": 45,
+   "p": 0.00796178,
+   "breakEven": 331.35,
+   "seen": [
+    1984.16,
+    4464.36
+   ],
+   "cheaper": 1,
+   "at": "2026-12-10T22:32:19.522Z"
+  },
+  {
+   "name": "Grace of the Goddess",
+   "type": "Prophecy Wand",
+   "slot": "Wand",
+   "sockets": true,
+   "basePrice": 28,
+   "baseListings": 8242,
+   "mod": "V2PhysicalExplodeCorrupted",
+   "modType": "EnemiesExplodeOnDeathPhysicalChance",
+   "text": "Enemies you Kill have a #% chance to Explode, dealing a tenth of their maximum Life as Physical Damage",
+   "tradeId": "implicit.stat_3295179224",
+   "weight": 250,
+   "pool": 17250,
+   "level": 80,
+   "p": 0.00362319,
+   "breakEven": 7904.12,
+   "seen": [
+    18601.5,
+    49604,
+    54564.4,
+    57044.6,
+    62005
+   ],
+   "cheaper": 0,
+   "at": "2026-12-10T22:21:50.975Z"
+  },
+  {
+   "name": "Triumvirate Authority",
+   "type": "Unset Ring",
+   "slot": "Ring",
+   "sockets": false,
+   "basePrice": 2,
+   "baseListings": 5051,
+   "mod": "V2ManaReservationEfficiencyPrideCorrupted",
+   "modType": "PrideReservationEfficiency",
+   "text": "Pride has #% increased Mana Reservation Efficiency",
+   "tradeId": "implicit.stat_3993865658",
+   "weight": 1000,
+   "pool": 31400,
+   "level": 45,
+   "p": 0.00796178,
+   "breakEven": 331.35,
+   "seen": [
+    992.08,
+    1240.1
+   ],
+   "cheaper": 0,
+   "at": "2026-12-10T22:32:09.020Z"
+  },
   {
    "name": "Aurseize",
    "type": "Steelscale Gauntlets",

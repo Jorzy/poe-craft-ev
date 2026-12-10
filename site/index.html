@@ -21,7 +21,12 @@
     <div class="headright">
       <div id="status" class="status" aria-live="polite">Loading prices…</div>
       <div class="runbox">
-        <button id="runUpdate" type="button" class="settingsbtn" title="Start the GitHub Action that fetches new prices">↻ Update prices</button>
+        <div class="runbtns" role="group" aria-label="Update prices now" title="Start the GitHub Action that fetches new prices – for one game or both (both share GGG's trade limit)">
+          <span class="small muted">↻ Update now:</span>
+          <button type="button" class="settingsbtn" data-run="poe1">PoE 1</button>
+          <button type="button" class="settingsbtn" data-run="poe2">PoE 2</button>
+          <button type="button" class="settingsbtn" data-run="both">Both</button>
+        </div>
         <div id="runStatus" class="small muted" aria-live="polite"></div>
       </div>
     </div>
@@ -127,12 +132,17 @@
     <label class="row">Ignore listings older than <input id="setMaxAge" type="number" min="0" max="60" step="1"> days
       <span class="small muted">(they have usually not sold at that price; used when at least 3 newer listings exist; 0 = use all)</span></label>
     <h3 id="tokenHead">Update prices from this page</h3>
-    <p class="small muted">The <strong>↻ Update prices</strong> button starts the GitHub Action directly. A static page needs a GitHub token for that:
+    <p class="small muted">The <strong>↻ Update now</strong> buttons (PoE 1, PoE 2 or both) start the GitHub Action directly. A static page needs a GitHub token for that:
       <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">create a fine-grained token ↗</a>
-      with <em>Repository access → Only select repositories → poe-craft-ev</em> and <em>Permissions → Actions: Read and write</em> (nothing else).
+      with <em>Repository access → Only select repositories → poe-craft-ev</em> and <em>Permissions → Actions: Read and write</em>
+      – plus <em>Variables: Read and write</em> if you want to choose the automatic update below (nothing else).
       It is saved in this browser only and sent only to api.github.com. Without a token the button opens the workflow on GitHub instead.</p>
     <label class="row">GitHub token <input id="setToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
       <button id="clearToken" type="button" class="linkbtn">Remove</button> <span id="tokenState" class="small"></span></label>
+    <label class="row">Automatic update every 30 min:
+      <select id="setAutoGames"><option value="poe1">PoE 1</option><option value="poe2">PoE 2</option><option value="both">Both</option></select>
+      <span id="autoState" class="small"></span></label>
+    <p class="small muted">Saved on GitHub (the <code>AUTO_GAMES</code> Actions variable), so it applies to the timed runs from any browser. The other game keeps its last prices.</p>
     <label class="row">Each run: <input id="setRunBudget" type="number" min="1" max="60" step="1"> trade searches, of which at most
       <input id="setRunScan" type="number" min="0" max="60" step="1"> fracture scan <span class="small muted">(~60 fit in one run, ~15 min)</span></label>
     <h3 id="ownPricesHead">My own prices (chaos)</h3>

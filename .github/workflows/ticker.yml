@@ -32,6 +32,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
     steps:
+      # no "games" input: the run updates the game(s) in the AUTO_GAMES variable (page → Settings)
       - name: Start the price update
         run: gh workflow run update.yml --repo "$REPO" --ref main
 

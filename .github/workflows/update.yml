@@ -13,6 +13,9 @@ on:
       scan_budget:
         description: "Of those, at most this many fracture-scan searches (raise both for a quick first fill)"
         default: "20"
+      games:
+        description: "Which game to update: poe1, poe2 or both (empty = the AUTO_GAMES variable, else poe1)"
+        default: ""
 
 permissions:
   contents: read
@@ -41,36 +44,78 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
 
-      - name: Build crafts.json
-        run: node scripts/build-crafts.mjs
+      - name: Build crafts.json (PoE 1 and PoE 2)
+        run: |
+          node scripts/build-crafts.mjs
+          GAME=poe2 node scripts/build-crafts.mjs
 
-      - name: Fetch prices (poe.ninja + trade)
+      # Which game(s) this run updates: the page's buttons pass "games"; the ticker passes nothing, so
+      # timed runs follow the AUTO_GAMES variable (set from the page's Settings; default poe1); a push
+      # updates both. Both games share GGG's trade limit per IP (600 searches / 6 h), so a run that does
+      # both splits the trade budget – PoE 2 gets a quarter, and only once it has crafts.
+      - name: Plan
+        id: plan
+        env:
+          GAMES: ${{ github.event.inputs.games || (github.event_name == 'push' && 'both') || vars.AUTO_GAMES || 'poe1' }}
+          BUDGET: ${{ github.event.inputs.trade_budget || '48' }}
+        run: |
+          case "$GAMES" in poe1|poe2|both) ;; *) echo "Unknown games '$GAMES' – using poe1"; GAMES=poe1 ;; esac
+          n2=$(node -p "require('./site/data/poe2/crafts.json').crafts.length")
+          p1=false; p2=false
+          [ "$GAMES" != poe2 ] && p1=true
+          [ "$GAMES" != poe1 ] && p2=true
+          if [ $p1 = true ] && [ $p2 = true ]; then
+            if [ "$n2" -gt 0 ]; then b2=$((BUDGET / 4)); else b2=0; fi; b1=$((BUDGET - b2))
+          elif [ $p2 = true ]; then b1=0; b2=$BUDGET
+          else b1=$BUDGET; b2=0; fi
+          echo "Games: $GAMES – PoE 1: $p1 ($b1 searches), PoE 2: $p2 ($b2 searches, $n2 crafts)"
+          echo "poe1=$p1" >> "$GITHUB_OUTPUT"; echo "poe2=$p2" >> "$GITHUB_OUTPUT"
+          echo "b1=$b1" >> "$GITHUB_OUTPUT"; echo "b2=$b2" >> "$GITHUB_OUTPUT"
+
+      - name: Fetch PoE 1 prices (poe.ninja + trade)
+        if: steps.plan.outputs.poe1 == 'true'
         env:
           LEAGUE: ${{ vars.LEAGUE }}
-          TRADE_BUDGET: ${{ github.event.inputs.trade_budget || '48' }}
+          TRADE_BUDGET: ${{ steps.plan.outputs.b1 }}
           SCAN_BUDGET: ${{ github.event.inputs.scan_budget || '20' }}
           PREV_TRADE_URL: ${{ steps.pages.outputs.base_url }}/data/trade.json
           PREV_HISTORY_URL: ${{ steps.pages.outputs.base_url }}/data/history.json
         run: node scripts/update.mjs
 
-      # PoE 2 (the page's PoE 1 / PoE 2 switch): its own files under site/data/poe2/. It runs after
-      # PoE 1 and shares GGG's trade limit per IP (600 searches / 6 h for both games); the 6-hour guard in
-      # update.mjs stops it when that is nearly used up. A failure here never stops the PoE 1 page.
+      # A game this run skips keeps its last published files (the deploy replaces the whole site)
+      - name: Keep the PoE 1 prices
+        if: steps.plan.outputs.poe1 != 'true'
+        env:
+          KEEP_ONLY: "1"
+          PREV_PRICES_URL: ${{ steps.pages.outputs.base_url }}/data/prices.json
+          PREV_TRADE_URL: ${{ steps.pages.outputs.base_url }}/data/trade.json
+          PREV_HISTORY_URL: ${{ steps.pages.outputs.base_url }}/data/history.json
+        run: node scripts/update.mjs
+
+      # PoE 2: its own files under site/data/poe2/. A failure here never stops the PoE 1 page.
       - name: Fetch PoE 2 prices (poe.ninja + trade2)
+        if: steps.plan.outputs.poe2 == 'true'
         continue-on-error: true
         env:
           GAME: poe2
           LEAGUE: ${{ vars.LEAGUE2 }}
-          TRADE_BUDGET: "12"
-          TRADE_MAX_MINUTES: "5"
-          FILL_BUDGET: "60"
-          FILL_MAX_MINUTES: "15"
+          TRADE_BUDGET: ${{ steps.plan.outputs.b2 }}
           SCAN_BUDGET: "0"
+          FILL_MAX_MINUTES: ${{ steps.plan.outputs.poe1 == 'true' && '20' || '65' }} # stay inside the job's 90 min
           PREV_TRADE_URL: ${{ steps.pages.outputs.base_url }}/data/poe2/trade.json
           PREV_HISTORY_URL: ${{ steps.pages.outputs.base_url }}/data/poe2/history.json
-        run: |
-          GAME=poe2 node scripts/build-crafts.mjs
-          node scripts/update.mjs
+        run: node scripts/update.mjs
+
+      - name: Keep the PoE 2 prices
+        if: steps.plan.outputs.poe2 != 'true'
+        continue-on-error: true
+        env:
+          GAME: poe2
+          KEEP_ONLY: "1"
+          PREV_PRICES_URL: ${{ steps.pages.outputs.base_url }}/data/poe2/prices.json
+          PREV_TRADE_URL: ${{ steps.pages.outputs.base_url }}/data/poe2/trade.json
+          PREV_HISTORY_URL: ${{ steps.pages.outputs.base_url }}/data/poe2/history.json
+        run: node scripts/update.mjs
 
       - uses: actions/upload-pages-artifact@v3
         with:

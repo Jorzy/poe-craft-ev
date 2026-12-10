@@ -14,6 +14,9 @@
 //                   scan), one run does up to FILL_BUDGET searches (default 300) in FILL_MAX_MINUTES
 //                   (default 65) – as fast as GGG's limits allow. FILL=0 turns it off.
 //   SKIP_TRADE=1    Skip the trade API entirely (poe.ninja only).
+//   KEEP_ONLY=1     This run skips this game: republish its previous prices/trade/history files unchanged
+//                   (from PREV_PRICES_URL / PREV_TRADE_URL / PREV_HISTORY_URL). The Pages deploy replaces
+//                   the whole site, so a game that is not updated must carry its files over.
 //   SCAN_BUDGET     Of TRADE_BUDGET, at most this many go to fracture-scan searches (default 20);
 //                   each scan search is refreshed at most once per SCAN_REFRESH_HOURS (default 12).
 //   MAX_LISTING_AGE_DAYS  Listings older than this are ignored for prices when enough newer ones exist (default 5).
@@ -455,7 +458,17 @@ async function writeHistory({ league, now, divine, prices, bases, entries, craft
 
 const loadPrevTrade = () => loadJson(process.env.PREV_TRADE_URL, path.join(SITE_DATA, "trade.json"));
 
+async function keepPrevious() {
+  await mkdir(SITE_DATA, { recursive: true });
+  for (const [file, url] of [["prices.json", process.env.PREV_PRICES_URL], ["trade.json", process.env.PREV_TRADE_URL], ["history.json", process.env.PREV_HISTORY_URL]]) {
+    const json = await loadJson(url, path.join(SITE_DATA, file)); // a failed fetch (not 404) aborts: never publish a wipe
+    if (json) { await writeFile(path.join(SITE_DATA, file), JSON.stringify(json)); log(`${GAME}: kept the previous ${file}`); }
+    else log(`${GAME}: no previous ${file}`);
+  }
+}
+
 async function main() {
+  if (process.env.KEEP_ONLY === "1") return keepPrevious();
   const crafts = JSON.parse(await readFile(path.join(SITE_DATA, "crafts.json"), "utf8")).crafts;
   const leagueObj = await resolveLeague();
   const league = leagueObj.name;

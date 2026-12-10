@@ -73,7 +73,8 @@ Run locally (Node 18+): `node scripts/build-crafts.mjs && TRADE_BUDGET=10 node s
 
 The switch at the top (or `?game=poe2` in the address) loads the PoE 2 version: its own data in `site/data/poe2/`, its own settings, and prices in **exalted orbs** (poe.ninja prices PoE 2 in divines, too coarse for currency) instead of chaos.
 
-- `update.yml` runs `GAME=poe2 node scripts/build-crafts.mjs` and `GAME=poe2 node scripts/update.mjs` after the PoE 1 update: poe.ninja's `/poe2/` exchange (currency, essences, runes, omens, …) and the `trade2` API (`/api/trade2/search/poe2/{league}`, instant buyout). PoE 1 and PoE 2 share GGG's trade limit per IP, so PoE 2 gets 12 searches a run.
+- `update.yml` runs `GAME=poe2 node scripts/build-crafts.mjs` and `GAME=poe2 node scripts/update.mjs`: poe.ninja's `/poe2/` exchange (currency, essences, runes, omens, …) and the `trade2` API (`/api/trade2/search/poe2/{league}`, instant buyout).
+- **One game or both per run.** The page's *↻ Update now* buttons start a run for PoE 1, PoE 2 or both. Timed runs (every 30 min) update the game(s) in the Actions variable `AUTO_GAMES` (`poe1`, `poe2` or `both`; default `poe1`), which ⚙ Settings can change if the token also has *Variables: Read and write*. A push updates both. A skipped game keeps its last published files (`KEEP_ONLY=1`). PoE 1 and PoE 2 share GGG's trade limit per IP (600 searches / 6 h), so a run that does both gives PoE 2 a quarter of the searches – once it has crafts.
 - Between leagues (e.g. before 1.0 starts) it prices **Standard**. Pin a league with the Actions variable `LEAGUE2`.
 - Crafts go in `data/poe2/crafts.src.mjs` (same model; trade2 stat texts drop the leading "+"; no poe.ninja base prices, so bases are trade searches or fixed prices). Until there are any, the page shows the live PoE 2 currency prices.
 

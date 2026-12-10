@@ -874,6 +874,7 @@ function gh(pathname, opts = {}) {
 
 function openTokenSettings() {
   renderSettings();
+  loadAutoGames();
   $("settings").showModal();
   $("tokenHead").scrollIntoView({ block: "start" });
   $("setToken").focus();
@@ -907,7 +908,7 @@ async function refreshRunStatus() {
   const label = active ? (run.status === "queued" ? "queued" : "running") : run.conclusion === "success" ? "done" : run.conclusion;
   const cls = active ? "warn" : run.conclusion === "success" ? "pos" : "neg";
   $("runStatus").innerHTML = `Last update: <a href="${esc(run.html_url)}" target="_blank" rel="noopener" class="${cls}">${esc(label)}</a> · started ${ago(run.run_started_at || run.created_at)}`;
-  $("runUpdate").disabled = active;
+  setRunButtons(active);
   if (active) {
     lastRunId = run.id;
     // poll only with a token (60 unauthenticated API calls per hour is too few)
@@ -922,27 +923,57 @@ async function refreshRunStatus() {
   }
 }
 
-async function startUpdate() {
+const GAME_LABEL = { poe1: "PoE 1", poe2: "PoE 2", both: "PoE 1 and PoE 2" };
+const setRunButtons = (disabled) => document.querySelectorAll("button[data-run]").forEach((b) => (b.disabled = disabled));
+
+async function startUpdate(games) {
   if (!ghToken()) {
     $("runStatus").innerHTML = `Needs a GitHub token – <a href="#" data-opentoken>add one in Settings</a> or <a href="${workflowUrl}" target="_blank" rel="noopener">run it on GitHub ↗</a>`;
     return;
   }
-  $("runUpdate").disabled = true;
-  $("runStatus").textContent = "Starting…";
+  setRunButtons(true);
+  $("runStatus").textContent = `Starting ${GAME_LABEL[games]}…`;
   const r = await gh(`/actions/workflows/${WORKFLOW}/dispatches`, {
     method: "POST",
-    body: JSON.stringify({ ref: "main", inputs: { trade_budget: String(SETTINGS.runBudget), scan_budget: String(Math.min(SETTINGS.runScan, SETTINGS.runBudget)) } }),
+    body: JSON.stringify({ ref: "main", inputs: { games, trade_budget: String(SETTINGS.runBudget), scan_budget: String(Math.min(SETTINGS.runScan, SETTINGS.runBudget)) } }),
   }).catch((e) => ({ ok: false, status: e.message }));
   if (!r.ok) {
-    $("runUpdate").disabled = false;
+    setRunButtons(false);
     $("runStatus").innerHTML = r.status === 401 || r.status === 403 || r.status === 404
       ? `GitHub refused (${r.status}) – the token needs <em>Actions: Read and write</em> on ${REPO}. <a href="#" data-opentoken>Settings</a>`
       : `Could not start (${esc(String(r.status))}). <a href="${workflowUrl}" target="_blank" rel="noopener">Run it on GitHub ↗</a>`;
     return;
   }
-  $("runStatus").textContent = `Started – about 15–20 min for ${SETTINGS.runBudget} trade searches. New prices load here when it is done.`;
+  $("runStatus").textContent = `Started ${GAME_LABEL[games]} – about 15–20 min for ${SETTINGS.runBudget} trade searches${games === "both" ? " (shared by both games)" : ""}. New prices load here when it is done.`;
   dispatchedAt = Date.now(); trackId = null;
   runPoll = setTimeout(refreshRunStatus, 5000);
+}
+
+// Which game(s) the timed runs update: the AUTO_GAMES Actions variable on GitHub (read by update.yml).
+// Needs a token with "Variables: Read and write"; without one the choice is shown but cannot be saved.
+const AUTO_VAR = "AUTO_GAMES";
+async function loadAutoGames() {
+  const sel = $("setAutoGames");
+  if (!ghToken()) { sel.disabled = true; $("autoState").innerHTML = '<span class="muted">needs a GitHub token (above)</span>'; return; }
+  sel.disabled = false;
+  try {
+    const r = await gh(`/actions/variables/${AUTO_VAR}`);
+    if (r.status === 404) { sel.value = "poe1"; $("autoState").innerHTML = '<span class="muted">default</span>'; return; }
+    if (!r.ok) throw r;
+    sel.value = (await r.json()).value || "poe1";
+    $("autoState").textContent = "";
+  } catch (r) {
+    $("autoState").innerHTML = r?.status === 403 ? '<span class="neg">the token needs <em>Variables: Read and write</em></span>' : `<span class="neg">could not read it (${esc(String(r?.status ?? r))})</span>`;
+  }
+}
+async function saveAutoGames(value) {
+  $("autoState").textContent = "Saving…";
+  const body = JSON.stringify({ name: AUTO_VAR, value });
+  let r = await gh(`/actions/variables/${AUTO_VAR}`, { method: "PATCH", body }).catch((e) => ({ ok: false, status: e.message }));
+  if (r.status === 404) r = await gh("/actions/variables", { method: "POST", body }).catch((e) => ({ ok: false, status: e.message }));
+  $("autoState").innerHTML = r.ok ? `<span class="pos">saved – from the next timed run: ${esc(GAME_LABEL[value])}</span>`
+    : r.status === 403 ? '<span class="neg">GitHub refused – the token needs <em>Variables: Read and write</em></span>'
+    : `<span class="neg">could not save (${esc(String(r.status))})</span>`;
 }
 
 // ---------- settings dialog ----------
@@ -1074,7 +1105,7 @@ function init() {
     render();
   });
 
-  $("openSettings").addEventListener("click", () => { renderSettings(); $("settings").showModal(); });
+  $("openSettings").addEventListener("click", () => { renderSettings(); loadAutoGames(); $("settings").showModal(); });
   $("closeSettings").addEventListener("click", () => $("settings").close());
   $("setSearch").addEventListener("input", renderSettings);
   $("setFreeLife").addEventListener("change", (e) => { SETTINGS.freeLifeforce = e.target.checked; applySettings(); });
@@ -1085,10 +1116,12 @@ function init() {
     const t = e.target.value.trim();
     if (t) localStorage.setItem(TOKEN_KEY, t);
     renderSettings();
+    loadAutoGames();
     refreshRunStatus();
   });
-  $("clearToken").addEventListener("click", () => { localStorage.removeItem(TOKEN_KEY); renderSettings(); refreshRunStatus(); });
-  $("runUpdate").addEventListener("click", startUpdate);
+  $("clearToken").addEventListener("click", () => { localStorage.removeItem(TOKEN_KEY); renderSettings(); loadAutoGames(); refreshRunStatus(); });
+  document.querySelectorAll("button[data-run]").forEach((b) => b.addEventListener("click", () => startUpdate(b.dataset.run)));
+  $("setAutoGames").addEventListener("change", (e) => saveAutoGames(e.target.value));
   $("runStatus").addEventListener("click", (ev) => { if (ev.target.closest("[data-opentoken]")) { ev.preventDefault(); openTokenSettings(); } });
   refreshRunStatus();
   $("setUseSold").addEventListener("change", (e) => { SETTINGS.useSold = e.target.checked; applySettings(); });

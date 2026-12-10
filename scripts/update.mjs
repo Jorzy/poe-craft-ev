@@ -3,6 +3,8 @@
 // Run by GitHub Actions every 30 minutes (Node 20+, no dependencies).
 //
 // Environment:
+//   GAME            poe1 (default) or poe2. PoE 2 reads site/data/poe2/crafts.json and writes its files to
+//                   site/data/poe2/; prices are in exalted orbs there (the small unit) instead of chaos.
 //   LEAGUE          League name (e.g. "Covens"). Empty = current challenge league from poe.ninja.
 //   TRADE_BUDGET    Max trade searches per run (default 48: 12 runs x 48 = 576, just under GGG's 600 per 6 h).
 //   PREV_TRADE_URL  URL of the previous run's trade.json (to rotate which searches get refreshed).
@@ -22,10 +24,16 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SITE_DATA = path.join(ROOT, "site", "data");
+const GAME = process.env.GAME === "poe2" ? "poe2" : "poe1";
+const P2 = GAME === "poe2";
+const SITE_DATA = path.join(ROOT, "site", "data", ...(P2 ? ["poe2"] : []));
 const UA = "poe-craft-ev/1.0 (static craft expected-value page; runs every 30 min)";
-const NINJA = "https://poe.ninja/poe1/api";
-const TRADE = "https://www.pathofexile.com/api/trade";
+const NINJA = `https://poe.ninja/${GAME}/api`;
+const TRADE = `https://www.pathofexile.com/api/${P2 ? "trade2" : "trade"}`;
+const SEARCH = P2 ? "search/poe2" : "search"; // PoE 2: /api/trade2/search/poe2/{league}
+// Every price is stored in the game's small unit: chaos in PoE 1, exalted orbs in PoE 2 (poe.ninja
+// prices PoE 2 in divines, which is too coarse for currency).
+const UNIT = P2 ? { name: "Exalted Orb", id: "exalted" } : { name: "Chaos Orb", id: "chaos" };
 const TRADE_BUDGET = Number(process.env.TRADE_BUDGET || 48);
 const TRADE_MAX_MINUTES = Number(process.env.TRADE_MAX_MINUTES || 15); // stop early so the page always gets published
 const SEARCH_SPACING_MS = 10_500; // GGG: 5/10 s, 15/60 s, 30/300 s, 600/6 h per IP => one per 10 s, from search start
@@ -42,11 +50,10 @@ const MIN_FRESH = 3; // need this many recent listings to price from recent ones
 const SCAN_BUDGET = Number(process.env.SCAN_BUDGET ?? 20);
 const SCAN_REFRESH_HOURS = Number(process.env.SCAN_REFRESH_HOURS ?? 12);
 
-const EXCHANGE_TYPES = [
-  "Currency", "Fragment", "Essence", "Fossil", "Resonator", "Omen", "DeliriumOrb",
-  "Oil", "Scarab", "Tattoo", "Runegraft", "Artifact", "Ducat",
-];
-const STASH_TYPES = ["Beast"];
+const EXCHANGE_TYPES = P2
+  ? ["Currency", "Essences", "Fragments", "Runes", "Ritual", "Abyss", "Breach", "Delirium", "SoulCores", "Idols", "Expedition", "Verisium"]
+  : ["Currency", "Fragment", "Essence", "Fossil", "Resonator", "Omen", "DeliriumOrb", "Oil", "Scarab", "Tattoo", "Runegraft", "Artifact", "Ducat"];
+const STASH_TYPES = P2 ? [] : ["Beast"];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
@@ -89,22 +96,32 @@ async function resolveLeague() {
   }
   const skip = /^(standard|hardcore)$|^hardcore |hc/i;
   const l = leagues.find((x) => !skip.test(x.name) && !x.isPrivate);
+  // PoE 2 between leagues (e.g. before 1.0 starts): price Standard so the page and the pipeline keep working
+  if (!l && P2 && leagues.some((x) => x.name === "Standard")) {
+    log("No PoE 2 challenge league on poe.ninja yet – using Standard until one starts");
+    return leagues.find((x) => x.name === "Standard");
+  }
   if (!l) throw new Error("No challenge league found on poe.ninja");
   return l;
 }
 
 async function ninjaPrices(league) {
-  const prices = {}; // name -> { c: chaos, v: volume/listings, t: type }
+  const prices = {}; // name -> { c: price in UNIT (chaos / exalted), v: volume/listings, t: type }
   let divine = null;
   for (const type of EXCHANGE_TYPES) {
     try {
       const { json } = await getJson(`${NINJA}/economy/exchange/current/overview?league=${encodeURIComponent(league)}&type=${type}`);
       const names = Object.fromEntries((json.items || []).map((i) => [i.id, i.name]));
+      // primaryValue is in core.primary (PoE 1: chaos, PoE 2: divine); rates = units per primary
+      const core = json.core || {};
+      const perPrimary = core.primary === UNIT.id ? 1 : core.rates?.[UNIT.id];
+      if (!perPrimary) { if ((json.lines || []).length) log(`poe.ninja ${type}: no ${UNIT.id} rate – skipped`); continue; }
       for (const l of json.lines || []) {
         const name = names[l.id] || l.id;
-        if (typeof l.primaryValue === "number") prices[name] = { c: round(l.primaryValue), v: Math.round(l.volumePrimaryValue || 0), t: type };
+        if (typeof l.primaryValue === "number") prices[name] = { c: round(l.primaryValue * perPrimary), v: Math.round(l.volumePrimaryValue || 0), t: type };
       }
-      if (json.core?.rates?.divine) divine = round(1 / json.core.rates.divine);
+      if (core.primary === "divine") divine = round(perPrimary);
+      else if (core.rates?.divine) divine = round(perPrimary / core.rates.divine);
     } catch (e) {
       log(`poe.ninja ${type}: ${e.message}`);
       if (type === "Currency") throw new Error(`poe.ninja currency prices unavailable (${e.message}) – not publishing a half-priced page`);
@@ -122,7 +139,7 @@ async function ninjaPrices(league) {
   }
   if (!divine && prices["Divine Orb"]) divine = prices["Divine Orb"].c;
   if (!divine) throw new Error("poe.ninja gave no divine rate – not publishing a page with chaos shown as divines");
-  prices["Chaos Orb"] = { c: 1, v: 0, t: "Currency" };
+  prices[UNIT.name] = { c: 1, v: prices[UNIT.name]?.v || 0, t: "Currency" };
   return { prices, divine };
 }
 
@@ -260,7 +277,7 @@ export const queryKey = (q) => createHash("sha1").update(JSON.stringify(q)).dige
 
 async function tradeCurrencyMap(chaosOf) {
   const { json } = await getJson(`${TRADE}/data/static`);
-  const map = { chaos: 1 };
+  const map = { [UNIT.id]: 1 };
   for (const g of json.result) {
     for (const e of g.entries) {
       const v = chaosOf(e.text);
@@ -343,7 +360,7 @@ function rateWait(kind) {
 let lastFetch = 0;
 
 async function runTradeSearch(league, body, curMap) {
-  const res = await fetch(`${TRADE}/search/${encodeURIComponent(league)}`, {
+  const res = await fetch(`${TRADE}/${SEARCH}/${encodeURIComponent(league)}`, {
     method: "POST",
     headers: { "User-Agent": UA, "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify(body),
@@ -442,10 +459,10 @@ async function main() {
   const crafts = JSON.parse(await readFile(path.join(SITE_DATA, "crafts.json"), "utf8")).crafts;
   const leagueObj = await resolveLeague();
   const league = leagueObj.name;
-  log(`League: ${league}`);
+  log(`${GAME === "poe2" ? "PoE 2" : "PoE 1"} league: ${league}`);
 
   const { prices, divine } = await ninjaPrices(league);
-  log(`poe.ninja: ${Object.keys(prices).length} prices, 1 div = ${divine}c`);
+  log(`poe.ninja: ${Object.keys(prices).length} prices, 1 div = ${divine} ${UNIT.id}`);
   const bases = await ninjaBases(league, crafts);
   log(`poe.ninja: ${Object.keys(bases).length} bases`);
 
@@ -453,7 +470,7 @@ async function main() {
   await mkdir(SITE_DATA, { recursive: true });
   await writeFile(
     path.join(SITE_DATA, "prices.json"),
-    JSON.stringify({ league, leagueSlug: leagueObj.url, updatedAt: now, divine, prices, bases }),
+    JSON.stringify({ game: GAME, unit: UNIT.id, league, leagueSlug: leagueObj.url, updatedAt: now, divine, prices, bases }),
   );
 
   // Trade searches. Identical searches (e.g. a fractured base and the craft that starts from it)
@@ -555,7 +572,7 @@ async function main() {
         else if (e.observedSince && Date.parse(e.observedSince) < keepAfter) e.observedSince = new Date(keepAfter).toISOString();
         Object.assign(e, r, { updatedAt: nowIso, error: null });
         if (sold.length) log(`    ${sold.length} sold since last look (${sold.map((c) => `${c}c`).join(", ")})`);
-        log(`  ${label}: ${r.total} listed, ${r.chaos ?? "-"}c (${r.fresh ?? 0}/${r.vals.length} cheapest listed within ${MAX_LISTING_AGE_DAYS} d)`);
+        log(`  ${label}: ${r.total} listed, ${r.chaos ?? "-"} ${UNIT.id} (${r.fresh ?? 0}/${r.vals.length} cheapest listed within ${MAX_LISTING_AGE_DAYS} d)`);
       } catch (err) {
         e.error = err.message;
         e.attemptedAt = new Date().toISOString();

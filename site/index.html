@@ -9,7 +9,13 @@
 <body>
   <header class="top">
     <div class="brand">
-      <h1>PoE Craft EV</h1>
+      <div class="brandrow">
+        <h1>PoE Craft EV</h1>
+        <div id="game" class="gameswitch" role="group" aria-label="Game">
+          <button type="button" data-game="poe1" aria-pressed="true">PoE 1</button>
+          <button type="button" data-game="poe2" aria-pressed="false">PoE 2</button>
+        </div>
+      </div>
       <p class="sub">Expected cost, risk and profit per craft – live prices from poe.ninja and trade</p>
     </div>
     <div class="headright">
@@ -113,7 +119,7 @@
       <button id="closeSettings" type="button" aria-label="Close">✕</button>
     </header>
     <p class="small muted">Saved in this browser only. Changes apply immediately.</p>
-    <label class="check"><input id="setFreeLife" type="checkbox"> Lifeforce is free – I farm Harvest myself</label>
+    <label class="check" id="freeLifeWrap"><input id="setFreeLife" type="checkbox"> Lifeforce is free – I farm Harvest myself</label>
     <label class="row">I sell at <input id="setSellPct" type="number" min="1" max="200" step="1"> % of the market price
       <span class="small muted">(e.g. 90 if you undercut to sell fast)</span></label>
     <label class="check"><input id="setUseSold" type="checkbox"> Price from estimated <strong>sold</strong> prices when at least 3 sales were seen
@@ -129,7 +135,7 @@
       <button id="clearToken" type="button" class="linkbtn">Remove</button> <span id="tokenState" class="small"></span></label>
     <label class="row">Each run: <input id="setRunBudget" type="number" min="1" max="60" step="1"> trade searches, of which at most
       <input id="setRunScan" type="number" min="0" max="60" step="1"> fracture scan <span class="small muted">(~60 fit in one run, ~15 min)</span></label>
-    <h3>My own prices (chaos)</h3>
+    <h3 id="ownPricesHead">My own prices (chaos)</h3>
     <p class="small muted">Override any currency, essence, fossil or beast – e.g. what you value your own stash at. Leave empty to use poe.ninja.</p>
     <input id="setSearch" type="search" placeholder="Filter items…" aria-label="Filter items">
     <div class="itemlist">

@@ -5,7 +5,19 @@ const STALE_MIN = 90; // poe.ninja prices older than this are flagged red
 const SIMS = 4000; // Monte Carlo runs per craft for the risk columns
 const PHASES = { start: "Start", v1: "W1", mid: "W2–4", late: "Late" };
 const LIFEFORCE = ["Wild Crystallised Lifeforce", "Vivid Crystallised Lifeforce", "Primal Crystallised Lifeforce", "Sacred Crystallised Lifeforce"];
-const STORE = "poe-craft-ev.settings.v1";
+// PoE 1 or PoE 2: ?game=poe2 in the address, otherwise the last choice. Each game has its own data
+// folder, settings and small price unit (chaos in PoE 1, exalted orbs in PoE 2).
+const GAME_KEY = "poe-craft-ev.game";
+const GAME = (() => {
+  const g = new URLSearchParams(location.search).get("game") || localStorage.getItem(GAME_KEY);
+  return g === "poe2" ? "poe2" : "poe1";
+})();
+const P2 = GAME === "poe2";
+try { localStorage.setItem(GAME_KEY, GAME); } catch {}
+const DATA_DIR = P2 ? "data/poe2" : "data";
+const UNIT_ID = P2 ? "exalted" : "chaos"; // trade currency worth 1 unit
+const UNIT = P2 ? " ex" : "c"; // suffix after an amount
+const STORE = P2 ? "poe-craft-ev.poe2.settings.v1" : "poe-craft-ev.settings.v1";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -44,7 +56,7 @@ function restoreUi() {
 async function load() {
   const bust = `?t=${Math.floor(Date.now() / 60000)}`;
   const [crafts, prices, trade, history] = await Promise.all(
-    ["crafts", "prices", "trade", "history"].map((f) => fetch(`data/${f}.json${bust}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)),
+    ["crafts", "prices", "trade", "history"].map((f) => fetch(`${DATA_DIR}/${f}.json${bust}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)),
   );
   if (!crafts || !prices) throw new Error("Price data missing – has the GitHub Action run?");
   DATA = { crafts, prices, trade: trade || { entries: {} }, history: history?.days || [] };
@@ -97,7 +109,7 @@ function entryVals(e) {
   if (e.vals?.length) return e.vals;
   return (e.sample || []).map((s) => {
     const [amt, cur] = s.split(" ");
-    const c = cur === "chaos" ? 1 : CUR[cur] ? DATA.prices.prices[CUR[cur]]?.c : null;
+    const c = cur === UNIT_ID ? 1 : CUR[cur] ? DATA.prices.prices[CUR[cur]]?.c : null;
     return c != null ? Number(amt) * c : null;
   }).filter((v) => v != null && v > 0).sort((a, b) => a - b);
 }
@@ -195,7 +207,8 @@ const tradeBody = (craftId, role) => DATA.trade.entries?.[DATA.useKey[`${craftId
 
 function tradeUrl(body) {
   if (!body) return null;
-  return `https://www.pathofexile.com/trade/search/${encodeURIComponent(DATA.prices.league)}?q=${encodeURIComponent(JSON.stringify(body))}`;
+  const where = P2 ? "trade2/search/poe2" : "trade/search";
+  return `https://www.pathofexile.com/${where}/${encodeURIComponent(DATA.prices.league)}?q=${encodeURIComponent(JSON.stringify(body))}`;
 }
 
 function basePrice(ctx, craft, m) {
@@ -347,7 +360,7 @@ function money(chaos, signed = false, plain = false) {
   if (chaos == null || !isFinite(chaos)) return plain ? "–" : '<span class="muted">–</span>';
   const div = DATA.prices.divine;
   const sign = signed && chaos > 0 ? "+" : "";
-  if ($("unit").value === "c" || !div) return `${sign}${Math.round(chaos).toLocaleString("en-US")}c`;
+  if ($("unit").value === "c" || !div) return `${sign}${Math.round(chaos).toLocaleString("en-US")}${UNIT}`;
   const d = chaos / div;
   const s = Math.abs(d) >= 100 ? d.toFixed(0) : Math.abs(d) >= 10 ? d.toFixed(1) : d.toFixed(2);
   return `${sign}${s} div`;
@@ -373,7 +386,7 @@ function ninjaBuildsUrl(usage) {
   if (usage.keypassives?.length) params.push(`keypassives=${usage.keypassives.map(encodeURIComponent).join(",")}`);
   if (usage.skills?.length) params.push(`skills=${usage.skills.map(encodeURIComponent).join(",")}`);
   if (!params.length) return null;
-  return `https://poe.ninja/poe1/builds/${DATA.prices.leagueSlug}?${params.join("&")}`;
+  return `https://poe.ninja/${GAME}/builds/${DATA.prices.leagueSlug}?${params.join("&")}`;
 }
 
 // Link for a base priced from poe.ninja: a trade search for a plain base you can craft on – any
@@ -482,15 +495,19 @@ function renderStatus() {
   const oldest = entries.map((e) => e.updatedAt).filter(Boolean).sort()[0];
   const custom = [SETTINGS.freeLifeforce && "free lifeforce", SETTINGS.sellPct !== 100 && `selling at ${SETTINGS.sellPct}%`, SETTINGS.maxAge !== DEFAULTS.maxAge && (SETTINGS.maxAge ? `listings up to ${SETTINGS.maxAge} days` : "listings of any age"), Object.keys(SETTINGS.overrides).length && `${Object.keys(SETTINGS.overrides).length} own prices`].filter(Boolean);
   $("status").innerHTML = `
-    <div>League <strong>${esc(p.league)}</strong> · 1 div = ${Math.round(p.divine)}c</div>
+    <div>${P2 ? "PoE 2 · " : ""}League <strong>${esc(p.league)}</strong>${P2 && p.league === "Standard" ? " (until 1.0 starts)" : ""} · 1 div = ${Math.round(p.divine).toLocaleString("en-US")}${UNIT}</div>
     <div>poe.ninja: <span class="${min > STALE_MIN ? "bad" : "ok"}">${ago(p.updatedAt)}</span>${min > STALE_MIN ? " – prices are stale!" : ""}</div>
-    <div>Trade: ${withData}/${entries.length} searches priced · oldest ${ago(oldest)}</div>
+    ${entries.length ? `<div>Trade: ${withData}/${entries.length} searches priced · oldest ${ago(oldest)}</div>` : ""}
     ${custom.length ? `<div class="warnline">Your settings: ${esc(custom.join(", "))}</div>` : ""}`;
 }
 
 const inTab = (r) => (state.tab === "fractured" ? r.c.group === "Fractured" : r.c.group !== "Fractured");
 
 function renderTabChrome() {
+  // a tab with nothing in it (PoE 2 before its fractured bases are added) is hidden
+  const hasFr = ROWS.some((r) => r.c.group === "Fractured");
+  document.querySelector('.tabs button[data-tab="fractured"]').hidden = !hasFr;
+  if (!hasFr && state.tab === "fractured") state.tab = "crafts";
   const fr = state.tab === "fractured";
   document.querySelectorAll(".tabs button[data-tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
   $("groupWrap").hidden = fr;
@@ -782,6 +799,11 @@ function render() {
   const items = size ? all.slice((state.page - 1) * size, state.page * size) : all;
   $("rows").innerHTML = items.map((x) => (grouped() ? slotRowHtml(x) : modGroupHtml(x, 0))).join("");
   $("empty").hidden = all.length > 0;
+  // no crafts at all (PoE 2 until they are added): say why, and show the live prices instead
+  const none = !ROWS.length;
+  $("tbl").hidden = none;
+  document.querySelector(".controls").hidden = none;
+  $("empty").innerHTML = none ? noCraftsHtml() : "No entries match the filters.";
   $("pagerTop").innerHTML = $("pagerBottom").innerHTML = pagerHtml(all.length, pages, grouped() ? ` slots · ${mods.length} mods · ${sorted.length} bases` : "");
   document.querySelectorAll("th[data-sort]").forEach((th) => {
     th.classList.toggle("sorted", th.dataset.sort === state.sort);
@@ -790,10 +812,24 @@ function render() {
   saveUi();
 }
 
+const num = (x) => (x >= 100 ? Math.round(x).toLocaleString("en-US") : x >= 10 ? x.toFixed(1) : x >= 0.01 ? x.toFixed(2) : x.toPrecision(1));
+function noCraftsHtml() {
+  const p = DATA.prices;
+  const cur = Object.entries(p.prices).filter(([, v]) => v.t === "Currency" && v.c > 0).sort((a, b) => b[1].c - a[1].c);
+  const types = new Set(Object.values(p.prices).map((v) => v.t));
+  return `<strong>No ${P2 ? "PoE 2 " : ""}crafts yet.</strong>
+    ${P2 ? `They are added once PoE 2 1.0 (Conquerors of Wraeclast, 11 December) is out and its mod weights are published –
+    usually 1–12 days after a patch. Until then this shows that the PoE 2 prices work: ${Object.keys(p.prices).length} prices
+    from poe.ninja (${[...types].map(esc).join(", ")}) for <strong>${esc(p.league)}</strong>, refreshed with the PoE 1 prices.` : ""}
+    <table class="pricelist"><thead><tr><th>Currency</th><th class="num">${P2 ? "Exalted" : "Chaos"}</th><th class="num">Divine</th><th class="num">Volume</th></tr></thead><tbody>
+    ${cur.map(([n, v]) => `<tr><td>${esc(n)}</td><td class="num">${num(v.c)}</td><td class="num">${num(v.c / p.divine)}</td><td class="num">${v.v.toLocaleString("en-US")}</td></tr>`).join("")}
+    </tbody></table>`;
+}
+
 function setTab(tab) {
   state.tab = tab;
   state.page = 1;
-  history.replaceState(null, "", tab === "fractured" ? "#fractured" : location.pathname);
+  history.replaceState(null, "", (tab === "fractured" ? "#fractured" : location.pathname + location.search));
   $("category").value = "";
   renderTabChrome();
   render();
@@ -933,7 +969,7 @@ function renderSettings() {
   $("setItems").innerHTML = leafItems().filter((n) => !q || n.toLowerCase().includes(q)).map((n) => {
     const ninja = live[n]?.c ?? DATA.crafts.fallbackPrices[n];
     const v = SETTINGS.overrides[n] ?? "";
-    return `<tr><td>${esc(n)}</td><td class="num">${ninja == null ? "–" : `${ninja}c`}</td>
+    return `<tr><td>${esc(n)}</td><td class="num">${ninja == null ? "–" : `${ninja}${UNIT}`}</td>
       <td class="num"><input type="number" min="0" step="any" data-item="${esc(n)}" value="${esc(v)}" placeholder="—" aria-label="Your price for ${esc(n)}"></td></tr>`;
   }).join("");
 }
@@ -943,6 +979,32 @@ function applySettings() {
   buildRows();
   renderStatus();
   render();
+}
+
+// PoE 1 / PoE 2 switch: each game is its own page load (own data, settings and unit)
+function initGameSwitch() {
+  document.querySelectorAll("#game button[data-game]").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.game === GAME));
+    b.addEventListener("click", () => {
+      if (b.dataset.game === GAME) return;
+      localStorage.setItem(GAME_KEY, b.dataset.game);
+      const u = new URL(location.href);
+      if (b.dataset.game === "poe2") u.searchParams.set("game", "poe2"); else u.searchParams.delete("game");
+      u.hash = "";
+      location.href = u.toString();
+    });
+  });
+  // keep the address in step with what is shown, so a copied link opens the same game
+  const u = new URL(location.href);
+  if ((u.searchParams.get("game") || "poe1") !== GAME) {
+    if (P2) u.searchParams.set("game", "poe2"); else u.searchParams.delete("game");
+    history.replaceState(null, "", u.toString());
+  }
+  document.body.classList.toggle("poe2", P2);
+  document.title = P2 ? "PoE 2 Craft EV – what is worth crafting right now" : document.title;
+  $("unit").querySelector('option[value="c"]').textContent = P2 ? "exalted" : "chaos";
+  $("ownPricesHead").textContent = P2 ? "My own prices (exalted)" : "My own prices (chaos)";
+  $("freeLifeWrap").hidden = P2;
 }
 
 function init() {
@@ -1045,6 +1107,7 @@ function init() {
   });
 }
 
+initGameSwitch();
 load().then(init).catch((e) => {
   $("status").innerHTML = `<span class="bad">${esc(e.message)}</span>`;
   console.error(e);

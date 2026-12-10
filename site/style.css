@@ -165,3 +165,14 @@ tr.slotrow td { background: rgba(127, 127, 127, 0.1); border-top: 2px solid var(
 tr.slotrow:hover td { background: rgba(127, 127, 127, 0.16); }
 .slottoggle { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; }
 .slotbest { font-size: 13px; }
+
+/* PoE 1 / PoE 2 switch */
+.brandrow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.gameswitch { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.gameswitch button { background: transparent; color: var(--muted); border: 0; padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.gameswitch button + button { border-left: 1px solid var(--line); }
+.gameswitch button[aria-pressed="true"] { background: var(--accent); color: #111; font-weight: 600; }
+.gameswitch button:not([aria-pressed="true"]):hover { color: inherit; }
+table.pricelist { margin: 14px auto 0; width: auto; min-width: 360px; text-align: left; }
+table.pricelist td, table.pricelist th { padding: 3px 12px; }
+[hidden] { display: none !important; }

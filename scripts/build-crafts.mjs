@@ -1,13 +1,16 @@
-// Turns data/crafts.src.mjs into site/data/crafts.json.
-// With --check <stats.json> it also verifies that every trade spec can be translated.
+// Turns data/crafts.src.mjs into site/data/crafts.json – or, with GAME=poe2, data/poe2/crafts.src.mjs
+// into site/data/poe2/crafts.json.
+// With --check <stats.json> it also verifies that every trade spec can be translated
+// (PoE 2: stats from https://www.pathofexile.com/api/trade2/data/stats).
 import { writeFile, readFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { crafts, recipes, fallbackPrices } from "../data/crafts.src.mjs";
 import { buildQuery, setStats } from "./update.mjs";
 import { oddsKey } from "./odds-key.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const SUB = process.env.GAME === "poe2" ? ["poe2"] : [];
+const { crafts, recipes, fallbackPrices } = await import(new URL(`../data/${SUB.map((x) => x + "/").join("")}crafts.src.mjs`, import.meta.url));
 
 const ids = new Set();
 for (const c of crafts) {
@@ -68,7 +71,7 @@ for (const c of crafts) {
 
 // Replace estimated chances with odds computed from game data (data/odds.json, see compute-odds.mjs)
 let oddsFile = { odds: {} };
-try { oddsFile = JSON.parse(await readFile(path.join(ROOT, "data", "odds.json"), "utf8")); } catch {}
+try { oddsFile = JSON.parse(await readFile(path.join(ROOT, "data", ...SUB, "odds.json"), "utf8")); } catch {}
 let applied = 0;
 for (const c of crafts) for (const m of c.methods) for (const s of m.stages) {
   const o = s.odds && oddsFile.odds[oddsKey(s.odds)];
@@ -82,9 +85,9 @@ for (const c of crafts) for (const m of c.methods) for (const s of m.stages) {
 console.log(`odds applied: ${applied}`);
 
 const out = { generatedAt: new Date().toISOString(), recipes, fallbackPrices, crafts };
-await mkdir(path.join(ROOT, "site", "data"), { recursive: true });
-await writeFile(path.join(ROOT, "site", "data", "crafts.json"), JSON.stringify(out, null, 1));
-console.log(`crafts.json: ${crafts.length} entries`);
+await mkdir(path.join(ROOT, "site", "data", ...SUB), { recursive: true });
+await writeFile(path.join(ROOT, "site", "data", ...SUB, "crafts.json"), JSON.stringify(out, null, 1));
+console.log(`${SUB.length ? "poe2/" : ""}crafts.json: ${crafts.length} entries`);
 
 const checkIdx = process.argv.indexOf("--check");
 if (checkIdx > 0) {

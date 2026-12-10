@@ -1,6 +1,6 @@
 # PoE Craft EV
 
-A static page (GitHub Pages) that lists profit crafts for Path of Exile 1 with **expected cost, sell price and expected profit**, based on the current economy.
+A static page (GitHub Pages) that lists profit crafts for Path of Exile 1 with **expected cost, sell price and expected profit**, based on the current economy. A **PoE 1 / PoE 2** switch at the top changes game (see [PoE 2](#poe-2)).
 
 - **Costs** (currency, essences, fossils, lifeforce, beasts, bases, cluster bases) come from **poe.ninja**.
 - **Sell prices of finished items** and **prices of fractured bases** come from the **official trade API**, instant-buyout listings only. The sell price is a price that sells, not the median ask: the lower quartile of the cheapest listings when 8+ are listed, otherwise the 2nd cheapest – with only a few listings the median is set by a couple of hopeful asks. Listings older than 5 days are left out when at least 3 newer ones exist – an item listed for a week has usually not sold at that price. The age limit can be changed in ⚙ Settings, and the Supply column shows how many of the cheapest listings are old.
@@ -68,5 +68,13 @@ node scripts/build-crafts.mjs --check stats.json
 ```
 
 Run locally (Node 18+): `node scripts/build-crafts.mjs && TRADE_BUDGET=10 node scripts/update.mjs`, then serve `site/` with any static server.
+
+## PoE 2
+
+The switch at the top (or `?game=poe2` in the address) loads the PoE 2 version: its own data in `site/data/poe2/`, its own settings, and prices in **exalted orbs** (poe.ninja prices PoE 2 in divines, too coarse for currency) instead of chaos.
+
+- `update.yml` runs `GAME=poe2 node scripts/build-crafts.mjs` and `GAME=poe2 node scripts/update.mjs` after the PoE 1 update: poe.ninja's `/poe2/` exchange (currency, essences, runes, omens, …) and the `trade2` API (`/api/trade2/search/poe2/{league}`, instant buyout). PoE 1 and PoE 2 share GGG's trade limit per IP, so PoE 2 gets 12 searches a run.
+- Between leagues (e.g. before 1.0 starts) it prices **Standard**. Pin a league with the Actions variable `LEAGUE2`.
+- Crafts go in `data/poe2/crafts.src.mjs` (same model; trade2 stat texts drop the leading "+"; no poe.ninja base prices, so bases are trade searches or fixed prices). Until there are any, the page shows the live PoE 2 currency prices.
 
 Not affiliated with or endorsed by Grinding Gear Games.

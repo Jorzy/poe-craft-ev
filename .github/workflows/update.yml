@@ -53,6 +53,25 @@ jobs:
           PREV_HISTORY_URL: ${{ steps.pages.outputs.base_url }}/data/history.json
         run: node scripts/update.mjs
 
+      # PoE 2 (the page's PoE 1 / PoE 2 switch): its own files under site/data/poe2/. It runs after
+      # PoE 1 and shares GGG's trade limit per IP (600 searches / 6 h for both games); the 6-hour guard in
+      # update.mjs stops it when that is nearly used up. A failure here never stops the PoE 1 page.
+      - name: Fetch PoE 2 prices (poe.ninja + trade2)
+        continue-on-error: true
+        env:
+          GAME: poe2
+          LEAGUE: ${{ vars.LEAGUE2 }}
+          TRADE_BUDGET: "12"
+          TRADE_MAX_MINUTES: "5"
+          FILL_BUDGET: "60"
+          FILL_MAX_MINUTES: "15"
+          SCAN_BUDGET: "0"
+          PREV_TRADE_URL: ${{ steps.pages.outputs.base_url }}/data/poe2/trade.json
+          PREV_HISTORY_URL: ${{ steps.pages.outputs.base_url }}/data/poe2/history.json
+        run: |
+          GAME=poe2 node scripts/build-crafts.mjs
+          node scripts/update.mjs
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

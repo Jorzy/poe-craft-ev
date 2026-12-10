@@ -17,8 +17,8 @@
 //   KEEP_ONLY=1     This run skips this game: republish its previous prices/trade/history files unchanged
 //                   (from PREV_PRICES_URL / PREV_TRADE_URL / PREV_HISTORY_URL). The Pages deploy replaces
 //                   the whole site, so a game that is not updated must carry its files over.
-//   SCAN_BUDGET     Of TRADE_BUDGET, at most this many go to fracture-scan searches (default 20; half that
-//                   in a league's first LEAGUE_START_DAYS days). Which searches run first: scripts/priority.mjs
+//   SCAN_BUDGET     Of TRADE_BUDGET, at most this many go to fracture-scan searches (default 20).
+//                   Which searches run first: scripts/priority.mjs
 //                   (crafts that make a profit or nearly do are refreshed most often).
 //   MAX_LISTING_AGE_DAYS  Listings older than this are ignored for prices when enough newer ones exist (default 5).
 
@@ -26,7 +26,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { roughProfits, heat, overdue, LEAGUE_START_DAYS } from "./priority.mjs";
+import { roughProfits, heat, overdue } from "./priority.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GAME = process.env.GAME === "poe2" ? "poe2" : "poe1";
@@ -481,17 +481,6 @@ async function writeHistory({ league, now, divine, prices, bases, entries, craft
 
 // ---------- main ----------
 
-async function leagueStartAt(league) {
-  if (P2) return null;
-  try {
-    const { json } = await getJson("https://www.pathofexile.com/api/leagues?type=main&realm=pc");
-    return json.find((l) => l.id === league)?.startAt || null;
-  } catch (e) {
-    log(`League start unknown (${e.message})`);
-    return null;
-  }
-}
-
 const loadPrevTrade = () => loadJson(process.env.PREV_TRADE_URL, path.join(SITE_DATA, "trade.json"));
 
 async function keepPrevious() {
@@ -590,15 +579,9 @@ async function main() {
     const due = new Map(Object.values(entries).map((e) => [e, overdue(e, kind.get(e), tNow)]));
     const byDue = ([, a], [, b]) => due.get(b) - due.get(a);
     const all = Object.entries(entries);
-    // League age: GGG's league list has the start (PoE 1 only – it ignores realm=poe2); otherwise the
-    // first day in this league's price history (a new league has none yet)
-    const firstDay = (await leagueStartAt(league)) || (prevHistory?.league === league ? prevHistory.days?.[0]?.date : null);
-    const leagueDays = firstDay ? (tNow - Date.parse(firstDay)) / 864e5 : 0;
-    const leagueStart = leagueDays < LEAGUE_START_DAYS;
-    const scanBudget = leagueStart ? Math.floor(SCAN_BUDGET / 2) : SCAN_BUDGET;
     const count = (scan, k) => all.filter(([, e]) => !!e.scan === scan && kind.get(e) === k).length;
     const counts = (scan) => ["hot", "warm", "unknown", "cold"].map((k) => `${count(scan, k)} ${k}`).join(" / ");
-    log(`Priority: guide ${counts(false)}, scan ${counts(true)}${leagueStart ? ` – league day ${Math.floor(leagueDays) + 1}: scan quota ${scanBudget}` : ""}`);
+    log(`Priority: guide ${counts(false)}, scan ${counts(true)}`);
     // Fill mode: searches that never ran get done in one long run instead of ~10 per run.
     const never = all.filter(([, e]) => !e.updatedAt && !e.attemptedAt); // a search that errors is not "never run"
     const fill = never.length > 0 && process.env.FILL !== "0";
@@ -606,7 +589,7 @@ async function main() {
     const maxMinutes = fill ? Math.max(TRADE_MAX_MINUTES, FILL_MAX_MINUTES) : TRADE_MAX_MINUTES;
     const neverScan = never.filter(([, e]) => e.scan).length;
     const scanQ = all.filter(([, e]) => e.scan && due.get(e) >= 1).sort(byDue)
-      .slice(0, Math.min(scanBudget + (fill ? neverScan : 0), budget));
+      .slice(0, Math.min(SCAN_BUDGET + (fill ? neverScan : 0), budget));
     const mainQ = all.filter(([, e]) => !e.scan).sort(byDue).slice(0, budget - scanQ.length);
     const queue = [...mainQ, ...scanQ];
     if (fill) log(`Fill mode: ${never.length} searches have never run – up to ${budget} searches in ${maxMinutes} min`);

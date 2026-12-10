@@ -12,14 +12,13 @@
 export const NEAR = -0.2; // margin (profit / cost) at or above this counts as hot
 export const FAR = -0.6; // below NEAR down to this: warm; below this (sells for under 40 % of the cost): cold
 // Target ages in hours. Scan searches (the fractured-base scan) only run once due; guide crafts
-// always use the rest of the run's budget, most overdue first.
+// always use the rest of the run's budget, most overdue first. Kept so that nothing waits more than
+// about 24 h: simulated on the Dec 2026 list (~690 searches, 576 per 6 h) the guide crafts come out at
+// about 2 / 3 / 6 h and the scan at 3 / 8 / 22 h, at most 24 h.
 export const TARGET_HOURS = {
-  guide: { hot: 1.25, warm: 2.5, unknown: 2, cold: 6 },
-  scan: { hot: 4, warm: 8, unknown: 6, cold: 36 },
+  guide: { hot: 2, warm: 3, unknown: 2, cold: 6 },
+  scan: { hot: 3, warm: 8, unknown: 6, cold: 22 },
 };
-// League start: prices move most in the first days, so the scan gets less of the budget then and
-// the guide crafts more.
-export const LEAGUE_START_DAYS = 7;
 
 const chanceNum = (c) => {
   if (typeof c === "number") return c;

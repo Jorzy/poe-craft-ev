@@ -150,11 +150,13 @@ async function ninjaPrices(league) {
 async function ninjaBases(league, crafts) {
   const wantBases = new Map();
   const wantClusters = new Map();
+  const wantUniques = new Map();
   for (const c of crafts) {
     for (const m of c.methods) {
       const b = m.base;
       if (b?.ninjaBase) wantBases.set(baseKey(b.ninjaBase), b.ninjaBase);
       if (b?.ninjaCluster) wantClusters.set(clusterKey(b.ninjaCluster), b.ninjaCluster);
+      if (b?.ninjaUnique) wantUniques.set(uniqueKey(b.ninjaUnique), b.ninjaUnique);
       for (const st of m.stages) for (const [it] of st.cost) {
         if (!it.startsWith("base:")) continue;
         const [name, influence, range] = it.slice(5).split("|");
@@ -179,6 +181,20 @@ async function ninjaBases(league, crafts) {
       bases[key] = cheapestReliable(rows);
     }
   }
+  // An uncorrupted unique (Vaal entries): poe.ninja's line for it – not Foulborn, not 5/6-linked
+  if (wantUniques.size) {
+    const lines = [];
+    for (const type of ["UniqueArmour", "UniqueAccessory", "UniqueWeapon", "UniqueJewel"]) {
+      try {
+        lines.push(...(await getJson(`${NINJA}/economy/stash/current/item/overview?league=${encodeURIComponent(league)}&type=${type}`)).json.lines);
+      } catch (e) { log(`poe.ninja ${type}: ${e.message}`); }
+    }
+    for (const [key, want] of wantUniques) {
+      const l = lines.filter((x) => x.name === want.name && x.baseType === want.type && !x.mutatedModifiers?.length && !(x.links >= 5))
+        .sort((a, b) => (a.links || 0) - (b.links || 0))[0];
+      bases[key] = l ? { c: round(l.chaosValue), v: l.listingCount || l.count || 0 } : null;
+    }
+  }
   return bases;
 }
 
@@ -192,6 +208,7 @@ function cheapestReliable(rows) {
 
 export const baseKey = (b) => `base:${b.name}|${b.influence || ""}|${(b.ilvl || [0, 100]).join("-")}`;
 export const clusterKey = (b) => `cluster:${b.size}|${b.enchant}|${b.passives}|${b.ilvl.join("-")}`;
+export const uniqueKey = (b) => `unique:${b.name}|${b.type}`;
 
 // ---------- trade ----------
 
@@ -248,6 +265,7 @@ export function buildQuery(spec) {
     const v = Object.keys(value).length ? { value } : {};
     stats.push({ type: "count", value: { min: 1 }, filters: [{ id: statId("explicit", m.text), ...v }, { id: statId("fractured", m.text), ...v }] });
   }
+  if (spec.notMods?.length) stats.push({ type: "not", filters: spec.notMods.map((id) => ({ id })) });
   for (const n of spec.notables || []) and.push({ id: statId("explicit", `1 Added Passive Skill is ${n}`) });
   if (spec.enchant) and.push({ id: clusterEnchantId(spec.enchant) });
   if (spec.passives) and.push({ id: statId("enchant", "Adds # Passive Skills"), value: { min: spec.passives[0], max: spec.passives[1] } });
@@ -270,6 +288,10 @@ export function buildQuery(spec) {
   const query = { status: { option: TRADE_STATUS }, stats, filters: { misc_filters: { filters: misc } } };
   if (spec.pdps) query.filters.weapon_filters = { filters: { pdps: { min: spec.pdps } } };
   if (spec.es) query.filters.armour_filters = { filters: { es: { min: spec.es } } };
+  if (spec.maxLinks != null) query.filters.socket_filters = { filters: { links: { max: spec.maxLinks } } };
+  if (spec.priceMin != null || spec.priceMax != null) { // chaos equivalent
+    query.filters.trade_filters = { filters: { price: { ...(spec.priceMin != null ? { min: spec.priceMin } : {}), ...(spec.priceMax != null ? { max: spec.priceMax } : {}) } } };
+  }
   if (spec.type) query.type = spec.type;
   if (spec.name) query.name = spec.name; // a unique's name (with its base type in `type`)
   const typeFilters = { rarity: { option: spec.rarity || "nonunique" } };

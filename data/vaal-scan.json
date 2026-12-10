@@ -1,0 +1,90 @@
+{
+ "source": "RePoE 3.30.0.6",
+ "league": "Covens",
+ "generatedAt": "2026-12-10T13:15:53.727Z",
+ "candidates": 831,
+ "covered": 4,
+ "screened": {
+  "Shavronne's Wrappings": {
+   "at": "2026-12-10T13:13:05.529Z",
+   "total": 74,
+   "min": 3155,
+   "hits": []
+  },
+  "Aegis Aurora": {
+   "at": "2026-12-10T13:14:19.098Z",
+   "total": 181,
+   "min": 9485,
+   "hits": [
+    "GlancingBlows"
+   ]
+  },
+  "Aurseize": {
+   "at": "2026-12-10T13:15:32.745Z",
+   "total": 304,
+   "min": 3408,
+   "hits": [
+    "CurseOnHitDespair"
+   ]
+  },
+  "Breathstealer": {
+   "at": "2026-12-10T13:15:53.726Z",
+   "total": 3,
+   "min": 9183,
+   "hits": []
+  }
+ },
+ "pairs": [
+  {
+   "name": "Aurseize",
+   "type": "Steelscale Gauntlets",
+   "slot": "Gloves",
+   "sockets": true,
+   "basePrice": 20,
+   "baseListings": 836,
+   "mod": "V2CurseOnHitDespair",
+   "modType": "CurseOnHitDespair",
+   "text": "Curse Enemies with Despair on Hit",
+   "tradeId": "implicit.stat_2764915899",
+   "weight": 1000,
+   "pool": 27500,
+   "level": 30,
+   "p": 0.00909091,
+   "breakEven": 2271.47,
+   "seen": [
+    6867.84,
+    6867.84,
+    7358.4,
+    7358.4,
+    7358.4
+   ],
+   "cheaper": 0,
+   "at": "2026-12-10T13:15:01.184Z"
+  },
+  {
+   "name": "Aegis Aurora",
+   "type": "Champion Kite Shield",
+   "slot": "Shield",
+   "sockets": true,
+   "basePrice": 59,
+   "baseListings": 1160,
+   "mod": "V2GlancingBlowsCorrupted",
+   "modType": "GlancingBlows",
+   "text": "Glancing Blows",
+   "tradeId": "implicit.stat_4266776872",
+   "weight": 1000,
+   "pool": 26500,
+   "level": 40,
+   "p": 0.00943396,
+   "breakEven": 6322.87,
+   "seen": [
+    14226.24,
+    14471.52,
+    14471.52,
+    14716.8
+   ],
+   "cheaper": 0,
+   "at": "2026-12-10T13:14:19.098Z"
+  }
+ ]
+}

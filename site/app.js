@@ -202,6 +202,8 @@ function prettyItem(name) {
 
 const baseKey = (b) => `base:${b.name}|${b.influence || ""}|${(b.ilvl || [0, 100]).join("-")}`;
 const clusterKey = (b) => `cluster:${b.size}|${b.enchant}|${b.passives}|${b.ilvl.join("-")}`;
+const uniqueKey = (b) => `unique:${b.name}|${b.type}`;
+const ninjaKey = (b) => (b.ninjaBase ? baseKey(b.ninjaBase) : b.ninjaCluster ? clusterKey(b.ninjaCluster) : uniqueKey(b.ninjaUnique));
 const tradeOf = (ctx, craftId, role) => ctx.trade[DATA.useKey[`${craftId}|${role}`]] || null;
 const tradeBody = (craftId, role) => DATA.trade.entries?.[DATA.useKey[`${craftId}|${role}`]]?.body || null;
 
@@ -214,9 +216,9 @@ function tradeUrl(body) {
 function basePrice(ctx, craft, m) {
   const b = m.base || {};
   if (b.chaos != null) return { c: b.chaos, flags: new Set(["estimated base price"]), src: "manual" };
-  if (b.ninjaBase || b.ninjaCluster) {
-    const c = ctx.bases[b.ninjaBase ? baseKey(b.ninjaBase) : clusterKey(b.ninjaCluster)];
-    const v = DATA.prices.bases?.[b.ninjaBase ? baseKey(b.ninjaBase) : clusterKey(b.ninjaCluster)]?.v;
+  if (b.ninjaBase || b.ninjaCluster || b.ninjaUnique) {
+    const c = ctx.bases[ninjaKey(b)];
+    const v = DATA.prices.bases?.[ninjaKey(b)]?.v;
     return c != null ? { c, flags: new Set(), src: "poe.ninja", listings: v } : { c: null, flags: new Set(["no base price"]), src: "poe.ninja" };
   }
   if (b.trade) {
@@ -398,6 +400,11 @@ const INFLUENCES = ["shaper", "elder", "crusader", "redeemer", "hunter", "warlor
 function ninjaBaseUrl(base) {
   const slug = DATA.prices.leagueSlug;
   if (base?.ninjaCluster) return `https://poe.ninja/poe1/economy/${slug}/cluster-jewels?name=${encodeURIComponent(base.ninjaCluster.enchant)}`;
+  if (base?.ninjaUnique) { // uncorrupted, not Foulborn – what you Vaal
+    const u = base.ninjaUnique;
+    return tradeUrl({ query: { status: { option: "securable" }, name: u.name, type: u.type,
+      filters: { type_filters: { filters: { rarity: { option: "unique" } } }, misc_filters: { filters: { corrupted: { option: "false" }, mutated: { option: "false" } } } } }, sort: { price: "asc" } });
+  }
   if (!base?.ninjaBase) return null;
   const nb = base.ninjaBase;
   const misc = { fractured_item: { option: "false" }, corrupted: { option: "false" }, mirrored: { option: "false" } };

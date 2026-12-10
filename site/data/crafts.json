@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T11:57:38.662Z",
+ "generatedAt": "2026-12-10T13:21:11.015Z",
  "recipes": {
   "Alt+Aug": [
    [
@@ -5448,6 +5448,72 @@
        "chance": 0.00909090909090909,
        "restart": true,
        "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1 000 / 27 500 (Despair on Hit in the gloves pool, ilvl 75+) = 1/110"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-aegis-aurora-glancingblows",
+   "name": "Aegis Aurora: Glancing Blows (Vaal)",
+   "group": "Vaal",
+   "category": "Shield",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-10)",
+   "summary": "Buy uncorrupted Aegis Aurora and Vaal Orb it until the corrupted implicit is \"Glancing Blows\" (1/106). Found by the Vaal scan: corrupted Aegis Aurora with it were listed from 14226c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Aegis Aurora, at most 4-linked.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 26,500 weight in the pool – 1/106 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Aegis Aurora",
+    "type": "Champion Kite Shield",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "maxLinks": 4,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_4266776872",
+      "text": "Glancing Blows"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Aegis Aurora"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Aegis Aurora",
+       "type": "Champion Kite Shield"
+      },
+      "note": "Uncorrupted Aegis Aurora (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until Glancing Blows",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.00943396,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 26500 (its weight in the shield corrupted pool, ilvl 84) = 1/106"
       }
      ]
     }

@@ -160,3 +160,23 @@ jobs:
           else
             echo "Ticker running ($active)"
           fi
+
+      # GitHub's schedule doesn't fire for this repo, so the daily Vaal scan is started from here:
+      # once its last run is 23+ hours old (and none is running).
+      - name: Start the daily Vaal scan
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          state=$(gh workflow view vaal.yml --repo "${{ github.repository }}" --json state --jq .state || echo unknown)
+          if [ "$state" != "active" ]; then echo "Vaal scan is $state – leaving it alone"; exit 0; fi
+          last=$(gh run list --repo "${{ github.repository }}" --workflow vaal.yml --limit 1 --json createdAt,status --jq '.[0] // empty | "\(.createdAt) \(.status)"' || echo "")
+          if [ -n "$last" ] && [ "${last#* }" != "completed" ]; then echo "Vaal scan running"; exit 0; fi
+          age=999999
+          if [ -n "$last" ]; then age=$(( $(date +%s) - $(date -d "${last%% *}" +%s) )); fi
+          if [ "$age" -ge 82800 ]; then
+            echo "Last Vaal scan ${age}s ago – starting one"
+            gh workflow run vaal.yml --repo "${{ github.repository }}" --ref main || echo "Could not start the Vaal scan"
+          else
+            echo "Last Vaal scan ${age}s ago"
+          fi

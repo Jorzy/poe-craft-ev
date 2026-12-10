@@ -1,0 +1,47 @@
+name: Vaal scan
+
+# Screens uniques for corrupted implicits that sell well above what it costs to Vaal for them
+# (scripts/gen-vaal.mjs) and commits data/vaal-scan.json; the next price update turns the pairs it found
+# into entries. Each run screens the ~100 uniques screened longest ago, so the whole list (~830) is
+# covered in about a week. Started once a day by the price update (GitHub's schedule doesn't fire for
+# this repo) or by hand: Actions → Vaal scan → Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      max:
+        description: "Uniques to screen this run"
+        default: "100"
+  schedule:
+    - cron: "37 3 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vaal-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Screen uniques (RePoE + poe.ninja + trade)
+        run: node scripts/gen-vaal.mjs
+        env:
+          LEAGUE: ${{ vars.LEAGUE }}
+          VAAL_MAX: ${{ github.event.inputs.max || '100' }}
+          VAAL_MAX_MINUTES: "45"
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/vaal-scan.json && [ -z "$(git status --porcelain data/vaal-scan.json)" ]; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/vaal-scan.json
+          git commit -m "Update Vaal scan"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1

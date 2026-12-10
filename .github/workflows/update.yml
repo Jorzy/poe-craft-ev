@@ -8,8 +8,8 @@ on:
   workflow_dispatch:
     inputs:
       trade_budget:
-        description: "Trade searches this run (max ~60 fit in the 15 min trade window)"
-        default: "48"
+        description: "Trade searches this run (max ~60 fit in the 15 min trade window; empty = 48 by day, 30 at night)"
+        default: ""
       scan_budget:
         description: "Of those, at most this many fracture-scan searches (raise both for a quick first fill)"
         default: "20"
@@ -57,10 +57,21 @@ jobs:
         id: plan
         env:
           GAMES: ${{ github.event.inputs.games || (github.event_name == 'push' && 'both') || vars.AUTO_GAMES || 'poe1' }}
-          # A push (a code change) only runs searches that never ran: the 30-minute runs already use
-          # nearly all of GGG's 600 searches per 6 h, and the runners seem to share that limit.
-          BUDGET: ${{ github.event.inputs.trade_budget || (github.event_name == 'push' && '0') || '48' }}
+          BUDGET_IN: ${{ github.event.inputs.trade_budget }}
+          EVENT: ${{ github.event_name }}
         run: |
+          # Night (23:00–10:00 Stockholm time, when the page is rarely used): timed runs do 30 searches
+          # instead of 48, and the Vaal scan gets the rest of GGG's 600 per 6 h (see its step below).
+          # A push (a code change) only runs searches that never ran: the timed runs already use nearly
+          # all of the limit, and the runners seem to share it.
+          h=$(TZ=Europe/Stockholm date +%-H); night=false
+          if [ "$h" -ge 23 ] || [ "$h" -lt 10 ]; then night=true; fi
+          if [ -n "$BUDGET_IN" ]; then BUDGET=$BUDGET_IN
+          elif [ "$EVENT" = push ]; then BUDGET=0
+          elif [ $night = true ]; then BUDGET=30
+          else BUDGET=48; fi
+          echo "Stockholm hour $h, night: $night, budget $BUDGET"
+          echo "night=$night" >> "$GITHUB_OUTPUT"
           case "$GAMES" in poe1|poe2|both) ;; *) echo "Unknown games '$GAMES' – using poe1"; GAMES=poe1 ;; esac
           n2=$(node -p "require('./site/data/poe2/crafts.json').crafts.length")
           p1=false; p2=false
@@ -163,11 +174,11 @@ jobs:
             echo "Ticker running ($active)"
           fi
 
-      # GitHub's schedule doesn't fire for this repo, so the Vaal scan is started from here: once its
-      # last run is ~6 hours old (and none is running). Each run uses at most 60 trade searches, so the
-      # price updates keep ~90 % of GGG's limit in every 6-hour window.
+      # GitHub's schedule doesn't fire for this repo, so the Vaal scan is started from here – at night
+      # only (see Plan), every ~3 hours with 120 trade searches: with the night's 30-search price runs
+      # that fills GGG's 600 per 6 h, and by day the price updates keep the whole limit.
       - name: Start the Vaal scan
-        if: always()
+        if: always() && steps.plan.outputs.night == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -177,9 +188,9 @@ jobs:
           if [ -n "$last" ] && [ "${last#* }" != "completed" ]; then echo "Vaal scan running"; exit 0; fi
           age=999999
           if [ -n "$last" ]; then age=$(( $(date +%s) - $(date -d "${last%% *}" +%s) )); fi
-          if [ "$age" -ge 21000 ]; then
+          if [ "$age" -ge 10500 ]; then
             echo "Last Vaal scan ${age}s ago – starting one"
-            gh workflow run vaal.yml --repo "${{ github.repository }}" --ref main || echo "Could not start the Vaal scan"
+            gh workflow run vaal.yml --repo "${{ github.repository }}" --ref main -f searches=120 || echo "Could not start the Vaal scan"
           else
             echo "Last Vaal scan ${age}s ago"
           fi

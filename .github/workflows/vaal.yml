@@ -2,9 +2,10 @@ name: Vaal scan
 
 # Screens uniques for corrupted implicits that sell well above what it costs to Vaal for them
 # (scripts/gen-vaal.mjs) and commits data/vaal-scan.json; the next price update turns the pairs it found
-# into entries. Each run screens the uniques screened longest ago until it has used 60 trade searches
-# (~15–20 uniques), so the whole list (~830) is covered in about 10 days. Started every ~6 hours by the
-# price update (GitHub's schedule doesn't fire for this repo) or by hand: Actions → Vaal scan → Run workflow.
+# into entries. Each run screens the uniques screened longest ago until it has used its trade searches
+# (120 → ~20 uniques). Started at night (23–10 Stockholm time) every ~3 hours by the price update –
+# GitHub's schedule doesn't fire for this repo – so ~4 runs a night cover the list (~830) in about
+# a week, most listed first. By hand: Actions → Vaal scan → Run workflow.
 on:
   workflow_dispatch:
     inputs:

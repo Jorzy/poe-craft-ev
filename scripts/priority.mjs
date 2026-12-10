@@ -3,17 +3,19 @@
 //
 // Each craft gets a rough profit from the latest prices (the same sums as the page, without the
 // page's own settings). A search is "hot" when a craft that reads it makes a profit or is within
-// NEAR of breaking even – prices move, so a craft just below break-even can turn into a profit.
-// Hot searches get a short target age, clear losses a long one; the queue is sorted by how far past
+// NEAR of breaking even – prices move, so a craft just below break-even can turn into a profit –
+// "warm" for a smaller loss (down to FAR), "cold" for a big one. Hot searches get a short target age,
+// big losses a long one; the queue is sorted by how far past
 // its target each search is (age / target), so when the budget is short everything just ages
 // proportionally and hot searches stay several times fresher than the rest.
 
 export const NEAR = -0.2; // margin (profit / cost) at or above this counts as hot
+export const FAR = -0.6; // below NEAR down to this: warm; below this (sells for under 40 % of the cost): cold
 // Target ages in hours. Scan searches (the fractured-base scan) only run once due; guide crafts
 // always use the rest of the run's budget, most overdue first.
 export const TARGET_HOURS = {
-  guide: { hot: 1, unknown: 2, cold: 6 },
-  scan: { hot: 3, unknown: 6, cold: 24 },
+  guide: { hot: 1.25, warm: 2.5, unknown: 2, cold: 6 },
+  scan: { hot: 4, warm: 8, unknown: 6, cold: 36 },
 };
 // League start: prices move most in the first days, so the scan gets less of the budget then and
 // the guide crafts more.
@@ -78,15 +80,16 @@ export function roughProfits({ crafts, recipes = {}, fallbackPrices = {}, prices
   return out;
 }
 
-// "hot" | "cold" | "unknown" for one trade entry: the hottest craft that reads it decides.
+// "hot" | "warm" | "unknown" | "cold" for one trade entry: the hottest craft that reads it decides.
 export function heat(entry, profits) {
-  let unknown = false;
+  let unknown = false, warm = false;
   for (const u of entry.uses || []) {
     const r = profits[u.craft];
     if (r?.margin == null && r?.profit == null) { unknown = true; continue; }
     if (r.profit > 0 || (r.margin != null && r.margin >= NEAR)) return "hot";
+    if (r.margin == null || r.margin >= FAR) warm = true;
   }
-  return unknown ? "unknown" : "cold";
+  return warm ? "warm" : unknown ? "unknown" : "cold";
 }
 
 // How overdue an entry is: age / target age. Never-run searches come first (Infinity).

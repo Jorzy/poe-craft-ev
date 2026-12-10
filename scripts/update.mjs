@@ -597,7 +597,8 @@ async function main() {
     const leagueStart = leagueDays < LEAGUE_START_DAYS;
     const scanBudget = leagueStart ? Math.floor(SCAN_BUDGET / 2) : SCAN_BUDGET;
     const count = (scan, k) => all.filter(([, e]) => !!e.scan === scan && kind.get(e) === k).length;
-    log(`Priority: guide ${count(false, "hot")} hot / ${count(false, "unknown")} unknown / ${count(false, "cold")} cold, scan ${count(true, "hot")} hot / ${count(true, "unknown")} unknown / ${count(true, "cold")} cold${leagueStart ? ` – league day ${Math.floor(leagueDays) + 1}: scan quota ${scanBudget}` : ""}`);
+    const counts = (scan) => ["hot", "warm", "unknown", "cold"].map((k) => `${count(scan, k)} ${k}`).join(" / ");
+    log(`Priority: guide ${counts(false)}, scan ${counts(true)}${leagueStart ? ` – league day ${Math.floor(leagueDays) + 1}: scan quota ${scanBudget}` : ""}`);
     // Fill mode: searches that never ran get done in one long run instead of ~10 per run.
     const never = all.filter(([, e]) => !e.updatedAt && !e.attemptedAt); // a search that errors is not "never run"
     const fill = never.length > 0 && process.env.FILL !== "0";

@@ -1,0 +1,97 @@
+// Which trade searches to refresh first. GGG allows ~600 searches per 6 h, so not every price can be
+// fresh: this spends the searches where a fresh price changes a decision.
+//
+// Each craft gets a rough profit from the latest prices (the same sums as the page, without the
+// page's own settings). A search is "hot" when a craft that reads it makes a profit or is within
+// NEAR of breaking even – prices move, so a craft just below break-even can turn into a profit.
+// Hot searches get a short target age, clear losses a long one; the queue is sorted by how far past
+// its target each search is (age / target), so when the budget is short everything just ages
+// proportionally and hot searches stay several times fresher than the rest.
+
+export const NEAR = -0.2; // margin (profit / cost) at or above this counts as hot
+// Target ages in hours. Scan searches (the fractured-base scan) only run once due; guide crafts
+// always use the rest of the run's budget, most overdue first.
+export const TARGET_HOURS = {
+  guide: { hot: 1, unknown: 2, cold: 6 },
+  scan: { hot: 3, unknown: 6, cold: 24 },
+};
+// League start: prices move most in the first days, so the scan gets less of the budget then and
+// the guide crafts more.
+export const LEAGUE_START_DAYS = 7;
+
+const chanceNum = (c) => {
+  if (typeof c === "number") return c;
+  const m = String(c).match(/^\s*([\d.]+)\s*\/\s*([\d.]+)\s*$/);
+  return m ? Number(m[1]) / Number(m[2]) : Number(c);
+};
+
+// Rough profit per craft: { [craftId]: { profit, margin } } (null where a price is missing).
+// roleKey(craftId, role) -> trade entry key; ninjaKeyOf(base) -> poe.ninja base key or null.
+export function roughProfits({ crafts, recipes = {}, fallbackPrices = {}, prices, bases, entries, roleKey, ninjaKeyOf }) {
+  const priceOf = (name, seen = new Set()) => {
+    if (recipes[name] && !seen.has(name)) {
+      seen.add(name);
+      let c = 0;
+      for (const [it, q] of recipes[name]) {
+        const p = priceOf(it, seen);
+        if (p == null) return null;
+        c += p * q;
+      }
+      return c;
+    }
+    if (name.startsWith("base:")) return bases[name]?.c ?? null;
+    return prices[name]?.c ?? fallbackPrices[name] ?? null;
+  };
+  const basePrice = (craft, m) => {
+    const b = m.base || {};
+    if (b.chaos != null) return b.chaos;
+    const nk = ninjaKeyOf(b);
+    if (nk) return bases[nk]?.c ?? null;
+    if (b.trade) return entries[roleKey(craft.id, `base:${m.id}`)]?.low ?? null;
+    return 0;
+  };
+  const out = {};
+  for (const c of crafts) {
+    let best = null;
+    for (const m of c.methods || []) {
+      let total = basePrice(c, m);
+      if (total == null) continue;
+      let ok = true;
+      for (const s of m.stages || []) {
+        let cost = 0;
+        for (const [it, q] of s.cost) {
+          const p = priceOf(it);
+          if (p == null) { ok = false; break; }
+          cost += p * q;
+        }
+        const p = chanceNum(s.chance);
+        if (!ok || !(p > 0)) { ok = false; break; }
+        total = s.restart ? (total + cost) / p : total + cost / p;
+      }
+      if (ok && (best == null || total < best)) best = total;
+    }
+    const t = entries[roleKey(c.id, "sell")];
+    const sell = c.group === "Fractured" ? t?.low : t?.chaos;
+    const profit = sell != null && best != null ? sell - best : null;
+    out[c.id] = { profit, margin: profit != null && best > 0 ? profit / best : null };
+  }
+  return out;
+}
+
+// "hot" | "cold" | "unknown" for one trade entry: the hottest craft that reads it decides.
+export function heat(entry, profits) {
+  let unknown = false;
+  for (const u of entry.uses || []) {
+    const r = profits[u.craft];
+    if (r?.margin == null && r?.profit == null) { unknown = true; continue; }
+    if (r.profit > 0 || (r.margin != null && r.margin >= NEAR)) return "hot";
+  }
+  return unknown ? "unknown" : "cold";
+}
+
+// How overdue an entry is: age / target age. Never-run searches come first (Infinity).
+export function overdue(entry, kind, now = Date.now()) {
+  const seen = entry.updatedAt || entry.attemptedAt;
+  if (!seen) return Infinity;
+  return (now - Date.parse(seen)) / 36e5 / TARGET_HOURS[entry.scan ? "scan" : "guide"][kind];
+}

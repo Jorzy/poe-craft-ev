@@ -17,14 +17,16 @@
 //   KEEP_ONLY=1     This run skips this game: republish its previous prices/trade/history files unchanged
 //                   (from PREV_PRICES_URL / PREV_TRADE_URL / PREV_HISTORY_URL). The Pages deploy replaces
 //                   the whole site, so a game that is not updated must carry its files over.
-//   SCAN_BUDGET     Of TRADE_BUDGET, at most this many go to fracture-scan searches (default 20);
-//                   each scan search is refreshed at most once per SCAN_REFRESH_HOURS (default 12).
+//   SCAN_BUDGET     Of TRADE_BUDGET, at most this many go to fracture-scan searches (default 20; half that
+//                   in a league's first LEAGUE_START_DAYS days). Which searches run first: scripts/priority.mjs
+//                   (crafts that make a profit or nearly do are refreshed most often).
 //   MAX_LISTING_AGE_DAYS  Listings older than this are ignored for prices when enough newer ones exist (default 5).
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { roughProfits, heat, overdue, LEAGUE_START_DAYS } from "./priority.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GAME = process.env.GAME === "poe2" ? "poe2" : "poe1";
@@ -51,7 +53,6 @@ const FETCH_LISTINGS = 20; // cheapest listings fetched per search (2 fetch call
 const MAX_LISTING_AGE_DAYS = Number(process.env.MAX_LISTING_AGE_DAYS ?? 5);
 const MIN_FRESH = 3; // need this many recent listings to price from recent ones only
 const SCAN_BUDGET = Number(process.env.SCAN_BUDGET ?? 20);
-const SCAN_REFRESH_HOURS = Number(process.env.SCAN_REFRESH_HOURS ?? 12);
 
 const EXCHANGE_TYPES = P2
   ? ["Currency", "Essences", "Fragments", "Runes", "Ritual", "Abyss", "Breach", "Delirium", "SoulCores", "Idols", "Expedition", "Verisium"]
@@ -480,6 +481,17 @@ async function writeHistory({ league, now, divine, prices, bases, entries, craft
 
 // ---------- main ----------
 
+async function leagueStartAt(league) {
+  if (P2) return null;
+  try {
+    const { json } = await getJson("https://www.pathofexile.com/api/leagues?type=main&realm=pc");
+    return json.find((l) => l.id === league)?.startAt || null;
+  } catch (e) {
+    log(`League start unknown (${e.message})`);
+    return null;
+  }
+}
+
 const loadPrevTrade = () => loadJson(process.env.PREV_TRADE_URL, path.join(SITE_DATA, "trade.json"));
 
 async function keepPrevious() {
@@ -493,7 +505,8 @@ async function keepPrevious() {
 
 async function main() {
   if (process.env.KEEP_ONLY === "1") return keepPrevious();
-  const crafts = JSON.parse(await readFile(path.join(SITE_DATA, "crafts.json"), "utf8")).crafts;
+  const craftsJson = JSON.parse(await readFile(path.join(SITE_DATA, "crafts.json"), "utf8"));
+  const crafts = craftsJson.crafts;
   const leagueObj = await resolveLeague();
   const league = leagueObj.name;
   log(`${GAME === "poe2" ? "PoE 2" : "PoE 1"} league: ${league}`);
@@ -565,20 +578,35 @@ async function main() {
     }
   }
   if (curMap) {
-    // Guide crafts: oldest first. Fracture scan: its own quota, and only once it is SCAN_REFRESH_HOURS old.
-    const seen = (e) => e.updatedAt || e.attemptedAt || "";
-    const oldest = ([, a], [, b]) => seen(a).localeCompare(seen(b));
+    // Priority (scripts/priority.mjs): a rough profit per craft from the latest prices makes each search
+    // hot, cold or unknown; the most overdue for its target age go first. Fracture scan: its own quota,
+    // and only once due.
+    const roleKeys = {};
+    for (const [key, e] of Object.entries(entries)) for (const u of e.uses) roleKeys[`${u.craft}|${u.role}`] = key;
+    const ninjaKeyOf = (b) => (b.ninjaBase ? baseKey(b.ninjaBase) : b.ninjaCluster ? clusterKey(b.ninjaCluster) : b.ninjaUnique ? uniqueKey(b.ninjaUnique) : null);
+    const profits = roughProfits({ crafts, recipes: craftsJson.recipes, fallbackPrices: craftsJson.fallbackPrices, prices, bases, entries, roleKey: (id, role) => roleKeys[`${id}|${role}`], ninjaKeyOf });
+    const tNow = Date.now();
+    const kind = new Map(Object.values(entries).map((e) => [e, heat(e, profits)]));
+    const due = new Map(Object.values(entries).map((e) => [e, overdue(e, kind.get(e), tNow)]));
+    const byDue = ([, a], [, b]) => due.get(b) - due.get(a);
     const all = Object.entries(entries);
-    const dueBefore = new Date(Date.now() - SCAN_REFRESH_HOURS * 3600e3).toISOString();
+    // League age: GGG's league list has the start (PoE 1 only – it ignores realm=poe2); otherwise the
+    // first day in this league's price history (a new league has none yet)
+    const firstDay = (await leagueStartAt(league)) || (prevHistory?.league === league ? prevHistory.days?.[0]?.date : null);
+    const leagueDays = firstDay ? (tNow - Date.parse(firstDay)) / 864e5 : 0;
+    const leagueStart = leagueDays < LEAGUE_START_DAYS;
+    const scanBudget = leagueStart ? Math.floor(SCAN_BUDGET / 2) : SCAN_BUDGET;
+    const count = (scan, k) => all.filter(([, e]) => !!e.scan === scan && kind.get(e) === k).length;
+    log(`Priority: guide ${count(false, "hot")} hot / ${count(false, "unknown")} unknown / ${count(false, "cold")} cold, scan ${count(true, "hot")} hot / ${count(true, "unknown")} unknown / ${count(true, "cold")} cold${leagueStart ? ` – league day ${Math.floor(leagueDays) + 1}: scan quota ${scanBudget}` : ""}`);
     // Fill mode: searches that never ran get done in one long run instead of ~10 per run.
     const never = all.filter(([, e]) => !e.updatedAt && !e.attemptedAt); // a search that errors is not "never run"
     const fill = never.length > 0 && process.env.FILL !== "0";
     const budget = fill ? Math.max(TRADE_BUDGET, Math.min(FILL_BUDGET, TRADE_BUDGET + never.length)) : TRADE_BUDGET;
     const maxMinutes = fill ? Math.max(TRADE_MAX_MINUTES, FILL_MAX_MINUTES) : TRADE_MAX_MINUTES;
     const neverScan = never.filter(([, e]) => e.scan).length;
-    const scanQ = all.filter(([, e]) => e.scan && (!seen(e) || seen(e) < dueBefore)).sort(oldest)
-      .slice(0, Math.min(SCAN_BUDGET + (fill ? neverScan : 0), budget));
-    const mainQ = all.filter(([, e]) => !e.scan).sort(oldest).slice(0, budget - scanQ.length);
+    const scanQ = all.filter(([, e]) => e.scan && due.get(e) >= 1).sort(byDue)
+      .slice(0, Math.min(scanBudget + (fill ? neverScan : 0), budget));
+    const mainQ = all.filter(([, e]) => !e.scan).sort(byDue).slice(0, budget - scanQ.length);
     const queue = [...mainQ, ...scanQ];
     if (fill) log(`Fill mode: ${never.length} searches have never run – up to ${budget} searches in ${maxMinutes} min`);
     log(`Trade: refreshing ${mainQ.length} of ${all.filter(([, e]) => !e.scan).length} guide searches and ${scanQ.length} of ${all.filter(([, e]) => e.scan).length} scan searches`);

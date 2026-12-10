@@ -2,15 +2,18 @@ name: Vaal scan
 
 # Screens uniques for corrupted implicits that sell well above what it costs to Vaal for them
 # (scripts/gen-vaal.mjs) and commits data/vaal-scan.json; the next price update turns the pairs it found
-# into entries. Each run screens the ~100 uniques screened longest ago, so the whole list (~830) is
-# covered in about a week. Started once a day by the price update (GitHub's schedule doesn't fire for
-# this repo) or by hand: Actions → Vaal scan → Run workflow.
+# into entries. Each run screens the uniques screened longest ago until it has used 60 trade searches
+# (~15–20 uniques), so the whole list (~830) is covered in about 10 days. Started every ~6 hours by the
+# price update (GitHub's schedule doesn't fire for this repo) or by hand: Actions → Vaal scan → Run workflow.
 on:
   workflow_dispatch:
     inputs:
       max:
         description: "Uniques to screen this run"
         default: "100"
+      searches:
+        description: "Trade searches this run (they share GGG's 600 per 6 h with the price updates)"
+        default: "60"
   schedule:
     - cron: "37 3 * * *"
 
@@ -36,6 +39,7 @@ jobs:
           LEAGUE: ${{ vars.LEAGUE }}
           VAAL_MAX: ${{ github.event.inputs.max || '100' }}
           VAAL_MAX_MINUTES: "45"
+          VAAL_SEARCHES: ${{ github.event.inputs.searches || '60' }}
       - name: Commit if changed
         run: |
           if git diff --quiet -- data/vaal-scan.json && [ -z "$(git status --porcelain data/vaal-scan.json)" ]; then echo "No change"; exit 0; fi

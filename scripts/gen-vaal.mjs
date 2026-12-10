@@ -18,13 +18,13 @@
 // The kept pairs then get a proper (unfiltered) sell search in update.mjs, so the page shows the real
 // cheapest price – the screening only nominates.
 //
-// It rotates: each run screens the VAAL_MAX uniques screened longest ago (most listed first), so the
-// whole list is covered in about a week of daily runs.
+// It rotates: each run screens the uniques screened longest ago (most listed first) – at most VAAL_MAX
+// of them, and it stops starting new ones once VAAL_SEARCHES trade searches are used.
 //
 //   node scripts/gen-vaal.mjs                 (downloads RePoE + poe.ninja, searches trade)
 //   REPOE_DIR=path VAAL_MAX=10 node scripts/gen-vaal.mjs
 //
-// Environment: LEAGUE, VAAL_MAX (default 120), VAAL_MAX_MINUTES (default 40), REPOE_DIR,
+// Environment: LEAGUE, VAAL_MAX (default 120), VAAL_MAX_MINUTES (default 40), VAAL_SEARCHES (default 60), REPOE_DIR,
 //   VAAL_ONLY=name,name (screen just these – for testing).
 
 import { readFile, writeFile } from "node:fs/promises";
@@ -41,6 +41,7 @@ const UA = "poe-craft-ev/1.0 (static craft expected-value page; weekly Vaal scan
 
 const VAAL_MAX = Number(process.env.VAAL_MAX || 120);
 const MAX_MINUTES = Number(process.env.VAAL_MAX_MINUTES || 40);
+const MAX_SEARCHES = Number(process.env.VAAL_SEARCHES || 60); // shares GGG's 600 per 6 h with the price updates
 const MAX_BASE = 60; // chaos: a unique bought ~100 times per hit has to be cheap
 const MIN_LISTINGS = 100; // enough uncorrupted copies to buy in bulk
 const MARGIN = 1.5; // a pair must sell at 1.5 × its break-even to be worth a look
@@ -189,6 +190,7 @@ async function main() {
 
   for (const c of queue) {
     if (Date.now() > deadline) { log(`Time limit reached after ${done} uniques`); break; }
+    if (searches >= MAX_SEARCHES) { log(`Search budget of ${MAX_SEARCHES} used after ${done} uniques`); break; }
     const cost = c.basePrice + vaalC;
     const best = Math.max(...c.pool.map((x) => x.weight));
     const priceMin = Math.ceil(MARGIN * cost / (0.25 * best / c.W));

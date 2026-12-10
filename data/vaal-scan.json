@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-10T13:15:53.727Z",
+ "generatedAt": "2026-12-10T16:35:49.434Z",
  "candidates": 831,
- "covered": 4,
+ "covered": 14,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -31,6 +31,66 @@
    "at": "2026-12-10T13:15:53.726Z",
    "total": 3,
    "min": 9183,
+   "hits": []
+  },
+  "Glorious Vanity": {
+   "at": "2026-12-10T16:25:43.029Z",
+   "total": 242,
+   "min": 2601,
+   "hits": []
+  },
+  "Lethal Pride": {
+   "at": "2026-12-10T16:26:56.524Z",
+   "total": 171,
+   "min": 6381,
+   "hits": []
+  },
+  "Brutal Restraint": {
+   "at": "2026-12-10T16:27:59.536Z",
+   "total": 151,
+   "min": 2601,
+   "hits": []
+  },
+  "Militant Faith": {
+   "at": "2026-12-10T16:29:13.090Z",
+   "total": 355,
+   "min": 3231,
+   "hits": []
+  },
+  "Putrid Seed": {
+   "at": "2026-12-10T16:29:55.080Z",
+   "total": 296,
+   "min": 207,
+   "hits": []
+  },
+  "Nebulis": {
+   "at": "2026-12-10T16:30:48.275Z",
+   "total": 294,
+   "min": 690,
+   "hits": []
+  },
+  "Replica Dragonfang's Flight": {
+   "at": "2026-12-10T16:32:08.851Z",
+   "total": 3433,
+   "min": 623,
+   "hits": []
+  },
+  "Bound By Destiny": {
+   "at": "2026-12-10T16:33:22.378Z",
+   "total": 107,
+   "min": 1341,
+   "hits": []
+  },
+  "Circle of Nostalgia": {
+   "at": "2026-12-10T16:34:35.940Z",
+   "total": 140,
+   "min": 400,
+   "hits": []
+  },
+  "Circle of Anguish": {
+   "at": "2026-12-10T16:35:49.433Z",
+   "total": 128,
+   "min": 461,
    "hits": []
   }
  },

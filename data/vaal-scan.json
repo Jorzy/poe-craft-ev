@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-11T01:35:19.324Z",
- "candidates": 825,
- "covered": 52,
+ "generatedAt": "2026-12-11T04:35:22.772Z",
+ "candidates": 822,
+ "covered": 69,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -331,6 +331,116 @@
    "total": 301,
    "min": 316,
    "hits": []
+  },
+  "Primordial Eminence": {
+   "at": "2026-12-11T04:14:58.393Z",
+   "total": 131,
+   "min": 1342,
+   "hits": []
+  },
+  "Femurs of the Saints": {
+   "at": "2026-12-11T04:16:11.923Z",
+   "total": 299,
+   "min": 240,
+   "hits": []
+  },
+  "The Jinxed Juju": {
+   "at": "2026-12-11T04:17:25.468Z",
+   "total": 417,
+   "min": 453,
+   "hits": []
+  },
+  "Stone of Lazhwar": {
+   "at": "2026-12-11T04:18:38.992Z",
+   "total": 214,
+   "min": 282,
+   "hits": []
+  },
+  "Wurm's Molt": {
+   "at": "2026-12-11T04:20:01.420Z",
+   "total": 253,
+   "min": 183,
+   "hits": []
+  },
+  "Tawhanuku's Timing": {
+   "at": "2026-12-11T04:21:14.991Z",
+   "total": 222,
+   "min": 305,
+   "hits": []
+  },
+  "Inspired Learning": {
+   "at": "2026-12-11T04:22:18.022Z",
+   "total": 50,
+   "min": 2476,
+   "hits": []
+  },
+  "The Dark Monarch": {
+   "at": "2026-12-11T04:23:31.631Z",
+   "total": 392,
+   "min": 1773,
+   "hits": []
+  },
+  "Berek's Pass": {
+   "at": "2026-12-11T04:24:45.103Z",
+   "total": 204,
+   "min": 499,
+   "hits": []
+  },
+  "Goldwyrm": {
+   "at": "2026-12-11T04:26:05.742Z",
+   "total": 301,
+   "min": 625,
+   "hits": []
+  },
+  "Darkness Enthroned": {
+   "at": "2026-12-11T04:27:08.870Z",
+   "total": 76,
+   "min": 516,
+   "hits": []
+  },
+  "Malachai's Artifice": {
+   "at": "2026-12-11T04:28:22.261Z",
+   "total": 187,
+   "min": 310,
+   "hits": []
+  },
+  "Soulwrest": {
+   "at": "2026-12-11T04:29:25.388Z",
+   "total": 184,
+   "min": 198,
+   "hits": []
+  },
+  "Berek's Respite": {
+   "at": "2026-12-11T04:30:28.333Z",
+   "total": 83,
+   "min": 1441,
+   "hits": []
+  },
+  "Betrayal's Sting": {
+   "at": "2026-12-11T04:31:52.734Z",
+   "total": 113,
+   "min": 2759,
+   "hits": []
+  },
+  "Storm Secret": {
+   "at": "2026-12-11T04:33:06.260Z",
+   "total": 500,
+   "min": 310,
+   "hits": []
+  },
+  "Ancient Skull": {
+   "at": "2026-12-11T04:34:19.788Z",
+   "total": 427,
+   "min": 607,
+   "hits": [
+    "LocalIncreaseSocketedMinionGemLevel"
+   ]
+  },
+  "The Unseen Hue": {
+   "at": "2026-12-11T04:35:22.771Z",
+   "total": 63,
+   "min": 1064,
+   "hits": []
   }
  },
  "pairs": [
@@ -382,6 +492,32 @@
    ],
    "cheaper": 0,
    "at": "2026-12-10T22:21:50.975Z"
+  },
+  {
+   "name": "Ancient Skull",
+   "type": "Bone Helmet",
+   "slot": "Helmet",
+   "sockets": true,
+   "basePrice": 3,
+   "baseListings": 2794,
+   "mod": "V2SocketedMinionGemCorrupted",
+   "modType": "LocalIncreaseSocketedMinionGemLevel",
+   "text": "+# to Level of Socketed Minion Gems",
+   "tradeId": "implicit.stat_3604946673",
+   "weight": 1000,
+   "pool": 27750,
+   "level": 20,
+   "p": 0.00900901,
+   "breakEven": 404.52,
+   "seen": [
+    2446.8,
+    2446.8,
+    2446.8,
+    2446.8,
+    2691.48
+   ],
+   "cheaper": 0,
+   "at": "2026-12-11T04:33:58.770Z"
   },
   {
    "name": "Triumvirate Authority",

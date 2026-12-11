@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-11T20:15:17.495Z",
- "candidates": 827,
- "covered": 79,
+ "generatedAt": "2026-12-11T23:41:09.036Z",
+ "candidates": 823,
+ "covered": 96,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -501,6 +501,116 @@
    "total": 231,
    "min": 229,
    "hits": []
+  },
+  "Immutable Force": {
+   "at": "2026-12-11T23:20:58.446Z",
+   "total": 101,
+   "min": 1403,
+   "hits": [
+    "CorruptedBloodImmunity"
+   ]
+  },
+  "The Anvil": {
+   "at": "2026-12-11T23:22:11.985Z",
+   "total": 660,
+   "min": 365,
+   "hits": []
+  },
+  "Soulbound": {
+   "at": "2026-12-11T23:23:25.520Z",
+   "total": 179,
+   "min": 402,
+   "hits": []
+  },
+  "Ngamahu's Sign": {
+   "at": "2026-12-11T23:24:39.072Z",
+   "total": 169,
+   "min": 402,
+   "hits": []
+  },
+  "Chain of Endurance": {
+   "at": "2026-12-11T23:25:44.761Z",
+   "total": 110,
+   "min": 237,
+   "hits": []
+  },
+  "Goldrim": {
+   "at": "2026-12-11T23:26:58.310Z",
+   "total": 145,
+   "min": 522,
+   "hits": []
+  },
+  "Prospero's Protection": {
+   "at": "2026-12-11T23:28:12.554Z",
+   "total": 207,
+   "min": 402,
+   "hits": []
+  },
+  "Asenath's Gentle Touch": {
+   "at": "2026-12-11T23:29:26.037Z",
+   "total": 985,
+   "min": 1012,
+   "hits": []
+  },
+  "Triad Grip": {
+   "at": "2026-12-11T23:30:39.569Z",
+   "total": 239,
+   "min": 352,
+   "hits": []
+  },
+  "Primordial Harmony": {
+   "at": "2026-12-11T23:31:42.573Z",
+   "total": 96,
+   "min": 2033,
+   "hits": []
+  },
+  "Fury Valve": {
+   "at": "2026-12-11T23:32:56.118Z",
+   "total": 315,
+   "min": 536,
+   "hits": []
+  },
+  "Maligaro's Cruelty": {
+   "at": "2026-12-11T23:33:59.831Z",
+   "total": 111,
+   "min": 365,
+   "hits": []
+  },
+  "The Aylardex": {
+   "at": "2026-12-11T23:35:03.565Z",
+   "total": 137,
+   "min": 365,
+   "hits": []
+  },
+  "The Arkhon's Tools": {
+   "at": "2026-12-11T23:36:17.758Z",
+   "total": 112,
+   "min": 1458,
+   "hits": []
+  },
+  "The Embalmer": {
+   "at": "2026-12-11T23:37:31.956Z",
+   "total": 293,
+   "min": 352,
+   "hits": []
+  },
+  "Starkonja's Head": {
+   "at": "2026-12-11T23:38:45.481Z",
+   "total": 128,
+   "min": 355,
+   "hits": []
+  },
+  "Ryslatha's Coil": {
+   "at": "2026-12-11T23:39:48.483Z",
+   "total": 41,
+   "min": 4566,
+   "hits": []
+  },
+  "Ungil's Harmony": {
+   "at": "2026-12-11T23:41:09.036Z",
+   "total": 207,
+   "min": 365,
+   "hits": []
   }
  },
  "pairs": [
@@ -601,6 +711,31 @@
    ],
    "cheaper": 0,
    "at": "2026-12-10T22:32:09.020Z"
+  },
+  {
+   "name": "Immutable Force",
+   "type": "Crimson Jewel",
+   "slot": "Jewel",
+   "sockets": false,
+   "basePrice": 10,
+   "baseListings": 2623,
+   "mod": "V2CorruptedBloodImmunityCorrupted",
+   "modType": "CorruptedBloodImmunity",
+   "text": "Corrupted Blood cannot be inflicted on you",
+   "tradeId": "implicit.stat_1658498488",
+   "weight": 1000,
+   "pool": 21000,
+   "level": 33,
+   "p": 0.01190476,
+   "breakEven": 934.92,
+   "seen": [
+    2577.33,
+    2863.7,
+    2863.7,
+    2863.7
+   ],
+   "cheaper": 1,
+   "at": "2026-12-11T23:20:26.862Z"
   },
   {
    "name": "Aurseize",

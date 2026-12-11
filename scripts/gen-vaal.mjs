@@ -116,6 +116,14 @@ async function main() {
   const curMap = { chaos: 1, divine };
   for (const g of stat.result) for (const e of g.entries) if (ninjaChaos[e.text] != null && !curMap[e.id]) curMap[e.id] = ninjaChaos[e.text];
 
+  // the previous scan: rotation, and the pairs found so far
+  let prev = { screened: {}, pairs: [] };
+  try { prev = JSON.parse(await readFile(FILE, "utf8")); } catch { /* first run */ }
+  if (prev.league && prev.league !== league) prev = { screened: {}, pairs: [] };
+  // A unique with a pair stays a candidate even once its price passes MAX_BASE (the cap only keeps
+  // the screening cheap; the page prices the craft with the real base price).
+  const hasPair = new Set(prev.pairs.map((p) => p.name));
+
   // candidates
   const lines = [];
   for (const t of NINJA_TYPES) {
@@ -129,7 +137,7 @@ async function main() {
   for (const [name, ls] of Object.entries(byName)) {
     if (ls.length > 1) { variants++; continue; }
     const l = ls[0];
-    if (SKIP_NAMES.has(name) || SKIP_TYPES.has(l.itemType) || l.chaosValue > MAX_BASE || (l.listingCount || 0) < MIN_LISTINGS) continue;
+    if (SKIP_NAMES.has(name) || SKIP_TYPES.has(l.itemType) || (l.chaosValue > MAX_BASE && !hasPair.has(name)) || (l.listingCount || 0) < MIN_LISTINGS) continue;
     const b = Object.values(bases).find((x) => x.name === l.baseType && x.release_state !== "unreleased");
     if (!b) { noPool++; continue; }
     const tags = new Set(b.tags);
@@ -151,14 +159,13 @@ async function main() {
   log(`${cands.length} candidate uniques (≤${MAX_BASE}c, ≥${MIN_LISTINGS} listed); ${variants} with variants and ${noPool} without a pool skipped`);
 
   // rotation
-  let prev = { screened: {}, pairs: [] };
-  try { prev = JSON.parse(await readFile(FILE, "utf8")); } catch { /* first run */ }
-  if (prev.league && prev.league !== league) prev = { screened: {}, pairs: [] };
   const only = process.env.VAAL_ONLY ? new Set(process.env.VAAL_ONLY.split(",")) : null; // testing: these uniques only
   const queue = cands.filter((c) => !only || only.has(c.name)).sort((a, b) => (prev.screened[a.name]?.at || "").localeCompare(prev.screened[b.name]?.at || "") || b.baseListings - a.baseListings).slice(0, VAAL_MAX);
 
   const screened = { ...prev.screened };
-  const pairs = prev.pairs.filter((p) => !queue.some((q) => q.name === p.name) && cands.some((c) => c.name === p.name));
+  // A pair is replaced only when its unique is screened again in full – a run that stops early (search
+  // budget, time, an error) keeps the pairs of the uniques it didn't reach.
+  const pairs = prev.pairs.filter((p) => cands.some((c) => c.name === p.name));
   const deadline = Date.now() + MAX_MINUTES * 60_000;
   let done = 0, searches = 0, lastSearch = 0, lastFetch = 0;
   // one trade search, spaced and rate-limited like update.mjs; a 429 or a full 6-hour window stops the run
@@ -237,17 +244,19 @@ async function main() {
       // 3. check: the screening only saw copies above a price floor. Count the copies with this implicit
       //    below MARGIN × break-even – two or more there (e.g. Aegis Aurora + max res from 1 div while some
       //    ask 60 div) means it doesn't pay. A count needs no fetch.
-      const hits = [], misses = [];
+      const hits = [], misses = [], found = [];
       for (const n of nominees) {
         const v = await search(buildQuery({ ...common, mods: [{ id: n.x.tradeId }], priceMax: Math.floor(MARGIN * n.breakEven) }));
         if ((v.total ?? 0) >= 2) { misses.push(`${n.x.type} (${v.total} cheaper)`); continue; }
         hits.push(n.x.type);
-        pairs.push({
+        found.push({
           name: c.name, type: c.type, slot: c.slot, sockets: c.sockets, basePrice: c.basePrice, baseListings: c.baseListings,
           mod: n.x.mod, modType: n.x.type, text: n.x.tradeText, tradeId: n.x.tradeId, weight: n.x.weight, pool: c.W, level: n.x.level, p: round(n.p * 1e6) / 1e6,
           breakEven: round(n.breakEven), seen: n.prices.slice(0, 5).map(round), cheaper: v.total ?? 0, at: new Date().toISOString(),
         });
       }
+      for (let i = pairs.length - 1; i >= 0; i--) if (pairs[i].name === c.name) pairs.splice(i, 1);
+      pairs.push(...found);
       screened[c.name] = { at: new Date().toISOString(), total, min: priceMin, hits };
       log(`  ${c.name} (${c.slot}, ${c.basePrice}c): ${total} corrupted ≥ ${priceMin}c${hits.length ? ` → ${hits.join(", ")}` : ""}${misses.length ? ` · not: ${misses.join(", ")}` : ""}`);
     } catch (e) {

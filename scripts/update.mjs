@@ -14,6 +14,8 @@
 //                   scan), one run does up to FILL_BUDGET searches (default 300) in FILL_MAX_MINUTES
 //                   (default 65) – as fast as GGG's limits allow. FILL=0 turns it off.
 //   SKIP_TRADE=1    Skip the trade API entirely (poe.ninja only).
+//   FIRST_RUN=1     The site has never been published: a missing previous file (404) is fine. Otherwise a
+//                   404 aborts the run like any other failure, so a glitch can't wipe the sales history.
 //   KEEP_ONLY=1     This run skips this game: republish its previous prices/trade/history files unchanged
 //                   (from PREV_PRICES_URL / PREV_TRADE_URL / PREV_HISTORY_URL). The Pages deploy replaces
 //                   the whole site, so a game that is not updated must carry its files over.
@@ -433,7 +435,9 @@ const HISTORY_DAYS = 60;
 
 // The previous run's file (trade.json / history.json) from the live site. It carries history, sales and
 // refresh times, so a failed fetch must not silently fall back to the stale copy in the repo – that would
-// wipe them and publish the wipe. 404 = first run (use the local copy); other failures abort the run.
+// wipe them and publish the wipe. Any failure aborts the run – a 404 too (on 11 Dec 2026 one 404 made a
+// run start from the stale repo copy and lose most of the sales history). FIRST_RUN=1: a 404 means the
+// site has never been published, so start from the repo copy.
 async function loadJson(url, file) {
   if (url) {
     let lastErr = "";
@@ -441,7 +445,7 @@ async function loadJson(url, file) {
       try {
         const r = await fetch(`${url}${url.includes("?") ? "&" : "?"}t=${Date.now()}`, { headers: { "User-Agent": UA } });
         if (r.ok) return await r.json();
-        if (r.status === 404) { log(`Previous ${path.basename(file)}: 404 – first run, starting from the repo copy`); break; }
+        if (r.status === 404 && process.env.FIRST_RUN === "1") { log(`Previous ${path.basename(file)}: 404 – first run, starting from the repo copy`); break; }
         lastErr = String(r.status);
       } catch (e) {
         lastErr = e.message;
@@ -528,6 +532,7 @@ async function main() {
   }
   const entries = STATS ? {} : { ...prevEntries };
   const errors = [];
+  const failed = new Set(); // craft|role whose search couldn't be built this run
   for (const c of STATS ? crafts : []) {
     const specs = [];
     if (c.sell) specs.push(["sell", c.sell]);
@@ -553,10 +558,23 @@ async function main() {
         entries[key].scan = entries[key].uses.length === 1 ? !!c.scan : entries[key].scan && !!c.scan;
       } catch (e) {
         errors.push(`${c.id} (${role}): ${e.message}`);
+        failed.add(`${c.id}|${role}`);
       }
     }
   }
   if (errors.length) log(`Spec errors:\n  ${errors.join("\n  ")}`);
+  // A search that can't be built this run keeps its previous entry (query, prices, sales history).
+  // On 11 Dec 2026, during GGG maintenance, trade's stat list came back incomplete: ~620 searches
+  // couldn't be built, were left out of trade.json and lost their sales history.
+  let carried = 0;
+  for (const [key, old] of Object.entries(prevEntries)) {
+    if (entries[key] || !old.body) continue;
+    const uses = (old.uses || []).filter((u) => failed.has(`${u.craft}|${u.role}`));
+    if (!uses.length) continue;
+    entries[key] = { ...old, uses };
+    carried++;
+  }
+  if (carried) log(`Kept ${carried} previous searches that couldn't be built this run`);
 
   let curMap = null;
   if (tradeUp) {

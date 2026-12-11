@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T13:21:11.015Z",
+ "generatedAt": "2026-12-11T12:53:32.996Z",
  "recipes": {
   "Alt+Aug": [
    [
@@ -5448,6 +5448,275 @@
        "chance": 0.00909090909090909,
        "restart": true,
        "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1 000 / 27 500 (Despair on Hit in the gloves pool, ilvl 75+) = 1/110"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-triumvirate-authority-gracereservationefficiency",
+   "name": "Triumvirate Authority: Grace has #% increased Mana Reservation Efficiency (Vaal)",
+   "group": "Vaal",
+   "category": "Ring",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-10)",
+   "summary": "Buy uncorrupted Triumvirate Authority and Vaal Orb it until the corrupted implicit is \"Grace has #% increased Mana Reservation Efficiency\" (1/126). Found by the Vaal scan: corrupted Triumvirate Authority with it were listed from 1984c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Triumvirate Authority.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 31,400 weight in the pool – 1/126 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Triumvirate Authority",
+    "type": "Unset Ring",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_900639351",
+      "text": "Grace has #% increased Mana Reservation Efficiency"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Triumvirate Authority"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Triumvirate Authority",
+       "type": "Unset Ring"
+      },
+      "note": "Uncorrupted Triumvirate Authority (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until Grace has #% increased Mana Reservation Efficiency",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.00796178,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 31400 (its weight in the ring corrupted pool, ilvl 84) = 1/126"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-grace-of-the-goddess-enemiesexplodeondeathphysicalchance",
+   "name": "Grace of the Goddess: Enemies you Kill have a #% chance to Explode, dealing a tenth of their maximum Life as Physical Damage (Vaal)",
+   "group": "Vaal",
+   "category": "Wand",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-10)",
+   "summary": "Buy uncorrupted Grace of the Goddess and Vaal Orb it until the corrupted implicit is \"Enemies you Kill have a #% chance to Explode, dealing a tenth of their maximum Life as Physical Damage\" (1/276). Found by the Vaal scan: corrupted Grace of the Goddess with it were listed from 18602c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Grace of the Goddess with item level 80+ (the implicit needs it), at most 4-linked.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 250 of the 17,250 weight in the pool – 1/276 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Grace of the Goddess",
+    "type": "Prophecy Wand",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "maxLinks": 4,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_3295179224",
+      "text": "Enemies you Kill have a #% chance to Explode, dealing a tenth of their maximum Life as Physical Damage"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Grace of the Goddess"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "trade": {
+       "name": "Grace of the Goddess",
+       "type": "Prophecy Wand",
+       "rarity": "unique",
+       "corrupted": false,
+       "mutated": false,
+       "ilvl": [
+        80
+       ],
+       "maxLinks": 4
+      },
+      "note": "Uncorrupted Grace of the Goddess, ilvl 80+ (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until Enemies you Kill have a #% chance to Explode, dealing a tenth of their maximum Life as Physical Damage",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.00362319,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 250 / 17250 (its weight in the wand corrupted pool, ilvl 84) = 1/276"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-ancient-skull-localincreasesocketedminiongemlevel",
+   "name": "Ancient Skull: +# to Level of Socketed Minion Gems (Vaal)",
+   "group": "Vaal",
+   "category": "Helmet",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-11)",
+   "summary": "Buy uncorrupted Ancient Skull and Vaal Orb it until the corrupted implicit is \"+# to Level of Socketed Minion Gems\" (1/111). Found by the Vaal scan: corrupted Ancient Skull with it were listed from 2447c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Ancient Skull, at most 4-linked.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 27,750 weight in the pool – 1/111 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Ancient Skull",
+    "type": "Bone Helmet",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "maxLinks": 4,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_3604946673",
+      "text": "+# to Level of Socketed Minion Gems"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Ancient Skull"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Ancient Skull",
+       "type": "Bone Helmet"
+      },
+      "note": "Uncorrupted Ancient Skull (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until +# to Level of Socketed Minion Gems",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.00900901,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 27750 (its weight in the helmet corrupted pool, ilvl 84) = 1/111"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-triumvirate-authority-pridereservationefficiency",
+   "name": "Triumvirate Authority: Pride has #% increased Mana Reservation Efficiency (Vaal)",
+   "group": "Vaal",
+   "category": "Ring",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-10)",
+   "summary": "Buy uncorrupted Triumvirate Authority and Vaal Orb it until the corrupted implicit is \"Pride has #% increased Mana Reservation Efficiency\" (1/126). Found by the Vaal scan: corrupted Triumvirate Authority with it were listed from 992c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Triumvirate Authority.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 31,400 weight in the pool – 1/126 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Triumvirate Authority",
+    "type": "Unset Ring",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_3993865658",
+      "text": "Pride has #% increased Mana Reservation Efficiency"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Triumvirate Authority"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Triumvirate Authority",
+       "type": "Unset Ring"
+      },
+      "note": "Uncorrupted Triumvirate Authority (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until Pride has #% increased Mana Reservation Efficiency",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.00796178,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 31400 (its weight in the ring corrupted pool, ilvl 84) = 1/126"
       }
      ]
     }

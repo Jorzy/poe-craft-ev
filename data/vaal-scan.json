@@ -567,6 +567,31 @@
    ],
    "cheaper": 0,
    "at": "2026-12-10T13:15:01.184Z"
+  },
+  {
+   "name": "Aegis Aurora",
+   "type": "Champion Kite Shield",
+   "slot": "Shield",
+   "sockets": true,
+   "basePrice": 59,
+   "baseListings": 1160,
+   "mod": "V2GlancingBlowsCorrupted",
+   "modType": "GlancingBlows",
+   "text": "Glancing Blows",
+   "tradeId": "implicit.stat_4266776872",
+   "weight": 1000,
+   "pool": 26500,
+   "level": 40,
+   "p": 0.00943396,
+   "breakEven": 6322.87,
+   "seen": [
+    14226.24,
+    14471.52,
+    14471.52,
+    14716.8
+   ],
+   "cheaper": 0,
+   "at": "2026-12-10T13:14:19.098Z"
   }
  ]
 }

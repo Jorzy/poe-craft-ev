@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-11T07:32:14.462Z",
- "candidates": 826,
- "covered": 68,
+ "generatedAt": "2026-12-11T20:15:17.495Z",
+ "candidates": 827,
+ "covered": 79,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -440,6 +440,66 @@
    "at": "2026-12-11T04:35:22.771Z",
    "total": 63,
    "min": 1064,
+   "hits": []
+  },
+  "Forbidden Flame": {
+   "at": "2026-12-11T20:04:51.808Z",
+   "total": 2712,
+   "min": 1232,
+   "hits": []
+  },
+  "Pyroshock Clasp": {
+   "at": "2026-12-11T20:05:48.264Z",
+   "total": 199,
+   "min": 229,
+   "hits": []
+  },
+  "Dendrobate": {
+   "at": "2026-12-11T20:07:01.807Z",
+   "total": 1465,
+   "min": 254,
+   "hits": []
+  },
+  "Sin Trek": {
+   "at": "2026-12-11T20:08:15.281Z",
+   "total": 467,
+   "min": 266,
+   "hits": []
+  },
+  "Shaper's Seed": {
+   "at": "2026-12-11T20:09:28.847Z",
+   "total": 140,
+   "min": 353,
+   "hits": []
+  },
+  "Tasalio's Sign": {
+   "at": "2026-12-11T20:10:42.337Z",
+   "total": 132,
+   "min": 389,
+   "hits": []
+  },
+  "Ashes of the Stars": {
+   "at": "2026-12-11T20:11:55.884Z",
+   "total": 331,
+   "min": 2747,
+   "hits": []
+  },
+  "Victario's Acuity": {
+   "at": "2026-12-11T20:13:10.759Z",
+   "total": 128,
+   "min": 353,
+   "hits": []
+  },
+  "Bloodsoaked Medallion": {
+   "at": "2026-12-11T20:14:13.835Z",
+   "total": 108,
+   "min": 353,
+   "hits": []
+  },
+  "The Druggery": {
+   "at": "2026-12-11T20:15:17.493Z",
+   "total": 231,
+   "min": 229,
    "hits": []
   }
  },

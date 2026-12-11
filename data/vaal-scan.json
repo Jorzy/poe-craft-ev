@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-11T04:35:22.772Z",
- "candidates": 822,
- "covered": 69,
+ "generatedAt": "2026-12-11T07:32:14.462Z",
+ "candidates": 826,
+ "covered": 68,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -567,31 +567,6 @@
    ],
    "cheaper": 0,
    "at": "2026-12-10T13:15:01.184Z"
-  },
-  {
-   "name": "Aegis Aurora",
-   "type": "Champion Kite Shield",
-   "slot": "Shield",
-   "sockets": true,
-   "basePrice": 59,
-   "baseListings": 1160,
-   "mod": "V2GlancingBlowsCorrupted",
-   "modType": "GlancingBlows",
-   "text": "Glancing Blows",
-   "tradeId": "implicit.stat_4266776872",
-   "weight": 1000,
-   "pool": 26500,
-   "level": 40,
-   "p": 0.00943396,
-   "breakEven": 6322.87,
-   "seen": [
-    14226.24,
-    14471.52,
-    14471.52,
-    14716.8
-   ],
-   "cheaper": 0,
-   "at": "2026-12-10T13:14:19.098Z"
   }
  ]
 }

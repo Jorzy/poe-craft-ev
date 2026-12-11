@@ -100,7 +100,8 @@ async function resolveLeague() {
     if (!l) throw new Error(`League ${process.env.LEAGUE} not found on poe.ninja`);
     return l;
   }
-  const skip = /^(standard|hardcore)$|^hardcore |hc/i;
+  // PoE 2 1.0 (11 Dec 2026) moves Early Access characters to their own "Early Access" leagues – never pick those
+  const skip = /^(standard|hardcore)$|^hardcore |hc|early access/i;
   const l = leagues.find((x) => !skip.test(x.name) && !x.isPrivate);
   // PoE 2 between leagues (e.g. before 1.0 starts): price Standard so the page and the pipeline keep working
   if (!l && P2 && leagues.some((x) => x.name === "Standard")) {

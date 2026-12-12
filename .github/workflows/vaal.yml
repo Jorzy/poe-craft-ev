@@ -15,8 +15,8 @@ on:
       searches:
         description: "Trade searches this run (they share GGG's 600 per 6 h with the price updates)"
         default: "60"
-  schedule:
-    - cron: "37 3 * * *"
+  # No schedule: GitHub's cron fired 15 h late (12 Dec, 19:54 Stockholm) and ran the scan by day, when
+  # the price updates should have the whole trade limit. The price update starts it at night instead.
 
 permissions:
   contents: write

@@ -373,6 +373,25 @@ function chanceTxt(p) {
   if (p >= 0.1) return `${(p * 100).toFixed(0)}%`;
   return `1/${Math.round(1 / p).toLocaleString("en-US")}`;
 }
+// How often the update refreshes a price (same rules as scripts/priority.mjs): searches for crafts that
+// make money or are within 20% of break-even are "hot", losses down to −60% "warm", bigger losses "cold".
+// The fracture scan has its own, longer targets. Night runs (23–10 Stockholm) do fewer searches.
+const HEAT_TARGET = { guide: { hot: 2, warm: 3, unknown: 2, cold: 6 }, scan: { hot: 3, warm: 8, unknown: 6, cold: 22 } };
+function heatOf(r) {
+  if (r.profit == null && r.margin == null) return "unknown";
+  if (r.profit > 0 || (r.margin != null && r.margin >= -0.2)) return "hot";
+  return r.margin == null || r.margin >= -0.6 ? "warm" : "cold";
+}
+function freshnessHtml(r) {
+  const at = r.t?.entry?.updatedAt;
+  if (!at) return `<div class="small muted">not fetched</div>`;
+  const heat = heatOf(r), target = HEAT_TARGET[r.t.entry.scan ? "scan" : "guide"][heat];
+  const h = (Date.now() - Date.parse(at)) / 36e5;
+  const late = h > target * 1.5 + 1;
+  const tip = `${heat === "unknown" ? "No profit estimate yet" : heat[0].toUpperCase() + heat.slice(1)} – refreshed about every ${target} h${r.t.entry.scan ? " (fracture scan)" : ""}${late ? ". Overdue: GGG's search limit is shared by everything, so busy periods push the oldest searches back" : ""}`;
+  return `<div class="small ${late ? "warn" : "muted"}" title="${esc(tip)}">${ago(at)} · <span class="heat ${heat}">${heat}</span></div>`;
+}
+
 function ago(iso) {
   if (!iso) return "never";
   const min = (Date.now() - new Date(iso).getTime()) / 60000;
@@ -591,7 +610,7 @@ function rowHtml(r, group = null, level = 0) {
         <div>${c.phases.map((p) => `<span class="phase">${PHASES[p] || p}</span>`).join("")}</div></td>
     <td class="num">${best.complete ? money(best.total) : '<span class="muted">–</span>'}${warn}${est}<div class="small muted">hardest step ${chanceTxt(best.minChance)}</div></td>
     <td class="num" title="Budget that finishes the craft in 90% of simulated runs (median ${risk ? money(risk.p50, false, true) : "–"})">${risk ? money(risk.p90) : '<span class="muted">–</span>'}</td>
-    <td class="num">${money(r.sellC)}${r.sellSrc === "sold" ? '<span class="badge data" title="Median estimated sold price">sold</span>' : ""}<div class="small muted">${r.t?.entry?.updatedAt ? ago(r.t.entry.updatedAt) : "not fetched"}</div></td>
+    <td class="num">${money(r.sellC)}${r.sellSrc === "sold" ? '<span class="badge data" title="Median estimated sold price">sold</span>' : ""}${freshnessHtml(r)}</td>
     <td class="num ${r.profit > 0 ? "pos" : r.profit < 0 ? "neg" : ""}">${money(r.profit, true)}</td>
     <td class="num ${r.margin > 0 ? "pos" : r.margin < 0 ? "neg" : ""}">${pct(r.margin)}</td>
     <td class="num ${lossCls}" title="Share of simulated runs that cost more than the sell price">${risk?.loss == null ? '<span class="muted">–</span>' : pct(risk.loss)}</td>

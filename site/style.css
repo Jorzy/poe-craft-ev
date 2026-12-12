@@ -178,3 +178,10 @@ tr.slotrow:hover td { background: rgba(127, 127, 127, 0.16); }
 table.pricelist { margin: 14px auto 0; width: auto; min-width: 360px; text-align: left; }
 table.pricelist td, table.pricelist th { padding: 3px 12px; }
 [hidden] { display: none !important; }
+
+/* price freshness: hot / warm / cold searches are refreshed at different rates */
+.heat { font-size: 0.85em; padding: 0 4px; border-radius: 3px; }
+.heat.hot { color: #f0a35b; }
+.heat.warm { color: #d6c36a; }
+.heat.cold { color: #7aa7d9; }
+.heat.unknown { color: var(--muted, #888); }

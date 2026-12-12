@@ -38,7 +38,7 @@ const POE = /path of exile|\bpoe ?[12]?\b|poe2|wraeclast|covens|exile/i;
 
 // head: the title (full weight); body: a Reddit post's text (full weight) or a video description (half –
 // descriptions are mostly links, "tips", merch and sponsors)
-function rate(head, body, bodyWeight = 1) {
+export function rate(head, body, bodyWeight = 1) {
   const text = `${head}\n${body}`;
   if (!POE.test(text)) return { relevance: 0, tags: [], game: "" };
   let relevance = 0;
@@ -162,4 +162,6 @@ async function main() {
   log(`scout.json: ${items.length} items (${fresh} new) – ${JSON.stringify(status)}`);
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((e) => { console.error(e); process.exit(1); });
+}

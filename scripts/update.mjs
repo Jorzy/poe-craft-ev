@@ -388,9 +388,12 @@ function rateWait(kind) {
   return wait;
 }
 
-let lastFetch = 0;
+let lastFetch = 0, lastSearch = 0;
 
-async function runTradeSearch(league, body, curMap) {
+// One trade search (spaced SEARCH_SPACING_MS from the last one). Returns the raw answer.
+async function tradeSearchRaw(league, body) {
+  await sleep(Math.max(0, SEARCH_SPACING_MS - (Date.now() - lastSearch)));
+  lastSearch = Date.now();
   const res = await fetch(`${TRADE}/${SEARCH}/${encodeURIComponent(league)}`, {
     method: "POST",
     headers: { "User-Agent": UA, "Content-Type": "application/json", Accept: "application/json" },
@@ -408,26 +411,134 @@ async function runTradeSearch(league, body, curMap) {
     e.status = res.status;
     throw e;
   }
-  const s = await res.json();
+  return res.json();
+}
+
+// Listings for result ids, 10 per fetch call. Unless `all`, the next 10 are only fetched when too few
+// of the cheapest are recent (saves fetch calls).
+async function fetchIds(ids, queryId, all = false) {
+  const listings = [];
+  for (let i = 0; i < ids.length; i += 10) {
+    if (!all && i && listings.filter((l) => l?.listing?.indexed && (Date.now() - Date.parse(l.listing.indexed)) / 864e5 <= MAX_LISTING_AGE_DAYS).length >= ENOUGH_FRESH) break;
+    const w = rateWait("fetch");
+    if (w === Infinity) { const e = new Error("fetch limit for 6 h nearly used up"); e.status = 429; throw e; }
+    await sleep(Math.max(w, FETCH_SPACING_MS - (Date.now() - lastFetch)));
+    lastFetch = Date.now();
+    const { json, headers } = await getJson(`${TRADE}/fetch/${ids.slice(i, i + 10).join(",")}?query=${queryId}`);
+    noteRate("fetch", headers);
+    listings.push(...(json.result || []));
+  }
+  return listings;
+}
+
+const sampleOf = (listings) => listings.slice(0, 10).map((l) => l?.listing?.price).filter(Boolean).map((p) => `${p.amount} ${p.currency}`);
+
+async function runTradeSearch(league, body, curMap) {
+  const s = await tradeSearchRaw(league, body);
   const out = { total: s.total ?? s.result?.length ?? 0, chaos: null, low: null, vals: [], indexed: [], sample: [], items: [], fresh: 0, usedFresh: false };
   if (s.result?.length) {
-    const listings = [];
-    const ids = s.result.slice(0, FETCH_LISTINGS);
-    for (let i = 0; i < ids.length; i += 10) {
-      // the next 10 only help when too few of the cheapest are recent (saves fetch calls)
-      if (i && listings.filter((l) => l?.listing?.indexed && (Date.now() - Date.parse(l.listing.indexed)) / 864e5 <= MAX_LISTING_AGE_DAYS).length >= ENOUGH_FRESH) break;
-      const w = rateWait("fetch");
-      if (w === Infinity) { const e = new Error("fetch limit for 6 h nearly used up"); e.status = 429; throw e; }
-      await sleep(Math.max(w, FETCH_SPACING_MS - (Date.now() - lastFetch)));
-      lastFetch = Date.now();
-      const { json, headers } = await getJson(`${TRADE}/fetch/${ids.slice(i, i + 10).join(",")}?query=${s.id}`);
-      noteRate("fetch", headers);
-      listings.push(...(json.result || []));
-    }
+    const listings = await fetchIds(s.result.slice(0, FETCH_LISTINGS), s.id);
     Object.assign(out, priceFromListings(listings, curMap));
-    out.sample = listings.slice(0, 10).map((l) => l?.listing?.price).filter(Boolean).map((p) => `${p.amount} ${p.currency}`);
+    out.sample = sampleOf(listings);
   }
   return out;
+}
+
+// ---------- fracture scan: grouped searches ----------
+// The scan's searches on one base (and role – the fractured item to sell, or the item with the mod to
+// buy) differ only in their single mod filter. One search "any of these mods" sorted by price returns
+// every listing of every mod up to the 20th price, so each mod's cheapest listings are exact; a mod with
+// fewer than GROUP_MIN_SEEN of them goes to another round that leaves out the mods already priced.
+// The cost: a mod's price comes from its few cheapest listings – enough for the 2nd cheapest the scan
+// uses – and its total listing count is only known when the search saw all listings, otherwise the last
+// known count stays. A mod still unseen after GROUP_ROUNDS keeps its old price and stays due.
+const GROUP_ROUNDS = Number(process.env.GROUP_ROUNDS ?? 4);
+// The scan's prices are the 2nd cheapest (fractured bases and bases to buy alike), so 3 listings do
+const GROUP_MIN_SEEN = 3;
+
+export function groupKey(body) {
+  const st = body?.query?.stats;
+  if (!st?.length || st[0].type !== "and" || st[0].filters?.length !== 1) return null;
+  return JSON.stringify({ ...body, query: { ...body.query, stats: st.slice(1) } });
+}
+
+function scanBudgetFor(fill, neverScan) {
+  return SCAN_BUDGET + (fill ? neverScan : 0);
+}
+
+// The first number in a mod line: "+175 to maximum Life" → 175, "Has 1 Abyssal Socket" → 1
+const lineValue = (line) => Number((String(line ?? "").match(/-?\d+(?:\.\d+)?/) || [NaN])[0]);
+
+// [trade stat id, value] for each explicit/fractured mod line of a fetched item. The fetch answer has
+// mod objects ({ description, hash: "stat.fractured.stat_…" }); older answers had plain strings with
+// the ids in item.extended.hashes.
+function modValues(item) {
+  const out = [];
+  for (const kind of ["explicit", "fractured"]) {
+    const lines = item?.[`${kind}Mods`] || [];
+    lines.forEach((m, li) => {
+      if (m && typeof m === "object") out.push([String(m.hash || "").replace(/^stat\./, ""), lineValue(m.description)]);
+      else {
+        const h = item?.extended?.hashes?.[kind]?.[li]?.[0];
+        if (h) out.push([String(h).startsWith(`${kind}.`) ? String(h) : `${kind}.${String(h).replace(/^[a-z_]+\./, "")}`, lineValue(m)]);
+      }
+    });
+  }
+  return out;
+}
+
+async function runGroupSearch(league, list, curMap, take) {
+  const base = list[0][1].body;
+  const filt = list.map(([, e]) => e.body.query.stats[0].filters[0]);
+  const rest = base.query.stats.slice(1);
+  const want = filt.map((f) => { const [kind, ...r] = f.id.split("."); return { kind, stat: r.join("."), min: f.value?.min ?? null }; });
+  const label = `${base.query.type || "?"} ${want[0].kind} (${list.length} mods)`;
+  const rows = list.map(() => null);
+  const sawAll = list.map(() => false);
+  const open = new Set(list.map((_, i) => i));
+  let searches = 0;
+  for (let round = 0; round < GROUP_ROUNDS && open.size; round++) {
+    if (!(await take())) break;
+    const idx = [...open];
+    const done = list.map((_, i) => i).filter((i) => !open.has(i));
+    const stats = [{ type: "count", value: { min: 1 }, filters: idx.map((i) => filt[i]) }, ...rest];
+    if (done.length) stats.push({ type: "not", filters: done.map((i) => ({ id: filt[i].id })) });
+    const s = await tradeSearchRaw(league, { ...base, query: { ...base.query, stats } });
+    searches++;
+    const ids = (s.result || []).slice(0, FETCH_LISTINGS);
+    const listings = ids.length ? await fetchIds(ids, s.id, true) : [];
+    const all = (s.total ?? ids.length) <= ids.length;
+    const per = new Map(idx.map((i) => [i, new Map()]));
+    for (const l of listings) {
+      for (const [id, v] of modValues(l?.item)) {
+        for (const i of idx) if (filt[i].id === id && (want[i].min == null || v >= want[i].min)) per.get(i).set(l?.id || l?.item?.id, l);
+      }
+    }
+    for (const i of idx) {
+      rows[i] = [...per.get(i).values()];
+      if (all || rows[i].length >= GROUP_MIN_SEEN) { open.delete(i); sawAll[i] = all; }
+    }
+  }
+  const results = list.map((_, i) => {
+    if (rows[i] == null || (open.has(i) && !rows[i].length)) return null; // not searched, or still unseen: keep the old price
+    const r = priceFromListings(rows[i], curMap);
+    return { ...r, sample: sampleOf(rows[i]), total: sawAll[i] ? rows[i].length : null, grouped: true };
+  });
+  return { label, searches, results };
+}
+
+// Stores a search result on its entry, with the sales estimated since the last look.
+function applyResult(e, r, curMap, label) {
+  const nowIso = new Date().toISOString();
+  // estimated sales since the last look (see detectSales), kept for SALES_DAYS
+  const sold = detectSales(e.items, r.items, r.total, curMap).map(round);
+  const keepAfter = Date.now() - SALES_DAYS * 864e5;
+  e.sales = [...(e.sales || []).filter(([, at]) => Date.parse(at) >= keepAfter), ...sold.map((c) => [c, nowIso])];
+  if (!e.observedSince && r.items?.length) e.observedSince = nowIso;
+  else if (e.observedSince && Date.parse(e.observedSince) < keepAfter) e.observedSince = new Date(keepAfter).toISOString();
+  Object.assign(e, r, { total: r.total ?? e.total ?? null, updatedAt: nowIso, error: null });
+  if (sold.length) log(`    ${sold.length} sold since last look (${sold.map((c) => `${c}c`).join(", ")})`);
+  log(`  ${label}: ${r.total ?? "?"} listed, ${r.chaos ?? "-"} ${UNIT.id} (${r.fresh ?? 0}/${r.vals.length} cheapest listed within ${MAX_LISTING_AGE_DAYS} d)`);
 }
 
 // ---------- history ----------
@@ -606,55 +717,80 @@ async function main() {
     const fill = never.length > 0 && process.env.FILL !== "0";
     const budget = fill ? Math.max(TRADE_BUDGET, Math.min(FILL_BUDGET, TRADE_BUDGET + never.length)) : TRADE_BUDGET;
     const maxMinutes = fill ? Math.max(TRADE_MAX_MINUTES, FILL_MAX_MINUTES) : TRADE_MAX_MINUTES;
-    // Searches that never ran go first (guide crafts, then the scan): a push run has budget for exactly
-    // those, and due scan searches must not take their places (12 Dec 2026: new flask searches never ran).
-    const neverQ = [...never.filter(([, e]) => !e.scan), ...never.filter(([, e]) => e.scan)].slice(0, budget);
+    // Searches that never ran go first: a push run has budget for exactly those, and due searches must
+    // not take their places (12 Dec 2026: new flask searches never ran). The fracture scan is priced per
+    // group (see runGroupSearch): all searches on one base differ in a single mod, so one search (and a
+    // round or two) prices the whole group – new scan searches simply make their group due.
+    const neverQ = never.filter(([, e]) => !e.scan).slice(0, budget);
     const isNew = new Set(neverQ.map(([k]) => k));
     const left = budget - neverQ.length;
-    const scanQ = all.filter(([k, e]) => e.scan && !isNew.has(k) && due.get(e) >= 1).sort(byDue).slice(0, Math.max(0, Math.min(SCAN_BUDGET, left)));
-    const mainQ = all.filter(([k, e]) => !e.scan && !isNew.has(k)).sort(byDue).slice(0, Math.max(0, left - scanQ.length));
-    const queue = [...neverQ, ...mainQ, ...scanQ];
+    const groups = new Map();
+    for (const [k, e] of all) {
+      if (!e.scan) continue;
+      const g = groupKey(e.body) ?? `single:${k}`;
+      if (!groups.has(g)) groups.set(g, []);
+      groups.get(g).push([k, e]);
+    }
+    const groupDue = (list) => Math.max(...list.map(([, e]) => due.get(e)));
+    const dueGroups = [...groups.values()].filter((list) => groupDue(list) >= 1).sort((a, b) => groupDue(b) - groupDue(a));
+    const neverScan = never.filter(([, e]) => e.scan).length;
+    // searches kept for the scan: ~2 per due group, at most the scan quota (more in fill mode)
+    const scanReserve = Math.max(0, Math.min(left, 2 * dueGroups.length, scanBudgetFor(fill, neverScan)));
+    const mainQ = all.filter(([k, e]) => !e.scan && !isNew.has(k)).sort(byDue).slice(0, Math.max(0, left - scanReserve));
+    const queue = [...neverQ, ...mainQ];
     if (fill) log(`Fill mode: ${never.length} searches have never run – up to ${budget} searches in ${maxMinutes} min`);
-    log(`Trade: ${neverQ.length} new searches, refreshing ${mainQ.length} of ${all.filter(([, e]) => !e.scan).length} guide searches and ${scanQ.length} of ${all.filter(([, e]) => e.scan).length} scan searches`);
+    log(`Trade: ${neverQ.length} new searches, refreshing ${mainQ.length} of ${all.filter(([, e]) => !e.scan).length} guide searches; scan: ${dueGroups.length} of ${groups.size} groups due (${all.filter(([, e]) => e.scan).length} searches), up to ${scanReserve} searches`);
     const deadline = Date.now() + maxMinutes * 60_000;
-    let done = 0;
-    for (const [, e] of queue) {
-      if (Date.now() > deadline) {
-        log(`Time limit of ${maxMinutes} min reached after ${done} searches – the rest is refreshed next run`);
-        break;
-      }
+    let done = 0, stop = false;
+    const canSearch = async () => {
+      if (stop) return false;
+      if (Date.now() > deadline) { log(`Time limit of ${maxMinutes} min reached after ${done} searches – the rest is refreshed next run`); stop = true; return false; }
       const w = rateWait("search");
-      if (w === Infinity) {
-        log(`GGG's 6-hour search limit is nearly used up (${RATE.search.state}) – stopping after ${done} searches`);
-        break;
-      }
+      if (w === Infinity) { log(`GGG's 6-hour search limit is nearly used up (${RATE.search.state}) – stopping after ${done} searches`); stop = true; return false; }
       if (w) { log(`Search rate-limit window nearly full (${RATE.search.state}) – waiting ${Math.round(w / 1000)} s`); await sleep(w); }
-      const started = Date.now();
+      return true;
+    };
+    const onError = (e, err) => {
+      e.error = err.message;
+      e.attemptedAt = new Date().toISOString();
+      if (err.status === 429) { log(`Rate limited – stopping trade for this run (retry-after ${err.retryAfter}s)`); stop = true; }
+    };
+    for (const [, e] of queue) {
+      if (!(await canSearch())) break;
       done++;
       const label = e.uses.map((u) => `${u.craft}/${u.role}`).join(", ");
       try {
         const r = await runTradeSearch(league, e.body, curMap);
-        const nowIso = new Date().toISOString();
-        // estimated sales since the last look (see detectSales), kept for SALES_DAYS
-        const sold = detectSales(e.items, r.items, r.total, curMap).map(round);
-        const keepAfter = Date.now() - SALES_DAYS * 864e5;
-        e.sales = [...(e.sales || []).filter(([, at]) => Date.parse(at) >= keepAfter), ...sold.map((c) => [c, nowIso])];
-        if (!e.observedSince && r.items?.length) e.observedSince = nowIso;
-        else if (e.observedSince && Date.parse(e.observedSince) < keepAfter) e.observedSince = new Date(keepAfter).toISOString();
-        Object.assign(e, r, { updatedAt: nowIso, error: null });
-        if (sold.length) log(`    ${sold.length} sold since last look (${sold.map((c) => `${c}c`).join(", ")})`);
-        log(`  ${label}: ${r.total} listed, ${r.chaos ?? "-"} ${UNIT.id} (${r.fresh ?? 0}/${r.vals.length} cheapest listed within ${MAX_LISTING_AGE_DAYS} d)`);
+        applyResult(e, r, curMap, label);
       } catch (err) {
-        e.error = err.message;
-        e.attemptedAt = new Date().toISOString();
         log(`  ${label}: ${err.message}`);
-        if (err.status === 429) {
-          log(`Rate limited – stopping trade for this run (retry-after ${err.retryAfter}s)`);
-          break;
-        }
+        onError(e, err);
+        if (stop) break;
       }
-      await sleep(Math.max(0, SEARCH_SPACING_MS - (Date.now() - started)));
     }
+    // fracture scan, most overdue group first, with the reserve plus whatever the guide searches left over
+    const scanLimit = Math.max(scanReserve, budget - done);
+    let scanDone = 0, groupsDone = 0;
+    for (const list of dueGroups) {
+      if (stop || scanDone >= scanLimit) break;
+      try {
+        const g = await runGroupSearch(league, list, curMap, async () => {
+          if (scanDone >= scanLimit || !(await canSearch())) return false;
+          scanDone++; done++;
+          return true;
+        });
+        groupsDone++;
+        list.forEach(([, e], j) => {
+          const label = e.uses.map((u) => `${u.craft}/${u.role}`).join(", ");
+          if (g.results[j]) applyResult(e, g.results[j], curMap, label);
+        });
+        log(`    group ${g.label}: ${g.searches} searches, ${g.results.filter(Boolean).length}/${list.length} priced`);
+      } catch (err) {
+        log(`  scan group ${list[0][1].uses[0].craft}…: ${err.message}`);
+        for (const [, e] of list) onError(e, err);
+      }
+    }
+    log(`Scan: ${groupsDone} groups, ${scanDone} searches`);
   }
 
   await writeFile(

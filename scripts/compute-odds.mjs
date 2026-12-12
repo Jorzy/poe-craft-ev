@@ -10,6 +10,12 @@
 //                                                                with fracture:true one target must also be the fractured mod
 //   { kind: "reforge", base, ilvl, tag, targets, influences? }  – Harvest "reforge with a <tag> modifier" hits every target
 //   { kind: "essence", base, ilvl, essence, targets, influences? } – essence reroll hits every target
+//   { kind: "magic", base, ilvl, prefix: target, suffix: target } – magic item (e.g. a flask): alt spam,
+//       and an Aug when an alt gives only one of the two. p per alt = a × b (a, b = each target's weight
+//       share on its side); an alt gives one mod half the time, either side, so ¼ × (a + b) Augs per alt.
+//   { kind: "annulAug", base, ilvl, target } – a magic item with the wanted prefix and a bad suffix:
+//       annul (½ removes the prefix and the item is lost), Aug for the target suffix, repeat. Per item:
+//       p = b / (1 + b), 2 / (1 + b) annuls and 1 / (1 + b) Augs.
 // target = { stat: "<RePoE stat id>", min: <value>, type?: "<RePoE mod type>" }; `target` is shorthand for `targets: [target]`.
 // type limits the hit to one mod group (e.g. the % defence + stun recovery hybrid, not the pure % mod).
 // influences: ["shaper" | "elder" | "crusader" | "redeemer" | "hunter" | "warlord"] adds those influenced mods to the pool.
@@ -98,6 +104,25 @@ function main(data, keep = {}) {
       if (W && hit / W > best) { best = hit / W; side = s; }
     }
     return { p: best, note: `alt+aug: weight share among ${side}es` };
+  }
+
+  // Weight share of the mods on one side that roll the target
+  function share(o, side, t) {
+    const p = pool(o.base, o.ilvl, o.influences);
+    const list = p.mods.filter((x) => x.m.generation_type === side);
+    const W = list.reduce((a, x) => a + x.w, 0);
+    if (!W) throw new Error(`no ${side}es on ${o.base}`);
+    return list.reduce((a, x) => a + x.w * rollFraction(x.m, t), 0) / W;
+  }
+
+  function magic(o) {
+    const a = share(o, "prefix", o.prefix), b = share(o, "suffix", o.suffix);
+    return { p: a * b, note: `alt+aug: prefix 1/${(1 / a).toFixed(1)} × suffix 1/${(1 / b).toFixed(1)} per alt`, extraCost: [["Orb of Augmentation", Number((0.25 * (a + b)).toFixed(4))]] };
+  }
+
+  function annulAug(o) {
+    const b = share(o, "suffix", o.target);
+    return { p: b / (1 + b), note: `annul + aug: suffix 1/${(1 / b).toFixed(1)}, half the annuls remove the prefix`, extraCost: [["Orb of Annulment", Number((2 / (1 + b)).toFixed(4))], ["Orb of Augmentation", Number((1 / (1 + b)).toFixed(4))]] };
   }
 
   // Monte Carlo rare reroll. `first` optionally forces/limits the first mod (essence or Harvest tag).
@@ -200,11 +225,11 @@ function main(data, keep = {}) {
   for (const [key, o] of specs) {
     if (keep[key]) { out[key] = keep[key]; continue; }
     try {
-      const fn = { alt, fossil, reforge, essence }[o.kind];
+      const fn = { alt, fossil, reforge, essence, magic, annulAug }[o.kind];
       if (!fn) throw new Error(`unknown kind ${o.kind}`);
       const r = fn(o);
       out[key] = { ...r, p: Number(r.p.toPrecision(4)) };
-      const tg = (o.anyOf || targetsOf(o)).map((t) => `${t.stat}>=${t.min ?? "any"}`).join(o.anyOf ? " | " : " & ");
+      const tg = (o.anyOf || (o.kind === "magic" ? [o.prefix, o.suffix] : targetsOf(o))).map((t) => `${t.stat}>=${t.min ?? "any"}`).join(o.anyOf ? " | " : " & ");
       console.log(`${(r.p ? `1/${(1 / r.p).toFixed(1)}` : "0").padEnd(10)} ${o.kind} ${o.base} ${(o.influences || []).join("+")} ${tg} ${(o.fossils || []).join("+")}${o.tag || ""}${o.essence || ""}`);
     } catch (e) {
       console.log(`ERROR ${key}: ${e.message}`);

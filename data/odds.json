@@ -1,6 +1,6 @@
 {
  "source": "RePoE 3.30.0.6",
- "generatedAt": "2026-12-08T15:11:17.815Z",
+ "generatedAt": "2026-12-12T20:59:57.673Z",
  "odds": {
   "{\"annul\":true,\"base\":\"Titanium Spirit Shield\",\"ilvl\":84,\"keep\":{\"type\":\"WeaponSpellDamage\"},\"kind\":\"reforge\",\"open\":{\"suffix\":1},\"tag\":\"physical\",\"targets\":[{\"min\":1,\"stat\":\"physical_spell_skill_gem_level_+\"}]}": {
    "p": 0.04806,
@@ -101,6 +101,104 @@
   "{\"base\":\"Spine Bow\",\"fossils\":[\"Corroded Fossil\",\"Jagged Fossil\",\"Metallic Fossil\"],\"ilvl\":84,\"kind\":\"fossil\",\"targets\":[{\"min\":2,\"stat\":\"local_socketed_bow_gem_level_+\"},{\"min\":1,\"stat\":\"local_socketed_gem_level_+\"}]}": {
    "p": 0.1699,
    "note": "80,000 simulated fossil rerolls"
+  },
+  "{\"base\":\"Granite Flask\",\"ilvl\":85,\"kind\":\"magic\",\"prefix\":{\"min\":25,\"stat\":\"local_flask_effect_+%\"},\"suffix\":{\"min\":56,\"stat\":\"local_flask_armour_+%_while_healing\"}}": {
+   "p": 0.001585,
+   "note": "alt+aug: prefix 1/7.6 × suffix 1/83.0 per alt",
+   "extraCost": [
+    [
+     "Orb of Augmentation",
+     0.0359
+    ]
+   ]
+  },
+  "{\"base\":\"Jade Flask\",\"ilvl\":85,\"kind\":\"magic\",\"prefix\":{\"min\":25,\"stat\":\"local_flask_effect_+%\"},\"suffix\":{\"min\":56,\"stat\":\"local_flask_evasion_+%_while_healing\"}}": {
+   "p": 0.001585,
+   "note": "alt+aug: prefix 1/7.6 × suffix 1/83.0 per alt",
+   "extraCost": [
+    [
+     "Orb of Augmentation",
+     0.0359
+    ]
+   ]
+  },
+  "{\"base\":\"Quicksilver Flask\",\"ilvl\":85,\"kind\":\"magic\",\"prefix\":{\"min\":25,\"stat\":\"local_flask_effect_+%\"},\"suffix\":{\"min\":12,\"stat\":\"local_flask_movement_speed_+%_while_healing\"}}": {
+   "p": 0.002114,
+   "note": "alt+aug: prefix 1/7.6 × suffix 1/62.3 per alt",
+   "extraCost": [
+    [
+     "Orb of Augmentation",
+     0.0369
+    ]
+   ]
+  },
+  "{\"base\":\"Ruby Flask\",\"ilvl\":85,\"kind\":\"magic\",\"prefix\":{\"min\":25,\"stat\":\"local_flask_effect_+%\"},\"suffix\":{\"min\":18,\"stat\":\"local_flask_resistances_+%_while_healing\"}}": {
+   "p": 0.001585,
+   "note": "alt+aug: prefix 1/7.6 × suffix 1/83.0 per alt",
+   "extraCost": [
+    [
+     "Orb of Augmentation",
+     0.0359
+    ]
+   ]
+  },
+  "{\"base\":\"Quicksilver Flask\",\"ilvl\":85,\"kind\":\"magic\",\"prefix\":{\"min\":36,\"stat\":\"local_flask_duration_+%\"},\"suffix\":{\"min\":12,\"stat\":\"local_flask_movement_speed_+%_while_healing\"}}": {
+   "p": 0.0004227,
+   "note": "alt+aug: prefix 1/38.0 × suffix 1/62.3 per alt",
+   "extraCost": [
+    [
+     "Orb of Augmentation",
+     0.0106
+    ]
+   ]
+  },
+  "{\"base\":\"Granite Flask\",\"ilvl\":85,\"kind\":\"magic\",\"prefix\":{\"min\":3,\"stat\":\"local_flask_gain_X_charges_when_hit\"},\"suffix\":{\"min\":56,\"stat\":\"local_flask_armour_+%_while_healing\"}}": {
+   "p": 0.0003171,
+   "note": "alt+aug: prefix 1/38.0 × suffix 1/83.0 per alt",
+   "extraCost": [
+    [
+     "Orb of Augmentation",
+     0.0096
+    ]
+   ]
+  },
+  "{\"base\":\"Granite Flask\",\"ilvl\":85,\"kind\":\"annulAug\",\"target\":{\"min\":56,\"stat\":\"local_flask_armour_+%_while_healing\"}}": {
+   "p": 0.0119,
+   "note": "annul + aug: suffix 1/83.0, half the annuls remove the prefix",
+   "extraCost": [
+    [
+     "Orb of Annulment",
+     1.9762
+    ],
+    [
+     "Orb of Augmentation",
+     0.9881
+    ]
+   ]
+  },
+  "{\"base\":\"Jade Flask\",\"ilvl\":85,\"kind\":\"magic\",\"prefix\":{\"min\":3,\"stat\":\"local_flask_gain_X_charges_when_hit\"},\"suffix\":{\"min\":56,\"stat\":\"local_flask_evasion_+%_while_healing\"}}": {
+   "p": 0.0003171,
+   "note": "alt+aug: prefix 1/38.0 × suffix 1/83.0 per alt",
+   "extraCost": [
+    [
+     "Orb of Augmentation",
+     0.0096
+    ]
+   ]
+  },
+  "{\"base\":\"Jade Flask\",\"ilvl\":85,\"kind\":\"annulAug\",\"target\":{\"min\":56,\"stat\":\"local_flask_evasion_+%_while_healing\"}}": {
+   "p": 0.0119,
+   "note": "annul + aug: suffix 1/83.0, half the annuls remove the prefix",
+   "extraCost": [
+    [
+     "Orb of Annulment",
+     1.9762
+    ],
+    [
+     "Orb of Augmentation",
+     0.9881
+    ]
+   ]
   },
   "{\"base\":\"Spine Bow\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":2,\"stat\":\"number_of_additional_arrows\"}}": {
    "p": 0.0008625,

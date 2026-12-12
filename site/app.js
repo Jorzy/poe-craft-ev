@@ -444,7 +444,7 @@ function describeItem(c) {
   const s = c.sell || {};
   const lines = [];
   const header = [s.name, s.type].filter(Boolean).join(" ") || CATEGORY_NAMES[s.category] || c.category;
-  const rarity = c.group === "Fractured" ? "Fractured base" : s.rarity === "unique" ? (s.corrupted ? "Unique, corrupted" : "Unique") : "Rare";
+  const rarity = c.group === "Fractured" ? "Fractured base" : s.rarity === "unique" ? (s.corrupted ? "Unique, corrupted" : "Unique") : s.rarity === "magic" ? "Magic" : "Rare";
   if (s.influences?.length) lines.push([s.influences.map((x) => x[0].toUpperCase() + x.slice(1)).join(" + ") + " influenced", "searched"]);
   if (s.enchant) lines.push([`Adds ${s.passives?.[0]} Passive Skills`, "enchant"], [`Added Small Passive Skills grant: ${s.enchant}`, "enchant"]);
   if (s.pdps) lines.push([`Physical DPS ${s.pdps}+`, "searched"]);

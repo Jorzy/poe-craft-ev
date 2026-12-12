@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T12:53:32.996Z",
+ "generatedAt": "2026-12-12T21:00:03.605Z",
  "recipes": {
   "Alt+Aug": [
    [
@@ -5783,6 +5783,507 @@
        "chance": 0.00943396,
        "restart": true,
        "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 26500 (its weight in the shield corrupted pool, ilvl 84) = 1/106"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f-granite-flask-effect-armour",
+   "name": "Granite Flask: 25% increased effect + T1 56–60% Armour during Effect",
+   "group": "Flask",
+   "category": "Utility Flask",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Mageblood armour flask. Magic Granite Flask with 25% increased effect and T1 56–60% Armour during Effect.",
+   "steps": [
+    "Buy white Granite Flasks ilvl 85+.",
+    "Alt spam. When an alt gives only one of the two wanted mods, Aug for the other.",
+    "Optional: Glassblower's Baubles to 20% quality before selling."
+   ],
+   "sell": {
+    "type": "Granite Flask",
+    "rarity": "magic",
+    "mods": [
+     {
+      "text": "#% increased effect",
+      "min": 25
+     },
+     {
+      "text": "#% increased Armour during Effect",
+      "min": 56
+     }
+    ]
+   },
+   "methods": [
+    {
+     "id": "alt",
+     "name": "Alt + Aug spam",
+     "base": {
+      "chaos": 1,
+      "note": "White Granite Flask ilvl 85+ (rough price – flask bases aren't on poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Alt (+Aug) until 25% increased effect + T1 56–60% Armour during Effect",
+       "cost": [
+        [
+         "Orb of Alteration",
+         1
+        ],
+        [
+         "Orb of Augmentation",
+         0.0359
+        ]
+       ],
+       "chance": 0.001585,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: prefix 1/7.6 × suffix 1/83.0 per alt"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f-jade-flask-effect-evasion",
+   "name": "Jade Flask: 25% increased effect + T1 56–60% Evasion during Effect",
+   "group": "Flask",
+   "category": "Utility Flask",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Mageblood evasion flask. Magic Jade Flask with 25% increased effect and T1 56–60% Evasion during Effect.",
+   "steps": [
+    "Buy white Jade Flasks ilvl 85+.",
+    "Alt spam. When an alt gives only one of the two wanted mods, Aug for the other.",
+    "Optional: Glassblower's Baubles to 20% quality before selling."
+   ],
+   "sell": {
+    "type": "Jade Flask",
+    "rarity": "magic",
+    "mods": [
+     {
+      "text": "#% increased effect",
+      "min": 25
+     },
+     {
+      "text": "#% increased Evasion Rating during Effect",
+      "min": 56
+     }
+    ]
+   },
+   "methods": [
+    {
+     "id": "alt",
+     "name": "Alt + Aug spam",
+     "base": {
+      "chaos": 1,
+      "note": "White Jade Flask ilvl 85+ (rough price – flask bases aren't on poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Alt (+Aug) until 25% increased effect + T1 56–60% Evasion during Effect",
+       "cost": [
+        [
+         "Orb of Alteration",
+         1
+        ],
+        [
+         "Orb of Augmentation",
+         0.0359
+        ]
+       ],
+       "chance": 0.001585,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: prefix 1/7.6 × suffix 1/83.0 per alt"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f-quicksilver-flask-effect-ms",
+   "name": "Quicksilver Flask: 25% increased effect + T1 12–14% Movement Speed during Effect",
+   "group": "Flask",
+   "category": "Utility Flask",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Mageblood movement flask. Magic Quicksilver Flask with 25% increased effect and T1 12–14% Movement Speed during Effect.",
+   "steps": [
+    "Buy white Quicksilver Flasks ilvl 85+.",
+    "Alt spam. When an alt gives only one of the two wanted mods, Aug for the other.",
+    "Optional: Glassblower's Baubles to 20% quality before selling."
+   ],
+   "sell": {
+    "type": "Quicksilver Flask",
+    "rarity": "magic",
+    "mods": [
+     {
+      "text": "#% increased effect",
+      "min": 25
+     },
+     {
+      "text": "#% increased Movement Speed during Effect",
+      "min": 12
+     }
+    ]
+   },
+   "methods": [
+    {
+     "id": "alt",
+     "name": "Alt + Aug spam",
+     "base": {
+      "chaos": 1,
+      "note": "White Quicksilver Flask ilvl 85+ (rough price – flask bases aren't on poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Alt (+Aug) until 25% increased effect + T1 12–14% Movement Speed during Effect",
+       "cost": [
+        [
+         "Orb of Alteration",
+         1
+        ],
+        [
+         "Orb of Augmentation",
+         0.0369
+        ]
+       ],
+       "chance": 0.002114,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: prefix 1/7.6 × suffix 1/62.3 per alt"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f-ruby-flask-effect-res",
+   "name": "Ruby Flask: 25% increased effect + T1 18–20% additional Elemental Resistances",
+   "group": "Flask",
+   "category": "Utility Flask",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Mageblood / RF fire resistance flask. Magic Ruby Flask with 25% increased effect and T1 18–20% additional Elemental Resistances.",
+   "steps": [
+    "Buy white Ruby Flasks ilvl 85+.",
+    "Alt spam. When an alt gives only one of the two wanted mods, Aug for the other.",
+    "Optional: Glassblower's Baubles to 20% quality before selling."
+   ],
+   "sell": {
+    "type": "Ruby Flask",
+    "rarity": "magic",
+    "mods": [
+     {
+      "text": "#% increased effect",
+      "min": 25
+     },
+     {
+      "text": "#% additional Elemental Resistances during Effect",
+      "min": 18
+     }
+    ]
+   },
+   "methods": [
+    {
+     "id": "alt",
+     "name": "Alt + Aug spam",
+     "base": {
+      "chaos": 1,
+      "note": "White Ruby Flask ilvl 85+ (rough price – flask bases aren't on poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Alt (+Aug) until 25% increased effect + T1 18–20% additional Elemental Resistances",
+       "cost": [
+        [
+         "Orb of Alteration",
+         1
+        ],
+        [
+         "Orb of Augmentation",
+         0.0359
+        ]
+       ],
+       "chance": 0.001585,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: prefix 1/7.6 × suffix 1/83.0 per alt"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f-quicksilver-flask-duration-ms",
+   "name": "Quicksilver Flask: T1 36–40% increased Duration + T1 12–14% Movement Speed during Effect",
+   "group": "Flask",
+   "category": "Utility Flask",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Classic movement flask. Magic Quicksilver Flask with T1 36–40% increased Duration and T1 12–14% Movement Speed during Effect.",
+   "steps": [
+    "Buy white Quicksilver Flasks ilvl 85+.",
+    "Alt spam. When an alt gives only one of the two wanted mods, Aug for the other.",
+    "Optional: Glassblower's Baubles to 20% quality before selling."
+   ],
+   "sell": {
+    "type": "Quicksilver Flask",
+    "rarity": "magic",
+    "mods": [
+     {
+      "text": "#% increased Duration",
+      "min": 36
+     },
+     {
+      "text": "#% increased Movement Speed during Effect",
+      "min": 12
+     }
+    ]
+   },
+   "methods": [
+    {
+     "id": "alt",
+     "name": "Alt + Aug spam",
+     "base": {
+      "chaos": 1,
+      "note": "White Quicksilver Flask ilvl 85+ (rough price – flask bases aren't on poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Alt (+Aug) until T1 36–40% increased Duration + T1 12–14% Movement Speed during Effect",
+       "cost": [
+        [
+         "Orb of Alteration",
+         1
+        ],
+        [
+         "Orb of Augmentation",
+         0.0106
+        ]
+       ],
+       "chance": 0.0004227,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: prefix 1/38.0 × suffix 1/62.3 per alt"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f-granite-flask-charges-armour",
+   "name": "Granite Flask: Gain 3 Charges when Hit + T1 56–60% Armour during Effect",
+   "group": "Flask",
+   "category": "Utility Flask",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Always-up armour flask (with a bench life regen craft). Magic Granite Flask with Gain 3 Charges when Hit and T1 56–60% Armour during Effect.",
+   "steps": [
+    "Buy white Granite Flasks ilvl 85+.",
+    "Alt spam. When an alt gives only one of the two wanted mods, Aug for the other.",
+    "Cheaper when Gain 3 Charges when Hit flasks are cheap: buy one with a bad suffix, annul (50% to keep the prefix) and Aug.",
+    "Optional: Glassblower's Baubles to 20% quality before selling."
+   ],
+   "sell": {
+    "type": "Granite Flask",
+    "rarity": "magic",
+    "mods": [
+     {
+      "text": "Gain # Charge when you are Hit by an Enemy",
+      "min": 3
+     },
+     {
+      "text": "#% increased Armour during Effect",
+      "min": 56
+     }
+    ]
+   },
+   "methods": [
+    {
+     "id": "alt",
+     "name": "Alt + Aug spam",
+     "base": {
+      "chaos": 1,
+      "note": "White Granite Flask ilvl 85+ (rough price – flask bases aren't on poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Alt (+Aug) until Gain 3 Charges when Hit + T1 56–60% Armour during Effect",
+       "cost": [
+        [
+         "Orb of Alteration",
+         1
+        ],
+        [
+         "Orb of Augmentation",
+         0.0096
+        ]
+       ],
+       "chance": 0.0003171,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: prefix 1/38.0 × suffix 1/83.0 per alt"
+      }
+     ]
+    },
+    {
+     "id": "annul",
+     "name": "Buy Gain 3 Charges when Hit flask + Annul/Aug",
+     "base": {
+      "trade": {
+       "type": "Granite Flask",
+       "rarity": "magic",
+       "mods": [
+        {
+         "text": "Gain # Charge when you are Hit by an Enemy",
+         "min": 3
+        }
+       ]
+      },
+      "note": "Magic Granite Flask that already has Gain 3 Charges when Hit (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Annul the bad suffix, Aug for T1 56–60% Armour during Effect (½ per annul to lose the flask)",
+       "cost": [
+        [
+         "Orb of Annulment",
+         1.9762
+        ],
+        [
+         "Orb of Augmentation",
+         0.9881
+        ]
+       ],
+       "chance": 0.0119,
+       "est": false,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: annul + aug: suffix 1/83.0, half the annuls remove the prefix"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f-jade-flask-charges-evasion",
+   "name": "Jade Flask: Gain 3 Charges when Hit + T1 56–60% Evasion during Effect",
+   "group": "Flask",
+   "category": "Utility Flask",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Always-up evasion flask. Magic Jade Flask with Gain 3 Charges when Hit and T1 56–60% Evasion during Effect.",
+   "steps": [
+    "Buy white Jade Flasks ilvl 85+.",
+    "Alt spam. When an alt gives only one of the two wanted mods, Aug for the other.",
+    "Cheaper when Gain 3 Charges when Hit flasks are cheap: buy one with a bad suffix, annul (50% to keep the prefix) and Aug.",
+    "Optional: Glassblower's Baubles to 20% quality before selling."
+   ],
+   "sell": {
+    "type": "Jade Flask",
+    "rarity": "magic",
+    "mods": [
+     {
+      "text": "Gain # Charge when you are Hit by an Enemy",
+      "min": 3
+     },
+     {
+      "text": "#% increased Evasion Rating during Effect",
+      "min": 56
+     }
+    ]
+   },
+   "methods": [
+    {
+     "id": "alt",
+     "name": "Alt + Aug spam",
+     "base": {
+      "chaos": 1,
+      "note": "White Jade Flask ilvl 85+ (rough price – flask bases aren't on poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Alt (+Aug) until Gain 3 Charges when Hit + T1 56–60% Evasion during Effect",
+       "cost": [
+        [
+         "Orb of Alteration",
+         1
+        ],
+        [
+         "Orb of Augmentation",
+         0.0096
+        ]
+       ],
+       "chance": 0.0003171,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: prefix 1/38.0 × suffix 1/83.0 per alt"
+      }
+     ]
+    },
+    {
+     "id": "annul",
+     "name": "Buy Gain 3 Charges when Hit flask + Annul/Aug",
+     "base": {
+      "trade": {
+       "type": "Jade Flask",
+       "rarity": "magic",
+       "mods": [
+        {
+         "text": "Gain # Charge when you are Hit by an Enemy",
+         "min": 3
+        }
+       ]
+      },
+      "note": "Magic Jade Flask that already has Gain 3 Charges when Hit (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Annul the bad suffix, Aug for T1 56–60% Evasion during Effect (½ per annul to lose the flask)",
+       "cost": [
+        [
+         "Orb of Annulment",
+         1.9762
+        ],
+        [
+         "Orb of Augmentation",
+         0.9881
+        ]
+       ],
+       "chance": 0.0119,
+       "est": false,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: annul + aug: suffix 1/83.0, half the annuls remove the prefix"
       }
      ]
     }

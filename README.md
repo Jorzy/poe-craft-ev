@@ -18,6 +18,7 @@ Two tabs:
   - one search per unique for corrupted copies priced above 1.5 × the lowest break-even, reading each listing's implicit (up to 3 rounds, each leaving out the implicits already seen);
   - an implicit seen at least twice above 1.5 × its own break-even is checked with a count search for copies *below* that (needs no fetch): two or more there and it is dropped (e.g. Aegis Aurora + max res, asked at 60 div but sold from 1 div);
   - the pairs that pass (best 30) become entries in `data/vaal-scan.json` → `data/vaal.src.mjs`, priced by the normal update with an unfiltered sell search. The uncorrupted unique comes from poe.ninja, or from trade with an item level when the implicit needs one (e.g. max res needs 80). Searches cap links at 4.
+- **Flasks** (*Group → Flask*, `data/flasks.src.mjs`) – magic utility flasks with a wanted prefix + suffix: 25 % increased effect (Mageblood) or T1 duration or Gain 3 Charges when Hit, with T1 armour / evasion / movement speed / elemental resistances during effect. All utility flasks share one mod pool, so the odds are exact (RePoE weights): Alt + Aug spam is a × b per alt (e.g. effect + T1 armour 1/631), and for charges-when-hit flasks also buy one with the prefix and a bad suffix, then Annul/Aug (½ of the annuls take the prefix). The base is a white ilvl 85 flask at a rough 1c.
 
 Per craft the page also shows:
 

@@ -1,6 +1,462 @@
 {
- "generatedAt": "2026-12-10T09:37:54.902Z",
+ "generatedAt": "2026-12-12T21:32:04.109Z",
  "recipes": {},
  "fallbackPrices": {},
- "crafts": []
+ "crafts": [
+  {
+   "id": "p2-razor-qs-phys",
+   "name": "Razor Quarterstaff: T2+ % phys + Greater Abrasion",
+   "group": "Gear",
+   "category": "Weapon",
+   "tier": "$$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Phys quarterstaff for Monk / Martial Artist: magic Razor Quarterstaff with 155%+ increased Physical Damage, Greater Essence of Abrasion for flat phys.",
+   "steps": [
+    "Buy a magic Razor Quarterstaff with 155%+ increased Physical Damage.",
+    "Greater Essence of Abrasion: rare with Adds (21–32) to (36–54) Physical Damage – no chance involved.",
+    "Optionally exalt the open slots before selling."
+   ],
+   "sell": {
+    "type": "Razor Quarterstaff",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "#% increased Physical Damage",
+      "min": 155
+     },
+     {
+      "text": "Adds # to # Physical Damage",
+      "min": 28
+     }
+    ],
+    "anyKind": []
+   },
+   "methods": [
+    {
+     "id": "ess",
+     "name": "Greater Essence of Abrasion",
+     "base": {
+      "trade": {
+       "type": "Razor Quarterstaff",
+       "rarity": "magic",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 155
+        }
+       ]
+      },
+      "note": "Magic Razor Quarterstaff with 155%+ increased Physical Damage (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of Abrasion (adds Adds (21–32) to (36–54) Physical Damage)",
+       "cost": [
+        [
+         "Greater Essence of Abrasion",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gemini-xbow-phys",
+   "name": "Gemini Crossbow: T2+ % phys + Greater Abrasion",
+   "group": "Gear",
+   "category": "Weapon",
+   "tier": "$$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Phys crossbow for Mercenary builds: magic Gemini Crossbow with 155%+ increased Physical Damage, Greater Essence of Abrasion for flat phys.",
+   "steps": [
+    "Buy a magic Gemini Crossbow with 155%+ increased Physical Damage.",
+    "Greater Essence of Abrasion: rare with Adds (21–32) to (36–54) Physical Damage – no chance involved.",
+    "Optionally exalt the open slots before selling."
+   ],
+   "sell": {
+    "type": "Gemini Crossbow",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "#% increased Physical Damage",
+      "min": 155
+     },
+     {
+      "text": "Adds # to # Physical Damage",
+      "min": 28
+     }
+    ],
+    "anyKind": []
+   },
+   "methods": [
+    {
+     "id": "ess",
+     "name": "Greater Essence of Abrasion",
+     "base": {
+      "trade": {
+       "type": "Gemini Crossbow",
+       "rarity": "magic",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 155
+        }
+       ]
+      },
+      "note": "Magic Gemini Crossbow with 155%+ increased Physical Damage (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of Abrasion (adds Adds (21–32) to (36–54) Physical Damage)",
+       "cost": [
+        [
+         "Greater Essence of Abrasion",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-warmonger-bow-phys",
+   "name": "Warmonger Bow: T2+ % phys + Greater Abrasion",
+   "group": "Gear",
+   "category": "Weapon",
+   "tier": "$$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Phys bow for Ranger / Deadeye: magic Warmonger Bow with 155%+ increased Physical Damage, Greater Essence of Abrasion for flat phys.",
+   "steps": [
+    "Buy a magic Warmonger Bow with 155%+ increased Physical Damage.",
+    "Greater Essence of Abrasion: rare with Adds (16–24) to (28–42) Physical Damage – no chance involved.",
+    "Optionally exalt the open slots before selling."
+   ],
+   "sell": {
+    "type": "Warmonger Bow",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "#% increased Physical Damage",
+      "min": 155
+     },
+     {
+      "text": "Adds # to # Physical Damage",
+      "min": 22
+     }
+    ],
+    "anyKind": []
+   },
+   "methods": [
+    {
+     "id": "ess",
+     "name": "Greater Essence of Abrasion",
+     "base": {
+      "trade": {
+       "type": "Warmonger Bow",
+       "rarity": "magic",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 155
+        }
+       ]
+      },
+      "note": "Magic Warmonger Bow with 155%+ increased Physical Damage (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of Abrasion (adds Adds (16–24) to (28–42) Physical Damage)",
+       "cost": [
+        [
+         "Greater Essence of Abrasion",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-stalking-spear-as",
+   "name": "Stalking Spear: T2+ % phys + Greater Haste",
+   "group": "Gear",
+   "category": "Weapon",
+   "tier": "$$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Spear for Huntress: magic Stalking Spear with 155%+ increased Physical Damage, Greater Essence of Haste for 23–25% attack speed.",
+   "steps": [
+    "Buy a magic Stalking Spear with 155%+ increased Physical Damage.",
+    "Greater Essence of Haste: rare with (23–25)% increased Attack Speed – no chance involved.",
+    "Optionally exalt the open slots before selling."
+   ],
+   "sell": {
+    "type": "Stalking Spear",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "#% increased Physical Damage",
+      "min": 155
+     },
+     {
+      "text": "#% increased Attack Speed",
+      "min": 23
+     }
+    ],
+    "anyKind": []
+   },
+   "methods": [
+    {
+     "id": "ess",
+     "name": "Greater Essence of Haste",
+     "base": {
+      "trade": {
+       "type": "Stalking Spear",
+       "rarity": "magic",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 155
+        }
+       ]
+      },
+      "note": "Magic Stalking Spear with 155%+ increased Physical Damage (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of Haste (adds (23–25)% increased Attack Speed)",
+       "cost": [
+        [
+         "Greater Essence of Haste",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-boots-ms-life",
+   "name": "Boots: 30%+ movement speed + Greater Body",
+   "group": "Gear",
+   "category": "Boots",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Boots every build wants: magic boots with 30%+ movement speed, Greater Essence of the Body for 100–119 life.",
+   "steps": [
+    "Buy a magic boots (any base) with 30%+ increased Movement Speed.",
+    "Greater Essence of the Body: rare with +(100–119) to maximum Life – no chance involved.",
+    "Optionally exalt the open slots before selling."
+   ],
+   "sell": {
+    "category": "armour.boots",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "#% increased Movement Speed",
+      "min": 30
+     },
+     {
+      "text": "# to maximum Life",
+      "min": 100
+     }
+    ],
+    "anyKind": []
+   },
+   "methods": [
+    {
+     "id": "ess",
+     "name": "Greater Essence of the Body",
+     "base": {
+      "trade": {
+       "category": "armour.boots",
+       "rarity": "magic",
+       "mods": [
+        {
+         "text": "#% increased Movement Speed",
+         "min": 30
+        }
+       ]
+      },
+      "note": "Magic boots (any base) with 30%+ increased Movement Speed (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of the Body (adds +(100–119) to maximum Life)",
+       "cost": [
+        [
+         "Greater Essence of the Body",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-amulet-spell-life",
+   "name": "Amulet: +3 Spell Skills + Greater Body",
+   "group": "Gear",
+   "category": "Amulet",
+   "tier": "$$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Caster amulet: magic amulet with +3 to Level of all Spell Skills, Greater Essence of the Body for 100–119 life.",
+   "steps": [
+    "Buy a magic amulet with +3 to Level of all Spell Skills.",
+    "Greater Essence of the Body: rare with +(100–119) to maximum Life – no chance involved.",
+    "Optionally exalt the open slots before selling."
+   ],
+   "sell": {
+    "category": "accessory.amulet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "# to Level of all Spell Skills",
+      "min": 3
+     },
+     {
+      "text": "# to maximum Life",
+      "min": 100
+     }
+    ],
+    "anyKind": []
+   },
+   "methods": [
+    {
+     "id": "ess",
+     "name": "Greater Essence of the Body",
+     "base": {
+      "trade": {
+       "category": "accessory.amulet",
+       "rarity": "magic",
+       "mods": [
+        {
+         "text": "# to Level of all Spell Skills",
+         "min": 3
+        }
+       ]
+      },
+      "note": "Magic amulet with +3 to Level of all Spell Skills (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of the Body (adds +(100–119) to maximum Life)",
+       "cost": [
+        [
+         "Greater Essence of the Body",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-amulet-minion-life",
+   "name": "Amulet: +3 Minion Skills + Greater Body",
+   "group": "Gear",
+   "category": "Amulet",
+   "tier": "$$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Minion amulet (Spirit Walker, Djinn builds): magic amulet with +3 to Level of all Minion Skills, Greater Essence of the Body for 100–119 life.",
+   "steps": [
+    "Buy a magic amulet with +3 to Level of all Minion Skills.",
+    "Greater Essence of the Body: rare with +(100–119) to maximum Life – no chance involved.",
+    "Optionally exalt the open slots before selling."
+   ],
+   "sell": {
+    "category": "accessory.amulet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "# to Level of all Minion Skills",
+      "min": 3
+     },
+     {
+      "text": "# to maximum Life",
+      "min": 100
+     }
+    ],
+    "anyKind": []
+   },
+   "methods": [
+    {
+     "id": "ess",
+     "name": "Greater Essence of the Body",
+     "base": {
+      "trade": {
+       "category": "accessory.amulet",
+       "rarity": "magic",
+       "mods": [
+        {
+         "text": "# to Level of all Minion Skills",
+         "min": 3
+        }
+       ]
+      },
+      "note": "Magic amulet with +3 to Level of all Minion Skills (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of the Body (adds +(100–119) to maximum Life)",
+       "cost": [
+        [
+         "Greater Essence of the Body",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

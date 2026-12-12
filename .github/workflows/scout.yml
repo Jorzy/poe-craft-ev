@@ -1,0 +1,44 @@
+name: Scout
+
+# Daily scout for new money-making / crafting ideas (scripts/scout.mjs): new videos from the channels in
+# data/scout-sources.json, and – with the secrets below – Reddit posts and YouTube search. Commits
+# site/data/scout.json; the next price update publishes it (scout.html). No trade searches.
+# Started once a night by the price update (GitHub's schedule doesn't fire for this repo) or by hand.
+#
+# Optional repository secrets (Settings → Secrets and variables → Actions):
+#   REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET – a Reddit "script" app (reddit.com/prefs/apps)
+#   YOUTUBE_API_KEY                         – YouTube Data API v3 key (Google Cloud console)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scout
+  cancel-in-progress: false
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Scout YouTube and Reddit
+        run: node scripts/scout.mjs
+        env:
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- site/data/scout.json && [ -z "$(git status --porcelain site/data/scout.json)" ]; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/scout.json
+          git commit -m "Update scout"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PoE Craft EV – Scout</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .scout { max-width: 980px; margin: 0 auto; padding: 16px 24px 40px; }
+    .scout .bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; margin-bottom: 12px; }
+    .scout .bar label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
+    .scout .bar select { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font: inherit; }
+    .scout .day { margin: 18px 0 6px; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+    .card.new { border-color: var(--accent); }
+    .card .meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+    .card .title { font-weight: 600; margin: 3px 0; }
+    .card .text { font-size: 13px; color: var(--muted); white-space: pre-line; max-height: 4.5em; overflow: hidden; }
+    .tag { font-size: 11px; padding: 0 6px; border-radius: 3px; background: var(--panel-2); border: 1px solid var(--line); color: var(--text); }
+    .tag.money { color: var(--pos); }
+    .tag.craft { color: var(--accent); }
+    .tag.gem { color: #000; background: var(--warn); border-color: var(--warn); }
+    .status-line { color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1><a href="./" style="color: inherit">PoE Craft EV</a> · Scout</h1>
+      <p class="sub">New videos and Reddit posts that may hold a money-making or crafting idea – ranked by what they talk about, not by votes</p>
+    </div>
+    <div class="status-line" id="status"></div>
+  </header>
+  <main class="scout">
+    <div class="bar">
+      <label>Game <select id="game"><option value="">All</option><option value="poe1">PoE 1</option><option value="poe2">PoE 2</option></select></label>
+      <label>Source <select id="src"><option value="">All</option><option value="youtube">YouTube</option><option value="reddit">Reddit</option></select></label>
+      <label>Topic <select id="tag"><option value="">All</option><option value="money">Money</option><option value="craft">Crafting</option><option value="farm">Farming</option><option value="league start">League start</option></select></label>
+      <label>Sort <select id="sort"><option value="seen">Newest found</option><option value="rel">Most relevant</option></select></label>
+    </div>
+    <div id="list">Loading…</div>
+  </main>
+  <script src="scout.js"></script>
+</body>
+</html>

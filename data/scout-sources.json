@@ -1,0 +1,24 @@
+{
+  "_comment": "Sources for the daily scout (scripts/scout.mjs). YouTube channels are read from their public RSS feed (no key). Add a channel by its id (UC…; find it on the channel page). Reddit needs REDDIT_CLIENT_ID + REDDIT_CLIENT_SECRET repository secrets, YouTube search a YOUTUBE_API_KEY secret – without them those parts are skipped.",
+  "youtube": [
+    { "name": "WizChamp", "id": "UCagy-tBy31tLuZqjzKP36xg" },
+    { "name": "Zizaran", "id": "UCAG3CiKOUkQysyKCXSFEBPA" },
+    { "name": "Fubgun", "id": "UCPC9EGNDaVOJJyavLfVQpZg" },
+    { "name": "GhazzyTV", "id": "UCoZit1xdwD_46j8sZWRKhoA" },
+    { "name": "Palsteron", "id": "UCXp5YOW329ysRDl_LK9P1_g" },
+    { "name": "Tytykiller", "id": "UCfKc26fpQg6S1yoiDJNeeZw" },
+    { "name": "Raxxanterax", "id": "UCs20qCPrd1AXRviSTdVCoAg" },
+    { "name": "Lolcohol", "id": "UCW1ulY8s-PJU8oL4F3eS9tA" },
+    { "name": "subtractem", "id": "UCkjbN2BlTwm7XknNjLOj7Hg" },
+    { "name": "Steelmage", "id": "UCXFfqrwNMRSwO9F2hMYWVXQ" },
+    { "name": "jungroan", "id": "UCT6RRo37G6e7GoeZv5pJFBQ" },
+    { "name": "Goratha", "id": "UCqAJ4uINwVtBXnKT_DzRwHw" },
+    { "name": "CaptainLance9", "id": "UCJQQq3kLfH-bSE-WSo59XbQ" },
+    { "name": "Empyriangaming", "id": "UCx6GR83AbXiSX2gesCxSPPw" }
+  ],
+  "reddit": {
+    "subs": ["pathofexile", "PathOfExile2", "pathofexilebuilds", "PathOfExile2Builds"],
+    "queries": ["profit", "money making", "craft", "flip", "div per hour"]
+  },
+  "youtubeSearch": ["path of exile money making", "poe 3.30 crafting profit", "poe2 1.0 money making", "poe2 crafting profit"]
+}

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T21:00:03.605Z",
+ "generatedAt": "2026-12-12T21:22:47.321Z",
  "recipes": {
   "Alt+Aug": [
    [
@@ -5723,6 +5723,136 @@
    ]
   },
   {
+   "id": "v-ancestral-vision-corruptedbloodimmunity",
+   "name": "Ancestral Vision: Corrupted Blood cannot be inflicted on you (Vaal)",
+   "group": "Vaal",
+   "category": "Jewel",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-12)",
+   "summary": "Buy uncorrupted Ancestral Vision and Vaal Orb it until the corrupted implicit is \"Corrupted Blood cannot be inflicted on you\" (1/84). Found by the Vaal scan: corrupted Ancestral Vision with it were listed from 2747c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Ancestral Vision.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 21,000 weight in the pool – 1/84 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Ancestral Vision",
+    "type": "Viridian Jewel",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_1658498488",
+      "text": "Corrupted Blood cannot be inflicted on you"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Ancestral Vision"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Ancestral Vision",
+       "type": "Viridian Jewel"
+      },
+      "note": "Uncorrupted Ancestral Vision (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until Corrupted Blood cannot be inflicted on you",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01190476,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 21000 (its weight in the jewel corrupted pool, ilvl 84) = 1/84"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-immutable-force-corruptedbloodimmunity",
+   "name": "Immutable Force: Corrupted Blood cannot be inflicted on you (Vaal)",
+   "group": "Vaal",
+   "category": "Jewel",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-11)",
+   "summary": "Buy uncorrupted Immutable Force and Vaal Orb it until the corrupted implicit is \"Corrupted Blood cannot be inflicted on you\" (1/84). Found by the Vaal scan: corrupted Immutable Force with it were listed from 2577c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Immutable Force.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 21,000 weight in the pool – 1/84 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Immutable Force",
+    "type": "Crimson Jewel",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_1658498488",
+      "text": "Corrupted Blood cannot be inflicted on you"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Immutable Force"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Immutable Force",
+       "type": "Crimson Jewel"
+      },
+      "note": "Uncorrupted Immutable Force (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until Corrupted Blood cannot be inflicted on you",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01190476,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 21000 (its weight in the jewel corrupted pool, ilvl 84) = 1/84"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "v-aegis-aurora-glancingblows",
    "name": "Aegis Aurora: Glancing Blows (Vaal)",
    "group": "Vaal",
@@ -10334,13 +10464,15 @@
    "phases": [
     "start",
     "v1",
-    "mid"
+    "mid",
+    "late"
    ],
-   "summary": "Alt for 35% increased effect, finish with Bound + Shuddering for Introspection.",
+   "summary": "Clarity / mana reservation jewel: Introspection + 35% increased effect on an ilvl 84 Small Mana Reservation cluster.",
    "steps": [
     "Buy an ilvl 84+ Small Mana Reservation cluster (3 passives).",
-    "Alt spam until 35% increased effect.",
-    "Bound + Shuddering Fossil for 35% effect + Introspection."
+    "Alt + Aug until Introspection.",
+    "Regal: hit 35% increased effect, or scour and alt again.",
+    "Or Chaos-spam the rare jewel until both."
    ],
    "sell": {
     "type": "Small Cluster Jewel",
@@ -10379,37 +10511,770 @@
       },
       "note": "Small Cluster, 3 passives, ilvl 84–86"
      },
-     "name": "Alt + fossil",
+     "name": "Alt + Regal",
      "stages": [
       {
-       "label": "Alt + Aug until 35% increased effect",
+       "label": "Alt + Aug until Introspection",
        "cost": [
         [
          "Alt+Aug",
          1
         ]
        ],
-       "chance": "1/40",
-       "est": true
+       "chance": 0.01139,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among prefixes"
       },
       {
-       "label": "Bound + Shuddering until effect + Introspection",
+       "label": "Regal until 35% increased effect",
        "cost": [
         [
-         "Bound Fossil",
-         1
-        ],
-        [
-         "Shuddering Fossil",
-         1
-        ],
-        [
-         "Potent Chaotic Resonator",
+         "Regal Orb",
          1
         ]
        ],
-       "chance": "1/12",
-       "est": true
+       "chance": 0.01141,
+       "est": false,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: regal: weight share among the 87 mods that can roll"
+      }
+     ]
+    },
+    {
+     "id": "m1",
+     "base": {
+      "ninjaCluster": {
+       "size": "Small",
+       "enchant": "6% increased Mana Reservation Efficiency of Skills",
+       "passives": 3,
+       "ilvl": [
+        84,
+        86
+       ]
+      },
+      "note": "Small Cluster, 3 passives, ilvl 84–86"
+     },
+     "name": "Chaos spam",
+     "stages": [
+      {
+       "label": "Chaos Orb until Introspection + 35% effect",
+       "cost": [
+        [
+         "Chaos Orb",
+         1
+        ]
+       ],
+       "chance": 0.000428,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 2,000,000 simulated Chaos Orb rerolls"
+      }
+     ]
+    }
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
+  },
+  {
+   "id": "cl-84-manares-determination",
+   "name": "ilvl 84 Mana Res 3-node (35% effect + Uncompromising)",
+   "group": "Cluster",
+   "category": "Small Cluster",
+   "tier": "$$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Determination reservation jewel: Uncompromising + 35% increased effect on an ilvl 84 Small Mana Reservation cluster.",
+   "steps": [
+    "Buy an ilvl 84+ Small Mana Reservation cluster (3 passives).",
+    "Alt + Aug until Uncompromising.",
+    "Regal: hit 35% increased effect, or scour and alt again.",
+    "Or Chaos-spam the rare jewel until both."
+   ],
+   "sell": {
+    "type": "Small Cluster Jewel",
+    "enchant": "6% increased Mana Reservation Efficiency of Skills",
+    "passives": [
+     3,
+     3
+    ],
+    "notables": [
+     "Uncompromising"
+    ],
+    "mods": [
+     {
+      "text": "Added Small Passive Skills have #% increased Effect",
+      "min": 35
+     }
+    ]
+   },
+   "usage": {
+    "keypassives": [
+     "Uncompromising"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "base": {
+      "ninjaCluster": {
+       "size": "Small",
+       "enchant": "6% increased Mana Reservation Efficiency of Skills",
+       "passives": 3,
+       "ilvl": [
+        84,
+        86
+       ]
+      },
+      "note": "Small Cluster, 3 passives, ilvl 84–86"
+     },
+     "name": "Alt + Regal",
+     "stages": [
+      {
+       "label": "Alt + Aug until Uncompromising",
+       "cost": [
+        [
+         "Alt+Aug",
+         1
+        ]
+       ],
+       "chance": 0.03038,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among prefixes"
+      },
+      {
+       "label": "Regal until 35% increased effect",
+       "cost": [
+        [
+         "Regal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01141,
+       "est": false,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: regal: weight share among the 87 mods that can roll"
+      }
+     ]
+    },
+    {
+     "id": "m1",
+     "base": {
+      "ninjaCluster": {
+       "size": "Small",
+       "enchant": "6% increased Mana Reservation Efficiency of Skills",
+       "passives": 3,
+       "ilvl": [
+        84,
+        86
+       ]
+      },
+      "note": "Small Cluster, 3 passives, ilvl 84–86"
+     },
+     "name": "Chaos spam",
+     "stages": [
+      {
+       "label": "Chaos Orb until Uncompromising + 35% effect",
+       "cost": [
+        [
+         "Chaos Orb",
+         1
+        ]
+       ],
+       "chance": 0.001122,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 2,000,000 simulated Chaos Orb rerolls"
+      }
+     ]
+    }
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
+  },
+  {
+   "id": "cl-84-manares-grace",
+   "name": "ilvl 84 Mana Res 3-node (35% effect + Sublime Form)",
+   "group": "Cluster",
+   "category": "Small Cluster",
+   "tier": "$$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Grace reservation jewel: Sublime Form + 35% increased effect on an ilvl 84 Small Mana Reservation cluster.",
+   "steps": [
+    "Buy an ilvl 84+ Small Mana Reservation cluster (3 passives).",
+    "Alt + Aug until Sublime Form.",
+    "Regal: hit 35% increased effect, or scour and alt again.",
+    "Or Chaos-spam the rare jewel until both."
+   ],
+   "sell": {
+    "type": "Small Cluster Jewel",
+    "enchant": "6% increased Mana Reservation Efficiency of Skills",
+    "passives": [
+     3,
+     3
+    ],
+    "notables": [
+     "Sublime Form"
+    ],
+    "mods": [
+     {
+      "text": "Added Small Passive Skills have #% increased Effect",
+      "min": 35
+     }
+    ]
+   },
+   "usage": {
+    "keypassives": [
+     "Sublime Form"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "base": {
+      "ninjaCluster": {
+       "size": "Small",
+       "enchant": "6% increased Mana Reservation Efficiency of Skills",
+       "passives": 3,
+       "ilvl": [
+        84,
+        86
+       ]
+      },
+      "note": "Small Cluster, 3 passives, ilvl 84–86"
+     },
+     "name": "Alt + Regal",
+     "stages": [
+      {
+       "label": "Alt + Aug until Sublime Form",
+       "cost": [
+        [
+         "Alt+Aug",
+         1
+        ]
+       ],
+       "chance": 0.03038,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among prefixes"
+      },
+      {
+       "label": "Regal until 35% increased effect",
+       "cost": [
+        [
+         "Regal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01141,
+       "est": false,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: regal: weight share among the 87 mods that can roll"
+      }
+     ]
+    },
+    {
+     "id": "m1",
+     "base": {
+      "ninjaCluster": {
+       "size": "Small",
+       "enchant": "6% increased Mana Reservation Efficiency of Skills",
+       "passives": 3,
+       "ilvl": [
+        84,
+        86
+       ]
+      },
+      "note": "Small Cluster, 3 passives, ilvl 84–86"
+     },
+     "name": "Chaos spam",
+     "stages": [
+      {
+       "label": "Chaos Orb until Sublime Form + 35% effect",
+       "cost": [
+        [
+         "Chaos Orb",
+         1
+        ]
+       ],
+       "chance": 0.001089,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 2,000,000 simulated Chaos Orb rerolls"
+      }
+     ]
+    }
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
+  },
+  {
+   "id": "cl-84-manares-discipline",
+   "name": "ilvl 84 Mana Res 3-node (35% effect + Self-Control)",
+   "group": "Cluster",
+   "category": "Small Cluster",
+   "tier": "$$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Discipline reservation jewel: Self-Control + 35% increased effect on an ilvl 84 Small Mana Reservation cluster.",
+   "steps": [
+    "Buy an ilvl 84+ Small Mana Reservation cluster (3 passives).",
+    "Alt + Aug until Self-Control.",
+    "Regal: hit 35% increased effect, or scour and alt again.",
+    "Or Chaos-spam the rare jewel until both."
+   ],
+   "sell": {
+    "type": "Small Cluster Jewel",
+    "enchant": "6% increased Mana Reservation Efficiency of Skills",
+    "passives": [
+     3,
+     3
+    ],
+    "notables": [
+     "Self-Control"
+    ],
+    "mods": [
+     {
+      "text": "Added Small Passive Skills have #% increased Effect",
+      "min": 35
+     }
+    ]
+   },
+   "usage": {
+    "keypassives": [
+     "Self-Control"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "base": {
+      "ninjaCluster": {
+       "size": "Small",
+       "enchant": "6% increased Mana Reservation Efficiency of Skills",
+       "passives": 3,
+       "ilvl": [
+        84,
+        86
+       ]
+      },
+      "note": "Small Cluster, 3 passives, ilvl 84–86"
+     },
+     "name": "Alt + Regal",
+     "stages": [
+      {
+       "label": "Alt + Aug until Self-Control",
+       "cost": [
+        [
+         "Alt+Aug",
+         1
+        ]
+       ],
+       "chance": 0.03038,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among prefixes"
+      },
+      {
+       "label": "Regal until 35% increased effect",
+       "cost": [
+        [
+         "Regal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01141,
+       "est": false,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: regal: weight share among the 87 mods that can roll"
+      }
+     ]
+    },
+    {
+     "id": "m1",
+     "base": {
+      "ninjaCluster": {
+       "size": "Small",
+       "enchant": "6% increased Mana Reservation Efficiency of Skills",
+       "passives": 3,
+       "ilvl": [
+        84,
+        86
+       ]
+      },
+      "note": "Small Cluster, 3 passives, ilvl 84–86"
+     },
+     "name": "Chaos spam",
+     "stages": [
+      {
+       "label": "Chaos Orb until Self-Control + 35% effect",
+       "cost": [
+        [
+         "Chaos Orb",
+         1
+        ]
+       ],
+       "chance": 0.001116,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 2,000,000 simulated Chaos Orb rerolls"
+      }
+     ]
+    }
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
+  },
+  {
+   "id": "cl-84-manares-anger",
+   "name": "ilvl 84 Mana Res 3-node (35% effect + Pure Might)",
+   "group": "Cluster",
+   "category": "Small Cluster",
+   "tier": "$$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Anger reservation jewel: Pure Might + 35% increased effect on an ilvl 84 Small Mana Reservation cluster.",
+   "steps": [
+    "Buy an ilvl 84+ Small Mana Reservation cluster (3 passives).",
+    "Alt + Aug until Pure Might.",
+    "Regal: hit 35% increased effect, or scour and alt again.",
+    "Or Chaos-spam the rare jewel until both."
+   ],
+   "sell": {
+    "type": "Small Cluster Jewel",
+    "enchant": "6% increased Mana Reservation Efficiency of Skills",
+    "passives": [
+     3,
+     3
+    ],
+    "notables": [
+     "Pure Might"
+    ],
+    "mods": [
+     {
+      "text": "Added Small Passive Skills have #% increased Effect",
+      "min": 35
+     }
+    ]
+   },
+   "usage": {
+    "keypassives": [
+     "Pure Might"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "base": {
+      "ninjaCluster": {
+       "size": "Small",
+       "enchant": "6% increased Mana Reservation Efficiency of Skills",
+       "passives": 3,
+       "ilvl": [
+        84,
+        86
+       ]
+      },
+      "note": "Small Cluster, 3 passives, ilvl 84–86"
+     },
+     "name": "Alt + Regal",
+     "stages": [
+      {
+       "label": "Alt + Aug until Pure Might",
+       "cost": [
+        [
+         "Alt+Aug",
+         1
+        ]
+       ],
+       "chance": 0.01139,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among prefixes"
+      },
+      {
+       "label": "Regal until 35% increased effect",
+       "cost": [
+        [
+         "Regal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01141,
+       "est": false,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: regal: weight share among the 87 mods that can roll"
+      }
+     ]
+    },
+    {
+     "id": "m1",
+     "base": {
+      "ninjaCluster": {
+       "size": "Small",
+       "enchant": "6% increased Mana Reservation Efficiency of Skills",
+       "passives": 3,
+       "ilvl": [
+        84,
+        86
+       ]
+      },
+      "note": "Small Cluster, 3 passives, ilvl 84–86"
+     },
+     "name": "Chaos spam",
+     "stages": [
+      {
+       "label": "Chaos Orb until Pure Might + 35% effect",
+       "cost": [
+        [
+         "Chaos Orb",
+         1
+        ]
+       ],
+       "chance": 0.000427,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 2,000,000 simulated Chaos Orb rerolls"
+      }
+     ]
+    }
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
+  },
+  {
+   "id": "cl-84-manares-hatred",
+   "name": "ilvl 84 Mana Res 3-node (35% effect + Pure Guile)",
+   "group": "Cluster",
+   "category": "Small Cluster",
+   "tier": "$$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Hatred reservation jewel: Pure Guile + 35% increased effect on an ilvl 84 Small Mana Reservation cluster.",
+   "steps": [
+    "Buy an ilvl 84+ Small Mana Reservation cluster (3 passives).",
+    "Alt + Aug until Pure Guile.",
+    "Regal: hit 35% increased effect, or scour and alt again.",
+    "Or Chaos-spam the rare jewel until both."
+   ],
+   "sell": {
+    "type": "Small Cluster Jewel",
+    "enchant": "6% increased Mana Reservation Efficiency of Skills",
+    "passives": [
+     3,
+     3
+    ],
+    "notables": [
+     "Pure Guile"
+    ],
+    "mods": [
+     {
+      "text": "Added Small Passive Skills have #% increased Effect",
+      "min": 35
+     }
+    ]
+   },
+   "usage": {
+    "keypassives": [
+     "Pure Guile"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "base": {
+      "ninjaCluster": {
+       "size": "Small",
+       "enchant": "6% increased Mana Reservation Efficiency of Skills",
+       "passives": 3,
+       "ilvl": [
+        84,
+        86
+       ]
+      },
+      "note": "Small Cluster, 3 passives, ilvl 84–86"
+     },
+     "name": "Alt + Regal",
+     "stages": [
+      {
+       "label": "Alt + Aug until Pure Guile",
+       "cost": [
+        [
+         "Alt+Aug",
+         1
+        ]
+       ],
+       "chance": 0.01139,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among prefixes"
+      },
+      {
+       "label": "Regal until 35% increased effect",
+       "cost": [
+        [
+         "Regal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01141,
+       "est": false,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: regal: weight share among the 87 mods that can roll"
+      }
+     ]
+    },
+    {
+     "id": "m1",
+     "base": {
+      "ninjaCluster": {
+       "size": "Small",
+       "enchant": "6% increased Mana Reservation Efficiency of Skills",
+       "passives": 3,
+       "ilvl": [
+        84,
+        86
+       ]
+      },
+      "note": "Small Cluster, 3 passives, ilvl 84–86"
+     },
+     "name": "Chaos spam",
+     "stages": [
+      {
+       "label": "Chaos Orb until Pure Guile + 35% effect",
+       "cost": [
+        [
+         "Chaos Orb",
+         1
+        ]
+       ],
+       "chance": 0.000421,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 2,000,000 simulated Chaos Orb rerolls"
+      }
+     ]
+    }
+   ],
+   "source": "WizChamp's League Start Wealth Plan"
+  },
+  {
+   "id": "cl-84-manares-wrath",
+   "name": "ilvl 84 Mana Res 3-node (35% effect + Pure Aptitude)",
+   "group": "Cluster",
+   "category": "Small Cluster",
+   "tier": "$$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Wrath reservation jewel: Pure Aptitude + 35% increased effect on an ilvl 84 Small Mana Reservation cluster.",
+   "steps": [
+    "Buy an ilvl 84+ Small Mana Reservation cluster (3 passives).",
+    "Alt + Aug until Pure Aptitude.",
+    "Regal: hit 35% increased effect, or scour and alt again.",
+    "Or Chaos-spam the rare jewel until both."
+   ],
+   "sell": {
+    "type": "Small Cluster Jewel",
+    "enchant": "6% increased Mana Reservation Efficiency of Skills",
+    "passives": [
+     3,
+     3
+    ],
+    "notables": [
+     "Pure Aptitude"
+    ],
+    "mods": [
+     {
+      "text": "Added Small Passive Skills have #% increased Effect",
+      "min": 35
+     }
+    ]
+   },
+   "usage": {
+    "keypassives": [
+     "Pure Aptitude"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "base": {
+      "ninjaCluster": {
+       "size": "Small",
+       "enchant": "6% increased Mana Reservation Efficiency of Skills",
+       "passives": 3,
+       "ilvl": [
+        84,
+        86
+       ]
+      },
+      "note": "Small Cluster, 3 passives, ilvl 84–86"
+     },
+     "name": "Alt + Regal",
+     "stages": [
+      {
+       "label": "Alt + Aug until Pure Aptitude",
+       "cost": [
+        [
+         "Alt+Aug",
+         1
+        ]
+       ],
+       "chance": 0.01139,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: alt+aug: weight share among prefixes"
+      },
+      {
+       "label": "Regal until 35% increased effect",
+       "cost": [
+        [
+         "Regal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01141,
+       "est": false,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: regal: weight share among the 87 mods that can roll"
+      }
+     ]
+    },
+    {
+     "id": "m1",
+     "base": {
+      "ninjaCluster": {
+       "size": "Small",
+       "enchant": "6% increased Mana Reservation Efficiency of Skills",
+       "passives": 3,
+       "ilvl": [
+        84,
+        86
+       ]
+      },
+      "note": "Small Cluster, 3 passives, ilvl 84–86"
+     },
+     "name": "Chaos spam",
+     "stages": [
+      {
+       "label": "Chaos Orb until Pure Aptitude + 35% effect",
+       "cost": [
+        [
+         "Chaos Orb",
+         1
+        ]
+       ],
+       "chance": 0.000425,
+       "est": false,
+       "computed": "RePoE 3.30.0.6: 2,000,000 simulated Chaos Orb rerolls"
       }
      ]
     }

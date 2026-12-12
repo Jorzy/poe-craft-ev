@@ -436,15 +436,37 @@ const clusters = [
   }),
 
   // ilvl 84+
-  cluster({
-    id: "cl-84-manares", name: "ilvl 84 Mana Res 3-node (35% effect + Introspection)", size: SMALL, enchant: ENCH.manares, ilvl: 84, passives: 3, tier: "$$",
-    notables: ["Introspection"], sellMods: [{ text: "Added Small Passive Skills have #% increased Effect", min: 35 }],
-    summary: "Alt for 35% increased effect, finish with Bound + Shuddering for Introspection.",
-    steps: ["Buy an ilvl 84+ Small Mana Reservation cluster (3 passives).", "Alt spam until 35% increased effect.", "Bound + Shuddering Fossil for 35% effect + Introspection."],
-    methods: [{ name: "Alt + fossil", stages: [
-      { label: "Alt + Aug until 35% increased effect", cost: [["Alt+Aug", 1]], chance: "1/40", est: true },
-      { label: "Bound + Shuddering until effect + Introspection", cost: [["Bound Fossil", 1], ["Shuddering Fossil", 1], ["Potent Chaotic Resonator", 1]], chance: "1/12", est: true },
-    ] }],
+  // Small Mana Reservation clusters: one aura's notable + 35% increased effect (ilvl 84). Both are prefixes,
+  // so a magic jewel can't have both: alt for the notable, then Regal (or Chaos-spam the rare).
+  // Odds from RePoE with the enchant's spawn tag; a small cluster takes one notable.
+  ...[
+    ["cl-84-manares", "Introspection", "grounded_commander", "Clarity / mana"],
+    ["cl-84-manares-determination", "Uncompromising", "determined_preparation", "Determination"],
+    ["cl-84-manares-grace", "Sublime Form", "graceful_preparation", "Grace"],
+    ["cl-84-manares-discipline", "Self-Control", "disciplined_preparation", "Discipline"],
+    ["cl-84-manares-anger", "Pure Might", "pure_might", "Anger"],
+    ["cl-84-manares-hatred", "Pure Guile", "pure_guile", "Hatred"],
+    ["cl-84-manares-wrath", "Pure Aptitude", "pure_aptitude", "Wrath"],
+  ].map(([id, notable, stat, aura]) => {
+    const tags = ["affliction_reservation_efficiency_small"];
+    const base = { base: "Small Cluster Jewel", ilvl: 84, tags };
+    const notableT = { stat: `local_affliction_notable_${stat}`, min: 1 };
+    const effectT = { stat: "local_affliction_jewel_small_nodes_have_effect_+%", min: 35 };
+    return cluster({
+      id, name: `ilvl 84 Mana Res 3-node (35% effect + ${notable})`, size: SMALL, enchant: ENCH.manares, ilvl: 84, passives: 3, tier: "$$", phases: ["start", "v1", "mid", "late"],
+      notables: [notable], sellMods: [{ text: "Added Small Passive Skills have #% increased Effect", min: 35 }],
+      summary: `${aura} reservation jewel: ${notable} + 35% increased effect on an ilvl 84 Small Mana Reservation cluster.`,
+      steps: ["Buy an ilvl 84+ Small Mana Reservation cluster (3 passives).", `Alt + Aug until ${notable}.`, "Regal: hit 35% increased effect, or scour and alt again.", "Or Chaos-spam the rare jewel until both."],
+      methods: [
+        { name: "Alt + Regal", stages: [
+          { label: `Alt + Aug until ${notable}`, cost: [["Alt+Aug", 1]], chance: "1/40", est: true, odds: { kind: "alt", ...base, target: notableT } },
+          { label: "Regal until 35% increased effect", cost: [["Regal Orb", 1]], chance: "1/100", est: true, restart: true, odds: { kind: "regal", ...base, exclude: "AfflictionNotable", target: effectT } },
+        ] },
+        { name: "Chaos spam", stages: [
+          { label: `Chaos Orb until ${notable} + 35% effect`, cost: [["Chaos Orb", 1]], chance: "1/500", est: true, odds: { kind: "fossil", ...base, fossils: [], oneOf: "AfflictionNotable", targets: [notableT, effectT] } },
+        ] },
+      ],
+    });
   }),
   ...[
     ["cl-84-bow", "ilvl 84 Bow 12-passive (35% effect)", ENCH.bow, "Speed", ["Martial Prowess"]],

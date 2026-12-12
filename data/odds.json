@@ -1,6 +1,6 @@
 {
  "source": "RePoE 3.30.0.6",
- "generatedAt": "2026-12-12T20:59:57.673Z",
+ "generatedAt": "2026-12-12T21:22:37.403Z",
  "odds": {
   "{\"annul\":true,\"base\":\"Titanium Spirit Shield\",\"ilvl\":84,\"keep\":{\"type\":\"WeaponSpellDamage\"},\"kind\":\"reforge\",\"open\":{\"suffix\":1},\"tag\":\"physical\",\"targets\":[{\"min\":1,\"stat\":\"physical_spell_skill_gem_level_+\"}]}": {
    "p": 0.04806,
@@ -199,6 +199,66 @@
      0.9881
     ]
    ]
+  },
+  "{\"base\":\"Small Cluster Jewel\",\"ilvl\":84,\"kind\":\"alt\",\"tags\":[\"affliction_reservation_efficiency_small\"],\"target\":{\"min\":1,\"stat\":\"local_affliction_notable_grounded_commander\"}}": {
+   "p": 0.01139,
+   "note": "alt+aug: weight share among prefixes"
+  },
+  "{\"base\":\"Small Cluster Jewel\",\"exclude\":\"AfflictionNotable\",\"ilvl\":84,\"kind\":\"regal\",\"tags\":[\"affliction_reservation_efficiency_small\"],\"target\":{\"min\":35,\"stat\":\"local_affliction_jewel_small_nodes_have_effect_+%\"}}": {
+   "p": 0.01141,
+   "note": "regal: weight share among the 87 mods that can roll"
+  },
+  "{\"base\":\"Small Cluster Jewel\",\"fossils\":[],\"ilvl\":84,\"kind\":\"fossil\",\"oneOf\":\"AfflictionNotable\",\"tags\":[\"affliction_reservation_efficiency_small\"],\"targets\":[{\"min\":1,\"stat\":\"local_affliction_notable_grounded_commander\"},{\"min\":35,\"stat\":\"local_affliction_jewel_small_nodes_have_effect_+%\"}]}": {
+   "p": 0.000428,
+   "note": "2,000,000 simulated Chaos Orb rerolls"
+  },
+  "{\"base\":\"Small Cluster Jewel\",\"ilvl\":84,\"kind\":\"alt\",\"tags\":[\"affliction_reservation_efficiency_small\"],\"target\":{\"min\":1,\"stat\":\"local_affliction_notable_determined_preparation\"}}": {
+   "p": 0.03038,
+   "note": "alt+aug: weight share among prefixes"
+  },
+  "{\"base\":\"Small Cluster Jewel\",\"fossils\":[],\"ilvl\":84,\"kind\":\"fossil\",\"oneOf\":\"AfflictionNotable\",\"tags\":[\"affliction_reservation_efficiency_small\"],\"targets\":[{\"min\":1,\"stat\":\"local_affliction_notable_determined_preparation\"},{\"min\":35,\"stat\":\"local_affliction_jewel_small_nodes_have_effect_+%\"}]}": {
+   "p": 0.001122,
+   "note": "2,000,000 simulated Chaos Orb rerolls"
+  },
+  "{\"base\":\"Small Cluster Jewel\",\"ilvl\":84,\"kind\":\"alt\",\"tags\":[\"affliction_reservation_efficiency_small\"],\"target\":{\"min\":1,\"stat\":\"local_affliction_notable_graceful_preparation\"}}": {
+   "p": 0.03038,
+   "note": "alt+aug: weight share among prefixes"
+  },
+  "{\"base\":\"Small Cluster Jewel\",\"fossils\":[],\"ilvl\":84,\"kind\":\"fossil\",\"oneOf\":\"AfflictionNotable\",\"tags\":[\"affliction_reservation_efficiency_small\"],\"targets\":[{\"min\":1,\"stat\":\"local_affliction_notable_graceful_preparation\"},{\"min\":35,\"stat\":\"local_affliction_jewel_small_nodes_have_effect_+%\"}]}": {
+   "p": 0.001089,
+   "note": "2,000,000 simulated Chaos Orb rerolls"
+  },
+  "{\"base\":\"Small Cluster Jewel\",\"ilvl\":84,\"kind\":\"alt\",\"tags\":[\"affliction_reservation_efficiency_small\"],\"target\":{\"min\":1,\"stat\":\"local_affliction_notable_disciplined_preparation\"}}": {
+   "p": 0.03038,
+   "note": "alt+aug: weight share among prefixes"
+  },
+  "{\"base\":\"Small Cluster Jewel\",\"fossils\":[],\"ilvl\":84,\"kind\":\"fossil\",\"oneOf\":\"AfflictionNotable\",\"tags\":[\"affliction_reservation_efficiency_small\"],\"targets\":[{\"min\":1,\"stat\":\"local_affliction_notable_disciplined_preparation\"},{\"min\":35,\"stat\":\"local_affliction_jewel_small_nodes_have_effect_+%\"}]}": {
+   "p": 0.001116,
+   "note": "2,000,000 simulated Chaos Orb rerolls"
+  },
+  "{\"base\":\"Small Cluster Jewel\",\"ilvl\":84,\"kind\":\"alt\",\"tags\":[\"affliction_reservation_efficiency_small\"],\"target\":{\"min\":1,\"stat\":\"local_affliction_notable_pure_might\"}}": {
+   "p": 0.01139,
+   "note": "alt+aug: weight share among prefixes"
+  },
+  "{\"base\":\"Small Cluster Jewel\",\"fossils\":[],\"ilvl\":84,\"kind\":\"fossil\",\"oneOf\":\"AfflictionNotable\",\"tags\":[\"affliction_reservation_efficiency_small\"],\"targets\":[{\"min\":1,\"stat\":\"local_affliction_notable_pure_might\"},{\"min\":35,\"stat\":\"local_affliction_jewel_small_nodes_have_effect_+%\"}]}": {
+   "p": 0.000427,
+   "note": "2,000,000 simulated Chaos Orb rerolls"
+  },
+  "{\"base\":\"Small Cluster Jewel\",\"ilvl\":84,\"kind\":\"alt\",\"tags\":[\"affliction_reservation_efficiency_small\"],\"target\":{\"min\":1,\"stat\":\"local_affliction_notable_pure_guile\"}}": {
+   "p": 0.01139,
+   "note": "alt+aug: weight share among prefixes"
+  },
+  "{\"base\":\"Small Cluster Jewel\",\"fossils\":[],\"ilvl\":84,\"kind\":\"fossil\",\"oneOf\":\"AfflictionNotable\",\"tags\":[\"affliction_reservation_efficiency_small\"],\"targets\":[{\"min\":1,\"stat\":\"local_affliction_notable_pure_guile\"},{\"min\":35,\"stat\":\"local_affliction_jewel_small_nodes_have_effect_+%\"}]}": {
+   "p": 0.000421,
+   "note": "2,000,000 simulated Chaos Orb rerolls"
+  },
+  "{\"base\":\"Small Cluster Jewel\",\"ilvl\":84,\"kind\":\"alt\",\"tags\":[\"affliction_reservation_efficiency_small\"],\"target\":{\"min\":1,\"stat\":\"local_affliction_notable_pure_aptitude\"}}": {
+   "p": 0.01139,
+   "note": "alt+aug: weight share among prefixes"
+  },
+  "{\"base\":\"Small Cluster Jewel\",\"fossils\":[],\"ilvl\":84,\"kind\":\"fossil\",\"oneOf\":\"AfflictionNotable\",\"tags\":[\"affliction_reservation_efficiency_small\"],\"targets\":[{\"min\":1,\"stat\":\"local_affliction_notable_pure_aptitude\"},{\"min\":35,\"stat\":\"local_affliction_jewel_small_nodes_have_effect_+%\"}]}": {
+   "p": 0.000425,
+   "note": "2,000,000 simulated Chaos Orb rerolls"
   },
   "{\"base\":\"Spine Bow\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":2,\"stat\":\"number_of_additional_arrows\"}}": {
    "p": 0.0008625,

@@ -13,6 +13,12 @@
 //   { kind: "magic", base, ilvl, prefix: target, suffix: target } – magic item (e.g. a flask): alt spam,
 //       and an Aug when an alt gives only one of the two. p per alt = a × b (a, b = each target's weight
 //       share on its side); an alt gives one mod half the time, either side, so ¼ × (a + b) Augs per alt.
+//   { kind: "regal", base, ilvl, target, exclude? } – a Regal on a magic item adds the target: its weight
+//       share among the mods that can still roll (exclude: a mod-type prefix the item already has one of,
+//       e.g. "AfflictionNotable" – a small cluster takes one notable).
+//   Any kind also takes tags: [extra base tags], e.g. a cluster jewel's enchant tag
+//       ("affliction_reservation_efficiency_small"), and rerolls take oneOf: "<mod-type prefix>" – at most
+//       one mod of those types (one notable on a small cluster).
 //   { kind: "annulAug", base, ilvl, target } – a magic item with the wanted prefix and a bad suffix:
 //       annul (½ removes the prefix and the item is lost), Aug for the target suffix, repeat. Per item:
 //       p = b / (1 + b), 2 / (1 + b) annuls and 1 / (1 + b) Augs.
@@ -40,7 +46,7 @@ const SIMS = Number(process.env.SIMS || 80000);
 
 // Rare mod-count distribution (community-measured): items 4/5/6 mods, jewels 3/4.
 const RARE_COUNTS = { item: [[4, 8 / 12], [5, 3 / 12], [6, 1 / 12]], jewel: [[3, 0.5], [4, 0.5]] };
-const AFFIX_CAP = { item: 3, jewel: 2, abyss_jewel: 2 };
+const AFFIX_CAP = { item: 3, jewel: 2, abyss_jewel: 2, affliction_jewel: 2 };
 const INFLUENCE_TAG = { shaper: "shaper", elder: "elder", crusader: "crusader", redeemer: "eyrie", hunter: "basilisk", warlord: "adjudicator" };
 const SLOT_TAGS = ["shield", "helmet", "gloves", "boots", "body_armour", "amulet", "ring", "belt", "quiver", "bow", "wand", "sceptre", "rune_dagger", "dagger", "claw", "staff", "warstaff",
   "2h_sword", "2h_axe", "2h_mace", "sword", "axe", "mace"];
@@ -71,12 +77,12 @@ function main(data, keep = {}) {
   for (const b of Object.values(bases)) if (!baseByName[b.name] && b.release_state !== "unreleased") baseByName[b.name] = b;
 
   const poolCache = {};
-  function pool(baseName, ilvl, influences = []) {
-    const key = `${baseName}|${ilvl}|${influences.join(",")}`;
+  function pool(baseName, ilvl, influences = [], extraTags = []) {
+    const key = `${baseName}|${ilvl}|${influences.join(",")}|${extraTags.join(",")}`;
     if (poolCache[key]) return poolCache[key];
     const b = baseByName[baseName];
     if (!b) throw new Error(`Unknown base ${baseName}`);
-    const tags = new Set(b.tags);
+    const tags = new Set([...b.tags, ...extraTags]);
     const slot = SLOT_TAGS.find((t) => b.tags.includes(t));
     for (const inf of influences) {
       if (!INFLUENCE_TAG[inf] || !slot) throw new Error(`Can't add ${inf} influence to ${baseName}`);
@@ -96,7 +102,7 @@ function main(data, keep = {}) {
   const targetsOf = (o) => o.targets || [o.target];
 
   function alt(o) {
-    const p = pool(o.base, o.ilvl, o.influences);
+    const p = pool(o.base, o.ilvl, o.influences, o.tags);
     let best = 0, side = null;
     for (const s of ["prefix", "suffix"]) {
       const W = p.mods.filter((x) => x.m.generation_type === s).reduce((a, x) => a + x.w, 0);
@@ -108,7 +114,7 @@ function main(data, keep = {}) {
 
   // Weight share of the mods on one side that roll the target
   function share(o, side, t) {
-    const p = pool(o.base, o.ilvl, o.influences);
+    const p = pool(o.base, o.ilvl, o.influences, o.tags);
     const list = p.mods.filter((x) => x.m.generation_type === side);
     const W = list.reduce((a, x) => a + x.w, 0);
     if (!W) throw new Error(`no ${side}es on ${o.base}`);
@@ -120,6 +126,14 @@ function main(data, keep = {}) {
     return { p: a * b, note: `alt+aug: prefix 1/${(1 / a).toFixed(1)} × suffix 1/${(1 / b).toFixed(1)} per alt`, extraCost: [["Orb of Augmentation", Number((0.25 * (a + b)).toFixed(4))]] };
   }
 
+  function regal(o) {
+    const p = pool(o.base, o.ilvl, o.influences, o.tags);
+    const can = p.mods.filter((x) => !(o.exclude && x.m.type.startsWith(o.exclude)));
+    const W = can.reduce((a, x) => a + x.w, 0);
+    const hit = can.reduce((a, x) => a + x.w * rollFraction(x.m, o.target), 0);
+    return { p: hit / W, note: `regal: weight share among the ${can.length} mods that can roll` };
+  }
+
   function annulAug(o) {
     const b = share(o, "suffix", o.target);
     return { p: b / (1 + b), note: `annul + aug: suffix 1/${(1 / b).toFixed(1)}, half the annuls remove the prefix`, extraCost: [["Orb of Annulment", Number((2 / (1 + b)).toFixed(4))], ["Orb of Augmentation", Number((1 / (1 + b)).toFixed(4))]] };
@@ -127,12 +141,14 @@ function main(data, keep = {}) {
 
   // Monte Carlo rare reroll. `first` optionally forces/limits the first mod (essence or Harvest tag).
   function rare(o, { mult = [], first = null } = {}) {
-    const p = pool(o.base, o.ilvl, o.influences);
+    const p = pool(o.base, o.ilvl, o.influences, o.tags);
     const targets = targetsOf(o);
     const cand = p.mods.map(({ m, w }) => {
       let ww = w;
       for (const list of mult) for (const { tag, weight } of list) if ((m.implicit_tags || []).includes(tag)) ww *= weight / 100;
-      return { m, w: ww, groups: new Set(m.groups), hit: targets.map((t) => rollFraction(m, t)) };
+      const groups = new Set(m.groups);
+      if (o.oneOf && m.type.startsWith(o.oneOf)) groups.add(`oneOf:${o.oneOf}`);
+      return { m, w: ww, groups, hit: targets.map((t) => rollFraction(m, t)) };
     }).filter((x) => x.w > 0);
     const kind = p.base.domain === "item" ? "item" : "jewel";
     const counts = RARE_COUNTS[kind];
@@ -201,7 +217,7 @@ function main(data, keep = {}) {
       if (!f) throw new Error(`Unknown fossil ${n}`);
       return [...(f.positive_mod_weights || []), ...(f.negative_mod_weights || [])];
     });
-    return result(rare(o, { mult }), `${SIMS.toLocaleString("en-US")} simulated fossil rerolls`);
+    return result(rare(o, { mult }), `${SIMS.toLocaleString("en-US")} simulated ${mult.length ? "fossil" : "Chaos Orb"} rerolls`);
   }
 
   function reforge(o) {
@@ -225,7 +241,7 @@ function main(data, keep = {}) {
   for (const [key, o] of specs) {
     if (keep[key]) { out[key] = keep[key]; continue; }
     try {
-      const fn = { alt, fossil, reforge, essence, magic, annulAug }[o.kind];
+      const fn = { alt, fossil, reforge, essence, magic, annulAug, regal }[o.kind];
       if (!fn) throw new Error(`unknown kind ${o.kind}`);
       const r = fn(o);
       out[key] = { ...r, p: Number(r.p.toPrecision(4)) };

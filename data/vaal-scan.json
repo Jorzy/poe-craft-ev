@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-12T19:05:54.451Z",
+ "generatedAt": "2026-12-12T22:22:38.871Z",
  "candidates": 828,
- "covered": 147,
+ "covered": 167,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -912,6 +912,126 @@
    "at": "2026-12-12T19:05:54.450Z",
    "total": 348,
    "min": 325,
+   "hits": []
+  },
+  "Anathema": {
+   "at": "2026-12-12T22:01:36.996Z",
+   "total": 51,
+   "min": 7575,
+   "hits": []
+  },
+  "Inextricable Fate": {
+   "at": "2026-12-12T22:02:40.159Z",
+   "total": 50,
+   "min": 234,
+   "hits": []
+  },
+  "Hyaon's Fury": {
+   "at": "2026-12-12T22:03:43.072Z",
+   "total": 282,
+   "min": 115,
+   "hits": []
+  },
+  "Torchoak Step": {
+   "at": "2026-12-12T22:04:56.601Z",
+   "total": 412,
+   "min": 240,
+   "hits": []
+  },
+  "Nomic's Storm": {
+   "at": "2026-12-12T22:06:10.964Z",
+   "total": 172,
+   "min": 240,
+   "hits": []
+  },
+  "Ascent From Flesh": {
+   "at": "2026-12-12T22:07:13.903Z",
+   "total": 104,
+   "min": 206,
+   "hits": []
+  },
+  "Kalisa's Grace": {
+   "at": "2026-12-12T22:08:28.104Z",
+   "total": 320,
+   "min": 307,
+   "hits": []
+  },
+  "Cane of Unravelling": {
+   "at": "2026-12-12T22:09:31.804Z",
+   "total": 77,
+   "min": 223,
+   "hits": []
+  },
+  "Reckless Defence": {
+   "at": "2026-12-12T22:09:48.685Z",
+   "total": 130,
+   "min": 234,
+   "hits": []
+  },
+  "Bones of Ullr": {
+   "at": "2026-12-12T22:10:57.613Z",
+   "total": 419,
+   "min": 240,
+   "hits": []
+  },
+  "Stormfire": {
+   "at": "2026-12-12T22:12:11.126Z",
+   "total": 301,
+   "min": 538,
+   "hits": []
+  },
+  "Maligaro's Restraint": {
+   "at": "2026-12-12T22:13:14.146Z",
+   "total": 89,
+   "min": 206,
+   "hits": []
+  },
+  "Chernobog's Pillar": {
+   "at": "2026-12-12T22:14:27.658Z",
+   "total": 207,
+   "min": 295,
+   "hits": []
+  },
+  "Singularity": {
+   "at": "2026-12-12T22:15:42.075Z",
+   "total": 389,
+   "min": 165,
+   "hits": []
+  },
+  "Quill Rain": {
+   "at": "2026-12-12T22:16:45.168Z",
+   "total": 152,
+   "min": 359,
+   "hits": []
+  },
+  "Kikazaru": {
+   "at": "2026-12-12T22:18:05.766Z",
+   "total": 178,
+   "min": 538,
+   "hits": []
+  },
+  "Bloodbond": {
+   "at": "2026-12-12T22:19:08.784Z",
+   "total": 238,
+   "min": 229,
+   "hits": []
+  },
+  "The Three Dragons": {
+   "at": "2026-12-12T22:20:22.303Z",
+   "total": 214,
+   "min": 309,
+   "hits": []
+  },
+  "Ikiaho's Promise": {
+   "at": "2026-12-12T22:21:35.853Z",
+   "total": 132,
+   "min": 294,
+   "hits": []
+  },
+  "Twyzel": {
+   "at": "2026-12-12T22:22:38.871Z",
+   "total": 193,
+   "min": 193,
    "hits": []
   }
  },

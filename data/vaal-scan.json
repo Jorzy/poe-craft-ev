@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-12T02:42:22.424Z",
- "candidates": 822,
- "covered": 117,
+ "generatedAt": "2026-12-12T05:43:33.755Z",
+ "candidates": 824,
+ "covered": 136,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -731,6 +731,122 @@
    "total": 362,
    "min": 466,
    "hits": []
+  },
+  "Victario's Influence": {
+   "at": "2026-12-12T05:22:51.771Z",
+   "total": 1400,
+   "min": 261,
+   "hits": []
+  },
+  "Araku Tiki": {
+   "at": "2026-12-12T05:23:54.737Z",
+   "total": 100,
+   "min": 363,
+   "hits": []
+  },
+  "Cloak of Flame": {
+   "at": "2026-12-12T05:25:08.314Z",
+   "total": 451,
+   "min": 1122,
+   "hits": []
+  },
+  "Unwilling Embrace": {
+   "at": "2026-12-12T05:26:21.793Z",
+   "total": 213,
+   "min": 400,
+   "hits": []
+  },
+  "Winterheart": {
+   "at": "2026-12-12T05:27:24.831Z",
+   "total": 109,
+   "min": 363,
+   "hits": []
+  },
+  "Ancestral Vision": {
+   "at": "2026-12-12T05:28:28.481Z",
+   "total": 41,
+   "min": 1402,
+   "hits": [
+    "CorruptedBloodImmunity"
+   ]
+  },
+  "Praxis": {
+   "at": "2026-12-12T05:29:52.832Z",
+   "total": 259,
+   "min": 588,
+   "hits": []
+  },
+  "The Broken Crown": {
+   "at": "2026-12-12T05:31:06.358Z",
+   "total": 158,
+   "min": 353,
+   "hits": []
+  },
+  "Stormcharger": {
+   "at": "2026-12-12T05:32:19.886Z",
+   "total": 347,
+   "min": 274,
+   "hits": []
+  },
+  "Death's Oath": {
+   "at": "2026-12-12T05:33:22.957Z",
+   "total": 180,
+   "min": 717,
+   "hits": []
+  },
+  "Thousand Ribbons": {
+   "at": "2026-12-12T05:34:25.939Z",
+   "total": 132,
+   "min": 753,
+   "hits": []
+  },
+  "Essence Worm": {
+   "at": "2026-12-12T05:35:50.304Z",
+   "total": 184,
+   "min": 400,
+   "hits": []
+  },
+  "Prismweave": {
+   "at": "2026-12-12T05:36:53.321Z",
+   "total": 214,
+   "min": 347,
+   "hits": []
+  },
+  "Inertia": {
+   "at": "2026-12-12T05:37:35.268Z",
+   "total": 134,
+   "min": 268,
+   "hits": []
+  },
+  "Grattus Signet": {
+   "at": "2026-12-12T05:38:48.858Z",
+   "total": 159,
+   "min": 400,
+   "hits": []
+  },
+  "Gang's Momentum": {
+   "at": "2026-12-12T05:40:02.371Z",
+   "total": 417,
+   "min": 274,
+   "hits": []
+  },
+  "Siegebreaker": {
+   "at": "2026-12-12T05:41:06.000Z",
+   "total": 155,
+   "min": 236,
+   "hits": []
+  },
+  "Facebreaker": {
+   "at": "2026-12-12T05:42:20.265Z",
+   "total": 1185,
+   "min": 350,
+   "hits": []
+  },
+  "Void Battery": {
+   "at": "2026-12-12T05:43:33.755Z",
+   "total": 260,
+   "min": 1565,
+   "hits": []
   }
  },
  "pairs": [
@@ -831,6 +947,32 @@
    ],
    "cheaper": 0,
    "at": "2026-12-10T22:32:09.020Z"
+  },
+  {
+   "name": "Ancestral Vision",
+   "type": "Viridian Jewel",
+   "slot": "Jewel",
+   "sockets": false,
+   "basePrice": 10,
+   "baseListings": 1960,
+   "mod": "V2CorruptedBloodImmunityCorrupted",
+   "modType": "CorruptedBloodImmunity",
+   "text": "Corrupted Blood cannot be inflicted on you",
+   "tradeId": "implicit.stat_1658498488",
+   "weight": 1000,
+   "pool": 21000,
+   "level": 33,
+   "p": 0.01190476,
+   "breakEven": 934.08,
+   "seen": [
+    2747.3,
+    3022.03,
+    3296.76,
+    3571.49,
+    3571.49
+   ],
+   "cheaper": 0,
+   "at": "2026-12-12T05:27:56.328Z"
   },
   {
    "name": "Immutable Force",

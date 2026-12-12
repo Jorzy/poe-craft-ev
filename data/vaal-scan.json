@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-11T23:41:09.036Z",
- "candidates": 823,
- "covered": 96,
+ "generatedAt": "2026-12-12T02:42:22.424Z",
+ "candidates": 822,
+ "covered": 117,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -610,6 +610,126 @@
    "at": "2026-12-11T23:41:09.036Z",
    "total": 207,
    "min": 365,
+   "hits": []
+  },
+  "Seven Teachings": {
+   "at": "2026-12-12T02:21:42.747Z",
+   "total": 35,
+   "min": 1358,
+   "hits": []
+  },
+  "Belt of the Deceiver": {
+   "at": "2026-12-12T02:22:45.773Z",
+   "total": 189,
+   "min": 227,
+   "hits": []
+  },
+  "Victario's Flight": {
+   "at": "2026-12-12T02:23:48.816Z",
+   "total": 163,
+   "min": 264,
+   "hits": []
+  },
+  "Efficient Training": {
+   "at": "2026-12-12T02:24:05.668Z",
+   "total": 60,
+   "min": 258,
+   "hits": []
+  },
+  "Perandus Blazon": {
+   "at": "2026-12-12T02:25:02.339Z",
+   "total": 185,
+   "min": 227,
+   "hits": []
+  },
+  "The Warden's Brand": {
+   "at": "2026-12-12T02:26:15.858Z",
+   "total": 83,
+   "min": 385,
+   "hits": []
+  },
+  "Zahndethus' Cassock": {
+   "at": "2026-12-12T02:27:19.576Z",
+   "total": 150,
+   "min": 251,
+   "hits": []
+  },
+  "Malachai's Loop": {
+   "at": "2026-12-12T02:28:33.139Z",
+   "total": 578,
+   "min": 325,
+   "hits": []
+  },
+  "Gluttony": {
+   "at": "2026-12-12T02:29:36.117Z",
+   "total": 135,
+   "min": 227,
+   "hits": []
+  },
+  "Bloodnotch": {
+   "at": "2026-12-12T02:30:58.585Z",
+   "total": 167,
+   "min": 636,
+   "hits": []
+  },
+  "Corpse Rose": {
+   "at": "2026-12-12T02:31:51.121Z",
+   "total": 48,
+   "min": 212,
+   "hits": []
+  },
+  "Abyssus": {
+   "at": "2026-12-12T02:33:04.664Z",
+   "total": 360,
+   "min": 1006,
+   "hits": []
+  },
+  "Romira's Banquet": {
+   "at": "2026-12-12T02:34:18.177Z",
+   "total": 221,
+   "min": 385,
+   "hits": []
+  },
+  "Allure": {
+   "at": "2026-12-12T02:35:21.200Z",
+   "total": 116,
+   "min": 169,
+   "hits": []
+  },
+  "Moonsorrow": {
+   "at": "2026-12-12T02:36:24.298Z",
+   "total": 160,
+   "min": 212,
+   "hits": []
+  },
+  "Bane of the Apostate": {
+   "at": "2026-12-12T02:37:27.939Z",
+   "total": 95,
+   "min": 245,
+   "hits": []
+  },
+  "Extractor Mentis": {
+   "at": "2026-12-12T02:38:52.295Z",
+   "total": 115,
+   "min": 349,
+   "hits": []
+  },
+  "The Consuming Dark": {
+   "at": "2026-12-12T02:39:55.401Z",
+   "total": 153,
+   "min": 248,
+   "hits": []
+  },
+  "Lioneye's Paws": {
+   "at": "2026-12-12T02:41:08.893Z",
+   "total": 245,
+   "min": 264,
+   "hits": []
+  },
+  "Rise of the Phoenix": {
+   "at": "2026-12-12T02:42:22.423Z",
+   "total": 362,
+   "min": 466,
    "hits": []
   }
  },

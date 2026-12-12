@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T21:36:39.420Z",
+ "generatedAt": "2026-12-12T22:01:13.920Z",
  "recipes": {},
  "fallbackPrices": {},
  "crafts": [
@@ -450,6 +450,3463 @@
         [
          "Greater Essence of the Body",
          1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-staff-spell-cast",
+   "name": "Staff: +4 Spell Skills + Greater Alacrity",
+   "group": "Gear",
+   "category": "Weapon",
+   "tier": "$$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Caster staff: magic staff with +4 to Level of all Spell Skills, Greater Essence of Alacrity for 34–37% cast speed.",
+   "steps": [
+    "Buy a magic staff with +4 to Level of all Spell Skills.",
+    "Greater Essence of Alacrity: rare with (34–37)% increased Cast Speed – no chance involved.",
+    "Optionally exalt the open slots before selling."
+   ],
+   "sell": {
+    "category": "weapon.staff",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "# to Level of all Spell Skills",
+      "min": 4
+     },
+     {
+      "text": "#% increased Cast Speed",
+      "min": 34
+     }
+    ],
+    "anyKind": []
+   },
+   "methods": [
+    {
+     "id": "ess",
+     "name": "Greater Essence of Alacrity",
+     "base": {
+      "trade": {
+       "category": "weapon.staff",
+       "rarity": "magic",
+       "mods": [
+        {
+         "text": "# to Level of all Spell Skills",
+         "min": 4
+        }
+       ]
+      },
+      "note": "Magic staff with +4 to Level of all Spell Skills (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of Alacrity (adds (34–37)% increased Cast Speed)",
+       "cost": [
+        [
+         "Greater Essence of Alacrity",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-wand-spell-cast",
+   "name": "Wand: +3 Spell Skills + Greater Alacrity",
+   "group": "Gear",
+   "category": "Weapon",
+   "tier": "$$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Caster wand: magic wand with +3 to Level of all Spell Skills, Greater Essence of Alacrity for 22–24% cast speed.",
+   "steps": [
+    "Buy a magic wand with +3 to Level of all Spell Skills.",
+    "Greater Essence of Alacrity: rare with (22–24)% increased Cast Speed – no chance involved.",
+    "Optionally exalt the open slots before selling."
+   ],
+   "sell": {
+    "category": "weapon.wand",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "# to Level of all Spell Skills",
+      "min": 3
+     },
+     {
+      "text": "#% increased Cast Speed",
+      "min": 22
+     }
+    ],
+    "anyKind": []
+   },
+   "methods": [
+    {
+     "id": "ess",
+     "name": "Greater Essence of Alacrity",
+     "base": {
+      "trade": {
+       "category": "weapon.wand",
+       "rarity": "magic",
+       "mods": [
+        {
+         "text": "# to Level of all Spell Skills",
+         "min": 3
+        }
+       ]
+      },
+      "note": "Magic wand with +3 to Level of all Spell Skills (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of Alacrity (adds (22–24)% increased Cast Speed)",
+       "cost": [
+        [
+         "Greater Essence of Alacrity",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-body-life-def",
+   "name": "Body Armour: 200+ life + Greater Enhancement",
+   "group": "Gear",
+   "category": "Body Armour",
+   "tier": "$$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Body armour: magic body with +200 or more life, Greater Essence of Enhancement for 68–79% increased Armour, Evasion and Energy Shield.",
+   "steps": [
+    "Buy a magic body armour with +200 or more to maximum Life.",
+    "Greater Essence of Enhancement: rare with (68–79)% increased Armour, Evasion and Energy Shield – no chance involved.",
+    "Optionally exalt the open slots before selling."
+   ],
+   "sell": {
+    "category": "armour.chest",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "# to maximum Life",
+      "min": 200
+     },
+     {
+      "text": "#% increased Armour, Evasion and Energy Shield",
+      "min": 68
+     }
+    ],
+    "anyKind": []
+   },
+   "methods": [
+    {
+     "id": "ess",
+     "name": "Greater Essence of Enhancement",
+     "base": {
+      "trade": {
+       "category": "armour.chest",
+       "rarity": "magic",
+       "mods": [
+        {
+         "text": "# to maximum Life",
+         "min": 200
+        }
+       ]
+      },
+      "note": "Magic body armour with +200 or more to maximum Life (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of Enhancement (adds (68–79)% increased Armour, Evasion and Energy Shield)",
+       "cost": [
+        [
+         "Greater Essence of Enhancement",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-belt-life-fire",
+   "name": "Belt: 140+ life + Greater Insulation",
+   "group": "Gear",
+   "category": "Belt",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Belt: magic belt with +140 or more life, Greater Essence of Insulation for 31–35% fire resistance.",
+   "steps": [
+    "Buy a magic belt with +140 or more to maximum Life.",
+    "Greater Essence of Insulation: rare with +(31–35)% to Fire Resistance – no chance involved.",
+    "Optionally exalt the open slots before selling."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "# to maximum Life",
+      "min": 140
+     },
+     {
+      "text": "#% to Fire Resistance",
+      "min": 31
+     }
+    ],
+    "anyKind": []
+   },
+   "methods": [
+    {
+     "id": "ess",
+     "name": "Greater Essence of Insulation",
+     "base": {
+      "trade": {
+       "category": "accessory.belt",
+       "rarity": "magic",
+       "mods": [
+        {
+         "text": "# to maximum Life",
+         "min": 140
+        }
+       ]
+      },
+      "note": "Magic belt with +140 or more to maximum Life (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of Insulation (adds +(31–35)% to Fire Resistance)",
+       "cost": [
+        [
+         "Greater Essence of Insulation",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-ring-allres-life",
+   "name": "Ring: 15%+ all res + Essence of the Body",
+   "group": "Gear",
+   "category": "Ring",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Ring: magic ring with 15–16% to all Elemental Resistances, Essence of the Body for 80–99 life (Greater Body doesn't go on rings).",
+   "steps": [
+    "Buy a magic ring with +15% or more to all Elemental Resistances.",
+    "Essence of the Body: rare with +(80–99) to maximum Life – no chance involved.",
+    "Optionally exalt the open slots before selling."
+   ],
+   "sell": {
+    "category": "accessory.ring",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "#% to all Elemental Resistances",
+      "min": 15
+     },
+     {
+      "text": "# to maximum Life",
+      "min": 80
+     }
+    ],
+    "anyKind": []
+   },
+   "methods": [
+    {
+     "id": "ess",
+     "name": "Essence of the Body",
+     "base": {
+      "trade": {
+       "category": "accessory.ring",
+       "rarity": "magic",
+       "mods": [
+        {
+         "text": "#% to all Elemental Resistances",
+         "min": 15
+        }
+       ]
+      },
+      "note": "Magic ring with +15% or more to all Elemental Resistances (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Essence of the Body (adds +(80–99) to maximum Life)",
+       "cost": [
+        [
+         "Essence of the Body",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gloves-as-life",
+   "name": "Gloves: T1 attack speed + Greater Body",
+   "group": "Gear",
+   "category": "Gloves",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Attack gloves: magic gloves with 14–16% attack speed, Greater Essence of the Body for 100–119 life.",
+   "steps": [
+    "Buy a magic gloves with 14% or more increased Attack Speed.",
+    "Greater Essence of the Body: rare with +(100–119) to maximum Life – no chance involved.",
+    "Optionally exalt the open slots before selling."
+   ],
+   "sell": {
+    "category": "armour.gloves",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "#% increased Attack Speed",
+      "min": 14
+     },
+     {
+      "text": "# to maximum Life",
+      "min": 100
+     }
+    ],
+    "anyKind": []
+   },
+   "methods": [
+    {
+     "id": "ess",
+     "name": "Greater Essence of the Body",
+     "base": {
+      "trade": {
+       "category": "armour.gloves",
+       "rarity": "magic",
+       "mods": [
+        {
+         "text": "#% increased Attack Speed",
+         "min": 14
+        }
+       ]
+      },
+      "note": "Magic gloves with 14% or more increased Attack Speed (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of the Body (adds +(100–119) to maximum Life)",
+       "cost": [
+        [
+         "Greater Essence of the Body",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-helmet-minion-life",
+   "name": "Helmet: +2 Minion Skills + Greater Body",
+   "group": "Gear",
+   "category": "Helmet",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Minion helmet: magic helmet with +2 to Level of all Minion Skills, Greater Essence of the Body for 120–139 life.",
+   "steps": [
+    "Buy a magic helmet with +2 to Level of all Minion Skills.",
+    "Greater Essence of the Body: rare with +(120–139) to maximum Life – no chance involved.",
+    "Optionally exalt the open slots before selling."
+   ],
+   "sell": {
+    "category": "armour.helmet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "# to Level of all Minion Skills",
+      "min": 2
+     },
+     {
+      "text": "# to maximum Life",
+      "min": 120
+     }
+    ],
+    "anyKind": []
+   },
+   "methods": [
+    {
+     "id": "ess",
+     "name": "Greater Essence of the Body",
+     "base": {
+      "trade": {
+       "category": "armour.helmet",
+       "rarity": "magic",
+       "mods": [
+        {
+         "text": "# to Level of all Minion Skills",
+         "min": 2
+        }
+       ]
+      },
+      "note": "Magic helmet with +2 to Level of all Minion Skills (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of the Body (adds +(120–139) to maximum Life)",
+       "cost": [
+        [
+         "Greater Essence of the Body",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-essence-of-abrasion",
+   "name": "3× Lesser Essence of Abrasion → Essence of Abrasion",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Essence of Abrasion become 1 Essence of Abrasion. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Essence of Abrasion (bulk).",
+    "Reforging Bench: combine into Essence of Abrasion.",
+    "Sell Essence of Abrasion in bulk."
+   ],
+   "sellNinja": "Essence of Abrasion",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Essence of Abrasion",
+       "cost": [
+        [
+         "Lesser Essence of Abrasion",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-essence-of-abrasion",
+   "name": "3× Essence of Abrasion → Greater Essence of Abrasion",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Essence of Abrasion become 1 Greater Essence of Abrasion. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Essence of Abrasion (bulk).",
+    "Reforging Bench: combine into Greater Essence of Abrasion.",
+    "Sell Greater Essence of Abrasion in bulk."
+   ],
+   "sellNinja": "Greater Essence of Abrasion",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Essence of Abrasion",
+       "cost": [
+        [
+         "Essence of Abrasion",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-essence-of-alacrity",
+   "name": "3× Lesser Essence of Alacrity → Essence of Alacrity",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Essence of Alacrity become 1 Essence of Alacrity. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Essence of Alacrity (bulk).",
+    "Reforging Bench: combine into Essence of Alacrity.",
+    "Sell Essence of Alacrity in bulk."
+   ],
+   "sellNinja": "Essence of Alacrity",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Essence of Alacrity",
+       "cost": [
+        [
+         "Lesser Essence of Alacrity",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-essence-of-alacrity",
+   "name": "3× Essence of Alacrity → Greater Essence of Alacrity",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Essence of Alacrity become 1 Greater Essence of Alacrity. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Essence of Alacrity (bulk).",
+    "Reforging Bench: combine into Greater Essence of Alacrity.",
+    "Sell Greater Essence of Alacrity in bulk."
+   ],
+   "sellNinja": "Greater Essence of Alacrity",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Essence of Alacrity",
+       "cost": [
+        [
+         "Essence of Alacrity",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-essence-of-battle",
+   "name": "3× Lesser Essence of Battle → Essence of Battle",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Essence of Battle become 1 Essence of Battle. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Essence of Battle (bulk).",
+    "Reforging Bench: combine into Essence of Battle.",
+    "Sell Essence of Battle in bulk."
+   ],
+   "sellNinja": "Essence of Battle",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Essence of Battle",
+       "cost": [
+        [
+         "Lesser Essence of Battle",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-essence-of-battle",
+   "name": "3× Essence of Battle → Greater Essence of Battle",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Essence of Battle become 1 Greater Essence of Battle. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Essence of Battle (bulk).",
+    "Reforging Bench: combine into Greater Essence of Battle.",
+    "Sell Greater Essence of Battle in bulk."
+   ],
+   "sellNinja": "Greater Essence of Battle",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Essence of Battle",
+       "cost": [
+        [
+         "Essence of Battle",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-essence-of-command",
+   "name": "3× Lesser Essence of Command → Essence of Command",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Essence of Command become 1 Essence of Command. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Essence of Command (bulk).",
+    "Reforging Bench: combine into Essence of Command.",
+    "Sell Essence of Command in bulk."
+   ],
+   "sellNinja": "Essence of Command",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Essence of Command",
+       "cost": [
+        [
+         "Lesser Essence of Command",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-essence-of-command",
+   "name": "3× Essence of Command → Greater Essence of Command",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Essence of Command become 1 Greater Essence of Command. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Essence of Command (bulk).",
+    "Reforging Bench: combine into Greater Essence of Command.",
+    "Sell Greater Essence of Command in bulk."
+   ],
+   "sellNinja": "Greater Essence of Command",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Essence of Command",
+       "cost": [
+        [
+         "Essence of Command",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-essence-of-electricity",
+   "name": "3× Lesser Essence of Electricity → Essence of Electricity",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Essence of Electricity become 1 Essence of Electricity. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Essence of Electricity (bulk).",
+    "Reforging Bench: combine into Essence of Electricity.",
+    "Sell Essence of Electricity in bulk."
+   ],
+   "sellNinja": "Essence of Electricity",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Essence of Electricity",
+       "cost": [
+        [
+         "Lesser Essence of Electricity",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-essence-of-electricity",
+   "name": "3× Essence of Electricity → Greater Essence of Electricity",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Essence of Electricity become 1 Greater Essence of Electricity. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Essence of Electricity (bulk).",
+    "Reforging Bench: combine into Greater Essence of Electricity.",
+    "Sell Greater Essence of Electricity in bulk."
+   ],
+   "sellNinja": "Greater Essence of Electricity",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Essence of Electricity",
+       "cost": [
+        [
+         "Essence of Electricity",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-essence-of-enhancement",
+   "name": "3× Lesser Essence of Enhancement → Essence of Enhancement",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Essence of Enhancement become 1 Essence of Enhancement. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Essence of Enhancement (bulk).",
+    "Reforging Bench: combine into Essence of Enhancement.",
+    "Sell Essence of Enhancement in bulk."
+   ],
+   "sellNinja": "Essence of Enhancement",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Essence of Enhancement",
+       "cost": [
+        [
+         "Lesser Essence of Enhancement",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-essence-of-enhancement",
+   "name": "3× Essence of Enhancement → Greater Essence of Enhancement",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Essence of Enhancement become 1 Greater Essence of Enhancement. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Essence of Enhancement (bulk).",
+    "Reforging Bench: combine into Greater Essence of Enhancement.",
+    "Sell Greater Essence of Enhancement in bulk."
+   ],
+   "sellNinja": "Greater Essence of Enhancement",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Essence of Enhancement",
+       "cost": [
+        [
+         "Essence of Enhancement",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-essence-of-flames",
+   "name": "3× Lesser Essence of Flames → Essence of Flames",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Essence of Flames become 1 Essence of Flames. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Essence of Flames (bulk).",
+    "Reforging Bench: combine into Essence of Flames.",
+    "Sell Essence of Flames in bulk."
+   ],
+   "sellNinja": "Essence of Flames",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Essence of Flames",
+       "cost": [
+        [
+         "Lesser Essence of Flames",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-essence-of-flames",
+   "name": "3× Essence of Flames → Greater Essence of Flames",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Essence of Flames become 1 Greater Essence of Flames. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Essence of Flames (bulk).",
+    "Reforging Bench: combine into Greater Essence of Flames.",
+    "Sell Greater Essence of Flames in bulk."
+   ],
+   "sellNinja": "Greater Essence of Flames",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Essence of Flames",
+       "cost": [
+        [
+         "Essence of Flames",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-essence-of-grounding",
+   "name": "3× Lesser Essence of Grounding → Essence of Grounding",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Essence of Grounding become 1 Essence of Grounding. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Essence of Grounding (bulk).",
+    "Reforging Bench: combine into Essence of Grounding.",
+    "Sell Essence of Grounding in bulk."
+   ],
+   "sellNinja": "Essence of Grounding",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Essence of Grounding",
+       "cost": [
+        [
+         "Lesser Essence of Grounding",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-essence-of-grounding",
+   "name": "3× Essence of Grounding → Greater Essence of Grounding",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Essence of Grounding become 1 Greater Essence of Grounding. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Essence of Grounding (bulk).",
+    "Reforging Bench: combine into Greater Essence of Grounding.",
+    "Sell Greater Essence of Grounding in bulk."
+   ],
+   "sellNinja": "Greater Essence of Grounding",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Essence of Grounding",
+       "cost": [
+        [
+         "Essence of Grounding",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-essence-of-haste",
+   "name": "3× Lesser Essence of Haste → Essence of Haste",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Essence of Haste become 1 Essence of Haste. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Essence of Haste (bulk).",
+    "Reforging Bench: combine into Essence of Haste.",
+    "Sell Essence of Haste in bulk."
+   ],
+   "sellNinja": "Essence of Haste",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Essence of Haste",
+       "cost": [
+        [
+         "Lesser Essence of Haste",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-essence-of-haste",
+   "name": "3× Essence of Haste → Greater Essence of Haste",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Essence of Haste become 1 Greater Essence of Haste. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Essence of Haste (bulk).",
+    "Reforging Bench: combine into Greater Essence of Haste.",
+    "Sell Greater Essence of Haste in bulk."
+   ],
+   "sellNinja": "Greater Essence of Haste",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Essence of Haste",
+       "cost": [
+        [
+         "Essence of Haste",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-essence-of-ice",
+   "name": "3× Lesser Essence of Ice → Essence of Ice",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Essence of Ice become 1 Essence of Ice. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Essence of Ice (bulk).",
+    "Reforging Bench: combine into Essence of Ice.",
+    "Sell Essence of Ice in bulk."
+   ],
+   "sellNinja": "Essence of Ice",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Essence of Ice",
+       "cost": [
+        [
+         "Lesser Essence of Ice",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-essence-of-ice",
+   "name": "3× Essence of Ice → Greater Essence of Ice",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Essence of Ice become 1 Greater Essence of Ice. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Essence of Ice (bulk).",
+    "Reforging Bench: combine into Greater Essence of Ice.",
+    "Sell Greater Essence of Ice in bulk."
+   ],
+   "sellNinja": "Greater Essence of Ice",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Essence of Ice",
+       "cost": [
+        [
+         "Essence of Ice",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-essence-of-insulation",
+   "name": "3× Lesser Essence of Insulation → Essence of Insulation",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Essence of Insulation become 1 Essence of Insulation. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Essence of Insulation (bulk).",
+    "Reforging Bench: combine into Essence of Insulation.",
+    "Sell Essence of Insulation in bulk."
+   ],
+   "sellNinja": "Essence of Insulation",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Essence of Insulation",
+       "cost": [
+        [
+         "Lesser Essence of Insulation",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-essence-of-insulation",
+   "name": "3× Essence of Insulation → Greater Essence of Insulation",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Essence of Insulation become 1 Greater Essence of Insulation. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Essence of Insulation (bulk).",
+    "Reforging Bench: combine into Greater Essence of Insulation.",
+    "Sell Greater Essence of Insulation in bulk."
+   ],
+   "sellNinja": "Greater Essence of Insulation",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Essence of Insulation",
+       "cost": [
+        [
+         "Essence of Insulation",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-essence-of-opulence",
+   "name": "3× Lesser Essence of Opulence → Essence of Opulence",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Essence of Opulence become 1 Essence of Opulence. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Essence of Opulence (bulk).",
+    "Reforging Bench: combine into Essence of Opulence.",
+    "Sell Essence of Opulence in bulk."
+   ],
+   "sellNinja": "Essence of Opulence",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Essence of Opulence",
+       "cost": [
+        [
+         "Lesser Essence of Opulence",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-essence-of-opulence",
+   "name": "3× Essence of Opulence → Greater Essence of Opulence",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Essence of Opulence become 1 Greater Essence of Opulence. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Essence of Opulence (bulk).",
+    "Reforging Bench: combine into Greater Essence of Opulence.",
+    "Sell Greater Essence of Opulence in bulk."
+   ],
+   "sellNinja": "Greater Essence of Opulence",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Essence of Opulence",
+       "cost": [
+        [
+         "Essence of Opulence",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-essence-of-ruin",
+   "name": "3× Lesser Essence of Ruin → Essence of Ruin",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Essence of Ruin become 1 Essence of Ruin. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Essence of Ruin (bulk).",
+    "Reforging Bench: combine into Essence of Ruin.",
+    "Sell Essence of Ruin in bulk."
+   ],
+   "sellNinja": "Essence of Ruin",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Essence of Ruin",
+       "cost": [
+        [
+         "Lesser Essence of Ruin",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-essence-of-ruin",
+   "name": "3× Essence of Ruin → Greater Essence of Ruin",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Essence of Ruin become 1 Greater Essence of Ruin. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Essence of Ruin (bulk).",
+    "Reforging Bench: combine into Greater Essence of Ruin.",
+    "Sell Greater Essence of Ruin in bulk."
+   ],
+   "sellNinja": "Greater Essence of Ruin",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Essence of Ruin",
+       "cost": [
+        [
+         "Essence of Ruin",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-essence-of-seeking",
+   "name": "3× Lesser Essence of Seeking → Essence of Seeking",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Essence of Seeking become 1 Essence of Seeking. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Essence of Seeking (bulk).",
+    "Reforging Bench: combine into Essence of Seeking.",
+    "Sell Essence of Seeking in bulk."
+   ],
+   "sellNinja": "Essence of Seeking",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Essence of Seeking",
+       "cost": [
+        [
+         "Lesser Essence of Seeking",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-essence-of-seeking",
+   "name": "3× Essence of Seeking → Greater Essence of Seeking",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Essence of Seeking become 1 Greater Essence of Seeking. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Essence of Seeking (bulk).",
+    "Reforging Bench: combine into Greater Essence of Seeking.",
+    "Sell Greater Essence of Seeking in bulk."
+   ],
+   "sellNinja": "Greater Essence of Seeking",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Essence of Seeking",
+       "cost": [
+        [
+         "Essence of Seeking",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-essence-of-sorcery",
+   "name": "3× Lesser Essence of Sorcery → Essence of Sorcery",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Essence of Sorcery become 1 Essence of Sorcery. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Essence of Sorcery (bulk).",
+    "Reforging Bench: combine into Essence of Sorcery.",
+    "Sell Essence of Sorcery in bulk."
+   ],
+   "sellNinja": "Essence of Sorcery",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Essence of Sorcery",
+       "cost": [
+        [
+         "Lesser Essence of Sorcery",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-essence-of-sorcery",
+   "name": "3× Essence of Sorcery → Greater Essence of Sorcery",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Essence of Sorcery become 1 Greater Essence of Sorcery. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Essence of Sorcery (bulk).",
+    "Reforging Bench: combine into Greater Essence of Sorcery.",
+    "Sell Greater Essence of Sorcery in bulk."
+   ],
+   "sellNinja": "Greater Essence of Sorcery",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Essence of Sorcery",
+       "cost": [
+        [
+         "Essence of Sorcery",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-essence-of-thawing",
+   "name": "3× Lesser Essence of Thawing → Essence of Thawing",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Essence of Thawing become 1 Essence of Thawing. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Essence of Thawing (bulk).",
+    "Reforging Bench: combine into Essence of Thawing.",
+    "Sell Essence of Thawing in bulk."
+   ],
+   "sellNinja": "Essence of Thawing",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Essence of Thawing",
+       "cost": [
+        [
+         "Lesser Essence of Thawing",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-essence-of-thawing",
+   "name": "3× Essence of Thawing → Greater Essence of Thawing",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Essence of Thawing become 1 Greater Essence of Thawing. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Essence of Thawing (bulk).",
+    "Reforging Bench: combine into Greater Essence of Thawing.",
+    "Sell Greater Essence of Thawing in bulk."
+   ],
+   "sellNinja": "Greater Essence of Thawing",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Essence of Thawing",
+       "cost": [
+        [
+         "Essence of Thawing",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-essence-of-the-body",
+   "name": "3× Lesser Essence of the Body → Essence of the Body",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Essence of the Body become 1 Essence of the Body. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Essence of the Body (bulk).",
+    "Reforging Bench: combine into Essence of the Body.",
+    "Sell Essence of the Body in bulk."
+   ],
+   "sellNinja": "Essence of the Body",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Essence of the Body",
+       "cost": [
+        [
+         "Lesser Essence of the Body",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-essence-of-the-body",
+   "name": "3× Essence of the Body → Greater Essence of the Body",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Essence of the Body become 1 Greater Essence of the Body. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Essence of the Body (bulk).",
+    "Reforging Bench: combine into Greater Essence of the Body.",
+    "Sell Greater Essence of the Body in bulk."
+   ],
+   "sellNinja": "Greater Essence of the Body",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Essence of the Body",
+       "cost": [
+        [
+         "Essence of the Body",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-essence-of-the-infinite",
+   "name": "3× Lesser Essence of the Infinite → Essence of the Infinite",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Essence of the Infinite become 1 Essence of the Infinite. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Essence of the Infinite (bulk).",
+    "Reforging Bench: combine into Essence of the Infinite.",
+    "Sell Essence of the Infinite in bulk."
+   ],
+   "sellNinja": "Essence of the Infinite",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Essence of the Infinite",
+       "cost": [
+        [
+         "Lesser Essence of the Infinite",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-essence-of-the-infinite",
+   "name": "3× Essence of the Infinite → Greater Essence of the Infinite",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Essence of the Infinite become 1 Greater Essence of the Infinite. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Essence of the Infinite (bulk).",
+    "Reforging Bench: combine into Greater Essence of the Infinite.",
+    "Sell Greater Essence of the Infinite in bulk."
+   ],
+   "sellNinja": "Greater Essence of the Infinite",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Essence of the Infinite",
+       "cost": [
+        [
+         "Essence of the Infinite",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-essence-of-the-mind",
+   "name": "3× Lesser Essence of the Mind → Essence of the Mind",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Essence of the Mind become 1 Essence of the Mind. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Essence of the Mind (bulk).",
+    "Reforging Bench: combine into Essence of the Mind.",
+    "Sell Essence of the Mind in bulk."
+   ],
+   "sellNinja": "Essence of the Mind",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Essence of the Mind",
+       "cost": [
+        [
+         "Lesser Essence of the Mind",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-essence-of-the-mind",
+   "name": "3× Essence of the Mind → Greater Essence of the Mind",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Essence of the Mind become 1 Greater Essence of the Mind. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Essence of the Mind (bulk).",
+    "Reforging Bench: combine into Greater Essence of the Mind.",
+    "Sell Greater Essence of the Mind in bulk."
+   ],
+   "sellNinja": "Greater Essence of the Mind",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Essence of the Mind",
+       "cost": [
+        [
+         "Essence of the Mind",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-adept-rune",
+   "name": "3× Lesser Adept Rune → Adept Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Adept Rune become 1 Adept Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Adept Rune (bulk).",
+    "Reforging Bench: combine into Adept Rune.",
+    "Sell Adept Rune in bulk."
+   ],
+   "sellNinja": "Adept Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Adept Rune",
+       "cost": [
+        [
+         "Lesser Adept Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-adept-rune",
+   "name": "3× Adept Rune → Greater Adept Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Adept Rune become 1 Greater Adept Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Adept Rune (bulk).",
+    "Reforging Bench: combine into Greater Adept Rune.",
+    "Sell Greater Adept Rune in bulk."
+   ],
+   "sellNinja": "Greater Adept Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Adept Rune",
+       "cost": [
+        [
+         "Adept Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-body-rune",
+   "name": "3× Lesser Body Rune → Body Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Body Rune become 1 Body Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Body Rune (bulk).",
+    "Reforging Bench: combine into Body Rune.",
+    "Sell Body Rune in bulk."
+   ],
+   "sellNinja": "Body Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Body Rune",
+       "cost": [
+        [
+         "Lesser Body Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-body-rune",
+   "name": "3× Body Rune → Greater Body Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Body Rune become 1 Greater Body Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Body Rune (bulk).",
+    "Reforging Bench: combine into Greater Body Rune.",
+    "Sell Greater Body Rune in bulk."
+   ],
+   "sellNinja": "Greater Body Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Body Rune",
+       "cost": [
+        [
+         "Body Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-charging-rune",
+   "name": "3× Lesser Charging Rune → Charging Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Charging Rune become 1 Charging Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Charging Rune (bulk).",
+    "Reforging Bench: combine into Charging Rune.",
+    "Sell Charging Rune in bulk."
+   ],
+   "sellNinja": "Charging Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Charging Rune",
+       "cost": [
+        [
+         "Lesser Charging Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-charging-rune",
+   "name": "3× Charging Rune → Greater Charging Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Charging Rune become 1 Greater Charging Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Charging Rune (bulk).",
+    "Reforging Bench: combine into Greater Charging Rune.",
+    "Sell Greater Charging Rune in bulk."
+   ],
+   "sellNinja": "Greater Charging Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Charging Rune",
+       "cost": [
+        [
+         "Charging Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-desert-rune",
+   "name": "3× Lesser Desert Rune → Desert Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Desert Rune become 1 Desert Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Desert Rune (bulk).",
+    "Reforging Bench: combine into Desert Rune.",
+    "Sell Desert Rune in bulk."
+   ],
+   "sellNinja": "Desert Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Desert Rune",
+       "cost": [
+        [
+         "Lesser Desert Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-desert-rune",
+   "name": "3× Desert Rune → Greater Desert Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Desert Rune become 1 Greater Desert Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Desert Rune (bulk).",
+    "Reforging Bench: combine into Greater Desert Rune.",
+    "Sell Greater Desert Rune in bulk."
+   ],
+   "sellNinja": "Greater Desert Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Desert Rune",
+       "cost": [
+        [
+         "Desert Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-glacial-rune",
+   "name": "3× Lesser Glacial Rune → Glacial Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Glacial Rune become 1 Glacial Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Glacial Rune (bulk).",
+    "Reforging Bench: combine into Glacial Rune.",
+    "Sell Glacial Rune in bulk."
+   ],
+   "sellNinja": "Glacial Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Glacial Rune",
+       "cost": [
+        [
+         "Lesser Glacial Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-glacial-rune",
+   "name": "3× Glacial Rune → Greater Glacial Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Glacial Rune become 1 Greater Glacial Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Glacial Rune (bulk).",
+    "Reforging Bench: combine into Greater Glacial Rune.",
+    "Sell Greater Glacial Rune in bulk."
+   ],
+   "sellNinja": "Greater Glacial Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Glacial Rune",
+       "cost": [
+        [
+         "Glacial Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-inspiration-rune",
+   "name": "3× Lesser Inspiration Rune → Inspiration Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Inspiration Rune become 1 Inspiration Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Inspiration Rune (bulk).",
+    "Reforging Bench: combine into Inspiration Rune.",
+    "Sell Inspiration Rune in bulk."
+   ],
+   "sellNinja": "Inspiration Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Inspiration Rune",
+       "cost": [
+        [
+         "Lesser Inspiration Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-inspiration-rune",
+   "name": "3× Inspiration Rune → Greater Inspiration Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Inspiration Rune become 1 Greater Inspiration Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Inspiration Rune (bulk).",
+    "Reforging Bench: combine into Greater Inspiration Rune.",
+    "Sell Greater Inspiration Rune in bulk."
+   ],
+   "sellNinja": "Greater Inspiration Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Inspiration Rune",
+       "cost": [
+        [
+         "Inspiration Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-iron-rune",
+   "name": "3× Lesser Iron Rune → Iron Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Iron Rune become 1 Iron Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Iron Rune (bulk).",
+    "Reforging Bench: combine into Iron Rune.",
+    "Sell Iron Rune in bulk."
+   ],
+   "sellNinja": "Iron Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Iron Rune",
+       "cost": [
+        [
+         "Lesser Iron Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-iron-rune",
+   "name": "3× Iron Rune → Greater Iron Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Iron Rune become 1 Greater Iron Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Iron Rune (bulk).",
+    "Reforging Bench: combine into Greater Iron Rune.",
+    "Sell Greater Iron Rune in bulk."
+   ],
+   "sellNinja": "Greater Iron Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Iron Rune",
+       "cost": [
+        [
+         "Iron Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-mind-rune",
+   "name": "3× Lesser Mind Rune → Mind Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Mind Rune become 1 Mind Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Mind Rune (bulk).",
+    "Reforging Bench: combine into Mind Rune.",
+    "Sell Mind Rune in bulk."
+   ],
+   "sellNinja": "Mind Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Mind Rune",
+       "cost": [
+        [
+         "Lesser Mind Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-mind-rune",
+   "name": "3× Mind Rune → Greater Mind Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Mind Rune become 1 Greater Mind Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Mind Rune (bulk).",
+    "Reforging Bench: combine into Greater Mind Rune.",
+    "Sell Greater Mind Rune in bulk."
+   ],
+   "sellNinja": "Greater Mind Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Mind Rune",
+       "cost": [
+        [
+         "Mind Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-rebirth-rune",
+   "name": "3× Lesser Rebirth Rune → Rebirth Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Rebirth Rune become 1 Rebirth Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Rebirth Rune (bulk).",
+    "Reforging Bench: combine into Rebirth Rune.",
+    "Sell Rebirth Rune in bulk."
+   ],
+   "sellNinja": "Rebirth Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Rebirth Rune",
+       "cost": [
+        [
+         "Lesser Rebirth Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-rebirth-rune",
+   "name": "3× Rebirth Rune → Greater Rebirth Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Rebirth Rune become 1 Greater Rebirth Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Rebirth Rune (bulk).",
+    "Reforging Bench: combine into Greater Rebirth Rune.",
+    "Sell Greater Rebirth Rune in bulk."
+   ],
+   "sellNinja": "Greater Rebirth Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Rebirth Rune",
+       "cost": [
+        [
+         "Rebirth Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-resolve-rune",
+   "name": "3× Lesser Resolve Rune → Resolve Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Resolve Rune become 1 Resolve Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Resolve Rune (bulk).",
+    "Reforging Bench: combine into Resolve Rune.",
+    "Sell Resolve Rune in bulk."
+   ],
+   "sellNinja": "Resolve Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Resolve Rune",
+       "cost": [
+        [
+         "Lesser Resolve Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-resolve-rune",
+   "name": "3× Resolve Rune → Greater Resolve Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Resolve Rune become 1 Greater Resolve Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Resolve Rune (bulk).",
+    "Reforging Bench: combine into Greater Resolve Rune.",
+    "Sell Greater Resolve Rune in bulk."
+   ],
+   "sellNinja": "Greater Resolve Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Resolve Rune",
+       "cost": [
+        [
+         "Resolve Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-robust-rune",
+   "name": "3× Lesser Robust Rune → Robust Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Robust Rune become 1 Robust Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Robust Rune (bulk).",
+    "Reforging Bench: combine into Robust Rune.",
+    "Sell Robust Rune in bulk."
+   ],
+   "sellNinja": "Robust Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Robust Rune",
+       "cost": [
+        [
+         "Lesser Robust Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-robust-rune",
+   "name": "3× Robust Rune → Greater Robust Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Robust Rune become 1 Greater Robust Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Robust Rune (bulk).",
+    "Reforging Bench: combine into Greater Robust Rune.",
+    "Sell Greater Robust Rune in bulk."
+   ],
+   "sellNinja": "Greater Robust Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Robust Rune",
+       "cost": [
+        [
+         "Robust Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-stone-rune",
+   "name": "3× Lesser Stone Rune → Stone Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Stone Rune become 1 Stone Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Stone Rune (bulk).",
+    "Reforging Bench: combine into Stone Rune.",
+    "Sell Stone Rune in bulk."
+   ],
+   "sellNinja": "Stone Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Stone Rune",
+       "cost": [
+        [
+         "Lesser Stone Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-stone-rune",
+   "name": "3× Stone Rune → Greater Stone Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Stone Rune become 1 Greater Stone Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Stone Rune (bulk).",
+    "Reforging Bench: combine into Greater Stone Rune.",
+    "Sell Greater Stone Rune in bulk."
+   ],
+   "sellNinja": "Greater Stone Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Stone Rune",
+       "cost": [
+        [
+         "Stone Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-storm-rune",
+   "name": "3× Lesser Storm Rune → Storm Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Storm Rune become 1 Storm Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Storm Rune (bulk).",
+    "Reforging Bench: combine into Storm Rune.",
+    "Sell Storm Rune in bulk."
+   ],
+   "sellNinja": "Storm Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Storm Rune",
+       "cost": [
+        [
+         "Lesser Storm Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-storm-rune",
+   "name": "3× Storm Rune → Greater Storm Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Storm Rune become 1 Greater Storm Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Storm Rune (bulk).",
+    "Reforging Bench: combine into Greater Storm Rune.",
+    "Sell Greater Storm Rune in bulk."
+   ],
+   "sellNinja": "Greater Storm Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Storm Rune",
+       "cost": [
+        [
+         "Storm Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-tempered-rune",
+   "name": "3× Lesser Tempered Rune → Tempered Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Tempered Rune become 1 Tempered Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Tempered Rune (bulk).",
+    "Reforging Bench: combine into Tempered Rune.",
+    "Sell Tempered Rune in bulk."
+   ],
+   "sellNinja": "Tempered Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Tempered Rune",
+       "cost": [
+        [
+         "Lesser Tempered Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-tempered-rune",
+   "name": "3× Tempered Rune → Greater Tempered Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Tempered Rune become 1 Greater Tempered Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Tempered Rune (bulk).",
+    "Reforging Bench: combine into Greater Tempered Rune.",
+    "Sell Greater Tempered Rune in bulk."
+   ],
+   "sellNinja": "Greater Tempered Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Tempered Rune",
+       "cost": [
+        [
+         "Tempered Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-vision-rune",
+   "name": "3× Lesser Vision Rune → Vision Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Vision Rune become 1 Vision Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Vision Rune (bulk).",
+    "Reforging Bench: combine into Vision Rune.",
+    "Sell Vision Rune in bulk."
+   ],
+   "sellNinja": "Vision Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Vision Rune",
+       "cost": [
+        [
+         "Lesser Vision Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-vision-rune",
+   "name": "3× Vision Rune → Greater Vision Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Vision Rune become 1 Greater Vision Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Vision Rune (bulk).",
+    "Reforging Bench: combine into Greater Vision Rune.",
+    "Sell Greater Vision Rune in bulk."
+   ],
+   "sellNinja": "Greater Vision Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Vision Rune",
+       "cost": [
+        [
+         "Vision Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-ward-rune",
+   "name": "3× Lesser Ward Rune → Ward Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Ward Rune become 1 Ward Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Lesser Ward Rune (bulk).",
+    "Reforging Bench: combine into Ward Rune.",
+    "Sell Ward Rune in bulk."
+   ],
+   "sellNinja": "Ward Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Lesser Ward Rune",
+       "cost": [
+        [
+         "Lesser Ward Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-greater-ward-rune",
+   "name": "3× Ward Rune → Greater Ward Rune",
+   "group": "Bench",
+   "category": "Rune",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Ward Rune become 1 Greater Ward Rune. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Ward Rune (bulk).",
+    "Reforging Bench: combine into Greater Ward Rune.",
+    "Sell Greater Ward Rune in bulk."
+   ],
+   "sellNinja": "Greater Ward Rune",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Ward Rune",
+       "cost": [
+        [
+         "Ward Rune",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-diluted-liquid-guilt",
+   "name": "3× Diluted Liquid Ire → Diluted Liquid Guilt",
+   "group": "Bench",
+   "category": "Delirium",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Diluted Liquid Ire become 1 Diluted Liquid Guilt. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Diluted Liquid Ire (bulk).",
+    "Reforging Bench: combine into Diluted Liquid Guilt.",
+    "Sell Diluted Liquid Guilt in bulk."
+   ],
+   "sellNinja": "Diluted Liquid Guilt",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Diluted Liquid Ire",
+       "cost": [
+        [
+         "Diluted Liquid Ire",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-diluted-liquid-greed",
+   "name": "3× Diluted Liquid Guilt → Diluted Liquid Greed",
+   "group": "Bench",
+   "category": "Delirium",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Diluted Liquid Guilt become 1 Diluted Liquid Greed. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Diluted Liquid Guilt (bulk).",
+    "Reforging Bench: combine into Diluted Liquid Greed.",
+    "Sell Diluted Liquid Greed in bulk."
+   ],
+   "sellNinja": "Diluted Liquid Greed",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Diluted Liquid Guilt",
+       "cost": [
+        [
+         "Diluted Liquid Guilt",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-liquid-paranoia",
+   "name": "3× Diluted Liquid Greed → Liquid Paranoia",
+   "group": "Bench",
+   "category": "Delirium",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Diluted Liquid Greed become 1 Liquid Paranoia. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Diluted Liquid Greed (bulk).",
+    "Reforging Bench: combine into Liquid Paranoia.",
+    "Sell Liquid Paranoia in bulk."
+   ],
+   "sellNinja": "Liquid Paranoia",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Diluted Liquid Greed",
+       "cost": [
+        [
+         "Diluted Liquid Greed",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-liquid-envy",
+   "name": "3× Liquid Paranoia → Liquid Envy",
+   "group": "Bench",
+   "category": "Delirium",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Liquid Paranoia become 1 Liquid Envy. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Liquid Paranoia (bulk).",
+    "Reforging Bench: combine into Liquid Envy.",
+    "Sell Liquid Envy in bulk."
+   ],
+   "sellNinja": "Liquid Envy",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Liquid Paranoia",
+       "cost": [
+        [
+         "Liquid Paranoia",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-liquid-disgust",
+   "name": "3× Liquid Envy → Liquid Disgust",
+   "group": "Bench",
+   "category": "Delirium",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Liquid Envy become 1 Liquid Disgust. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Liquid Envy (bulk).",
+    "Reforging Bench: combine into Liquid Disgust.",
+    "Sell Liquid Disgust in bulk."
+   ],
+   "sellNinja": "Liquid Disgust",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Liquid Envy",
+       "cost": [
+        [
+         "Liquid Envy",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-liquid-despair",
+   "name": "3× Liquid Disgust → Liquid Despair",
+   "group": "Bench",
+   "category": "Delirium",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Liquid Disgust become 1 Liquid Despair. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Liquid Disgust (bulk).",
+    "Reforging Bench: combine into Liquid Despair.",
+    "Sell Liquid Despair in bulk."
+   ],
+   "sellNinja": "Liquid Despair",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Liquid Disgust",
+       "cost": [
+        [
+         "Liquid Disgust",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-concentrated-liquid-fear",
+   "name": "3× Liquid Despair → Concentrated Liquid Fear",
+   "group": "Bench",
+   "category": "Delirium",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Liquid Despair become 1 Concentrated Liquid Fear. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Liquid Despair (bulk).",
+    "Reforging Bench: combine into Concentrated Liquid Fear.",
+    "Sell Concentrated Liquid Fear in bulk."
+   ],
+   "sellNinja": "Concentrated Liquid Fear",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Liquid Despair",
+       "cost": [
+        [
+         "Liquid Despair",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-concentrated-liquid-suffering",
+   "name": "3× Concentrated Liquid Fear → Concentrated Liquid Suffering",
+   "group": "Bench",
+   "category": "Delirium",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Concentrated Liquid Fear become 1 Concentrated Liquid Suffering. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Concentrated Liquid Fear (bulk).",
+    "Reforging Bench: combine into Concentrated Liquid Suffering.",
+    "Sell Concentrated Liquid Suffering in bulk."
+   ],
+   "sellNinja": "Concentrated Liquid Suffering",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Concentrated Liquid Fear",
+       "cost": [
+        [
+         "Concentrated Liquid Fear",
+         3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-concentrated-liquid-isolation",
+   "name": "3× Concentrated Liquid Suffering → Concentrated Liquid Isolation",
+   "group": "Bench",
+   "category": "Delirium",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Concentrated Liquid Suffering become 1 Concentrated Liquid Isolation. Both prices from poe.ninja.",
+   "steps": [
+    "Buy 3 Concentrated Liquid Suffering (bulk).",
+    "Reforging Bench: combine into Concentrated Liquid Isolation.",
+    "Sell Concentrated Liquid Isolation in bulk."
+   ],
+   "sellNinja": "Concentrated Liquid Isolation",
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench 3 → 1",
+     "stages": [
+      {
+       "label": "3× Concentrated Liquid Suffering",
+       "cost": [
+        [
+         "Concentrated Liquid Suffering",
+         3
         ]
        ],
        "chance": 1

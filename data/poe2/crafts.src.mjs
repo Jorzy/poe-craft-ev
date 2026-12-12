@@ -80,4 +80,72 @@ export const crafts = [
     baseLabel: "amulet", buyLabel: "+3 to Level of all Minion Skills", buy: { text: "# to Level of all Minion Skills", min: 3 },
     essence: "Greater Essence of the Body", addLabel: "+(100–119) to maximum Life", add: { text: "# to maximum Life", min: 100 },
   }),
+  // More slots (essence values from poe2db 1.0 class pages). Not used: Essence of Sorcery ("#% more Spell
+  // Damage" has three trade ids), Enhancement on an ES% base (same mod family), Greater Body on rings.
+  essence({
+    id: "p2-staff-spell-cast", name: "Staff: +4 Spell Skills + Greater Alacrity", category: "Weapon", tradeCategory: "weapon.staff",
+    summary: "Caster staff: magic staff with +4 to Level of all Spell Skills, Greater Essence of Alacrity for 34–37% cast speed.",
+    baseLabel: "staff", buyLabel: "+4 to Level of all Spell Skills", buy: { text: "# to Level of all Spell Skills", min: 4 },
+    essence: "Greater Essence of Alacrity", addLabel: "(34–37)% increased Cast Speed", add: { text: "#% increased Cast Speed", min: 34 },
+  }),
+  essence({
+    id: "p2-wand-spell-cast", name: "Wand: +3 Spell Skills + Greater Alacrity", category: "Weapon", tradeCategory: "weapon.wand",
+    summary: "Caster wand: magic wand with +3 to Level of all Spell Skills, Greater Essence of Alacrity for 22–24% cast speed.",
+    baseLabel: "wand", buyLabel: "+3 to Level of all Spell Skills", buy: { text: "# to Level of all Spell Skills", min: 3 },
+    essence: "Greater Essence of Alacrity", addLabel: "(22–24)% increased Cast Speed", add: { text: "#% increased Cast Speed", min: 22 },
+  }),
+  essence({
+    id: "p2-body-life-def", name: "Body Armour: 200+ life + Greater Enhancement", category: "Body Armour", tradeCategory: "armour.chest",
+    summary: "Body armour: magic body with +200 or more life, Greater Essence of Enhancement for 68–79% increased Armour, Evasion and Energy Shield.",
+    baseLabel: "body armour", buyLabel: "+200 or more to maximum Life", buy: { text: "# to maximum Life", min: 200 },
+    essence: "Greater Essence of Enhancement", addLabel: "(68–79)% increased Armour, Evasion and Energy Shield", add: { text: "#% increased Armour, Evasion and Energy Shield", min: 68 },
+  }),
+  essence({
+    id: "p2-belt-life-fire", name: "Belt: 140+ life + Greater Insulation", category: "Belt", tradeCategory: "accessory.belt", tier: "$",
+    summary: "Belt: magic belt with +140 or more life, Greater Essence of Insulation for 31–35% fire resistance.",
+    baseLabel: "belt", buyLabel: "+140 or more to maximum Life", buy: { text: "# to maximum Life", min: 140 },
+    essence: "Greater Essence of Insulation", addLabel: "+(31–35)% to Fire Resistance", add: { text: "#% to Fire Resistance", min: 31 },
+  }),
+  essence({
+    id: "p2-ring-allres-life", name: "Ring: 15%+ all res + Essence of the Body", category: "Ring", tradeCategory: "accessory.ring", tier: "$",
+    summary: "Ring: magic ring with 15–16% to all Elemental Resistances, Essence of the Body for 80–99 life (Greater Body doesn't go on rings).",
+    baseLabel: "ring", buyLabel: "+15% or more to all Elemental Resistances", buy: { text: "#% to all Elemental Resistances", min: 15 },
+    essence: "Essence of the Body", addLabel: "+(80–99) to maximum Life", add: { text: "# to maximum Life", min: 80 },
+  }),
+  essence({
+    id: "p2-gloves-as-life", name: "Gloves: T1 attack speed + Greater Body", category: "Gloves", tradeCategory: "armour.gloves", tier: "$",
+    summary: "Attack gloves: magic gloves with 14–16% attack speed, Greater Essence of the Body for 100–119 life.",
+    baseLabel: "gloves", buyLabel: "14% or more increased Attack Speed", buy: { text: "#% increased Attack Speed", min: 14 },
+    essence: "Greater Essence of the Body", addLabel: "+(100–119) to maximum Life", add: { text: "# to maximum Life", min: 100 },
+  }),
+  essence({
+    id: "p2-helmet-minion-life", name: "Helmet: +2 Minion Skills + Greater Body", category: "Helmet", tradeCategory: "armour.helmet", tier: "$",
+    summary: "Minion helmet: magic helmet with +2 to Level of all Minion Skills, Greater Essence of the Body for 120–139 life.",
+    baseLabel: "helmet", buyLabel: "+2 to Level of all Minion Skills", buy: { text: "# to Level of all Minion Skills", min: 2 },
+    essence: "Greater Essence of the Body", addLabel: "+(120–139) to maximum Life", add: { text: "# to maximum Life", min: 120 },
+  }),
+  ...bench(),
 ];
+
+// ---------------- Reforging Bench: 3 → 1 recipes ----------------
+// The 1.0 league bench (poe2db: Reforging_Bench, HideoutConquerorsCraftingBench) upgrades 3 of an item
+// to 1 of the next tier. Both sides are on poe.ninja, so these cost no trade searches: `sellNinja` is the
+// poe.ninja price of what comes out. Most steps lose money; the page shows when one turns profitable
+// (on 12 Dec: 3 Liquid Envy → Liquid Disgust and 3 Liquid Despair → Concentrated Liquid Fear).
+function bench() {
+  const ESSENCES = ["Abrasion", "Alacrity", "Battle", "Command", "Electricity", "Enhancement", "Flames", "Grounding", "Haste", "Ice", "Insulation", "Opulence", "Ruin", "Seeking", "Sorcery", "Thawing", "the Body", "the Infinite", "the Mind"];
+  const RUNES = ["Adept", "Body", "Charging", "Desert", "Glacial", "Inspiration", "Iron", "Mind", "Rebirth", "Resolve", "Robust", "Stone", "Storm", "Tempered", "Vision", "Ward"];
+  const LIQUIDS = ["Diluted Liquid Ire", "Diluted Liquid Guilt", "Diluted Liquid Greed", "Liquid Paranoia", "Liquid Envy", "Liquid Disgust", "Liquid Despair", "Concentrated Liquid Fear", "Concentrated Liquid Suffering", "Concentrated Liquid Isolation"];
+  const steps = [];
+  for (const e of ESSENCES) steps.push(["Essence", `Lesser Essence of ${e}`, `Essence of ${e}`], ["Essence", `Essence of ${e}`, `Greater Essence of ${e}`]);
+  for (const r of RUNES) steps.push(["Rune", `Lesser ${r} Rune`, `${r} Rune`], ["Rune", `${r} Rune`, `Greater ${r} Rune`]);
+  for (let i = 0; i + 1 < LIQUIDS.length; i++) steps.push(["Delirium", LIQUIDS[i], LIQUIDS[i + 1]]);
+  const slug = (x) => x.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return steps.map(([category, from, to]) => ({
+    id: `p2-bench-${slug(to)}`, name: `3× ${from} → ${to}`, group: "Bench", category, tier: "$", phases: ["start", "v1", "mid", "late"],
+    summary: `Reforging Bench: 3 ${from} become 1 ${to}. Both prices from poe.ninja.`,
+    steps: [`Buy 3 ${from} (bulk).`, `Reforging Bench: combine into ${to}.`, `Sell ${to} in bulk.`],
+    sellNinja: to,
+    methods: [{ id: "bench", name: "Reforging Bench 3 → 1", stages: [{ label: `3× ${from}`, cost: [[from, 3]], chance: 1 }] }],
+  }));
+}

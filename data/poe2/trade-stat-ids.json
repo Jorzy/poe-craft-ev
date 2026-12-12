@@ -2,8 +2,12 @@
  "explicit::# to Level of all Minion Skills": "explicit.stat_2162097452",
  "explicit::# to Level of all Spell Skills": "explicit.stat_124131830",
  "explicit::# to maximum Life": "explicit.stat_3299347043",
+ "explicit::#% increased Armour, Evasion and Energy Shield": "explicit.stat_3523867985",
  "explicit::#% increased Attack Speed": "explicit.stat_681332047",
+ "explicit::#% increased Cast Speed": "explicit.stat_2891184298",
  "explicit::#% increased Movement Speed": "explicit.stat_2250533757",
  "explicit::#% increased Physical Damage": "explicit.stat_1509134228",
+ "explicit::#% to all Elemental Resistances": "explicit.stat_2901986750",
+ "explicit::#% to Fire Resistance": "explicit.stat_3372524247",
  "explicit::Adds # to # Physical Damage": "explicit.stat_1940865751"
 }

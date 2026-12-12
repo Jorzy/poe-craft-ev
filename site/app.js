@@ -253,7 +253,9 @@ function evalMethod(ctx, craft, m) {
     total = s.restart ? (total + cost) / p : total + cost / p;
     return { label: s.label, cost, p, tries: 1 / p, expected: total - before, restart: !!s.restart, est: !!s.est, computed: s.computed, parts };
   });
-  return { m, base, stages, total, est, computed, minChance, flags, complete: base.c != null };
+  // A bulk recipe (sellNinja) with an input poe.ninja doesn't price would look like free profit: not complete
+  const missingInput = craft.sellNinja && [...flags].some((f) => f.startsWith("no price"));
+  return { m, base, stages, total, est, computed, minChance, flags, complete: base.c != null && !missingInput };
 }
 
 function evalCraft(ctx, c) {
@@ -261,13 +263,14 @@ function evalCraft(ctx, c) {
   const valid = methods.filter((x) => x.complete);
   const best = (valid.length ? valid : methods).reduce((a, b) => (a.total <= b.total ? a : b));
   const t = tradeOf(ctx, c.id, "sell");
-  const asking = c.group === "Fractured" ? t?.low : t?.sell;
+  // sellNinja: what the craft makes is priced on poe.ninja (bulk items, e.g. the PoE 2 Reforging Bench)
+  const asking = c.sellNinja ? ctx.prices[c.sellNinja] ?? null : c.group === "Fractured" ? t?.low : t?.sell;
   // With enough estimated sales, price from what actually sold instead of what is listed
   const useSold = ctx.live && SETTINGS.useSold && t?.sales?.n >= MIN_SALES && t.sales.median != null;
   const raw = useSold ? t.sales.median : asking;
   const sellC = raw != null ? raw * (SETTINGS.sellPct / 100) : null;
   const profit = sellC != null && best.complete ? sellC - best.total : null;
-  return { methods, best, t, sellC, sellSrc: useSold ? "sold" : "listed", asking, profit, margin: profit != null && best.total > 0 ? profit / best.total : null };
+  return { methods, best, t, sellC, sellSrc: c.sellNinja ? "poe.ninja" : useSold ? "sold" : "listed", asking, profit, margin: profit != null && best.total > 0 ? profit / best.total : null };
 }
 
 // ---------- risk (Monte Carlo over the cheapest method) ----------
@@ -383,6 +386,7 @@ function heatOf(r) {
   return r.margin == null || r.margin >= -0.6 ? "warm" : "cold";
 }
 function freshnessHtml(r) {
+  if (r.c.sellNinja) return `<div class="small muted">poe.ninja</div>`;
   const at = r.t?.entry?.updatedAt;
   if (!at) return `<div class="small muted">not fetched</div>`;
   const heat = heatOf(r), target = HEAT_TARGET[r.t.entry.scan ? "scan" : "guide"][heat];
@@ -497,7 +501,7 @@ function buildRows() {
     const cur = evalCraft(ctx, c);
     const r = {
       c, cur, t: cur.t, sellC: cur.sellC, sellSrc: cur.sellSrc, profit: cur.profit, margin: cur.margin,
-      listings: cur.t?.entry?.total ?? null,
+      listings: c.sellNinja ? DATA.prices.prices[c.sellNinja]?.v ?? null : cur.t?.entry?.total ?? null,
       search: [c.name, c.category, c.summary, ...(c.sell?.notables || []), ...((c.sell?.anyOf || []).map((x) => x.text))].join(" ").toLowerCase(),
     };
     r.risk = simulate(cur.best, cur.sellC);
@@ -730,7 +734,9 @@ function detailHtml(r) {
         <p>${esc(c.summary)}</p>
         <ol>${c.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
         <h3>Sell price</h3>
-        <p>${money(r.sellC)} – ${r.sellSrc === "sold" ? "median estimated sold price" : sellNote}${SETTINGS.sellPct !== 100 ? `, at your ${SETTINGS.sellPct}%` : ""}, ${r.listings ?? "?"} listed. Updated ${ago(e?.updatedAt)}.</p>
+        ${c.sellNinja
+          ? `<p>${money(r.sellC)} – poe.ninja price of ${esc(c.sellNinja)}${SETTINGS.sellPct !== 100 ? `, at your ${SETTINGS.sellPct}%` : ""} (volume ${r.listings ?? "?"}). Updated ${ago(DATA.prices.updatedAt)}.</p>`
+          : `<p>${money(r.sellC)} – ${r.sellSrc === "sold" ? "median estimated sold price" : sellNote}${SETTINGS.sellPct !== 100 ? `, at your ${SETTINGS.sellPct}%` : ""}, ${r.listings ?? "?"} listed. Updated ${ago(e?.updatedAt)}.</p>`}
         ${soldNote}
         ${marketHtml(r)}
         ${sample}${err}

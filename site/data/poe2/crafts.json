@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T22:01:13.920Z",
+ "generatedAt": "2026-12-12T22:38:21.574Z",
  "recipes": {},
  "fallbackPrices": {},
  "crafts": [
@@ -908,6 +908,241 @@
         ]
        ],
        "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-random-lesser-essence",
+   "name": "3× cheapest Lesser Essence → random Lesser Essence (unverified)",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Lesser Essences become 1 random Lesser Essence. Buy the cheapest type, hope for an expensive one. Each type is assumed equally likely – not verified in 1.0; most essences trade in small volume.",
+   "steps": [
+    "Buy 3 of the cheapest Lesser Essence.",
+    "Reforging Bench: reforge them into 1 random essence of the same tier.",
+    "Sell the result; repeat with the cheap ones."
+   ],
+   "sellNinjaAvg": [
+    "Lesser Essence of Abrasion",
+    "Lesser Essence of Alacrity",
+    "Lesser Essence of Command",
+    "Lesser Essence of Electricity",
+    "Lesser Essence of Enhancement",
+    "Lesser Essence of Flames",
+    "Lesser Essence of Grounding",
+    "Lesser Essence of Haste",
+    "Lesser Essence of Ice",
+    "Lesser Essence of Insulation",
+    "Lesser Essence of Opulence",
+    "Lesser Essence of Ruin",
+    "Lesser Essence of Seeking",
+    "Lesser Essence of Sorcery",
+    "Lesser Essence of Thawing",
+    "Lesser Essence of the Body",
+    "Lesser Essence of the Infinite",
+    "Lesser Essence of the Mind"
+   ],
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench: 3 → 1 random",
+     "stages": [
+      {
+       "label": "3× cheapest Lesser Essence",
+       "cost": [
+        [
+         "cheapest:Lesser Essence",
+         3
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-random-normal-essence",
+   "name": "3× cheapest Essence → random Essence (unverified)",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Essences become 1 random Essence. Buy the cheapest type, hope for an expensive one. Each type is assumed equally likely – not verified in 1.0; most essences trade in small volume.",
+   "steps": [
+    "Buy 3 of the cheapest Essence.",
+    "Reforging Bench: reforge them into 1 random essence of the same tier.",
+    "Sell the result; repeat with the cheap ones."
+   ],
+   "sellNinjaAvg": [
+    "Essence of Abrasion",
+    "Essence of Alacrity",
+    "Essence of Battle",
+    "Essence of Command",
+    "Essence of Electricity",
+    "Essence of Enhancement",
+    "Essence of Flames",
+    "Essence of Grounding",
+    "Essence of Haste",
+    "Essence of Ice",
+    "Essence of Insulation",
+    "Essence of Opulence",
+    "Essence of Ruin",
+    "Essence of Seeking",
+    "Essence of Sorcery",
+    "Essence of Thawing",
+    "Essence of the Body",
+    "Essence of the Infinite",
+    "Essence of the Mind"
+   ],
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench: 3 → 1 random",
+     "stages": [
+      {
+       "label": "3× cheapest Essence",
+       "cost": [
+        [
+         "cheapest:Essence",
+         3
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-random-greater-essence",
+   "name": "3× cheapest Greater Essence → random Greater Essence (unverified)",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Greater Essences become 1 random Greater Essence. Buy the cheapest type, hope for an expensive one. Each type is assumed equally likely – not verified in 1.0; most essences trade in small volume.",
+   "steps": [
+    "Buy 3 of the cheapest Greater Essence.",
+    "Reforging Bench: reforge them into 1 random essence of the same tier.",
+    "Sell the result; repeat with the cheap ones."
+   ],
+   "sellNinjaAvg": [
+    "Greater Essence of Abrasion",
+    "Greater Essence of Alacrity",
+    "Greater Essence of Battle",
+    "Greater Essence of Command",
+    "Greater Essence of Electricity",
+    "Greater Essence of Enhancement",
+    "Greater Essence of Flames",
+    "Greater Essence of Grounding",
+    "Greater Essence of Haste",
+    "Greater Essence of Ice",
+    "Greater Essence of Insulation",
+    "Greater Essence of Opulence",
+    "Greater Essence of Ruin",
+    "Greater Essence of Seeking",
+    "Greater Essence of Sorcery",
+    "Greater Essence of Thawing",
+    "Greater Essence of the Body",
+    "Greater Essence of the Infinite",
+    "Greater Essence of the Mind"
+   ],
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench: 3 → 1 random",
+     "stages": [
+      {
+       "label": "3× cheapest Greater Essence",
+       "cost": [
+        [
+         "cheapest:Greater Essence",
+         3
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-bench-random-perfect-essence",
+   "name": "3× cheapest Perfect Essence → random Perfect Essence (unverified)",
+   "group": "Bench",
+   "category": "Essence",
+   "tier": "$",
+   "phases": [
+    "start",
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Reforging Bench: 3 Perfect Essences become 1 random Perfect Essence. Buy the cheapest type, hope for an expensive one. Each type is assumed equally likely – not verified in 1.0; most essences trade in small volume.",
+   "steps": [
+    "Buy 3 of the cheapest Perfect Essence.",
+    "Reforging Bench: reforge them into 1 random essence of the same tier.",
+    "Sell the result; repeat with the cheap ones."
+   ],
+   "sellNinjaAvg": [
+    "Perfect Essence of Abrasion",
+    "Perfect Essence of Alacrity",
+    "Perfect Essence of Battle",
+    "Perfect Essence of Command",
+    "Perfect Essence of Electricity",
+    "Perfect Essence of Enhancement",
+    "Perfect Essence of Flames",
+    "Perfect Essence of Grounding",
+    "Perfect Essence of Haste",
+    "Perfect Essence of Ice",
+    "Perfect Essence of Insulation",
+    "Perfect Essence of Opulence",
+    "Perfect Essence of Ruin",
+    "Perfect Essence of Seeking",
+    "Perfect Essence of Sorcery",
+    "Perfect Essence of Thawing",
+    "Perfect Essence of the Body",
+    "Perfect Essence of the Infinite",
+    "Perfect Essence of the Mind"
+   ],
+   "methods": [
+    {
+     "id": "bench",
+     "name": "Reforging Bench: 3 → 1 random",
+     "stages": [
+      {
+       "label": "3× cheapest Perfect Essence",
+       "cost": [
+        [
+         "cheapest:Perfect Essence",
+         3
+        ]
+       ],
+       "chance": 1,
+       "est": true
       }
      ]
     }

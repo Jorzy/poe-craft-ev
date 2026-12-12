@@ -141,11 +141,21 @@ function bench() {
   for (const r of RUNES) steps.push(["Rune", `Lesser ${r} Rune`, `${r} Rune`], ["Rune", `${r} Rune`, `Greater ${r} Rune`]);
   for (let i = 0; i + 1 < LIQUIDS.length; i++) steps.push(["Delirium", LIQUIDS[i], LIQUIDS[i + 1]]);
   const slug = (x) => x.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  return steps.map(([category, from, to]) => ({
+  // The bench also reforges 3 essences of one tier into 1 RANDOM essence of that tier (RankedBoost, Dec 2026;
+  // the same as in Early Access). Not verified in 1.0, and the odds per type are unknown – assumed equal.
+  // The page prices it as 3 of the cheapest essence of the tier → the average price of all of them.
+  const random = ["Lesser ", "", "Greater ", "Perfect "].map((t) => ({
+    id: `p2-bench-random-${(t.trim() || "normal").toLowerCase()}-essence`, name: `3× cheapest ${t}Essence → random ${t}Essence (unverified)`, group: "Bench", category: "Essence", tier: "$", phases: ["start", "v1", "mid", "late"],
+    summary: `Reforging Bench: 3 ${t}Essences become 1 random ${t}Essence. Buy the cheapest type, hope for an expensive one. Each type is assumed equally likely – not verified in 1.0; most essences trade in small volume.`,
+    steps: [`Buy 3 of the cheapest ${t}Essence.`, "Reforging Bench: reforge them into 1 random essence of the same tier.", "Sell the result; repeat with the cheap ones."],
+    sellNinjaAvg: ESSENCES.map((e) => `${t}Essence of ${e}`).filter((n) => !(t === "Lesser " && n === "Lesser Essence of Battle")),
+    methods: [{ id: "bench", name: "Reforging Bench: 3 → 1 random", stages: [{ label: `3× cheapest ${t}Essence`, cost: [[`cheapest:${t}Essence`, 3]], chance: 1, est: true }] }],
+  }));
+  return [...random, ...steps.map(([category, from, to]) => ({
     id: `p2-bench-${slug(to)}`, name: `3× ${from} → ${to}`, group: "Bench", category, tier: "$", phases: ["start", "v1", "mid", "late"],
     summary: `Reforging Bench: 3 ${from} become 1 ${to}. Both prices from poe.ninja.`,
     steps: [`Buy 3 ${from} (bulk).`, `Reforging Bench: combine into ${to}.`, `Sell ${to} in bulk.`],
     sellNinja: to,
     methods: [{ id: "bench", name: "Reforging Bench 3 → 1", stages: [{ label: `3× ${from}`, cost: [[from, 3]], chance: 1 }] }],
-  }));
+  }))];
 }

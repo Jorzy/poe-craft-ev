@@ -167,6 +167,7 @@ function chanceNum(c) {
   return m ? Number(m[1]) / Number(m[2]) : Number(c);
 }
 
+const CHEAPEST_SKIP = /of (Delirium|Horror|Hysteria|Insanity|the Abyss|the Breach)$/;
 // Chaos price of an item or recipe in a context. Returns { c, flags:Set }
 function priceOf(ctx, name, seen = new Set()) {
   const { recipes, fallbackPrices } = DATA.crafts;
@@ -181,6 +182,12 @@ function priceOf(ctx, name, seen = new Set()) {
       p.flags.forEach((f) => flags.add(f));
     }
     return { c, flags };
+  }
+  // "cheapest:Greater Essence": the cheapest "<prefix> of …" on poe.ninja (corrupted/special essences left out)
+  if (name.startsWith("cheapest:")) {
+    const pre = name.slice(9) + " of ";
+    const v = Object.entries(ctx.prices).filter(([n]) => n.startsWith(pre) && !CHEAPEST_SKIP.test(n)).map(([, c]) => c).filter((c) => c != null);
+    return v.length ? { c: Math.min(...v), flags: new Set() } : { c: null, flags: new Set([`no price: ${name}`]) };
   }
   if (name.startsWith("base:")) {
     const c = ctx.bases[name];
@@ -254,7 +261,7 @@ function evalMethod(ctx, craft, m) {
     return { label: s.label, cost, p, tries: 1 / p, expected: total - before, restart: !!s.restart, est: !!s.est, computed: s.computed, parts };
   });
   // A bulk recipe (sellNinja) with an input poe.ninja doesn't price would look like free profit: not complete
-  const missingInput = craft.sellNinja && [...flags].some((f) => f.startsWith("no price"));
+  const missingInput = (craft.sellNinja || craft.sellNinjaAvg) && [...flags].some((f) => f.startsWith("no price"));
   return { m, base, stages, total, est, computed, minChance, flags, complete: base.c != null && !missingInput };
 }
 
@@ -264,13 +271,15 @@ function evalCraft(ctx, c) {
   const best = (valid.length ? valid : methods).reduce((a, b) => (a.total <= b.total ? a : b));
   const t = tradeOf(ctx, c.id, "sell");
   // sellNinja: what the craft makes is priced on poe.ninja (bulk items, e.g. the PoE 2 Reforging Bench)
-  const asking = c.sellNinja ? ctx.prices[c.sellNinja] ?? null : c.group === "Fractured" ? t?.low : t?.sell;
+  // sellNinjaAvg: a random outcome among these, each equally likely – the average poe.ninja price
+  const avgOf = (names) => { const v = names.map((n) => ctx.prices[n]).filter((x) => x != null); return v.length >= names.length * 0.8 ? v.reduce((a, x) => a + x, 0) / v.length : null; };
+  const asking = c.sellNinjaAvg ? avgOf(c.sellNinjaAvg) : c.sellNinja ? ctx.prices[c.sellNinja] ?? null : c.group === "Fractured" ? t?.low : t?.sell;
   // With enough estimated sales, price from what actually sold instead of what is listed
   const useSold = ctx.live && SETTINGS.useSold && t?.sales?.n >= MIN_SALES && t.sales.median != null;
   const raw = useSold ? t.sales.median : asking;
   const sellC = raw != null ? raw * (SETTINGS.sellPct / 100) : null;
   const profit = sellC != null && best.complete ? sellC - best.total : null;
-  return { methods, best, t, sellC, sellSrc: c.sellNinja ? "poe.ninja" : useSold ? "sold" : "listed", asking, profit, margin: profit != null && best.total > 0 ? profit / best.total : null };
+  return { methods, best, t, sellC, sellSrc: c.sellNinja || c.sellNinjaAvg ? "poe.ninja" : useSold ? "sold" : "listed", asking, profit, margin: profit != null && best.total > 0 ? profit / best.total : null };
 }
 
 // ---------- risk (Monte Carlo over the cheapest method) ----------
@@ -386,7 +395,7 @@ function heatOf(r) {
   return r.margin == null || r.margin >= -0.6 ? "warm" : "cold";
 }
 function freshnessHtml(r) {
-  if (r.c.sellNinja) return `<div class="small muted">poe.ninja</div>`;
+  if (r.c.sellNinja || r.c.sellNinjaAvg) return `<div class="small muted">poe.ninja</div>`;
   const at = r.t?.entry?.updatedAt;
   if (!at) return `<div class="small muted">not fetched</div>`;
   const heat = heatOf(r), target = HEAT_TARGET[r.t.entry.scan ? "scan" : "guide"][heat];
@@ -734,7 +743,9 @@ function detailHtml(r) {
         <p>${esc(c.summary)}</p>
         <ol>${c.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
         <h3>Sell price</h3>
-        ${c.sellNinja
+        ${c.sellNinjaAvg
+          ? `<p>${money(r.sellC)} – average poe.ninja price of the ${c.sellNinjaAvg.length} possible results (each assumed equally likely). Updated ${ago(DATA.prices.updatedAt)}.</p>`
+          : c.sellNinja
           ? `<p>${money(r.sellC)} – poe.ninja price of ${esc(c.sellNinja)}${SETTINGS.sellPct !== 100 ? `, at your ${SETTINGS.sellPct}%` : ""} (volume ${r.listings ?? "?"}). Updated ${ago(DATA.prices.updatedAt)}.</p>`
           : `<p>${money(r.sellC)} – ${r.sellSrc === "sold" ? "median estimated sold price" : sellNote}${SETTINGS.sellPct !== 100 ? `, at your ${SETTINGS.sellPct}%` : ""}, ${r.listings ?? "?"} listed. Updated ${ago(e?.updatedAt)}.</p>`}
         ${soldNote}

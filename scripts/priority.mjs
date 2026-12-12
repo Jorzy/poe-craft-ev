@@ -40,6 +40,11 @@ export function roughProfits({ crafts, recipes = {}, fallbackPrices = {}, prices
       }
       return c;
     }
+    if (name.startsWith("cheapest:")) {
+      const pre = name.slice(9) + " of ";
+      const v = Object.entries(prices).filter(([n]) => n.startsWith(pre) && !/of (Delirium|Horror|Hysteria|Insanity|the Abyss|the Breach)$/.test(n)).map(([, x]) => x.c).filter((x) => x != null);
+      return v.length ? Math.min(...v) : null;
+    }
     if (name.startsWith("base:")) return bases[name]?.c ?? null;
     return prices[name]?.c ?? fallbackPrices[name] ?? null;
   };
@@ -72,7 +77,8 @@ export function roughProfits({ crafts, recipes = {}, fallbackPrices = {}, prices
       if (ok && (best == null || total < best)) best = total;
     }
     const t = entries[roleKey(c.id, "sell")];
-    const sell = c.sellNinja ? prices[c.sellNinja]?.c ?? null : c.group === "Fractured" ? t?.low : t?.chaos;
+    const avg = (names) => { const v = names.map((n) => prices[n]?.c).filter((x) => x != null); return v.length ? v.reduce((a, x) => a + x, 0) / v.length : null; };
+    const sell = c.sellNinjaAvg ? avg(c.sellNinjaAvg) : c.sellNinja ? prices[c.sellNinja]?.c ?? null : c.group === "Fractured" ? t?.low : t?.chaos;
     const profit = sell != null && best != null ? sell - best : null;
     out[c.id] = { profit, margin: profit != null && best > 0 ? profit / best : null };
   }

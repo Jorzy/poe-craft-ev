@@ -142,11 +142,12 @@ function bench() {
   for (let i = 0; i + 1 < LIQUIDS.length; i++) steps.push(["Delirium", LIQUIDS[i], LIQUIDS[i + 1]]);
   const slug = (x) => x.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   // The bench also reforges 3 essences of one tier into 1 RANDOM essence of that tier (RankedBoost, Dec 2026;
-  // the same as in Early Access). Not verified in 1.0, and the odds per type are unknown – assumed equal.
+  // the same as in Early Access, so assumed unchanged – to confirm in endgame). Odds per type unknown – assumed
+  // equal. Low volume in the first week is expected: most players are still in the campaign.
   // The page prices it as 3 of the cheapest essence of the tier → the average price of all of them.
   const random = ["Lesser ", "", "Greater ", "Perfect "].map((t) => ({
-    id: `p2-bench-random-${(t.trim() || "normal").toLowerCase()}-essence`, name: `3× cheapest ${t}Essence → random ${t}Essence (unverified)`, group: "Bench", category: "Essence", tier: "$", phases: ["start", "v1", "mid", "late"],
-    summary: `Reforging Bench: 3 ${t}Essences become 1 random ${t}Essence. Buy the cheapest type, hope for an expensive one. Each type is assumed equally likely – not verified in 1.0; most essences trade in small volume.`,
+    id: `p2-bench-random-${(t.trim() || "normal").toLowerCase()}-essence`, name: `3× cheapest ${t}Essence → random ${t}Essence`, group: "Bench", category: "Essence", tier: "$", phases: ["start", "v1", "mid", "late"],
+    summary: `Reforging Bench: 3 ${t}Essences become 1 random ${t}Essence. Buy the cheapest type, hope for an expensive one. Works as in Early Access (assumed unchanged in 1.0); each type is assumed equally likely. Volume is low while most players are in the campaign.`,
     steps: [`Buy 3 of the cheapest ${t}Essence.`, "Reforging Bench: reforge them into 1 random essence of the same tier.", "Sell the result; repeat with the cheap ones."],
     sellNinjaAvg: ESSENCES.map((e) => `${t}Essence of ${e}`).filter((n) => !(t === "Lesser " && n === "Lesser Essence of Battle")),
     methods: [{ id: "bench", name: "Reforging Bench: 3 → 1 random", stages: [{ label: `3× cheapest ${t}Essence`, cost: [[`cheapest:${t}Essence`, 3]], chance: 1, est: true }] }],

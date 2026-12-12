@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T22:38:21.574Z",
+ "generatedAt": "2026-12-12T22:44:59.960Z",
  "recipes": {},
  "fallbackPrices": {},
  "crafts": [
@@ -915,7 +915,7 @@
   },
   {
    "id": "p2-bench-random-lesser-essence",
-   "name": "3× cheapest Lesser Essence → random Lesser Essence (unverified)",
+   "name": "3× cheapest Lesser Essence → random Lesser Essence",
    "group": "Bench",
    "category": "Essence",
    "tier": "$",
@@ -925,7 +925,7 @@
     "mid",
     "late"
    ],
-   "summary": "Reforging Bench: 3 Lesser Essences become 1 random Lesser Essence. Buy the cheapest type, hope for an expensive one. Each type is assumed equally likely – not verified in 1.0; most essences trade in small volume.",
+   "summary": "Reforging Bench: 3 Lesser Essences become 1 random Lesser Essence. Buy the cheapest type, hope for an expensive one. Works as in Early Access (assumed unchanged in 1.0); each type is assumed equally likely. Volume is low while most players are in the campaign.",
    "steps": [
     "Buy 3 of the cheapest Lesser Essence.",
     "Reforging Bench: reforge them into 1 random essence of the same tier.",
@@ -973,7 +973,7 @@
   },
   {
    "id": "p2-bench-random-normal-essence",
-   "name": "3× cheapest Essence → random Essence (unverified)",
+   "name": "3× cheapest Essence → random Essence",
    "group": "Bench",
    "category": "Essence",
    "tier": "$",
@@ -983,7 +983,7 @@
     "mid",
     "late"
    ],
-   "summary": "Reforging Bench: 3 Essences become 1 random Essence. Buy the cheapest type, hope for an expensive one. Each type is assumed equally likely – not verified in 1.0; most essences trade in small volume.",
+   "summary": "Reforging Bench: 3 Essences become 1 random Essence. Buy the cheapest type, hope for an expensive one. Works as in Early Access (assumed unchanged in 1.0); each type is assumed equally likely. Volume is low while most players are in the campaign.",
    "steps": [
     "Buy 3 of the cheapest Essence.",
     "Reforging Bench: reforge them into 1 random essence of the same tier.",
@@ -1032,7 +1032,7 @@
   },
   {
    "id": "p2-bench-random-greater-essence",
-   "name": "3× cheapest Greater Essence → random Greater Essence (unverified)",
+   "name": "3× cheapest Greater Essence → random Greater Essence",
    "group": "Bench",
    "category": "Essence",
    "tier": "$",
@@ -1042,7 +1042,7 @@
     "mid",
     "late"
    ],
-   "summary": "Reforging Bench: 3 Greater Essences become 1 random Greater Essence. Buy the cheapest type, hope for an expensive one. Each type is assumed equally likely – not verified in 1.0; most essences trade in small volume.",
+   "summary": "Reforging Bench: 3 Greater Essences become 1 random Greater Essence. Buy the cheapest type, hope for an expensive one. Works as in Early Access (assumed unchanged in 1.0); each type is assumed equally likely. Volume is low while most players are in the campaign.",
    "steps": [
     "Buy 3 of the cheapest Greater Essence.",
     "Reforging Bench: reforge them into 1 random essence of the same tier.",
@@ -1091,7 +1091,7 @@
   },
   {
    "id": "p2-bench-random-perfect-essence",
-   "name": "3× cheapest Perfect Essence → random Perfect Essence (unverified)",
+   "name": "3× cheapest Perfect Essence → random Perfect Essence",
    "group": "Bench",
    "category": "Essence",
    "tier": "$",
@@ -1101,7 +1101,7 @@
     "mid",
     "late"
    ],
-   "summary": "Reforging Bench: 3 Perfect Essences become 1 random Perfect Essence. Buy the cheapest type, hope for an expensive one. Each type is assumed equally likely – not verified in 1.0; most essences trade in small volume.",
+   "summary": "Reforging Bench: 3 Perfect Essences become 1 random Perfect Essence. Buy the cheapest type, hope for an expensive one. Works as in Early Access (assumed unchanged in 1.0); each type is assumed equally likely. Volume is low while most players are in the campaign.",
    "steps": [
     "Buy 3 of the cheapest Perfect Essence.",
     "Reforging Bench: reforge them into 1 random essence of the same tier.",

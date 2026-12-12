@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-12T05:43:33.755Z",
- "candidates": 824,
- "covered": 136,
+ "generatedAt": "2026-12-12T19:05:54.451Z",
+ "candidates": 828,
+ "covered": 147,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -846,6 +846,72 @@
    "at": "2026-12-12T05:43:33.755Z",
    "total": 260,
    "min": 1565,
+   "hits": []
+  },
+  "Zana's Ingenuity": {
+   "at": "2026-12-12T18:55:31.210Z",
+   "total": 86,
+   "min": 9284,
+   "hits": []
+  },
+  "Cane of Kulemak": {
+   "at": "2026-12-12T18:55:41.891Z",
+   "total": 1,
+   "min": 6108,
+   "hits": []
+  },
+  "Screams of the Desiccated": {
+   "at": "2026-12-12T18:56:55.253Z",
+   "total": 116,
+   "min": 6760,
+   "hits": []
+  },
+  "Greed's Embrace": {
+   "at": "2026-12-12T18:57:58.264Z",
+   "total": 130,
+   "min": 1218,
+   "hits": []
+  },
+  "Doedre's Damning": {
+   "at": "2026-12-12T18:59:11.855Z",
+   "total": 412,
+   "min": 358,
+   "hits": []
+  },
+  "Slitherpinch": {
+   "at": "2026-12-12T19:00:25.405Z",
+   "total": 182,
+   "min": 314,
+   "hits": []
+  },
+  "Belly of the Beast": {
+   "at": "2026-12-12T19:01:29.036Z",
+   "total": 108,
+   "min": 603,
+   "hits": []
+  },
+  "Retaliation Charm": {
+   "at": "2026-12-12T19:02:32.016Z",
+   "total": 138,
+   "min": 325,
+   "hits": []
+  },
+  "Heartbreaker": {
+   "at": "2026-12-12T19:03:35.102Z",
+   "total": 66,
+   "min": 717,
+   "hits": []
+  },
+  "Mark of the Doubting Knight": {
+   "at": "2026-12-12T19:04:40.857Z",
+   "total": 129,
+   "min": 231,
+   "hits": []
+  },
+  "The Ephemeral Bond": {
+   "at": "2026-12-12T19:05:54.450Z",
+   "total": 348,
+   "min": 325,
    "hits": []
   }
  },

@@ -5,7 +5,7 @@
 import { writeFile, readFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildQuery, setStats } from "./update.mjs";
+import { buildQuery, setStats, usedStats } from "./update.mjs";
 import { oddsKey } from "./odds-key.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -110,5 +110,9 @@ if (checkIdx > 0) {
   for (const c of crafts) for (const m of c.methods) for (const s of m.stages) for (const [it] of s.cost) if (!known.has(it)) items.add(it);
   for (const r of Object.values(recipes)) for (const [it] of r) items.add(it);
   console.log(`Specs with errors: ${bad}`);
+  // The ids the specs use – update.mjs falls back to them when trade's stat list can't be fetched
+  const statFile = path.join(ROOT, "data", ...SUB, "trade-stat-ids.json");
+  await writeFile(statFile, JSON.stringify(usedStats(), null, 1) + "\n");
+  console.log(`${path.relative(ROOT, statFile)}: ${Object.keys(usedStats()).length} stat ids`);
   await writeFile(path.join(ROOT, ".items-used.json"), JSON.stringify([...items].sort(), null, 1));
 }

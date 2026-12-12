@@ -217,6 +217,8 @@ export const uniqueKey = (b) => `unique:${b.name}|${b.type}`;
 // ---------- trade ----------
 
 let STATS = null;
+let STATS_SOURCE = null; // "live" or "saved"
+const USED_STATS = {}; // every "kind::text" → id a spec looked up (build-crafts --check saves them)
 export function setStats(json) {
   STATS = {};
   for (const g of json.result) {
@@ -226,13 +228,29 @@ export function setStats(json) {
     }
   }
 }
+export const usedStats = () => Object.fromEntries(Object.entries(USED_STATS).sort(([a], [b]) => a.localeCompare(b)));
+// The stat ids the specs use, saved by `build-crafts --check <stats.json>`: used when trade's stat list
+// can't be fetched (12 Dec 2026: the PoE 2 run got no stat list, so no PoE 2 search could be built).
+const SAVED_STATS = path.join(ROOT, "data", ...(P2 ? ["poe2"] : []), "trade-stat-ids.json");
 async function loadStats() {
-  if (!STATS) setStats((await getJson(`${TRADE}/data/stats`)).json);
+  if (STATS) return;
+  try {
+    setStats((await getJson(`${TRADE}/data/stats`)).json);
+    STATS_SOURCE = "live";
+  } catch (e) {
+    let saved = null;
+    try { saved = JSON.parse(await readFile(SAVED_STATS, "utf8")); } catch { /* none */ }
+    if (!saved) throw e;
+    log(`Trade stat list unavailable (${e.message}) – using the ${Object.keys(saved).length} saved stat ids`);
+    STATS = saved;
+    STATS_SOURCE = "saved";
+  }
 }
 
 function statId(kind, text) {
   const id = STATS[`${kind}::${text}`];
   if (!id) throw new Error(`Unknown ${kind} mod: "${text}"`);
+  USED_STATS[`${kind}::${text}`] = id;
   return id;
 }
 
@@ -241,6 +259,7 @@ function clusterEnchantId(enchant) {
   const want = "Added Small Passive Skills grant: " + enchant.split(", ").join("\nAdded Small Passive Skills grant: ");
   const id = STATS[`enchant::${want}`];
   if (!id) throw new Error(`Unknown cluster enchant: "${enchant}"`);
+  USED_STATS[`enchant::${want}`] = id;
   return id;
 }
 
@@ -636,10 +655,12 @@ async function main() {
   // If the trade API is unreachable (e.g. it refuses this runner), keep the previous trade prices and
   // still publish the fresh poe.ninja prices instead of failing the whole run.
   let tradeUp = process.env.SKIP_TRADE !== "1";
+  let tradeError = null; // published in trade.json, so a failing run can be diagnosed without its log
   try {
     await loadStats();
   } catch (e) {
     log(`Trade API unavailable (${e.message}) – keeping the previous trade prices this run`);
+    tradeError = `stats: ${e.message}`.slice(0, 300);
     tradeUp = false;
   }
   const entries = STATS ? {} : { ...prevEntries };
@@ -694,6 +715,7 @@ async function main() {
       curMap = await tradeCurrencyMap((name) => prices[name]?.c ?? null);
     } catch (e) {
       log(`Trade API unavailable (${e.message}) – keeping the previous trade prices this run`);
+      tradeError = `currency list: ${e.message}`.slice(0, 300);
     }
   }
   if (curMap) {
@@ -795,7 +817,7 @@ async function main() {
 
   await writeFile(
     path.join(SITE_DATA, "trade.json"),
-    JSON.stringify({ league, updatedAt: now, specErrors: errors, entries }),
+    JSON.stringify({ league, updatedAt: now, statsSource: STATS_SOURCE, tradeError, specErrors: errors, entries }),
   );
   await writeHistory({ league, now, divine, prices, bases, entries, crafts, prev: prevHistory });
   log("Done");

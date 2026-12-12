@@ -22,6 +22,7 @@
 //   SCAN_BUDGET     Of TRADE_BUDGET, at most this many go to fracture-scan searches (default 20).
 //                   Which searches run first: scripts/priority.mjs
 //                   (crafts that make a profit or nearly do are refreshed most often).
+//   NIGHT=true      Night run: fetch all 20 cheapest listings per search while the fetch limit allows.
 //   MAX_LISTING_AGE_DAYS  Listings older than this are ignored for prices when enough newer ones exist (default 5).
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -450,13 +451,26 @@ async function fetchIds(ids, queryId, all = false) {
   return listings;
 }
 
+// Night runs (NIGHT=true, 23–10 Stockholm) have spare fetch calls (GGG: 1000 per 6 h): they fetch all
+// 20 cheapest listings instead of stopping at 10 when enough are recent – better prices and sales
+// estimates – as long as less than 70% of the 6-hour fetch window is used.
+const NIGHT = process.env.NIGHT === "true";
+function fetchHeadroom() {
+  const lim = RATE.fetch.limits.split(",").filter(Boolean).map((x) => x.split(":").map(Number));
+  const st = RATE.fetch.state.split(",").filter(Boolean).map((x) => x.split(":").map(Number));
+  const long = lim.sort((a, b) => b[1] - a[1])[0];
+  if (!long) return true;
+  const used = st.find(([, p]) => p === long[1])?.[0] ?? 0;
+  return used < 0.7 * long[0];
+}
+
 const sampleOf = (listings) => listings.slice(0, 10).map((l) => l?.listing?.price).filter(Boolean).map((p) => `${p.amount} ${p.currency}`);
 
 async function runTradeSearch(league, body, curMap) {
   const s = await tradeSearchRaw(league, body);
   const out = { total: s.total ?? s.result?.length ?? 0, chaos: null, low: null, vals: [], indexed: [], sample: [], items: [], fresh: 0, usedFresh: false };
   if (s.result?.length) {
-    const listings = await fetchIds(s.result.slice(0, FETCH_LISTINGS), s.id);
+    const listings = await fetchIds(s.result.slice(0, FETCH_LISTINGS), s.id, NIGHT && fetchHeadroom());
     Object.assign(out, priceFromListings(listings, curMap));
     out.sample = sampleOf(listings);
   }

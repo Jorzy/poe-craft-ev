@@ -1,11 +1,10 @@
 name: Recompute odds from game data
 
-# Mod weights only change with game patches. Runs weekly and on demand: picks the fracture-scan
-# bases (poe.ninja) and mods (RePoE), recomputes all odds and commits data/scan.json + data/odds.json
-# when they changed. The next price update picks them up.
+# Mod weights only change with game patches. Started once a night by the price update (GitHub's
+# schedule never fired for this repo) and on demand: picks the fracture-scan bases (poe.ninja) and mods
+# (RePoE), computes the odds of new crafts – all odds when RePoE has a new game version – and commits
+# data/scan.json + data/odds.json when they changed. The next price update picks them up.
 on:
-  schedule:
-    - cron: "17 4 * * 1" # Mondays 04:17 UTC
   workflow_dispatch:
 
 permissions:
@@ -25,7 +24,13 @@ jobs:
         env:
           LEAGUE: ${{ vars.LEAGUE }}
       - name: Compute odds (RePoE)
-        run: node scripts/compute-odds.mjs
+        run: |
+          # all odds only when RePoE has a new game version; otherwise just the new specs (keeps the
+          # high-simulation values already computed)
+          have=$(node -p "require('./data/odds.json').source.replace('RePoE ', '')")
+          now=$(curl -fsS https://repoe-fork.github.io/version.txt | tr -d '[:space:]' || echo "$have")
+          if [ "$have" != "$now" ]; then echo "RePoE $have → $now: recomputing all odds"; node scripts/compute-odds.mjs
+          else echo "RePoE $now unchanged: new specs only"; ONLY_MISSING=1 node scripts/compute-odds.mjs; fi
       - name: Commit if changed
         run: |
           if git diff --quiet -- data/odds.json data/scan.json; then echo "No change"; exit 0; fi
@@ -33,4 +38,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/odds.json data/scan.json
           git commit -m "Update fracture scan and odds from RePoE"
-          git push
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1

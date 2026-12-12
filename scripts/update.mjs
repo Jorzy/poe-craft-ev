@@ -606,13 +606,16 @@ async function main() {
     const fill = never.length > 0 && process.env.FILL !== "0";
     const budget = fill ? Math.max(TRADE_BUDGET, Math.min(FILL_BUDGET, TRADE_BUDGET + never.length)) : TRADE_BUDGET;
     const maxMinutes = fill ? Math.max(TRADE_MAX_MINUTES, FILL_MAX_MINUTES) : TRADE_MAX_MINUTES;
-    const neverScan = never.filter(([, e]) => e.scan).length;
-    const scanQ = all.filter(([, e]) => e.scan && due.get(e) >= 1).sort(byDue)
-      .slice(0, Math.min(SCAN_BUDGET + (fill ? neverScan : 0), budget));
-    const mainQ = all.filter(([, e]) => !e.scan).sort(byDue).slice(0, budget - scanQ.length);
-    const queue = [...mainQ, ...scanQ];
+    // Searches that never ran go first (guide crafts, then the scan): a push run has budget for exactly
+    // those, and due scan searches must not take their places (12 Dec 2026: new flask searches never ran).
+    const neverQ = [...never.filter(([, e]) => !e.scan), ...never.filter(([, e]) => e.scan)].slice(0, budget);
+    const isNew = new Set(neverQ.map(([k]) => k));
+    const left = budget - neverQ.length;
+    const scanQ = all.filter(([k, e]) => e.scan && !isNew.has(k) && due.get(e) >= 1).sort(byDue).slice(0, Math.max(0, Math.min(SCAN_BUDGET, left)));
+    const mainQ = all.filter(([k, e]) => !e.scan && !isNew.has(k)).sort(byDue).slice(0, Math.max(0, left - scanQ.length));
+    const queue = [...neverQ, ...mainQ, ...scanQ];
     if (fill) log(`Fill mode: ${never.length} searches have never run – up to ${budget} searches in ${maxMinutes} min`);
-    log(`Trade: refreshing ${mainQ.length} of ${all.filter(([, e]) => !e.scan).length} guide searches and ${scanQ.length} of ${all.filter(([, e]) => e.scan).length} scan searches`);
+    log(`Trade: ${neverQ.length} new searches, refreshing ${mainQ.length} of ${all.filter(([, e]) => !e.scan).length} guide searches and ${scanQ.length} of ${all.filter(([, e]) => e.scan).length} scan searches`);
     const deadline = Date.now() + maxMinutes * 60_000;
     let done = 0;
     for (const [, e] of queue) {

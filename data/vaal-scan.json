@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-13T01:19:19.694Z",
- "candidates": 825,
- "covered": 186,
+ "generatedAt": "2026-12-13T04:21:12.416Z",
+ "candidates": 824,
+ "covered": 206,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -1153,6 +1153,129 @@
    "total": 307,
    "min": 162,
    "hits": []
+  },
+  "Maw of Conquest": {
+   "at": "2026-12-13T04:00:02.524Z",
+   "total": 328,
+   "min": 461,
+   "hits": []
+  },
+  "Sundance": {
+   "at": "2026-12-13T04:01:16.021Z",
+   "total": 321,
+   "min": 228,
+   "hits": []
+  },
+  "The Will of Uul-Netol": {
+   "at": "2026-12-13T04:02:19.033Z",
+   "total": 24,
+   "min": 1463,
+   "hits": []
+  },
+  "Zeel's Amplifier": {
+   "at": "2026-12-13T04:03:32.721Z",
+   "total": 255,
+   "min": 281,
+   "hits": []
+  },
+  "Crown of Eyes": {
+   "at": "2026-12-13T04:04:46.236Z",
+   "total": 529,
+   "min": 1460,
+   "hits": []
+  },
+  "The Baron": {
+   "at": "2026-12-13T04:06:06.786Z",
+   "total": 209,
+   "min": 294,
+   "hits": []
+  },
+  "To Dust": {
+   "at": "2026-12-13T04:06:23.619Z",
+   "total": 57,
+   "min": 223,
+   "hits": []
+  },
+  "Bronn's Lithe": {
+   "at": "2026-12-13T04:07:32.629Z",
+   "total": 359,
+   "min": 218,
+   "hits": []
+  },
+  "Voidbringer": {
+   "at": "2026-12-13T04:08:46.129Z",
+   "total": 369,
+   "min": 292,
+   "hits": []
+  },
+  "Skullhead": {
+   "at": "2026-12-13T04:09:59.661Z",
+   "total": 153,
+   "min": 294,
+   "hits": []
+  },
+  "Brute Force Solution": {
+   "at": "2026-12-13T04:10:52.115Z",
+   "total": 85,
+   "min": 223,
+   "hits": [
+    "ChanceToIgnoreEnemyArmour",
+    "ChillEffectivenessOnSelf"
+   ]
+  },
+  "Cherrubim's Maleficence": {
+   "at": "2026-12-13T04:11:55.176Z",
+   "total": 164,
+   "min": 218,
+   "hits": []
+  },
+  "The Magnate": {
+   "at": "2026-12-13T04:12:58.861Z",
+   "total": 133,
+   "min": 862,
+   "hits": []
+  },
+  "Primordial Might": {
+   "at": "2026-12-13T04:13:52.049Z",
+   "total": 16,
+   "min": 5137,
+   "hits": []
+  },
+  "Alberon's Warpath": {
+   "at": "2026-12-13T04:15:05.606Z",
+   "total": 547,
+   "min": 228,
+   "hits": []
+  },
+  "Ceinture of Benevolence": {
+   "at": "2026-12-13T04:16:19.771Z",
+   "total": 555,
+   "min": 196,
+   "hits": []
+  },
+  "Cybil's Paw": {
+   "at": "2026-12-13T04:17:22.778Z",
+   "total": 233,
+   "min": 146,
+   "hits": []
+  },
+  "Perseverance": {
+   "at": "2026-12-13T04:18:36.307Z",
+   "total": 395,
+   "min": 307,
+   "hits": []
+  },
+  "Elevore": {
+   "at": "2026-12-13T04:19:58.731Z",
+   "total": 228,
+   "min": 294,
+   "hits": []
+  },
+  "Aukuna's Will": {
+   "at": "2026-12-13T04:21:12.416Z",
+   "total": 254,
+   "min": 292,
+   "hits": []
   }
  },
  "pairs": [
@@ -1253,6 +1376,55 @@
    ],
    "cheaper": 0,
    "at": "2026-12-10T22:32:09.020Z"
+  },
+  {
+   "name": "Brute Force Solution",
+   "type": "Cobalt Jewel",
+   "slot": "Jewel",
+   "sockets": false,
+   "basePrice": 1,
+   "baseListings": 1414,
+   "mod": "V2ArmourPenetrationJewelCorrupted",
+   "modType": "ChanceToIgnoreEnemyArmour",
+   "text": "Hits have #% chance to ignore Enemy Physical Damage Reduction",
+   "tradeId": "implicit.stat_2839577586",
+   "weight": 1000,
+   "pool": 21000,
+   "level": 1,
+   "p": 0.01190476,
+   "breakEven": 148.28,
+   "seen": [
+    496.52,
+    496.52,
+    496.52,
+    496.52
+   ],
+   "cheaper": 0,
+   "at": "2026-12-13T04:10:41.572Z"
+  },
+  {
+   "name": "Brute Force Solution",
+   "type": "Cobalt Jewel",
+   "slot": "Jewel",
+   "sockets": false,
+   "basePrice": 1,
+   "baseListings": 1414,
+   "mod": "V2ChillEffectOnYouJewelCorrupted",
+   "modType": "ChillEffectivenessOnSelf",
+   "text": "#% reduced Effect of Chill on you",
+   "tradeId": "implicit.stat_1478653032",
+   "weight": 1000,
+   "pool": 21000,
+   "level": 1,
+   "p": 0.01190476,
+   "breakEven": 148.28,
+   "seen": [
+    496.52,
+    496.52,
+    496.52
+   ],
+   "cheaper": 0,
+   "at": "2026-12-13T04:10:52.115Z"
   },
   {
    "name": "Ancestral Vision",

@@ -60,6 +60,9 @@ jobs:
           BUDGET_IN: ${{ github.event.inputs.trade_budget }}
           GAMES_IN: ${{ github.event.inputs.games }}
           EVENT: ${{ github.event_name }}
+          # The game the owner is focusing on (Actions variable FOCUS: poe1, poe2 or none). Default poe2 from
+          # 13 Dec 2026 for about four weeks. Timed runs always update the focus game, and it gets the bigger share.
+          FOCUS: ${{ vars.FOCUS || 'poe2' }}
         run: |
           # Night (23:00–10:00 Stockholm time, when the page is rarely used): timed runs do 30 searches
           # instead of 48, and the Vaal scan gets the rest of GGG's 600 per 6 h (see its step below).
@@ -78,14 +81,24 @@ jobs:
           # At night timed runs update both games whatever AUTO_GAMES says: nobody is waiting for the
           # searches, and PoE 2 gets a quarter of them (its prices are fresh by the morning)
           if [ $night = true ] && [ -z "$GAMES_IN" ] && [ "$EVENT" != push ] && [ "$n2" -gt 0 ]; then GAMES=both; fi
+          # Focus on PoE 2: timed runs update it by day too
+          if [ "$FOCUS" = poe2 ] && [ -z "$GAMES_IN" ] && [ "$EVENT" != push ] && [ "$n2" -gt 0 ] && [ "$GAMES" = poe1 ]; then GAMES=both; fi
+          # PoE 2's trade searches (sell + base searches of its crafts)
+          s2=$(node -p "require('./site/data/poe2/crafts.json').crafts.reduce((a, c) => a + (c.sell ? 1 : 0) + c.methods.filter((m) => m.base && m.base.trade).length, 0)")
           p1=false; p2=false
           [ "$GAMES" != poe2 ] && p1=true
           [ "$GAMES" != poe1 ] && p2=true
           if [ $p1 = true ] && [ $p2 = true ]; then
-            if [ "$n2" -gt 0 ]; then b2=$((BUDGET / 4)); else b2=0; fi; b1=$((BUDGET - b2))
+            if [ "$n2" -eq 0 ]; then b2=0
+            elif [ "$FOCUS" = poe2 ]; then
+              # enough to refresh every PoE 2 search about every second run, between a quarter and three quarters of the run
+              b2=$(( (s2 + 1) / 2 )); lo=$((BUDGET / 4)); hi=$((BUDGET * 3 / 4))
+              [ $b2 -lt $lo ] && b2=$lo; [ $b2 -gt $hi ] && b2=$hi
+            else b2=$((BUDGET / 4)); fi
+            b1=$((BUDGET - b2))
           elif [ $p2 = true ]; then b1=0; b2=$BUDGET
           else b1=$BUDGET; b2=0; fi
-          echo "Games: $GAMES – PoE 1: $p1 ($b1 searches), PoE 2: $p2 ($b2 searches, $n2 crafts)"
+          echo "Focus: $FOCUS. Games: $GAMES – PoE 1: $p1 ($b1 searches), PoE 2: $p2 ($b2 searches, $n2 crafts, $s2 trade searches)"
           echo "poe1=$p1" >> "$GITHUB_OUTPUT"; echo "poe2=$p2" >> "$GITHUB_OUTPUT"
           echo "b1=$b1" >> "$GITHUB_OUTPUT"; echo "b2=$b2" >> "$GITHUB_OUTPUT"
 

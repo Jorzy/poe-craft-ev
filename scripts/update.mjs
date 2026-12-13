@@ -557,7 +557,7 @@ async function runGroupSearch(league, list, curMap, take) {
     const r = priceFromListings(rows[i], curMap);
     return { ...r, sample: sampleOf(rows[i]), total: sawAll[i] ? rows[i].length : null, grouped: true };
   });
-  return { label, searches, results };
+  return { label, searches, results, tried: list.map((_, i) => rows[i] != null) };
 }
 
 // Stores a search result on its entry, with the sales estimated since the last look.
@@ -771,7 +771,10 @@ async function main() {
     const dueGroups = [...groups.values()].filter((list) => groupDue(list) >= 1).sort((a, b) => groupDue(b) - groupDue(a));
     const neverScan = never.filter(([, e]) => e.scan).length;
     // searches kept for the scan: ~2 per due group, at most the scan quota (more in fill mode)
-    const scanReserve = Math.max(0, Math.min(left, 2 * dueGroups.length, scanBudgetFor(fill, neverScan)));
+    // In fill mode (new scan searches) the scan may take up to half the run, never more: on 12–13 Dec a new
+    // scan kept fill mode on all night and the guide crafts got ~3 searches a run.
+    const scanCap = fill && neverScan ? Math.max(SCAN_BUDGET, Math.floor(left / 2)) : SCAN_BUDGET;
+    const scanReserve = Math.max(0, Math.min(left, 2 * dueGroups.length, scanCap));
     const mainQ = all.filter(([k, e]) => !e.scan && !isNew.has(k)).sort(byDue).slice(0, Math.max(0, left - scanReserve));
     const queue = [...neverQ, ...mainQ];
     if (fill) log(`Fill mode: ${never.length} searches have never run – up to ${budget} searches in ${maxMinutes} min`);
@@ -819,6 +822,9 @@ async function main() {
         list.forEach(([, e], j) => {
           const label = e.uses.map((u) => `${u.craft}/${u.role}`).join(", ");
           if (g.results[j]) applyResult(e, g.results[j], curMap, label);
+          // searched, but no listing of this mod among the cheapest: not "never run" any more (that kept
+          // fill mode on), its old price stays and it is due again by its age
+          else if (g.tried[j]) e.attemptedAt = new Date().toISOString();
         });
         log(`    group ${g.label}: ${g.searches} searches, ${g.results.filter(Boolean).length}/${list.length} priced`);
       } catch (err) {

@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-12T22:22:38.871Z",
- "candidates": 828,
- "covered": 167,
+ "generatedAt": "2026-12-13T01:19:19.694Z",
+ "candidates": 825,
+ "covered": 186,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -1032,6 +1032,126 @@
    "at": "2026-12-12T22:22:38.871Z",
    "total": 193,
    "min": 193,
+   "hits": []
+  },
+  "Doedre's Scorn": {
+   "at": "2026-12-13T00:59:04.831Z",
+   "total": 273,
+   "min": 304,
+   "hits": []
+  },
+  "Hinekora's Sight": {
+   "at": "2026-12-13T01:00:18.262Z",
+   "total": 133,
+   "min": 312,
+   "hits": []
+  },
+  "The Oppressor": {
+   "at": "2026-12-13T01:01:31.800Z",
+   "total": 832,
+   "min": 290,
+   "hits": []
+  },
+  "Piscator's Vigil": {
+   "at": "2026-12-13T01:02:45.348Z",
+   "total": 746,
+   "min": 189,
+   "hits": []
+  },
+  "Shavronne's Pace": {
+   "at": "2026-12-13T01:04:05.952Z",
+   "total": 211,
+   "min": 236,
+   "hits": []
+  },
+  "Leper's Alms": {
+   "at": "2026-12-13T01:05:19.461Z",
+   "total": 302,
+   "min": 290,
+   "hits": []
+  },
+  "The Will of Esh": {
+   "at": "2026-12-13T01:06:11.973Z",
+   "total": 18,
+   "min": 2416,
+   "hits": []
+  },
+  "Rebuke of the Vaal": {
+   "at": "2026-12-13T01:07:15.017Z",
+   "total": 214,
+   "min": 174,
+   "hits": []
+  },
+  "Soul Mantle": {
+   "at": "2026-12-13T01:08:18.035Z",
+   "total": 513,
+   "min": 471,
+   "hits": []
+  },
+  "Fertile Mind": {
+   "at": "2026-12-13T01:08:34.926Z",
+   "total": 52,
+   "min": 230,
+   "hits": []
+  },
+  "Leer Cast": {
+   "at": "2026-12-13T01:09:43.830Z",
+   "total": 188,
+   "min": 970,
+   "hits": []
+  },
+  "Oro's Sacrifice": {
+   "at": "2026-12-13T01:10:46.830Z",
+   "total": 294,
+   "min": 140,
+   "hits": []
+  },
+  "Kongming's Stratagem": {
+   "at": "2026-12-13T01:12:07.609Z",
+   "total": 134,
+   "min": 290,
+   "hits": []
+  },
+  "Black Sun Crest": {
+   "at": "2026-12-13T01:13:21.098Z",
+   "total": 218,
+   "min": 1636,
+   "hits": []
+  },
+  "Demon Stitcher": {
+   "at": "2026-12-13T01:14:34.615Z",
+   "total": 397,
+   "min": 301,
+   "hits": []
+  },
+  "Geofri's Crest": {
+   "at": "2026-12-13T01:15:48.215Z",
+   "total": 405,
+   "min": 470,
+   "hits": []
+  },
+  "Vivinsect": {
+   "at": "2026-12-13T01:15:58.724Z",
+   "total": 1,
+   "min": 1908,
+   "hits": []
+  },
+  "The Taming": {
+   "at": "2026-12-13T01:17:12.187Z",
+   "total": 96,
+   "min": 7629,
+   "hits": []
+  },
+  "Unlight Extant": {
+   "at": "2026-12-13T01:18:15.932Z",
+   "total": 221,
+   "min": 293,
+   "hits": []
+  },
+  "Breath of the Council": {
+   "at": "2026-12-13T01:19:19.693Z",
+   "total": 307,
+   "min": 162,
    "hits": []
   }
  },

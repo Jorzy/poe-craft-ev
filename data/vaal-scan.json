@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-13T04:21:12.416Z",
- "candidates": 824,
- "covered": 206,
+ "generatedAt": "2026-12-13T07:21:04.868Z",
+ "candidates": 821,
+ "covered": 223,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -1276,6 +1276,122 @@
    "total": 254,
    "min": 292,
    "hits": []
+  },
+  "Gruthkul's Pelt": {
+   "at": "2026-12-13T07:00:22.104Z",
+   "total": 35,
+   "min": 5629,
+   "hits": []
+  },
+  "The Tempest Rising": {
+   "at": "2026-12-13T07:01:35.644Z",
+   "total": 95,
+   "min": 743,
+   "hits": []
+  },
+  "Speaker's Wreath": {
+   "at": "2026-12-13T07:02:49.131Z",
+   "total": 148,
+   "min": 293,
+   "hits": []
+  },
+  "The Hateful Accuser": {
+   "at": "2026-12-13T07:03:52.146Z",
+   "total": 66,
+   "min": 1839,
+   "hits": []
+  },
+  "Sign of the Sin Eater": {
+   "at": "2026-12-13T07:04:55.235Z",
+   "total": 311,
+   "min": 156,
+   "hits": []
+  },
+  "Hyrri's Ire": {
+   "at": "2026-12-13T07:05:58.943Z",
+   "total": 93,
+   "min": 955,
+   "hits": []
+  },
+  "Mortem Morsu": {
+   "at": "2026-12-13T07:07:02.642Z",
+   "total": 405,
+   "min": 145,
+   "hits": []
+  },
+  "Lifesprig": {
+   "at": "2026-12-13T07:08:05.689Z",
+   "total": 92,
+   "min": 493,
+   "hits": []
+  },
+  "Gifts from Above": {
+   "at": "2026-12-13T07:09:19.814Z",
+   "total": 383,
+   "min": 332,
+   "hits": []
+  },
+  "The Will of Tul": {
+   "at": "2026-12-13T07:10:12.375Z",
+   "total": 9,
+   "min": 2027,
+   "hits": [
+    "MaximumFrenzyCharges"
+   ]
+  },
+  "Valyrium": {
+   "at": "2026-12-13T07:11:25.906Z",
+   "total": 466,
+   "min": 1068,
+   "hits": []
+  },
+  "Bonemeld": {
+   "at": "2026-12-13T07:12:50.221Z",
+   "total": 184,
+   "min": 643,
+   "hits": []
+  },
+  "Wilma's Requital": {
+   "at": "2026-12-13T07:14:03.776Z",
+   "total": 246,
+   "min": 626,
+   "hits": []
+  },
+  "Abberath's Horn": {
+   "at": "2026-12-13T07:15:06.794Z",
+   "total": 74,
+   "min": 182,
+   "hits": []
+  },
+  "Doedre's Tenure": {
+   "at": "2026-12-13T07:16:20.332Z",
+   "total": 309,
+   "min": 620,
+   "hits": []
+  },
+  "Ming's Heart": {
+   "at": "2026-12-13T07:17:33.851Z",
+   "total": 387,
+   "min": 697,
+   "hits": []
+  },
+  "Spinehail": {
+   "at": "2026-12-13T07:18:26.968Z",
+   "total": 15,
+   "min": 1877,
+   "hits": []
+  },
+  "Blackheart": {
+   "at": "2026-12-13T07:19:51.371Z",
+   "total": 78,
+   "min": 708,
+   "hits": []
+  },
+  "Mark of the Red Covenant": {
+   "at": "2026-12-13T07:21:04.868Z",
+   "total": 157,
+   "min": 253,
+   "hits": []
   }
  },
  "pairs": [
@@ -1527,6 +1643,29 @@
    ],
    "cheaper": 0,
    "at": "2026-12-10T13:14:19.098Z"
+  },
+  {
+   "name": "The Will of Tul",
+   "type": "Cryonic Ring",
+   "slot": "Ring",
+   "sockets": false,
+   "basePrice": 10,
+   "baseListings": 1336,
+   "mod": "V2MaxFrenzyChargesCorrupted",
+   "modType": "MaximumFrenzyCharges",
+   "text": "+# to Maximum Frenzy Charges",
+   "tradeId": "implicit.stat_4078695",
+   "weight": 50,
+   "pool": 31400,
+   "level": 75,
+   "p": 0.00039809,
+   "breakEven": 27022.34,
+   "seen": [
+    23994.63,
+    60592.5
+   ],
+   "cheaper": 1,
+   "at": "2026-12-13T07:10:12.375Z"
   }
  ]
 }

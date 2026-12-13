@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-13T19:52:56.010Z",
- "candidates": 822,
- "covered": 302,
+ "generatedAt": "2026-12-13T22:54:17.832Z",
+ "candidates": 827,
+ "covered": 325,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -1875,9 +1875,160 @@
    "total": 128,
    "min": 526,
    "hits": []
+  },
+  "Eye of Malice": {
+   "at": "2026-12-13T22:32:57.970Z",
+   "total": 222,
+   "min": 419,
+   "hits": []
+  },
+  "Mindspiral": {
+   "at": "2026-12-13T22:34:11.476Z",
+   "total": 319,
+   "min": 286,
+   "hits": []
+  },
+  "Graven's Secret": {
+   "at": "2026-12-13T22:35:24.996Z",
+   "total": 207,
+   "min": 302,
+   "hits": []
+  },
+  "Null and Void": {
+   "at": "2026-12-13T22:36:28.049Z",
+   "total": 111,
+   "min": 1108,
+   "hits": []
+  },
+  "Death Rush": {
+   "at": "2026-12-13T22:37:52.477Z",
+   "total": 210,
+   "min": 1987,
+   "hits": []
+  },
+  "Intuitive Leap": {
+   "at": "2026-12-13T22:38:55.595Z",
+   "total": 45,
+   "min": 3240,
+   "hits": [
+    "CorruptedBloodImmunity"
+   ]
+  },
+  "Mokou's Embrace": {
+   "at": "2026-12-13T22:40:09.087Z",
+   "total": 85,
+   "min": 2019,
+   "hits": [
+    "MaximumEnduranceCharges"
+   ]
+  },
+  "Beacon of Madness": {
+   "at": "2026-12-13T22:41:22.599Z",
+   "total": 374,
+   "min": 479,
+   "hits": []
+  },
+  "The Stormheart": {
+   "at": "2026-12-13T22:42:25.714Z",
+   "total": 100,
+   "min": 250,
+   "hits": []
+  },
+  "Veil of Flesh": {
+   "at": "2026-12-13T22:43:50.257Z",
+   "total": 153,
+   "min": 1634,
+   "hits": [
+    "SocketedSkillsManaMultiplier"
+   ]
+  },
+  "Victario's Charity": {
+   "at": "2026-12-13T22:45:03.749Z",
+   "total": 323,
+   "min": 263,
+   "hits": []
+  },
+  "Eye of Chayula": {
+   "at": "2026-12-13T22:46:17.242Z",
+   "total": 95,
+   "min": 293,
+   "hits": []
+  },
+  "Al Dhih": {
+   "at": "2026-12-13T22:47:20.344Z",
+   "total": 170,
+   "min": 142,
+   "hits": []
+  },
+  "Chober Chaber": {
+   "at": "2026-12-13T22:48:12.843Z",
+   "total": 167,
+   "min": 137,
+   "hits": []
+  },
+  "Balefire": {
+   "at": "2026-12-13T22:49:27.142Z",
+   "total": 305,
+   "min": 152,
+   "hits": []
+  },
+  "Hyperboreus": {
+   "at": "2026-12-13T22:49:48.124Z",
+   "total": 5,
+   "min": 413,
+   "hits": [
+    "GlobalEnergyShieldPercent"
+   ]
+  },
+  "Chin Sol": {
+   "at": "2026-12-13T22:50:58.355Z",
+   "total": 114,
+   "min": 215,
+   "hits": []
+  },
+  "Gorebreaker": {
+   "at": "2026-12-13T22:52:01.290Z",
+   "total": 183,
+   "min": 96,
+   "hits": []
+  },
+  "Ungil's Gauche": {
+   "at": "2026-12-13T22:53:04.333Z",
+   "total": 65,
+   "min": 209,
+   "hits": []
+  },
+  "Great Old One's Ward": {
+   "at": "2026-12-13T22:54:17.831Z",
+   "total": 157,
+   "min": 273,
+   "hits": []
   }
  },
  "pairs": [
+  {
+   "name": "Hyperboreus",
+   "type": "Leather Belt",
+   "slot": "Belt",
+   "sockets": false,
+   "basePrice": 3,
+   "baseListings": 972,
+   "mod": "V2IncreasedEnergyShieldCorrupted",
+   "modType": "GlobalEnergyShieldPercent",
+   "text": "#% increased maximum Energy Shield",
+   "tradeId": "implicit.stat_2482852589",
+   "weight": 1000,
+   "pool": 18500,
+   "level": 1,
+   "p": 0.01351351,
+   "breakEven": 274.76,
+   "seen": [
+    725.34,
+    12089
+   ],
+   "cheaper": 1,
+   "at": "2026-12-13T22:49:48.124Z"
+  },
   {
    "name": "Triumvirate Authority",
    "type": "Unset Ring",
@@ -2029,6 +2180,56 @@
    "at": "2026-12-13T10:44:01.133Z"
   },
   {
+   "name": "Veil of Flesh",
+   "type": "Callous Mask",
+   "slot": "Helmet",
+   "sockets": true,
+   "basePrice": 9.1,
+   "baseListings": 989,
+   "mod": "V2SocketedSkillsManaMultiplierCorrupted__",
+   "modType": "SocketedSkillsManaMultiplier",
+   "text": "Socketed Skill Gems get a #% Cost & Reservation Multiplier",
+   "tradeId": "implicit.stat_2865550257",
+   "weight": 1000,
+   "pool": 27750,
+   "level": 1,
+   "p": 0.00900901,
+   "breakEven": 1089.24,
+   "seen": [
+    4835.6,
+    4835.6,
+    4835.6,
+    4835.6,
+    4835.6
+   ],
+   "cheaper": 0,
+   "at": "2026-12-13T22:43:18.718Z"
+  },
+  {
+   "name": "Intuitive Leap",
+   "type": "Viridian Jewel",
+   "slot": "Jewel",
+   "sockets": false,
+   "basePrice": 25,
+   "baseListings": 1010,
+   "mod": "V2CorruptedBloodImmunityCorrupted",
+   "modType": "CorruptedBloodImmunity",
+   "text": "Corrupted Blood cannot be inflicted on you",
+   "tradeId": "implicit.stat_1658498488",
+   "weight": 1000,
+   "pool": 21000,
+   "level": 33,
+   "p": 0.01190476,
+   "breakEven": 2159.89,
+   "seen": [
+    8462.3,
+    9429.42,
+    9671.2
+   ],
+   "cheaper": 0,
+   "at": "2026-12-13T22:38:45.008Z"
+  },
+  {
    "name": "Triumvirate Authority",
    "type": "Unset Ring",
    "slot": "Ring",
@@ -2076,6 +2277,32 @@
    ],
    "cheaper": 1,
    "at": "2026-12-13T13:47:05.980Z"
+  },
+  {
+   "name": "Mokou's Embrace",
+   "type": "Ruby Ring",
+   "slot": "Ring",
+   "sockets": false,
+   "basePrice": 10,
+   "baseListings": 1007,
+   "mod": "V2MaximumEnduranceChargesCorruption",
+   "modType": "MaximumEnduranceCharges",
+   "text": "+# to Maximum Endurance Charges",
+   "tradeId": "implicit.stat_1515657623",
+   "weight": 50,
+   "pool": 31400,
+   "level": 75,
+   "p": 0.00039809,
+   "breakEven": 26911.06,
+   "seen": [
+    90667.5,
+    90667.5,
+    96470.22,
+    96470.22,
+    315630
+   ],
+   "cheaper": 0,
+   "at": "2026-12-13T22:39:58.588Z"
   },
   {
    "name": "Brute Force Solution",

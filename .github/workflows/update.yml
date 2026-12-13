@@ -63,22 +63,26 @@ jobs:
           # The game the owner is focusing on (Actions variable FOCUS: poe1, poe2 or none). Default poe2 from
           # 13 Dec 2026 for about four weeks. Timed runs always update the focus game, and it gets the bigger share.
           FOCUS: ${{ vars.FOCUS || 'poe2' }}
+          # GATHER=on: night mode around the clock (Vaal scan every ~3 h, full listing fetches, the smaller
+          # price budget) – while the owner isn't in endgame yet and nobody needs minute-fresh prices by day.
+          # On from 13 Dec 2026 until the owner says otherwise; turn off with the Actions variable GATHER=off.
+          GATHER: ${{ vars.GATHER || 'on' }}
         run: |
           # Night (23:00–10:00 Stockholm time, when the page is rarely used): timed runs do 30 searches
           # instead of 48, and the Vaal scan gets the rest of GGG's 600 per 6 h (see its step below).
           # A push (a code change) only runs searches that never ran: the timed runs already use nearly
           # all of the limit, and the runners seem to share it.
           h=$(TZ=Europe/Stockholm date +%-H); night=false
-          if [ "$h" -ge 23 ] || [ "$h" -lt 10 ]; then night=true; fi
+          if [ "$h" -ge 23 ] || [ "$h" -lt 10 ] || [ "$GATHER" = on ]; then night=true; fi
           if [ -n "$BUDGET_IN" ]; then BUDGET=$BUDGET_IN
           elif [ "$EVENT" = push ]; then BUDGET=0
           elif [ $night = true ]; then BUDGET=30
           else BUDGET=48; fi
-          echo "Stockholm hour $h, night: $night, budget $BUDGET"
+          echo "Stockholm hour $h, gather: $GATHER, night: $night, budget $BUDGET"
           echo "night=$night" >> "$GITHUB_OUTPUT"
           # The Vaal scan (PoE 1) starts only 23–05: a run at 08 filled GGG's 6-hour window into the late
           # morning (13 Dec), when the page is used – and PoE 2 is the focus
-          vaal=false; if [ "$h" -ge 23 ] || [ "$h" -lt 5 ]; then vaal=true; fi
+          vaal=false; if [ "$h" -ge 23 ] || [ "$h" -lt 5 ] || [ "$GATHER" = on ]; then vaal=true; fi
           echo "vaal=$vaal" >> "$GITHUB_OUTPUT"
           case "$GAMES" in poe1|poe2|both) ;; *) echo "Unknown games '$GAMES' – using poe1"; GAMES=poe1 ;; esac
           n2=$(node -p "require('./site/data/poe2/crafts.json').crafts.length")

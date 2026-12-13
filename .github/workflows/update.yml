@@ -100,7 +100,7 @@ jobs:
           else b1=$BUDGET; b2=0; fi
           echo "Focus: $FOCUS. Games: $GAMES – PoE 1: $p1 ($b1 searches), PoE 2: $p2 ($b2 searches, $n2 crafts, $s2 trade searches)"
           echo "poe1=$p1" >> "$GITHUB_OUTPUT"; echo "poe2=$p2" >> "$GITHUB_OUTPUT"
-          echo "b1=$b1" >> "$GITHUB_OUTPUT"; echo "b2=$b2" >> "$GITHUB_OUTPUT"
+          echo "b1=$b1" >> "$GITHUB_OUTPUT"; echo "b2=$b2" >> "$GITHUB_OUTPUT"; echo "sb2=$((b2 / 2))" >> "$GITHUB_OUTPUT"
 
       - name: Fetch PoE 1 prices (poe.ninja + trade)
         if: steps.plan.outputs.poe1 == 'true'
@@ -132,7 +132,7 @@ jobs:
           GAME: poe2
           LEAGUE: ${{ vars.LEAGUE2 }}
           TRADE_BUDGET: ${{ steps.plan.outputs.b2 }}
-          SCAN_BUDGET: "0"
+          SCAN_BUDGET: ${{ steps.plan.outputs.sb2 }} # the essence scan: up to half of PoE 2's searches
           FILL_MAX_MINUTES: ${{ steps.plan.outputs.poe1 == 'true' && '20' || '65' }} # stay inside the job's 90 min
           PREV_TRADE_URL: ${{ steps.pages.outputs.base_url }}/data/poe2/trade.json
           PREV_HISTORY_URL: ${{ steps.pages.outputs.base_url }}/data/poe2/history.json

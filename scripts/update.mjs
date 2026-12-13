@@ -489,10 +489,13 @@ const GROUP_ROUNDS = Number(process.env.GROUP_ROUNDS ?? 4);
 // The scan's prices are the 2nd cheapest (fractured bases and bases to buy alike), so 3 listings do
 const GROUP_MIN_SEEN = 3;
 
+// Searches group when they differ only in the first filter of their "and" group (the fracture scan's
+// single mod; the PoE 2 essence scan's bought mod, with the essence's mod fixed).
+const fixedStats = (st) => [...(st[0].filters.length > 1 ? [{ ...st[0], filters: st[0].filters.slice(1) }] : []), ...st.slice(1)];
 export function groupKey(body) {
   const st = body?.query?.stats;
-  if (!st?.length || st[0].type !== "and" || st[0].filters?.length !== 1) return null;
-  return JSON.stringify({ ...body, query: { ...body.query, stats: st.slice(1) } });
+  if (!st?.length || st[0].type !== "and" || !st[0].filters?.length) return null;
+  return JSON.stringify({ ...body, query: { ...body.query, stats: fixedStats(st) } });
 }
 
 function scanBudgetFor(fill, neverScan) {
@@ -523,9 +526,9 @@ function modValues(item) {
 async function runGroupSearch(league, list, curMap, take) {
   const base = list[0][1].body;
   const filt = list.map(([, e]) => e.body.query.stats[0].filters[0]);
-  const rest = base.query.stats.slice(1);
+  const rest = fixedStats(base.query.stats);
   const want = filt.map((f) => { const [kind, ...r] = f.id.split("."); return { kind, stat: r.join("."), min: f.value?.min ?? null }; });
-  const label = `${base.query.type || "?"} ${want[0].kind} (${list.length} mods)`;
+  const label = `${base.query.type || base.query.filters?.type_filters?.filters?.category?.option || "?"} ${want[0].kind} (${list.length} mods)`;
   const rows = list.map(() => null);
   const sawAll = list.map(() => false);
   const open = new Set(list.map((_, i) => i));

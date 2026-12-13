@@ -19,6 +19,8 @@
 // Essence values from poe2db (1.0 class pages); trade's "Adds # to # Physical Damage" filters the
 // average of the two numbers.
 
+import { essenceScan } from "./essence-scan.src.mjs";
+
 export const recipes = {};
 
 export const fallbackPrices = {};
@@ -125,6 +127,12 @@ export const crafts = [
     essence: "Greater Essence of the Body", addLabel: "+(120–139) to maximum Life", add: { text: "# to maximum Life", min: 120 },
   }),
   ...bench(),
+  // the essence scan, minus the pairs hand-picked above (same item class, mod and essence)
+  ...essenceScan(new Set([
+    "armour.boots|ms30|body100", "accessory.amulet|spell3|body100", "accessory.amulet|minion3|body100", "accessory.belt|life140|insulation",
+    "accessory.ring|allres15|body80", "armour.gloves|as14|body100", "armour.helmet|minion2|body120", "armour.chest|life200|enhancement",
+    "weapon.staff|spell4|alacrityStaff", "weapon.wand|spell3|alacrityWand",
+  ])),
 ];
 
 // ---------------- Reforging Bench: 3 → 1 recipes ----------------

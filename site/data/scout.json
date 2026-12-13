@@ -2,10 +2,82 @@
  "generatedAt": "2026-12-12T22:22:58.890Z",
  "status": {
   "youtube": "14/14 channels",
-  "reddit": "Claude's Google scan 2026-12-12 (12 new)",
+  "reddit": "Claude's Google scan 2026-12-13 (4 new)",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "PSA: Forgemarking from act 3 onwards is THE OPPOSITE",
+   "text": "League crafting: the lower-tier league material applies an Upgrading Forgemark (raises a mod's tier, never replaces it); the higher tier applies a Forgemark, which rerolls into any mod of the pool. Easy to brick items by mixing them up.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22PSA%3A%20Forgemarking%20from%20act%203%20onwards%20is%20THE%20OPPOSITE%22&restrict_sr=1",
+   "at": "2026-12-12T23:27:10.253Z",
+   "votes": null,
+   "comments": 180,
+   "relevance": 3,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-13T09:27:10.253Z",
+   "via": "claude",
+   "hidden": false
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Anyone know exactly how Forgemark works? Scared this",
+   "text": "Same rule confirmed in the replies: Upgrading Forgemark only upgrades, every other Forgemark replaces with a random affix.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Anyone%20know%20exactly%20how%20Forgemark%20works%3F%20Scared%20this%22&restrict_sr=1",
+   "at": "2026-12-12T22:27:10.253Z",
+   "votes": null,
+   "comments": 10,
+   "relevance": 3,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-13T09:27:10.253Z",
+   "via": "claude",
+   "hidden": false
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "League mechanic profitable maybe?",
+   "text": "3 div from one of the first league-mechanic maps; asks whether farming those maps pays. No data yet – watch for loot tables.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22League%20mechanic%20profitable%20maybe%3F%22&restrict_sr=1",
+   "at": "2026-12-13T09:27:10.253Z",
+   "votes": null,
+   "comments": 4,
+   "relevance": 3,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-13T09:27:10.253Z",
+   "via": "claude",
+   "hidden": false
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Forgemark clarity",
+   "text": "Feedback that it's unclear which Forgemark upgrades and which rerolls; players are bricking items – early Forgemarked items may be scarce and pricey.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Forgemark%20clarity%22&restrict_sr=1",
+   "at": "2026-12-12T16:27:10.253Z",
+   "votes": null,
+   "comments": 8,
+   "relevance": 3,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-13T09:27:10.253Z",
+   "via": "claude",
+   "hidden": false
+  },
   {
    "src": "reddit",
    "who": "r/PathOfExile2",

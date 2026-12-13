@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-13T16:51:22.355Z",
- "candidates": 824,
- "covered": 284,
+ "generatedAt": "2026-12-13T19:52:56.010Z",
+ "candidates": 822,
+ "covered": 302,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -1754,6 +1754,126 @@
    "at": "2026-12-13T16:51:22.355Z",
    "total": 126,
    "min": 323,
+   "hits": []
+  },
+  "Fidelitas' Spike": {
+   "at": "2026-12-13T19:31:59.087Z",
+   "total": 668,
+   "min": 83,
+   "hits": []
+  },
+  "The Queen's Hunger": {
+   "at": "2026-12-13T19:32:20.093Z",
+   "total": 9,
+   "min": 2558,
+   "hits": []
+  },
+  "Kongor's Undying Rage": {
+   "at": "2026-12-13T19:33:23.109Z",
+   "total": 301,
+   "min": 143,
+   "hits": []
+  },
+  "The Tempestuous Steel": {
+   "at": "2026-12-13T19:34:26.192Z",
+   "total": 277,
+   "min": 111,
+   "hits": []
+  },
+  "Doedre's Tongue": {
+   "at": "2026-12-13T19:35:39.736Z",
+   "total": 64,
+   "min": 307,
+   "hits": []
+  },
+  "Ichimonji": {
+   "at": "2026-12-13T19:36:42.746Z",
+   "total": 307,
+   "min": 111,
+   "hits": []
+  },
+  "Three-step Assault": {
+   "at": "2026-12-13T19:37:56.316Z",
+   "total": 254,
+   "min": 232,
+   "hits": []
+  },
+  "Great Old One's Tentacles": {
+   "at": "2026-12-13T19:39:10.632Z",
+   "total": 265,
+   "min": 296,
+   "hits": []
+  },
+  "Sinvicta's Mettle": {
+   "at": "2026-12-13T19:40:13.630Z",
+   "total": 144,
+   "min": 175,
+   "hits": []
+  },
+  "Vulconus": {
+   "at": "2026-12-13T19:41:17.415Z",
+   "total": 219,
+   "min": 461,
+   "hits": []
+  },
+  "Earendel's Embrace": {
+   "at": "2026-12-13T19:42:21.286Z",
+   "total": 164,
+   "min": 145,
+   "hits": []
+  },
+  "Kaltenhalt": {
+   "at": "2026-12-13T19:43:34.655Z",
+   "total": 169,
+   "min": 285,
+   "hits": []
+  },
+  "Ahuana's Bite": {
+   "at": "2026-12-13T19:44:40.457Z",
+   "total": 269,
+   "min": 214,
+   "hits": []
+  },
+  "Self-Flagellation": {
+   "at": "2026-12-13T19:44:57.306Z",
+   "total": 78,
+   "min": 226,
+   "hits": []
+  },
+  "Taproot": {
+   "at": "2026-12-13T19:45:54.033Z",
+   "total": 101,
+   "min": 183,
+   "hits": []
+  },
+  "Touch of Anguish": {
+   "at": "2026-12-13T19:48:12.559Z",
+   "total": 203,
+   "min": 148,
+   "hits": []
+  },
+  "Kiloava's Bluster": {
+   "at": "2026-12-13T19:49:25.972Z",
+   "total": 210,
+   "min": 285,
+   "hits": []
+  },
+  "Ahn's Might": {
+   "at": "2026-12-13T19:50:29.012Z",
+   "total": 288,
+   "min": 111,
+   "hits": []
+  },
+  "Sentari's Answer": {
+   "at": "2026-12-13T19:51:42.534Z",
+   "total": 143,
+   "min": 285,
+   "hits": []
+  },
+  "Pyre": {
+   "at": "2026-12-13T19:52:56.010Z",
+   "total": 128,
+   "min": 526,
    "hits": []
   }
  },

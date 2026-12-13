@@ -1,11 +1,79 @@
 {
- "generatedAt": "2026-12-12T22:22:58.890Z",
+ "generatedAt": "2026-12-13T18:30:58.742Z",
  "status": {
   "youtube": "14/14 channels",
-  "reddit": "Claude's Google scan 2026-12-13 (4 new)",
+  "reddit": "off – add REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET secrets",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "youtube",
+   "who": "Empyriangaming",
+   "title": "A sword so good it broke the game? Saved viewer Mirror! - Day 2 - PoE2 #106",
+   "text": "Stream: https://www.twitch.tv/empyriangaming\nTwitter: https://twitter.com/empyriangaming\nMerch: https://teespring.com/stores/empyriangaming\nMy Discord: https://discord.gg/CrWw3MW\n\nClick Join to become a member and support my channel:\nhttps://www.youtube.com/channel/UCx6GR83AbXiSX2gesCxSPPw/join\n\nOutro:\nKolosu - Echoes In The Wind\nhttps://kolosudnb.bandcamp.com/album/realm-of-dreams\n\n#pathofexile2  #poe2 #pathofexile #poe",
+   "url": "https://www.youtube.com/watch?v=6xis2uLO4Sc",
+   "at": "2026-12-13T17:50:42+00:00",
+   "views": 2463,
+   "relevance": 4,
+   "tags": [
+    "craft",
+    "league start"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-13T18:30:58.742Z",
+   "hidden": false
+  },
+  {
+   "src": "youtube",
+   "who": "Fubgun",
+   "title": "The Best Early Divines Farm, Expedition Alch & Go - Path of Exile 2",
+   "text": "Streaming daily:\nhttps://www.twitch.tv/fubgun \n\n*Timestamps:*\n00:00 map showcase\n00:21 hey guys\n00:27 Early-game Grand Expedition Strategy\n00:53 How to run the Maps (currency chests & remnants)\n01:23 Map setup & Atlas Masters\n01:52 Atlas tree & Biome nodes\n03:04 Map Tier\n03:17 How to unlock Grand Expedition & Atlas points\n03:47 Expedition Atlas points setup\n04:23 Final thoughts\n\n*Socials:*\nDiscord: https://discord.gg/XQneBuqJc5\nTwitter: https://x.com/fubgun\nTwitch: https://www.twitch.tv/fubgun \n",
+   "url": "https://www.youtube.com/watch?v=HwzXFKAIh_g",
+   "at": "2026-12-13T00:51:36+00:00",
+   "views": 43087,
+   "relevance": 3,
+   "tags": [
+    "money",
+    "farm"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-13T18:30:58.742Z",
+   "hidden": false
+  },
+  {
+   "src": "youtube",
+   "who": "Zizaran",
+   "title": "BEST Sword I've ever crafted in PoE2 so far",
+   "text": "Check out Starforge Systems - The best PCs in the universe: https://starforgepc.com/ZizaranSF\nCheck out Displate at https://displate.com/@Zizaran\n\nLivestreams ►  https://www.twitch.tv/zizaran\nSocials\n► https://twitter.com/Zizaran\n► https://discord.gg/Zizaran\nMerch Store ► https://shop.zizaran.com/\n\nVODs channel ► https://www.youtube.com/@zizvods",
+   "url": "https://www.youtube.com/watch?v=hWy00EiIIK0",
+   "at": "2026-12-12T23:30:16+00:00",
+   "views": 76816,
+   "relevance": 3,
+   "tags": [
+    "craft"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-13T18:30:58.742Z",
+   "hidden": false
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "League mechanic profitable maybe?",
+   "text": "3 div from one of the first league-mechanic maps; asks whether farming those maps pays. No data yet – watch for loot tables.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22League%20mechanic%20profitable%20maybe%3F%22&restrict_sr=1",
+   "at": "2026-12-13T09:27:10.253Z",
+   "votes": null,
+   "comments": 4,
+   "relevance": 3,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-13T09:27:10.253Z",
+   "via": "claude",
+   "hidden": false
+  },
   {
    "src": "reddit",
    "who": "r/PathOfExile2",
@@ -45,24 +113,6 @@
   {
    "src": "reddit",
    "who": "r/PathOfExile2",
-   "title": "League mechanic profitable maybe?",
-   "text": "3 div from one of the first league-mechanic maps; asks whether farming those maps pays. No data yet – watch for loot tables.",
-   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22League%20mechanic%20profitable%20maybe%3F%22&restrict_sr=1",
-   "at": "2026-12-13T09:27:10.253Z",
-   "votes": null,
-   "comments": 4,
-   "relevance": 3,
-   "tags": [
-    "money"
-   ],
-   "game": "poe2",
-   "firstSeen": "2026-12-13T09:27:10.253Z",
-   "via": "claude",
-   "hidden": false
-  },
-  {
-   "src": "reddit",
-   "who": "r/PathOfExile2",
    "title": "Forgemark clarity",
    "text": "Feedback that it's unclear which Forgemark upgrades and which rerolls; players are bricking items – early Forgemarked items may be scarce and pricey.",
    "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Forgemark%20clarity%22&restrict_sr=1",
@@ -77,24 +127,6 @@
    "firstSeen": "2026-12-13T09:27:10.253Z",
    "via": "claude",
    "hidden": false
-  },
-  {
-   "src": "reddit",
-   "who": "r/PathOfExile2",
-   "title": "PSA: You can use the Reforging Bench to juice your early",
-   "text": "Feeding essences into the 1.0 Reforging Bench: 3 of one tier give 1 random essence of that tier. Now on the page as an unverified Bench row (EV assumes every type is equally likely).",
-   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22PSA%3A%20You%20can%20use%20the%20Reforging%20Bench%20to%20juice%20your%20early%22&restrict_sr=1",
-   "at": "2026-12-10T22:32:21.994Z",
-   "votes": null,
-   "comments": 10,
-   "relevance": 6,
-   "tags": [
-    "money"
-   ],
-   "game": "poe2",
-   "firstSeen": "2026-12-12T22:32:21.994Z",
-   "via": "claude",
-   "hidden": true
   },
   {
    "src": "reddit",
@@ -207,38 +239,20 @@
   {
    "src": "reddit",
    "who": "r/PathOfExile2",
-   "title": "PSA: The 2nd tier of reforging league currency IS NOT THE",
-   "text": "Clarifies how the league's reforging currency tiers (Forgemarks) work – relevant before pricing any Forgemark craft.",
-   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22PSA%3A%20The%202nd%20tier%20of%20reforging%20league%20currency%20IS%20NOT%20THE%22&restrict_sr=1",
-   "at": "2026-12-12T10:32:21.994Z",
+   "title": "PSA: You can use the Reforging Bench to juice your early",
+   "text": "Feeding essences into the 1.0 Reforging Bench: 3 of one tier give 1 random essence of that tier. Now on the page as an unverified Bench row (EV assumes every type is equally likely).",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22PSA%3A%20You%20can%20use%20the%20Reforging%20Bench%20to%20juice%20your%20early%22&restrict_sr=1",
+   "at": "2026-12-10T22:32:21.994Z",
    "votes": null,
-   "comments": 60,
-   "relevance": 3,
+   "comments": 10,
+   "relevance": 6,
    "tags": [
     "money"
    ],
    "game": "poe2",
    "firstSeen": "2026-12-12T22:32:21.994Z",
    "via": "claude",
-   "hidden": false
-  },
-  {
-   "src": "reddit",
-   "who": "r/PathOfExile2",
-   "title": "New craft system?",
-   "text": "Forgemarks: several are applied to an item before any is revealed – a new crafting step whose costs are worth watching.",
-   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22New%20craft%20system%3F%22&restrict_sr=1",
-   "at": "2026-12-12T20:32:21.994Z",
-   "votes": null,
-   "comments": 1,
-   "relevance": 3,
-   "tags": [
-    "money"
-   ],
-   "game": "poe2",
-   "firstSeen": "2026-12-12T22:32:21.994Z",
-   "via": "claude",
-   "hidden": false
+   "hidden": true
   },
   {
    "src": "reddit",
@@ -277,13 +291,49 @@
    "hidden": false
   },
   {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "New craft system?",
+   "text": "Forgemarks: several are applied to an item before any is revealed – a new crafting step whose costs are worth watching.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22New%20craft%20system%3F%22&restrict_sr=1",
+   "at": "2026-12-12T20:32:21.994Z",
+   "votes": null,
+   "comments": 1,
+   "relevance": 3,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-12T22:32:21.994Z",
+   "via": "claude",
+   "hidden": false
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "PSA: The 2nd tier of reforging league currency IS NOT THE",
+   "text": "Clarifies how the league's reforging currency tiers (Forgemarks) work – relevant before pricing any Forgemark craft.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22PSA%3A%20The%202nd%20tier%20of%20reforging%20league%20currency%20IS%20NOT%20THE%22&restrict_sr=1",
+   "at": "2026-12-12T10:32:21.994Z",
+   "votes": null,
+   "comments": 60,
+   "relevance": 3,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-12T22:32:21.994Z",
+   "via": "claude",
+   "hidden": false
+  },
+  {
    "src": "youtube",
    "who": "Raxxanterax",
    "title": "Path of Exile 2 Crafting Guide For Beginners",
    "text": "I'm Raxxanterax and I make Build Guides, Leveling Guides, Tier Lists and More for Diablo 4, Last Epoch, Path of Exile and Path of Exile 2.\n--------------------------------\nPOE2 Beginner's Guide ► https://youtu.be/qTfJ8jgkcMs\nPOE2 Campaign Guide ► https://youtu.be/fB9wlyjrabI\nPOE2 Trading Guide ► https://youtu.be/f_kKWmzQ66Q\n--------------------------------\n00:00 Introduction\n01:23 Item Types, Rarities & Tiers\n06:10 Base Items & Implicits\n11:17 Crafting Basics and Examples\n19:59 Explaining More C",
    "url": "https://www.youtube.com/watch?v=klx06RTceM8",
    "at": "2026-12-07T13:00:39+00:00",
-   "views": 94488,
+   "views": 103464,
    "relevance": 4,
    "tags": [
     "money",
@@ -300,7 +350,7 @@
    "text": "I'm Raxxanterax and I make Build Guides, Leveling Guides, Tier Lists and More for Diablo 4, Last Epoch, Path of Exile and Path of Exile 2.\n--------------------------------\nPOE2 Beginner's Guide ► https://youtu.be/qTfJ8jgkcMs\nPOE2 Campaign Guide ► https://youtu.be/fB9wlyjrabI\nPOE2 Crafting Guide ► https://youtu.be/klx06RTceM8\n--------------------------------\n00:00 Introduction\n00:22 The Basics\n01:55 How To Unlock Trading\n04:20 Currency Exchange\n13:13 Trade Site & Market\n20:25 Market Search Demos\n",
    "url": "https://www.youtube.com/watch?v=f_kKWmzQ66Q",
    "at": "2026-12-05T13:00:08+00:00",
-   "views": 55980,
+   "views": 58007,
    "relevance": 4,
    "tags": [
     "money",
@@ -316,8 +366,8 @@
    "title": "Path of Exile 2 Day 2 Chaos Daggers Infinite Atlas Begins",
    "text": "Chaos Dagger Chayula Moba: https://mobalytics.gg/poe-2/builds/chaos-dagger-chayula-shade-master\n\nPoE 2 Mobalytics profile: https://mobalytics.gg/poe-2/profile/captainlance\n\nPoE  Mobalytics Profile: https://mobalytics.gg/poe/profile/captainlance\n\nhttps://www.twitch.tv/captainlance9 Streaming Sometimes\n\nhttps://discord.com/invite/GAYk7zw Discord server community of exiles who enjoy making fun and unique builds\n\nTimestamps:\n0:00 Intro\n\n\n#PathofExile #PoE #Pathofexile2",
    "url": "https://www.youtube.com/watch?v=tNMUkJcIEI4",
-   "at": "2026-12-12T15:04:02+00:00",
-   "views": 16067,
+   "at": "2026-12-13T04:18:27+00:00",
+   "views": 39373,
    "relevance": 3,
    "tags": [
     "farm",
@@ -334,7 +384,7 @@
    "text": "Check out Starforge Systems - The best PCs in the universe: https://starforgepc.com/ZizaranSF\nCheck out Displate at https://displate.com/@Zizaran\n\nLivestreams ►  https://www.twitch.tv/zizaran\nSocials\n► https://twitter.com/Zizaran\n► https://discord.gg/Zizaran\nMerch Store ► https://shop.zizaran.com/\n\nVODs channel ► https://www.youtube.com/@zizvods",
    "url": "https://www.youtube.com/watch?v=rCDNRUMayNo",
    "at": "2026-12-12T10:15:21+00:00",
-   "views": 31432,
+   "views": 56245,
    "relevance": 3,
    "tags": [
     "craft"
@@ -350,7 +400,7 @@
    "text": "Streaming daily:\nhttps://www.twitch.tv/fubgun \n\n*Timestamps:*\n00:00 heey guuys\n00:04 Intro\n00:30 Starting at a higher map tier\n02:20 Upgrading maps With Powerful map bosses\n02:56 Main Atlas progression & Arbiter of Ash\n04:48 Arbiter of Divinity & Remaining Atlas points\n05:44 League mechanics & 1.0 changes\n07:06 Masters Quest Lines\n08:48 How To craft your maps\n10:26 Best Faction to Choose\n\n*Socials:*\nDiscord: https://discord.gg/XQneBuqJc5\nTwitter: https://x.com/fubgun\nTwitch: https://www.twitch.t",
    "url": "https://www.youtube.com/watch?v=GahO1wpslg8",
    "at": "2026-12-11T13:31:04+00:00",
-   "views": 81972,
+   "views": 95528,
    "relevance": 3,
    "tags": [
     "craft",

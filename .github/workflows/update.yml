@@ -76,6 +76,10 @@ jobs:
           else BUDGET=48; fi
           echo "Stockholm hour $h, night: $night, budget $BUDGET"
           echo "night=$night" >> "$GITHUB_OUTPUT"
+          # The Vaal scan (PoE 1) starts only 23–05: a run at 08 filled GGG's 6-hour window into the late
+          # morning (13 Dec), when the page is used – and PoE 2 is the focus
+          vaal=false; if [ "$h" -ge 23 ] || [ "$h" -lt 5 ]; then vaal=true; fi
+          echo "vaal=$vaal" >> "$GITHUB_OUTPUT"
           case "$GAMES" in poe1|poe2|both) ;; *) echo "Unknown games '$GAMES' – using poe1"; GAMES=poe1 ;; esac
           n2=$(node -p "require('./site/data/poe2/crafts.json').crafts.length")
           # At night timed runs update both games whatever AUTO_GAMES says: nobody is waiting for the
@@ -197,7 +201,7 @@ jobs:
       # only (see Plan), every ~3 hours with 120 trade searches: with the night's 30-search price runs
       # that fills GGG's 600 per 6 h, and by day the price updates keep the whole limit.
       - name: Start the Vaal scan
-        if: always() && steps.plan.outputs.night == 'true'
+        if: always() && steps.plan.outputs.vaal == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

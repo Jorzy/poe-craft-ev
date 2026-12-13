@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-13T13:50:47.345Z",
+ "generatedAt": "2026-12-13T16:51:22.355Z",
  "candidates": 824,
- "covered": 266,
+ "covered": 284,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -1640,6 +1640,120 @@
    "at": "2026-12-13T13:50:47.344Z",
    "total": 225,
    "min": 473,
+   "hits": []
+  },
+  "Roth's Reach": {
+   "at": "2026-12-13T16:30:44.603Z",
+   "total": 101,
+   "min": 243,
+   "hits": []
+  },
+  "Giantsbane": {
+   "at": "2026-12-13T16:31:58.111Z",
+   "total": 215,
+   "min": 320,
+   "hits": []
+  },
+  "Carcass Jack": {
+   "at": "2026-12-13T16:33:11.660Z",
+   "total": 305,
+   "min": 362,
+   "hits": []
+  },
+  "Vis Mortis": {
+   "at": "2026-12-13T16:34:25.159Z",
+   "total": 221,
+   "min": 239,
+   "hits": []
+  },
+  "Astramentis": {
+   "at": "2026-12-13T16:35:28.894Z",
+   "total": 49,
+   "min": 2726,
+   "hits": []
+  },
+  "Clayshaper": {
+   "at": "2026-12-13T16:36:32.045Z",
+   "total": 180,
+   "min": 108,
+   "hits": []
+  },
+  "Lochtonial Caress": {
+   "at": "2026-12-13T16:37:45.575Z",
+   "total": 231,
+   "min": 650,
+   "hits": []
+  },
+  "Dawnstrider": {
+   "at": "2026-12-13T16:38:55.505Z",
+   "total": 71,
+   "min": 379,
+   "hits": []
+  },
+  "Bound Fate": {
+   "at": "2026-12-13T16:39:58.571Z",
+   "total": 136,
+   "min": 216,
+   "hits": []
+  },
+  "The Dancing Dervish": {
+   "at": "2026-12-13T16:41:01.584Z",
+   "total": 377,
+   "min": 149,
+   "hits": []
+  },
+  "Orbala's Stand": {
+   "at": "2026-12-13T16:42:15.112Z",
+   "total": 202,
+   "min": 243,
+   "hits": []
+  },
+  "Scaeva": {
+   "at": "2026-12-13T16:43:18.154Z",
+   "total": 337,
+   "min": 120,
+   "hits": []
+  },
+  "Goblinedge": {
+   "at": "2026-12-13T16:44:21.168Z",
+   "total": 84,
+   "min": 198,
+   "hits": []
+  },
+  "Perandus Signet": {
+   "at": "2026-12-13T16:45:24.191Z",
+   "total": 53,
+   "min": 1496,
+   "hits": []
+  },
+  "Skirmish": {
+   "at": "2026-12-13T16:46:27.878Z",
+   "total": 155,
+   "min": 231,
+   "hits": []
+  },
+  "Icetomb": {
+   "at": "2026-12-13T16:47:52.220Z",
+   "total": 169,
+   "min": 239,
+   "hits": []
+  },
+  "Devoto's Devotion": {
+   "at": "2026-12-13T16:49:05.751Z",
+   "total": 365,
+   "min": 490,
+   "hits": []
+  },
+  "Bated Breath": {
+   "at": "2026-12-13T16:50:08.844Z",
+   "total": 364,
+   "min": 216,
+   "hits": []
+  },
+  "Ezomyte Peak": {
+   "at": "2026-12-13T16:51:22.355Z",
+   "total": 126,
+   "min": 323,
    "hits": []
   }
  },

@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-13T07:21:04.868Z",
- "candidates": 821,
- "covered": 223,
+ "generatedAt": "2026-12-13T10:44:32.714Z",
+ "candidates": 823,
+ "covered": 245,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -1392,6 +1392,130 @@
    "total": 157,
    "min": 253,
    "hits": []
+  },
+  "The Ignomon": {
+   "at": "2026-12-13T10:23:54.730Z",
+   "total": 167,
+   "min": 306,
+   "hits": []
+  },
+  "Mother's Embrace": {
+   "at": "2026-12-13T10:24:57.783Z",
+   "total": 105,
+   "min": 199,
+   "hits": []
+  },
+  "Empire's Grasp": {
+   "at": "2026-12-13T10:26:11.312Z",
+   "total": 206,
+   "min": 296,
+   "hits": []
+  },
+  "The Gluttonous Tide": {
+   "at": "2026-12-13T10:26:53.407Z",
+   "total": 34,
+   "min": 225,
+   "hits": []
+  },
+  "Veruso's Ambition": {
+   "at": "2026-12-13T10:28:07.526Z",
+   "total": 295,
+   "min": 231,
+   "hits": []
+  },
+  "Replica Paradoxica": {
+   "at": "2026-12-13T10:28:28.540Z",
+   "total": 5,
+   "min": 1393,
+   "hits": [
+    "ResoluteTechnique"
+   ]
+  },
+  "The Ivory Tower": {
+   "at": "2026-12-13T10:29:52.960Z",
+   "total": 371,
+   "min": 467,
+   "hits": []
+  },
+  "The Broken Elegy": {
+   "at": "2026-12-13T10:30:45.498Z",
+   "total": 25,
+   "min": 286,
+   "hits": []
+  },
+  "The Restless Ward": {
+   "at": "2026-12-13T10:31:59.036Z",
+   "total": 446,
+   "min": 221,
+   "hits": []
+  },
+  "Sire of Shards": {
+   "at": "2026-12-13T10:33:02.055Z",
+   "total": 92,
+   "min": 215,
+   "hits": []
+  },
+  "Icefang Orbit": {
+   "at": "2026-12-13T10:34:15.538Z",
+   "total": 219,
+   "min": 338,
+   "hits": []
+  },
+  "The Beast Fur Shawl": {
+   "at": "2026-12-13T10:35:19.297Z",
+   "total": 128,
+   "min": 221,
+   "hits": []
+  },
+  "Algor Mortis": {
+   "at": "2026-12-13T10:36:32.844Z",
+   "total": 308,
+   "min": 461,
+   "hits": []
+  },
+  "Atziri's Foible": {
+   "at": "2026-12-13T10:37:46.379Z",
+   "total": 131,
+   "min": 648,
+   "hits": []
+  },
+  "Terminus Est": {
+   "at": "2026-12-13T10:38:56.422Z",
+   "total": 221,
+   "min": 214,
+   "hits": []
+  },
+  "The Monastery Bell": {
+   "at": "2026-12-13T10:39:59.500Z",
+   "total": 261,
+   "min": 100,
+   "hits": []
+  },
+  "Mark of Submission": {
+   "at": "2026-12-13T10:41:13.127Z",
+   "total": 154,
+   "min": 338,
+   "hits": []
+  },
+  "Pure Talent": {
+   "at": "2026-12-13T10:42:16.136Z",
+   "total": 96,
+   "min": 352,
+   "hits": []
+  },
+  "The Princess": {
+   "at": "2026-12-13T10:43:19.178Z",
+   "total": 253,
+   "min": 111,
+   "hits": []
+  },
+  "Oskarm": {
+   "at": "2026-12-13T10:44:32.714Z",
+   "total": 195,
+   "min": 1781,
+   "hits": [
+    "MaximumFrenzyCharges"
+   ]
   }
  },
  "pairs": [
@@ -1417,6 +1541,29 @@
    ],
    "cheaper": 1,
    "at": "2026-12-10T22:32:19.522Z"
+  },
+  {
+   "name": "Replica Paradoxica",
+   "type": "Vaal Rapier",
+   "slot": "One Handed Sword",
+   "sockets": true,
+   "basePrice": 25,
+   "baseListings": 1259,
+   "mod": "V2ResoluteTechniqueCorrupted",
+   "modType": "ResoluteTechnique",
+   "text": "Resolute Technique",
+   "tradeId": "implicit.stat_3943945975",
+   "weight": 1000,
+   "pool": 9000,
+   "level": 40,
+   "p": 0.02777778,
+   "breakEven": 928.41,
+   "seen": [
+    2424.8,
+    12124
+   ],
+   "cheaper": 0,
+   "at": "2026-12-13T10:28:28.540Z"
   },
   {
    "name": "Grace of the Goddess",
@@ -1469,6 +1616,32 @@
    ],
    "cheaper": 0,
    "at": "2026-12-11T04:33:58.770Z"
+  },
+  {
+   "name": "Oskarm",
+   "type": "Nubuck Gloves",
+   "slot": "Gloves",
+   "sockets": true,
+   "basePrice": 10,
+   "baseListings": 1213,
+   "mod": "V2MaxFrenzyChargesCorrupted",
+   "modType": "MaximumFrenzyCharges",
+   "text": "+# to Maximum Frenzy Charges",
+   "tradeId": "implicit.stat_4078695",
+   "weight": 1000,
+   "pool": 27500,
+   "level": 75,
+   "p": 0.00909091,
+   "breakEven": 1186.82,
+   "seen": [
+    6062,
+    6062,
+    6546.96,
+    6546.96,
+    7031.92
+   ],
+   "cheaper": 0,
+   "at": "2026-12-13T10:44:01.133Z"
   },
   {
    "name": "Triumvirate Authority",

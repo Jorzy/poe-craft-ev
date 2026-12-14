@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-13T22:54:17.832Z",
- "candidates": 827,
- "covered": 325,
+ "generatedAt": "2026-12-14T01:53:45.630Z",
+ "candidates": 825,
+ "covered": 346,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -2003,6 +2003,143 @@
    "total": 157,
    "min": 273,
    "hits": []
+  },
+  "The Adorned": {
+   "at": "2026-12-14T01:32:35.917Z",
+   "total": 476,
+   "min": 331,
+   "hits": []
+  },
+  "The Hallowed Monarch": {
+   "at": "2026-12-14T01:33:44.962Z",
+   "total": 165,
+   "min": 2519,
+   "hits": [
+    "LightRadius"
+   ]
+  },
+  "Dreadarc": {
+   "at": "2026-12-14T01:34:47.869Z",
+   "total": 174,
+   "min": 101,
+   "hits": []
+  },
+  "Pacifism": {
+   "at": "2026-12-14T01:35:04.704Z",
+   "total": 28,
+   "min": 205,
+   "hits": []
+  },
+  "Frostbreath": {
+   "at": "2026-12-14T01:36:01.383Z",
+   "total": 342,
+   "min": 91,
+   "hits": []
+  },
+  "Legacy of Fury": {
+   "at": "2026-12-14T01:37:14.941Z",
+   "total": 95,
+   "min": 1371,
+   "hits": [
+    "MaximumEnduranceCharges"
+   ]
+  },
+  "Ornament of the East": {
+   "at": "2026-12-14T01:38:18.669Z",
+   "total": 202,
+   "min": 135,
+   "hits": []
+  },
+  "Memory Vault": {
+   "at": "2026-12-14T01:39:32.176Z",
+   "total": 119,
+   "min": 604,
+   "hits": []
+  },
+  "Geofri's Sanctuary": {
+   "at": "2026-12-14T01:40:35.221Z",
+   "total": 219,
+   "min": 201,
+   "hits": []
+  },
+  "Might of the Meek": {
+   "at": "2026-12-14T01:41:40.956Z",
+   "total": 35,
+   "min": 2599,
+   "hits": []
+  },
+  "Maloney's Nightfall": {
+   "at": "2026-12-14T01:42:43.949Z",
+   "total": 149,
+   "min": 194,
+   "hits": []
+  },
+  "Brightbeak": {
+   "at": "2026-12-14T01:43:47.044Z",
+   "total": 365,
+   "min": 91,
+   "hits": []
+  },
+  "Inpulsa's Broken Heart": {
+   "at": "2026-12-14T01:44:57.113Z",
+   "total": 46,
+   "min": 1923,
+   "hits": []
+  },
+  "Painseeker": {
+   "at": "2026-12-14T01:46:10.614Z",
+   "total": 380,
+   "min": 269,
+   "hits": []
+  },
+  "Jack, the Axe": {
+   "at": "2026-12-14T01:47:13.662Z",
+   "total": 609,
+   "min": 162,
+   "hits": []
+  },
+  "Aurumvorax": {
+   "at": "2026-12-14T01:48:16.780Z",
+   "total": 241,
+   "min": 88,
+   "hits": []
+  },
+  "Hrimsorrow": {
+   "at": "2026-12-14T01:49:30.211Z",
+   "total": 488,
+   "min": 764,
+   "hits": []
+  },
+  "Unending Hunger": {
+   "at": "2026-12-14T01:50:33.215Z",
+   "total": 30,
+   "min": 1969,
+   "hits": [
+    "CorruptedBloodImmunity"
+   ]
+  },
+  "The Sands of Time": {
+   "at": "2026-12-14T01:51:36.914Z",
+   "total": 24,
+   "min": 941,
+   "hits": [
+    "IncreasedCastSpeed"
+   ]
+  },
+  "Widowmaker": {
+   "at": "2026-12-14T01:52:42.625Z",
+   "total": 96,
+   "min": 198,
+   "hits": []
+  },
+  "Kurgal's Gaze": {
+   "at": "2026-12-14T01:53:45.629Z",
+   "total": 28,
+   "min": 457,
+   "hits": [
+    "ReservationEfficiencyForJewel",
+    "CorruptedBloodImmunity"
+   ]
   }
  },
  "pairs": [
@@ -2028,6 +2165,30 @@
    ],
    "cheaper": 1,
    "at": "2026-12-13T22:49:48.124Z"
+  },
+  {
+   "name": "Kurgal's Gaze",
+   "type": "Hypnotic Eye Jewel",
+   "slot": "Jewel",
+   "sockets": false,
+   "basePrice": 3,
+   "baseListings": 930,
+   "mod": "V2CorruptedBloodImmunityAbyssalJewelCorrupted",
+   "modType": "CorruptedBloodImmunity",
+   "text": "Corrupted Blood cannot be inflicted on you",
+   "tradeId": "implicit.stat_1658498488",
+   "weight": 1000,
+   "pool": 21000,
+   "level": 33,
+   "p": 0.01190476,
+   "breakEven": 304.66,
+   "seen": [
+    6563.96,
+    7068.88,
+    7321.34
+   ],
+   "cheaper": 0,
+   "at": "2026-12-14T01:53:45.629Z"
   },
   {
    "name": "Triumvirate Authority",
@@ -2074,6 +2235,57 @@
    ],
    "cheaper": 0,
    "at": "2026-12-13T10:28:28.540Z"
+  },
+  {
+   "name": "Unending Hunger",
+   "type": "Cobalt Jewel",
+   "slot": "Jewel",
+   "sockets": false,
+   "basePrice": 15,
+   "baseListings": 936,
+   "mod": "V2CorruptedBloodImmunityCorrupted",
+   "modType": "CorruptedBloodImmunity",
+   "text": "Corrupted Blood cannot be inflicted on you",
+   "tradeId": "implicit.stat_1658498488",
+   "weight": 1000,
+   "pool": 21000,
+   "level": 33,
+   "p": 0.01190476,
+   "breakEven": 1312.66,
+   "seen": [
+    9593.48,
+    10098.4,
+    10603.32,
+    12623
+   ],
+   "cheaper": 0,
+   "at": "2026-12-14T01:50:22.757Z"
+  },
+  {
+   "name": "Kurgal's Gaze",
+   "type": "Hypnotic Eye Jewel",
+   "slot": "Jewel",
+   "sockets": false,
+   "basePrice": 3,
+   "baseListings": 930,
+   "mod": "V2ReducedManaReservationCorruptedEfficiency_____",
+   "modType": "ReservationEfficiencyForJewel",
+   "text": "#% increased Reservation Efficiency of Skills",
+   "tradeId": "implicit.stat_2587176568",
+   "weight": 1000,
+   "pool": 21000,
+   "level": 1,
+   "p": 0.01190476,
+   "breakEven": 304.66,
+   "seen": [
+    1262.3,
+    2019.68,
+    2019.68,
+    2524.6,
+    2777.06
+   ],
+   "cheaper": 0,
+   "at": "2026-12-14T01:53:24.697Z"
   },
   {
    "name": "Grace of the Goddess",
@@ -2126,6 +2338,31 @@
    ],
    "cheaper": 0,
    "at": "2026-12-11T04:33:58.770Z"
+  },
+  {
+   "name": "The Sands of Time",
+   "type": "Tyrant's Sekhem",
+   "slot": "One Handed Mace",
+   "sockets": true,
+   "basePrice": 10,
+   "baseListings": 931,
+   "mod": "V2IncreasedCastSpeedCorrupted__",
+   "modType": "IncreasedCastSpeed",
+   "text": "#% increased Cast Speed",
+   "tradeId": "implicit.stat_2891184298",
+   "weight": 1000,
+   "pool": 14750,
+   "level": 1,
+   "p": 0.016949150000000003,
+   "breakEven": 626.99,
+   "seen": [
+    2777.06,
+    3786.9,
+    5049.2,
+    7573.8
+   ],
+   "cheaper": 0,
+   "at": "2026-12-14T01:51:15.887Z"
   },
   {
    "name": "Arn's Anguish",
@@ -2230,6 +2467,32 @@
    "at": "2026-12-13T22:38:45.008Z"
   },
   {
+   "name": "The Hallowed Monarch",
+   "type": "Faithful Helmet",
+   "slot": "Helmet",
+   "sockets": true,
+   "basePrice": 14.5,
+   "baseListings": 970,
+   "mod": "V2IncreasedLightRadiusCorrupted",
+   "modType": "LightRadius",
+   "text": "#% increased Light Radius",
+   "tradeId": "implicit.stat_1263695895",
+   "weight": 1000,
+   "pool": 27750,
+   "level": 1,
+   "p": 0.00900901,
+   "breakEven": 1679.09,
+   "seen": [
+    5049.2,
+    6311.5,
+    6311.5,
+    6311.5,
+    6311.5
+   ],
+   "cheaper": 0,
+   "at": "2026-12-14T01:33:23.832Z"
+  },
+  {
    "name": "Triumvirate Authority",
    "type": "Unset Ring",
    "slot": "Ring",
@@ -2251,6 +2514,32 @@
    ],
    "cheaper": 0,
    "at": "2026-12-10T22:32:09.020Z"
+  },
+  {
+   "name": "Legacy of Fury",
+   "type": "Wyrmscale Boots",
+   "slot": "Boots",
+   "sockets": true,
+   "basePrice": 10,
+   "baseListings": 953,
+   "mod": "V2MaximumEnduranceChargesCorruption",
+   "modType": "MaximumEnduranceCharges",
+   "text": "+# to Maximum Endurance Charges",
+   "tradeId": "implicit.stat_1515657623",
+   "weight": 1000,
+   "pool": 21500,
+   "level": 75,
+   "p": 0.01162791,
+   "breakEven": 913.91,
+   "seen": [
+    2777.06,
+    3281.98,
+    3534.44,
+    3786.9,
+    3786.9
+   ],
+   "cheaper": 0,
+   "at": "2026-12-14T01:36:54.034Z"
   },
   {
    "name": "Arn's Anguish",

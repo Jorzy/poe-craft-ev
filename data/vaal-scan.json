@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-14T04:55:43.569Z",
- "candidates": 820,
- "covered": 364,
+ "generatedAt": "2026-12-14T22:30:58.890Z",
+ "candidates": 821,
+ "covered": 386,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -2266,6 +2266,137 @@
    "total": 131,
    "min": 862,
    "hits": []
+  },
+  "Amanamu's Gaze": {
+   "at": "2026-12-14T22:09:33.162Z",
+   "total": 12,
+   "min": 7638,
+   "hits": [
+    "CorruptedBloodImmunity"
+   ]
+  },
+  "Chains of Command": {
+   "at": "2026-12-14T22:10:36.232Z",
+   "total": 302,
+   "min": 937,
+   "hits": []
+  },
+  "Olesya's Delight": {
+   "at": "2026-12-14T22:11:39.243Z",
+   "total": 76,
+   "min": 624,
+   "hits": [
+    "ChaosResistance",
+    "AllResistancesCorrupted"
+   ]
+  },
+  "The Goddess Bound": {
+   "at": "2026-12-14T22:12:42.361Z",
+   "total": 277,
+   "min": 88,
+   "hits": []
+  },
+  "Innsbury Edge": {
+   "at": "2026-12-14T22:13:45.263Z",
+   "total": 247,
+   "min": 100,
+   "hits": []
+  },
+  "Scorpion's Call": {
+   "at": "2026-12-14T22:14:48.297Z",
+   "total": 184,
+   "min": 193,
+   "hits": []
+  },
+  "Solaris Lorica": {
+   "at": "2026-12-14T22:15:58.504Z",
+   "total": 113,
+   "min": 199,
+   "hits": []
+  },
+  "Lioneye's Fall": {
+   "at": "2026-12-14T22:17:01.565Z",
+   "total": 36,
+   "min": 330,
+   "hits": []
+  },
+  "Fencoil": {
+   "at": "2026-12-14T22:18:04.612Z",
+   "total": 73,
+   "min": 178,
+   "hits": []
+  },
+  "Bloodgrip": {
+   "at": "2026-12-14T22:19:18.066Z",
+   "total": 154,
+   "min": 277,
+   "hits": []
+  },
+  "March of the Legion": {
+   "at": "2026-12-14T22:20:31.628Z",
+   "total": 756,
+   "min": 467,
+   "hits": []
+  },
+  "Prismatic Eclipse": {
+   "at": "2026-12-14T22:21:34.702Z",
+   "total": 462,
+   "min": 100,
+   "hits": []
+  },
+  "The Primordial Chain": {
+   "at": "2026-12-14T22:22:57.200Z",
+   "total": 262,
+   "min": 790,
+   "hits": []
+  },
+  "The Wasp Nest": {
+   "at": "2026-12-14T22:24:00.294Z",
+   "total": 353,
+   "min": 134,
+   "hits": []
+  },
+  "Briskwrap": {
+   "at": "2026-12-14T22:25:13.839Z",
+   "total": 398,
+   "min": 199,
+   "hits": []
+  },
+  "Moonbender's Wing": {
+   "at": "2026-12-14T22:26:16.823Z",
+   "total": 228,
+   "min": 100,
+   "hits": []
+  },
+  "Windscream": {
+   "at": "2026-12-14T22:27:30.476Z",
+   "total": 123,
+   "min": 1370,
+   "hits": []
+  },
+  "Firesong": {
+   "at": "2026-12-14T22:28:33.416Z",
+   "total": 41,
+   "min": 204,
+   "hits": []
+  },
+  "Fluid Motion": {
+   "at": "2026-12-14T22:28:50.202Z",
+   "total": 41,
+   "min": 204,
+   "hits": []
+  },
+  "Titucius' Span": {
+   "at": "2026-12-14T22:29:55.867Z",
+   "total": 108,
+   "min": 258,
+   "hits": []
+  },
+  "Ahn's Heritage": {
+   "at": "2026-12-14T22:30:58.889Z",
+   "total": 85,
+   "min": 258,
+   "hits": []
   }
  },
  "pairs": [
@@ -2291,6 +2422,32 @@
    ],
    "cheaper": 1,
    "at": "2026-12-13T22:49:48.124Z"
+  },
+  {
+   "name": "Olesya's Delight",
+   "type": "Cloth Belt",
+   "slot": "Belt",
+   "sockets": false,
+   "basePrice": 5,
+   "baseListings": 888,
+   "mod": "V2AllResistancesCorrupted",
+   "modType": "AllResistancesCorrupted",
+   "text": "+#% to all Elemental Resistances",
+   "tradeId": "implicit.stat_2901986750",
+   "weight": 1000,
+   "pool": 18500,
+   "level": 1,
+   "p": 0.01351351,
+   "breakEven": 415.62,
+   "seen": [
+    10123.31,
+    11110.95,
+    11110.95,
+    13580.05,
+    17283.7
+   ],
+   "cheaper": 0,
+   "at": "2026-12-14T22:11:18.222Z"
   },
   {
    "name": "Kurgal's Gaze",
@@ -2541,6 +2698,32 @@
    ],
    "cheaper": 0,
    "at": "2026-12-13T10:44:01.133Z"
+  },
+  {
+   "name": "Amanamu's Gaze",
+   "type": "Ghastly Eye Jewel",
+   "slot": "Jewel",
+   "sockets": false,
+   "basePrice": 60,
+   "baseListings": 1371,
+   "mod": "V2CorruptedBloodImmunityAbyssalJewelCorrupted",
+   "modType": "CorruptedBloodImmunity",
+   "text": "Corrupted Blood cannot be inflicted on you",
+   "tradeId": "implicit.stat_1658498488",
+   "weight": 1000,
+   "pool": 21000,
+   "level": 33,
+   "p": 0.01190476,
+   "breakEven": 5091.79,
+   "seen": [
+    22221.9,
+    23456.45,
+    25925.55,
+    27160.1,
+    29629.2
+   ],
+   "cheaper": 0,
+   "at": "2026-12-14T22:09:22.668Z"
   },
   {
    "name": "Veil of Flesh",
@@ -2844,6 +3027,32 @@
    ],
    "cheaper": 0,
    "at": "2026-12-10T13:15:01.184Z"
+  },
+  {
+   "name": "Olesya's Delight",
+   "type": "Cloth Belt",
+   "slot": "Belt",
+   "sockets": false,
+   "basePrice": 5,
+   "baseListings": 888,
+   "mod": "V2ChaosResistanceCorrupted",
+   "modType": "ChaosResistance",
+   "text": "+#% to Chaos Resistance",
+   "tradeId": "implicit.stat_2923486259",
+   "weight": 500,
+   "pool": 18500,
+   "level": 1,
+   "p": 0.0067567600000000005,
+   "breakEven": 831.24,
+   "seen": [
+    2222.19,
+    2222.19,
+    2469.1,
+    2469.1,
+    8641.85
+   ],
+   "cheaper": 0,
+   "at": "2026-12-14T22:11:07.683Z"
   },
   {
    "name": "Aegis Aurora",

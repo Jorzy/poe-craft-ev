@@ -563,6 +563,40 @@ async function runGroupSearch(league, list, curMap, take) {
   return { label, searches, results, tried: list.map((_, i) => rows[i] != null) };
 }
 
+// ---------- health check ----------
+// Every run checks whether the trade prices keep up with their targets (scripts/priority.mjs), so a
+// scheduling problem shows on the page within a run or two instead of after a day: 11–14 Dec 2026 three
+// such problems (a wiped history, fill mode stuck, the scan starved by the Vaal scan) went unnoticed for
+// hours. trade.json gets `health` (level ok / warn / bad, messages, numbers) and `healthLog` (last 48 runs).
+export function checkHealth({ entries, profits, tradeUp, tradeError, run, prevLog, now = Date.now() }) {
+  const es = Object.values(entries);
+  const q = (a, f) => (a.length ? a[Math.min(a.length - 1, Math.floor(a.length * f))] : 0);
+  const stat = (list) => {
+    const ages = list.map((e) => (now - Date.parse(e.updatedAt || e.attemptedAt || 0)) / 36e5).filter((x) => x < 1e5).sort((a, b) => a - b);
+    const over = profits ? list.map((e) => overdue(e, heat(e, profits), now)).filter(Number.isFinite).sort((a, b) => a - b) : [];
+    return { n: list.length, ageP50: +q(ages, 0.5).toFixed(1), ageMax: +(ages[ages.length - 1] || 0).toFixed(1), overdueP50: +q(over, 0.5).toFixed(2), overdueP90: +q(over, 0.9).toFixed(2) };
+  };
+  const guide = stat(es.filter((e) => !e.scan)), scan = stat(es.filter((e) => e.scan));
+  const never = es.filter((e) => !e.updatedAt && !e.attemptedAt).length;
+  const errors = es.filter((e) => e.error).length;
+  const log = [...(prevLog || []), { at: new Date(now).toISOString(), mode: run.mode, budget: run.budget, done: run.done, stoppedBy: run.stoppedBy }].slice(-48);
+  const recent = log.slice(-8);
+  const stopped = recent.filter((r) => r.stoppedBy === "6h limit" || r.stoppedBy === "429").length;
+  const messages = [];
+  let level = "ok";
+  const raise = (l, m) => { messages.push(m); if (l === "bad" || level === "ok") level = l; };
+  if (!tradeUp) raise("bad", `trade unavailable${tradeError ? ` (${tradeError})` : ""} – prices are not being refreshed`);
+  // overdue = age / target age: 1 = right on time
+  if (guide.n && guide.overdueP50 > 3) raise("bad", `craft prices are far behind: half are over ${guide.overdueP50}× their target age (median age ${guide.ageP50} h)`);
+  else if (guide.n && guide.overdueP50 > 1.5) raise("warn", `craft prices are behind: half are over ${guide.overdueP50}× their target age (median age ${guide.ageP50} h)`);
+  if (scan.n && scan.overdueP90 > 3) raise("warn", `scan prices are behind: 10% are over ${scan.overdueP90}× their target age (oldest ${scan.ageMax} h)`);
+  if (never > Math.max(5, es.length * 0.1) && !run.fill) raise("warn", `${never} searches have never run`);
+  else if (never > Math.max(5, es.length * 0.1) && recent.filter((r) => r.done > 0).length >= 4) raise("warn", `${never} new searches still waiting after several runs`);
+  if (errors > Math.max(3, es.length * 0.05)) raise("warn", `${errors} searches failed on their last try`);
+  if (stopped >= 6) raise("warn", `${stopped} of the last ${recent.length} runs stopped at GGG's search limit – more is asked than the limit allows`);
+  return { summary: { level, messages, at: new Date(now).toISOString(), guide, scan, never, errors, stoppedRecently: stopped, run }, log };
+}
+
 // Stores a search result on its entry, with the sales estimated since the last look.
 function applyResult(e, r, curMap, label) {
   const nowIso = new Date().toISOString();
@@ -727,6 +761,8 @@ async function main() {
   if (carried) log(`Kept ${carried} previous searches that couldn't be built this run`);
 
   let curMap = null;
+  let profitsAll = null;
+  const runInfo = { mode: process.env.RUN_MODE || null, budget: 0, done: 0, stoppedBy: null, fill: false };
   if (tradeUp) {
     try {
       curMap = await tradeCurrencyMap((name) => prices[name]?.c ?? null);
@@ -742,7 +778,7 @@ async function main() {
     const roleKeys = {};
     for (const [key, e] of Object.entries(entries)) for (const u of e.uses) roleKeys[`${u.craft}|${u.role}`] = key;
     const ninjaKeyOf = (b) => (b.ninjaBase ? baseKey(b.ninjaBase) : b.ninjaCluster ? clusterKey(b.ninjaCluster) : b.ninjaUnique ? uniqueKey(b.ninjaUnique) : null);
-    const profits = roughProfits({ crafts, recipes: craftsJson.recipes, fallbackPrices: craftsJson.fallbackPrices, prices, bases, entries, roleKey: (id, role) => roleKeys[`${id}|${role}`], ninjaKeyOf });
+    const profits = profitsAll = roughProfits({ crafts, recipes: craftsJson.recipes, fallbackPrices: craftsJson.fallbackPrices, prices, bases, entries, roleKey: (id, role) => roleKeys[`${id}|${role}`], ninjaKeyOf });
     const tNow = Date.now();
     const kind = new Map(Object.values(entries).map((e) => [e, heat(e, profits)]));
     const due = new Map(Object.values(entries).map((e) => [e, overdue(e, kind.get(e), tNow)]));
@@ -784,18 +820,19 @@ async function main() {
     log(`Trade: ${neverQ.length} new searches, refreshing ${mainQ.length} of ${all.filter(([, e]) => !e.scan).length} guide searches; scan: ${dueGroups.length} of ${groups.size} groups due (${all.filter(([, e]) => e.scan).length} searches), up to ${scanReserve} searches`);
     const deadline = Date.now() + maxMinutes * 60_000;
     let done = 0, stop = false;
+    runInfo.budget = budget; runInfo.fill = fill;
     const canSearch = async () => {
       if (stop) return false;
-      if (Date.now() > deadline) { log(`Time limit of ${maxMinutes} min reached after ${done} searches – the rest is refreshed next run`); stop = true; return false; }
+      if (Date.now() > deadline) { log(`Time limit of ${maxMinutes} min reached after ${done} searches – the rest is refreshed next run`); stop = true; runInfo.stoppedBy = "time"; return false; }
       const w = rateWait("search");
-      if (w === Infinity) { log(`GGG's 6-hour search limit is nearly used up (${RATE.search.state}) – stopping after ${done} searches`); stop = true; return false; }
+      if (w === Infinity) { log(`GGG's 6-hour search limit is nearly used up (${RATE.search.state}) – stopping after ${done} searches`); stop = true; runInfo.stoppedBy = "6h limit"; return false; }
       if (w) { log(`Search rate-limit window nearly full (${RATE.search.state}) – waiting ${Math.round(w / 1000)} s`); await sleep(w); }
       return true;
     };
     const onError = (e, err) => {
       e.error = err.message;
       e.attemptedAt = new Date().toISOString();
-      if (err.status === 429) { log(`Rate limited – stopping trade for this run (retry-after ${err.retryAfter}s)`); stop = true; }
+      if (err.status === 429) { log(`Rate limited – stopping trade for this run (retry-after ${err.retryAfter}s)`); stop = true; runInfo.stoppedBy = "429"; }
     };
     const runGuide = async () => {
       for (const [, e] of queue) {
@@ -846,11 +883,14 @@ async function main() {
     if (fill && neverScan) { await runScan(scanReserve); await runGuide(); await runScan(scanDone + Math.max(0, budget - done)); }
     else { await runGuide(); await runScan(Math.max(scanReserve, budget - done)); }
     log(`Scan: ${groupsDone} groups, ${scanDone} searches`);
+    runInfo.done = done;
   }
+  const health = checkHealth({ entries, profits: profitsAll, tradeUp: tradeUp && !!curMap, tradeError, run: runInfo, prevLog: prev?.healthLog || [] });
+  log(`Health: ${health.level}${health.messages.length ? ` – ${health.messages.join("; ")}` : ""}`);
 
   await writeFile(
     path.join(SITE_DATA, "trade.json"),
-    JSON.stringify({ league, updatedAt: now, statsSource: STATS_SOURCE, tradeError, specErrors: errors, entries }),
+    JSON.stringify({ league, updatedAt: now, statsSource: STATS_SOURCE, tradeError, health: health.summary, healthLog: health.log, specErrors: errors, entries }),
   );
   await writeHistory({ league, now, divine, prices, bases, entries, crafts, prev: prevHistory });
   log("Done");

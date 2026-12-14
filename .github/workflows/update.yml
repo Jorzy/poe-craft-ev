@@ -63,28 +63,36 @@ jobs:
           # The game the owner is focusing on (Actions variable FOCUS: poe1, poe2 or none). Default poe2 from
           # 13 Dec 2026 for about four weeks. Timed runs always update the focus game, and it gets the bigger share.
           FOCUS: ${{ vars.FOCUS || 'poe2' }}
-          # GATHER=on: night mode around the clock (Vaal scan every ~3 h, full listing fetches, the smaller
-          # price budget) – while the owner isn't in endgame yet and nobody needs minute-fresh prices by day.
-          # On from 13 Dec 2026 until the owner says otherwise; turn off with the Actions variable GATHER=off.
+          # GATHER=on (from 13 Dec 2026, while the owner isn't in endgame; Actions variable GATHER=off to stop):
+          # the day follows the owner's playing hours instead of day/night – see "mode" below.
           GATHER: ${{ vars.GATHER || 'on' }}
         run: |
-          # Night (23:00–10:00 Stockholm time, when the page is rarely used): timed runs do 30 searches
-          # instead of 48, and the Vaal scan gets the rest of GGG's 600 per 6 h (see its step below).
-          # A push (a code change) only runs searches that never ran: the timed runs already use nearly
-          # all of the limit, and the runners seem to share it.
-          h=$(TZ=Europe/Stockholm date +%-H); night=false
-          if [ "$h" -ge 23 ] || [ "$h" -lt 10 ] || [ "$GATHER" = on ]; then night=true; fi
+          # Mode by Stockholm hour. GGG allows 600 searches per 6 h, shared by everything:
+          #   gather (23–10): 30 price searches a run, full listing fetches, the Vaal scan every ~3 h
+          #   mixed  (10–20, GATHER only – the owner may play): 40 searches, Vaal every ~6 h, started
+          #          before 14 so its searches leave GGG's 6-hour window before 20
+          #   play   (20–23 with GATHER, 10–23 without – the owner's playing hours): 48 searches, no Vaal
+          # A push (a code change) only runs searches that never ran.
+          h=$(TZ=Europe/Stockholm date +%-H)
+          if [ "$GATHER" = on ]; then
+            if [ "$h" -ge 20 ] && [ "$h" -lt 23 ]; then mode=play; elif [ "$h" -ge 10 ] && [ "$h" -lt 20 ]; then mode=mixed; else mode=gather; fi
+          else
+            if [ "$h" -ge 23 ] || [ "$h" -lt 10 ]; then mode=gather; else mode=play; fi
+          fi
+          night=false; [ $mode != play ] && night=true
           if [ -n "$BUDGET_IN" ]; then BUDGET=$BUDGET_IN
           elif [ "$EVENT" = push ]; then BUDGET=0
-          elif [ $night = true ] && [ "$GATHER" = on ] && [ "$FOCUS" = poe2 ]; then BUDGET=36 # the Vaal scan runs every ~6 h then
-          elif [ $night = true ]; then BUDGET=30
+          elif [ $mode = gather ]; then BUDGET=30
+          elif [ $mode = mixed ]; then BUDGET=40
           else BUDGET=48; fi
-          echo "Stockholm hour $h, gather: $GATHER, night: $night, budget $BUDGET"
-          echo "night=$night" >> "$GITHUB_OUTPUT"
-          # The Vaal scan (PoE 1) starts only 23–05: a run at 08 filled GGG's 6-hour window into the late
-          # morning (13 Dec), when the page is used – and PoE 2 is the focus
-          vaal=false; if [ "$h" -ge 23 ] || [ "$h" -lt 5 ] || [ "$GATHER" = on ]; then vaal=true; fi
-          echo "vaal=$vaal" >> "$GITHUB_OUTPUT"
+          vaal=false; vaalgap=10500
+          if [ $mode = gather ]; then vaal=true; elif [ $mode = mixed ] && [ "$h" -lt 14 ]; then vaal=true; vaalgap=21000; fi
+          # the Vaal scan is PoE 1 data: while PoE 2 is the focus it runs every ~6 h at most, so PoE 1's own
+          # prices – which go after PoE 2's in each run – still get searches (14 Dec: PoE 1 crafts 35 h old)
+          [ "$FOCUS" = poe2 ] && vaalgap=21000
+          echo "Stockholm hour $h, gather: $GATHER, mode: $mode, budget $BUDGET, Vaal: $vaal"
+          echo "night=$night" >> "$GITHUB_OUTPUT"; echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "vaal=$vaal" >> "$GITHUB_OUTPUT"; echo "vaalgap=$vaalgap" >> "$GITHUB_OUTPUT"
           case "$GAMES" in poe1|poe2|both) ;; *) echo "Unknown games '$GAMES' – using poe1"; GAMES=poe1 ;; esac
           n2=$(node -p "require('./site/data/poe2/crafts.json').crafts.length")
           # At night timed runs update both games whatever AUTO_GAMES says: nobody is waiting for the
@@ -118,6 +126,7 @@ jobs:
         continue-on-error: true
         env:
           NIGHT: ${{ steps.plan.outputs.night }}
+          RUN_MODE: ${{ steps.plan.outputs.mode }}
           GAME: poe2
           LEAGUE: ${{ vars.LEAGUE2 }}
           TRADE_BUDGET: ${{ steps.plan.outputs.b2 }}
@@ -142,6 +151,7 @@ jobs:
         if: steps.plan.outputs.poe1 == 'true'
         env:
           NIGHT: ${{ steps.plan.outputs.night }}
+          RUN_MODE: ${{ steps.plan.outputs.mode }}
           LEAGUE: ${{ vars.LEAGUE }}
           TRADE_BUDGET: ${{ steps.plan.outputs.b1 }}
           SCAN_BUDGET: ${{ github.event.inputs.scan_budget || '20' }}
@@ -219,7 +229,7 @@ jobs:
           age=999999
           if [ -n "$last" ]; then age=$(( $(date +%s) - $(date -d "${last%% *}" +%s) )); fi
           # every ~3 h; every ~6 h while PoE 2 is the focus (the Vaal scan is PoE 1 and took 40% of the limit)
-          gap=10500; [ "$FOCUS" = poe2 ] && gap=21000
+          gap=${{ steps.plan.outputs.vaalgap }}
           if [ "$age" -ge "$gap" ]; then
             echo "Last Vaal scan ${age}s ago – starting one"
             gh workflow run vaal.yml --repo "${{ github.repository }}" --ref main -f searches=120 || echo "Could not start the Vaal scan"

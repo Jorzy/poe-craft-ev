@@ -527,6 +527,13 @@ function selfFracture(craftId) {
 
 // ---------- rendering ----------
 
+// The update's own health check (scripts/update.mjs, checkHealth): a warning when prices fall behind
+function healthHtml(h) {
+  if (!h || h.level === "ok") return "";
+  const tip = `Craft searches: median age ${h.guide?.ageP50} h (${h.guide?.overdueP50}× target). Scan: oldest ${h.scan?.ageMax} h. Never run: ${h.never}. Failed: ${h.errors}. Runs stopped at GGG's limit lately: ${h.stoppedRecently}. Checked ${ago(h.at)}.`;
+  return `<div class="${h.level === "bad" ? "bad" : "warnline"}" title="${esc(tip)}">⚠ ${esc(h.messages.join("; "))}</div>`;
+}
+
 function renderStatus() {
   const p = DATA.prices;
   const min = (Date.now() - new Date(p.updatedAt).getTime()) / 60000;
@@ -538,6 +545,7 @@ function renderStatus() {
     <div>${P2 ? "PoE 2 · " : ""}League <strong>${esc(p.league)}</strong>${P2 && p.league === "Standard" ? " (until 1.0 starts)" : ""} · 1 div = ${Math.round(p.divine).toLocaleString("en-US")}${UNIT}</div>
     <div>poe.ninja: <span class="${min > STALE_MIN ? "bad" : "ok"}">${ago(p.updatedAt)}</span>${min > STALE_MIN ? " – prices are stale!" : ""}</div>
     ${entries.length ? `<div>Trade: ${withData}/${entries.length} searches priced · oldest ${ago(oldest)}</div>` : ""}
+    ${healthHtml(DATA.trade.health)}
     ${custom.length ? `<div class="warnline">Your settings: ${esc(custom.join(", "))}</div>` : ""}`;
 }
 

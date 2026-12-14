@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-14T01:53:45.630Z",
- "candidates": 825,
- "covered": 346,
+ "generatedAt": "2026-12-14T04:55:43.569Z",
+ "candidates": 820,
+ "covered": 364,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -2140,6 +2140,132 @@
     "ReservationEfficiencyForJewel",
     "CorruptedBloodImmunity"
    ]
+  },
+  "Darkray Vectors": {
+   "at": "2026-12-14T04:34:41.924Z",
+   "total": 506,
+   "min": 469,
+   "hits": []
+  },
+  "Mightflay": {
+   "at": "2026-12-14T04:35:44.951Z",
+   "total": 167,
+   "min": 167,
+   "hits": []
+  },
+  "Lakishu's Blade": {
+   "at": "2026-12-14T04:36:47.993Z",
+   "total": 210,
+   "min": 101,
+   "hits": []
+  },
+  "Ewar's Mirage": {
+   "at": "2026-12-14T04:37:51.024Z",
+   "total": 323,
+   "min": 88,
+   "hits": []
+  },
+  "Stormseeker": {
+   "at": "2026-12-14T04:39:04.521Z",
+   "total": 299,
+   "min": 269,
+   "hits": []
+  },
+  "Andvarius": {
+   "at": "2026-12-14T04:40:18.722Z",
+   "total": 388,
+   "min": 308,
+   "hits": []
+  },
+  "Ashrend": {
+   "at": "2026-12-14T04:41:21.746Z",
+   "total": 144,
+   "min": 201,
+   "hits": []
+  },
+  "The Deep One's Hide": {
+   "at": "2026-12-14T04:42:24.806Z",
+   "total": 97,
+   "min": 260,
+   "hits": []
+  },
+  "Dyadus": {
+   "at": "2026-12-14T04:43:28.569Z",
+   "total": 226,
+   "min": 101,
+   "hits": []
+  },
+  "Storm Prison": {
+   "at": "2026-12-14T04:44:32.261Z",
+   "total": 215,
+   "min": 169,
+   "hits": []
+  },
+  "Gloomfang": {
+   "at": "2026-12-14T04:45:45.772Z",
+   "total": 146,
+   "min": 621,
+   "hits": []
+  },
+  "Seven-League Step": {
+   "at": "2026-12-14T04:47:06.388Z",
+   "total": 47,
+   "min": 2275,
+   "hits": []
+  },
+  "Wings of Entropy": {
+   "at": "2026-12-14T04:47:48.409Z",
+   "total": 323,
+   "min": 159,
+   "hits": []
+  },
+  "Goredrill": {
+   "at": "2026-12-14T04:48:51.431Z",
+   "total": 159,
+   "min": 167,
+   "hits": []
+  },
+  "Edge of Madness": {
+   "at": "2026-12-14T04:49:54.474Z",
+   "total": 236,
+   "min": 125,
+   "hits": []
+  },
+  "Storm Cloud": {
+   "at": "2026-12-14T04:50:57.601Z",
+   "total": 101,
+   "min": 205,
+   "hits": []
+  },
+  "Powerlessness": {
+   "at": "2026-12-14T04:51:14.339Z",
+   "total": 81,
+   "min": 159,
+   "hits": []
+  },
+  "Chalice of Horrors": {
+   "at": "2026-12-14T04:52:23.310Z",
+   "total": 163,
+   "min": 260,
+   "hits": []
+  },
+  "Iron Commander": {
+   "at": "2026-12-14T04:53:26.337Z",
+   "total": 357,
+   "min": 152,
+   "hits": []
+  },
+  "Mystic Refractor": {
+   "at": "2026-12-14T04:54:30.040Z",
+   "total": 419,
+   "min": 354,
+   "hits": []
+  },
+  "Saffell's Frame": {
+   "at": "2026-12-14T04:55:43.569Z",
+   "total": 131,
+   "min": 862,
+   "hits": []
   }
  },
  "pairs": [

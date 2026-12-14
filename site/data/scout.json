@@ -1,11 +1,27 @@
 {
- "generatedAt": "2026-12-13T18:30:58.742Z",
+ "generatedAt": "2026-12-14T14:38:09.563Z",
  "status": {
   "youtube": "14/14 channels",
-  "reddit": "Claude's Google scan 2026-12-14 (2 new)",
+  "reddit": "off – add REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET secrets",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "youtube",
+   "who": "GhazzyTV",
+   "title": "Crafting is kinda NUTS now in PoE2 1.0",
+   "text": "Get our PoE inspired MERCH! https://ghazzytv.com/\n\n\n\nFOLLOW GHAZZY!\n💗 Subscribe: https://bit.ly/Subscribe2GhazzyTV\n💗 Twitch: http://twitch.tv/GhazzyTV\n💗 Discord: https://www.discord.gg/GhazzyTV\n💗 Twitter: https://twitter.com/GhazzyTV\n💗 Patreon: https://www.patreon.com/ghazzytv\n\n\n········································­········································­····\n\n♬  FREQUENTLY USED MUSIC FROM EPIDEMICSOUND\nhttps://www.epidemicsound.com\n\n········································­···········",
+   "url": "https://www.youtube.com/watch?v=PE9ubqKeqow",
+   "at": "2026-12-13T22:50:26+00:00",
+   "views": 158744,
+   "relevance": 3,
+   "tags": [
+    "craft"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-14T14:38:09.563Z",
+   "hidden": false
+  },
   {
    "src": "reddit",
    "who": "r/PathOfExile2",
@@ -49,7 +65,7 @@
    "text": "Stream: https://www.twitch.tv/empyriangaming\nTwitter: https://twitter.com/empyriangaming\nMerch: https://teespring.com/stores/empyriangaming\nMy Discord: https://discord.gg/CrWw3MW\n\nClick Join to become a member and support my channel:\nhttps://www.youtube.com/channel/UCx6GR83AbXiSX2gesCxSPPw/join\n\nOutro:\nKolosu - Echoes In The Wind\nhttps://kolosudnb.bandcamp.com/album/realm-of-dreams\n\n#pathofexile2  #poe2 #pathofexile #poe",
    "url": "https://www.youtube.com/watch?v=6xis2uLO4Sc",
    "at": "2026-12-13T17:50:42+00:00",
-   "views": 2463,
+   "views": 96410,
    "relevance": 4,
    "tags": [
     "craft",
@@ -66,7 +82,7 @@
    "text": "Streaming daily:\nhttps://www.twitch.tv/fubgun \n\n*Timestamps:*\n00:00 map showcase\n00:21 hey guys\n00:27 Early-game Grand Expedition Strategy\n00:53 How to run the Maps (currency chests & remnants)\n01:23 Map setup & Atlas Masters\n01:52 Atlas tree & Biome nodes\n03:04 Map Tier\n03:17 How to unlock Grand Expedition & Atlas points\n03:47 Expedition Atlas points setup\n04:23 Final thoughts\n\n*Socials:*\nDiscord: https://discord.gg/XQneBuqJc5\nTwitter: https://x.com/fubgun\nTwitch: https://www.twitch.tv/fubgun \n",
    "url": "https://www.youtube.com/watch?v=HwzXFKAIh_g",
    "at": "2026-12-13T00:51:36+00:00",
-   "views": 43087,
+   "views": 71765,
    "relevance": 3,
    "tags": [
     "money",
@@ -83,7 +99,7 @@
    "text": "Check out Starforge Systems - The best PCs in the universe: https://starforgepc.com/ZizaranSF\nCheck out Displate at https://displate.com/@Zizaran\n\nLivestreams ►  https://www.twitch.tv/zizaran\nSocials\n► https://twitter.com/Zizaran\n► https://discord.gg/Zizaran\nMerch Store ► https://shop.zizaran.com/\n\nVODs channel ► https://www.youtube.com/@zizvods",
    "url": "https://www.youtube.com/watch?v=hWy00EiIIK0",
    "at": "2026-12-12T23:30:16+00:00",
-   "views": 76816,
+   "views": 101668,
    "relevance": 3,
    "tags": [
     "craft"
@@ -369,7 +385,7 @@
    "text": "I'm Raxxanterax and I make Build Guides, Leveling Guides, Tier Lists and More for Diablo 4, Last Epoch, Path of Exile and Path of Exile 2.\n--------------------------------\nPOE2 Beginner's Guide ► https://youtu.be/qTfJ8jgkcMs\nPOE2 Campaign Guide ► https://youtu.be/fB9wlyjrabI\nPOE2 Trading Guide ► https://youtu.be/f_kKWmzQ66Q\n--------------------------------\n00:00 Introduction\n01:23 Item Types, Rarities & Tiers\n06:10 Base Items & Implicits\n11:17 Crafting Basics and Examples\n19:59 Explaining More C",
    "url": "https://www.youtube.com/watch?v=klx06RTceM8",
    "at": "2026-12-07T13:00:39+00:00",
-   "views": 103464,
+   "views": 117621,
    "relevance": 4,
    "tags": [
     "money",
@@ -386,7 +402,7 @@
    "text": "I'm Raxxanterax and I make Build Guides, Leveling Guides, Tier Lists and More for Diablo 4, Last Epoch, Path of Exile and Path of Exile 2.\n--------------------------------\nPOE2 Beginner's Guide ► https://youtu.be/qTfJ8jgkcMs\nPOE2 Campaign Guide ► https://youtu.be/fB9wlyjrabI\nPOE2 Crafting Guide ► https://youtu.be/klx06RTceM8\n--------------------------------\n00:00 Introduction\n00:22 The Basics\n01:55 How To Unlock Trading\n04:20 Currency Exchange\n13:13 Trade Site & Market\n20:25 Market Search Demos\n",
    "url": "https://www.youtube.com/watch?v=f_kKWmzQ66Q",
    "at": "2026-12-05T13:00:08+00:00",
-   "views": 58007,
+   "views": 61089,
    "relevance": 4,
    "tags": [
     "money",
@@ -403,7 +419,7 @@
    "text": "Chaos Dagger Chayula Moba: https://mobalytics.gg/poe-2/builds/chaos-dagger-chayula-shade-master\n\nPoE 2 Mobalytics profile: https://mobalytics.gg/poe-2/profile/captainlance\n\nPoE  Mobalytics Profile: https://mobalytics.gg/poe/profile/captainlance\n\nhttps://www.twitch.tv/captainlance9 Streaming Sometimes\n\nhttps://discord.com/invite/GAYk7zw Discord server community of exiles who enjoy making fun and unique builds\n\nTimestamps:\n0:00 Intro\n\n\n#PathofExile #PoE #Pathofexile2",
    "url": "https://www.youtube.com/watch?v=tNMUkJcIEI4",
    "at": "2026-12-13T04:18:27+00:00",
-   "views": 39373,
+   "views": 40502,
    "relevance": 3,
    "tags": [
     "farm",
@@ -420,7 +436,7 @@
    "text": "Check out Starforge Systems - The best PCs in the universe: https://starforgepc.com/ZizaranSF\nCheck out Displate at https://displate.com/@Zizaran\n\nLivestreams ►  https://www.twitch.tv/zizaran\nSocials\n► https://twitter.com/Zizaran\n► https://discord.gg/Zizaran\nMerch Store ► https://shop.zizaran.com/\n\nVODs channel ► https://www.youtube.com/@zizvods",
    "url": "https://www.youtube.com/watch?v=rCDNRUMayNo",
    "at": "2026-12-12T10:15:21+00:00",
-   "views": 56245,
+   "views": 72015,
    "relevance": 3,
    "tags": [
     "craft"
@@ -436,7 +452,7 @@
    "text": "Streaming daily:\nhttps://www.twitch.tv/fubgun \n\n*Timestamps:*\n00:00 heey guuys\n00:04 Intro\n00:30 Starting at a higher map tier\n02:20 Upgrading maps With Powerful map bosses\n02:56 Main Atlas progression & Arbiter of Ash\n04:48 Arbiter of Divinity & Remaining Atlas points\n05:44 League mechanics & 1.0 changes\n07:06 Masters Quest Lines\n08:48 How To craft your maps\n10:26 Best Faction to Choose\n\n*Socials:*\nDiscord: https://discord.gg/XQneBuqJc5\nTwitter: https://x.com/fubgun\nTwitch: https://www.twitch.t",
    "url": "https://www.youtube.com/watch?v=GahO1wpslg8",
    "at": "2026-12-11T13:31:04+00:00",
-   "views": 95528,
+   "views": 110824,
    "relevance": 3,
    "tags": [
     "craft",

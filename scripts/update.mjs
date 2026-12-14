@@ -886,7 +886,7 @@ async function main() {
     runInfo.done = done;
   }
   const health = checkHealth({ entries, profits: profitsAll, tradeUp: tradeUp && !!curMap, tradeError, run: runInfo, prevLog: prev?.healthLog || [] });
-  log(`Health: ${health.level}${health.messages.length ? ` – ${health.messages.join("; ")}` : ""}`);
+  log(`Health: ${health.summary.level}${health.summary.messages.length ? ` – ${health.summary.messages.join("; ")}` : ""}`);
 
   await writeFile(
     path.join(SITE_DATA, "trade.json"),

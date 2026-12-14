@@ -2,10 +2,46 @@
  "generatedAt": "2026-12-13T18:30:58.742Z",
  "status": {
   "youtube": "14/14 channels",
-  "reddit": "off – add REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET secrets",
+  "reddit": "Claude's Google scan 2026-12-14 (2 new)",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "PSA for new Players, you can upgrade early game uniques with Runeforging into a more powerful version in act 4",
+   "text": "Runeforging (act 4) upgrades early-game uniques into stronger versions – a possible flip: buy the cheap unique, runeforge, sell the upgrade. Rune/material costs still unknown.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22PSA%20for%20new%20Players%2C%20you%20can%20upgrade%20early%20game%20uniques%20with%20Runeforging%20into%20a%20more%20powerful%20version%20in%20act%204%22&restrict_sr=1",
+   "at": "2026-12-14T03:24:10.654Z",
+   "votes": null,
+   "comments": 2,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-14T07:24:10.654Z",
+   "via": "claude",
+   "hidden": true
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "The gold costs to use the market are insane",
+   "text": "Trading costs a lot of gold (e.g. 40k for one purchase) – the page's costs don't include gold fees yet.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22The%20gold%20costs%20to%20use%20the%20market%20are%20insane%22&restrict_sr=1",
+   "at": "2026-12-13T10:24:10.654Z",
+   "votes": null,
+   "comments": 10,
+   "relevance": 3,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-14T07:24:10.654Z",
+   "via": "claude",
+   "hidden": false
+  },
   {
    "src": "youtube",
    "who": "Empyriangaming",

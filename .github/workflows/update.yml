@@ -76,6 +76,7 @@ jobs:
           if [ "$h" -ge 23 ] || [ "$h" -lt 10 ] || [ "$GATHER" = on ]; then night=true; fi
           if [ -n "$BUDGET_IN" ]; then BUDGET=$BUDGET_IN
           elif [ "$EVENT" = push ]; then BUDGET=0
+          elif [ $night = true ] && [ "$GATHER" = on ] && [ "$FOCUS" = poe2 ]; then BUDGET=36 # the Vaal scan runs every ~6 h then
           elif [ $night = true ]; then BUDGET=30
           else BUDGET=48; fi
           echo "Stockholm hour $h, gather: $GATHER, night: $night, budget $BUDGET"
@@ -110,28 +111,8 @@ jobs:
           echo "poe1=$p1" >> "$GITHUB_OUTPUT"; echo "poe2=$p2" >> "$GITHUB_OUTPUT"
           echo "b1=$b1" >> "$GITHUB_OUTPUT"; echo "b2=$b2" >> "$GITHUB_OUTPUT"; echo "sb2=$((b2 / 2))" >> "$GITHUB_OUTPUT"
 
-      - name: Fetch PoE 1 prices (poe.ninja + trade)
-        if: steps.plan.outputs.poe1 == 'true'
-        env:
-          NIGHT: ${{ steps.plan.outputs.night }}
-          LEAGUE: ${{ vars.LEAGUE }}
-          TRADE_BUDGET: ${{ steps.plan.outputs.b1 }}
-          SCAN_BUDGET: ${{ github.event.inputs.scan_budget || '20' }}
-          PREV_TRADE_URL: ${{ steps.pages.outputs.base_url }}/data/trade.json
-          PREV_HISTORY_URL: ${{ steps.pages.outputs.base_url }}/data/history.json
-        run: node scripts/update.mjs
-
-      # A game this run skips keeps its last published files (the deploy replaces the whole site)
-      - name: Keep the PoE 1 prices
-        if: steps.plan.outputs.poe1 != 'true'
-        env:
-          KEEP_ONLY: "1"
-          PREV_PRICES_URL: ${{ steps.pages.outputs.base_url }}/data/prices.json
-          PREV_TRADE_URL: ${{ steps.pages.outputs.base_url }}/data/trade.json
-          PREV_HISTORY_URL: ${{ steps.pages.outputs.base_url }}/data/history.json
-        run: node scripts/update.mjs
-
-      # PoE 2: its own files under site/data/poe2/. A failure here never stops the PoE 1 page.
+      # PoE 2 first (the focus game gets GGG's limit before PoE 1 does): its own files under
+      # site/data/poe2/. A failure here never stops the PoE 1 page.
       - name: Fetch PoE 2 prices (poe.ninja + trade2)
         if: steps.plan.outputs.poe2 == 'true'
         continue-on-error: true
@@ -155,6 +136,27 @@ jobs:
           PREV_PRICES_URL: ${{ steps.pages.outputs.base_url }}/data/poe2/prices.json
           PREV_TRADE_URL: ${{ steps.pages.outputs.base_url }}/data/poe2/trade.json
           PREV_HISTORY_URL: ${{ steps.pages.outputs.base_url }}/data/poe2/history.json
+        run: node scripts/update.mjs
+
+      - name: Fetch PoE 1 prices (poe.ninja + trade)
+        if: steps.plan.outputs.poe1 == 'true'
+        env:
+          NIGHT: ${{ steps.plan.outputs.night }}
+          LEAGUE: ${{ vars.LEAGUE }}
+          TRADE_BUDGET: ${{ steps.plan.outputs.b1 }}
+          SCAN_BUDGET: ${{ github.event.inputs.scan_budget || '20' }}
+          PREV_TRADE_URL: ${{ steps.pages.outputs.base_url }}/data/trade.json
+          PREV_HISTORY_URL: ${{ steps.pages.outputs.base_url }}/data/history.json
+        run: node scripts/update.mjs
+
+      # A game this run skips keeps its last published files (the deploy replaces the whole site)
+      - name: Keep the PoE 1 prices
+        if: steps.plan.outputs.poe1 != 'true'
+        env:
+          KEEP_ONLY: "1"
+          PREV_PRICES_URL: ${{ steps.pages.outputs.base_url }}/data/prices.json
+          PREV_TRADE_URL: ${{ steps.pages.outputs.base_url }}/data/trade.json
+          PREV_HISTORY_URL: ${{ steps.pages.outputs.base_url }}/data/history.json
         run: node scripts/update.mjs
 
       - uses: actions/upload-pages-artifact@v3
@@ -208,6 +210,7 @@ jobs:
         if: always() && steps.plan.outputs.vaal == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          FOCUS: ${{ vars.FOCUS || 'poe2' }}
         run: |
           state=$(gh api "repos/${{ github.repository }}/actions/workflows/vaal.yml" --jq .state || echo unknown)
           if [ "$state" != "active" ]; then echo "Vaal scan is $state – leaving it alone"; exit 0; fi
@@ -215,7 +218,9 @@ jobs:
           if [ -n "$last" ] && [ "${last#* }" != "completed" ]; then echo "Vaal scan running"; exit 0; fi
           age=999999
           if [ -n "$last" ]; then age=$(( $(date +%s) - $(date -d "${last%% *}" +%s) )); fi
-          if [ "$age" -ge 10500 ]; then
+          # every ~3 h; every ~6 h while PoE 2 is the focus (the Vaal scan is PoE 1 and took 40% of the limit)
+          gap=10500; [ "$FOCUS" = poe2 ] && gap=21000
+          if [ "$age" -ge "$gap" ]; then
             echo "Last Vaal scan ${age}s ago – starting one"
             gh workflow run vaal.yml --repo "${{ github.repository }}" --ref main -f searches=120 || echo "Could not start the Vaal scan"
           else

@@ -797,44 +797,54 @@ async function main() {
       e.attemptedAt = new Date().toISOString();
       if (err.status === 429) { log(`Rate limited – stopping trade for this run (retry-after ${err.retryAfter}s)`); stop = true; }
     };
-    for (const [, e] of queue) {
-      if (!(await canSearch())) break;
-      done++;
-      const label = e.uses.map((u) => `${u.craft}/${u.role}`).join(", ");
-      try {
-        const r = await runTradeSearch(league, e.body, curMap);
-        applyResult(e, r, curMap, label);
-      } catch (err) {
-        log(`  ${label}: ${err.message}`);
-        onError(e, err);
-        if (stop) break;
+    const runGuide = async () => {
+      for (const [, e] of queue) {
+        if (!(await canSearch())) break;
+        done++;
+        const label = e.uses.map((u) => `${u.craft}/${u.role}`).join(", ");
+        try {
+          const r = await runTradeSearch(league, e.body, curMap);
+          applyResult(e, r, curMap, label);
+        } catch (err) {
+          log(`  ${label}: ${err.message}`);
+          onError(e, err);
+          if (stop) break;
+        }
       }
-    }
-    // fracture scan, most overdue group first, with the reserve plus whatever the guide searches left over
-    const scanLimit = Math.max(scanReserve, budget - done);
+    };
+    // fracture / essence scan, most overdue group first, with the reserve plus whatever is left over
     let scanDone = 0, groupsDone = 0;
-    for (const list of dueGroups) {
-      if (stop || scanDone >= scanLimit) break;
-      try {
-        const g = await runGroupSearch(league, list, curMap, async () => {
-          if (scanDone >= scanLimit || !(await canSearch())) return false;
-          scanDone++; done++;
-          return true;
-        });
-        groupsDone++;
-        list.forEach(([, e], j) => {
-          const label = e.uses.map((u) => `${u.craft}/${u.role}`).join(", ");
-          if (g.results[j]) applyResult(e, g.results[j], curMap, label);
-          // searched, but no listing of this mod among the cheapest: not "never run" any more (that kept
-          // fill mode on), its old price stays and it is due again by its age
-          else if (g.tried[j]) e.attemptedAt = new Date().toISOString();
-        });
-        log(`    group ${g.label}: ${g.searches} searches, ${g.results.filter(Boolean).length}/${list.length} priced`);
-      } catch (err) {
-        log(`  scan group ${list[0][1].uses[0].craft}…: ${err.message}`);
-        for (const [, e] of list) onError(e, err);
+    const doneGroups = new Set();
+    const runScan = async (limit) => {
+      for (const list of dueGroups) {
+        if (stop || scanDone >= limit) break;
+        if (doneGroups.has(list)) continue;
+        doneGroups.add(list);
+        try {
+          const g = await runGroupSearch(league, list, curMap, async () => {
+            if (scanDone >= limit || !(await canSearch())) return false;
+            scanDone++; done++;
+            return true;
+          });
+          groupsDone++;
+          list.forEach(([, e], j) => {
+            const label = e.uses.map((u) => `${u.craft}/${u.role}`).join(", ");
+            if (g.results[j]) applyResult(e, g.results[j], curMap, label);
+            // searched, but no listing of this mod among the cheapest: not "never run" any more (that kept
+            // fill mode on), its old price stays and it is due again by its age
+            else if (g.tried[j]) e.attemptedAt = new Date().toISOString();
+          });
+          log(`    group ${g.label}: ${g.searches} searches, ${g.results.filter(Boolean).length}/${list.length} priced`);
+        } catch (err) {
+          log(`  scan group ${list[0][1].uses[0].craft}…: ${err.message}`);
+          for (const [, e] of list) onError(e, err);
+        }
       }
-    }
+    };
+    // New scan searches go first: when GGG's limit runs out mid-run the guide searches – refreshed every
+    // run – lose least (13–14 Dec: the PoE 2 essence scan never ran because each run stopped earlier)
+    if (fill && neverScan) { await runScan(scanReserve); await runGuide(); await runScan(scanDone + Math.max(0, budget - done)); }
+    else { await runGuide(); await runScan(Math.max(scanReserve, budget - done)); }
     log(`Scan: ${groupsDone} groups, ${scanDone} searches`);
   }
 

@@ -578,7 +578,8 @@ export function checkHealth({ entries, profits, tradeUp, tradeError, run, prevLo
   };
   const guide = stat(es.filter((e) => !e.scan)), scan = stat(es.filter((e) => e.scan));
   const never = es.filter((e) => !e.updatedAt && !e.attemptedAt).length;
-  const errors = es.filter((e) => e.error).length;
+  // a 429 only means the run hit GGG's limit before that search – it is retried, not broken
+  const errors = es.filter((e) => e.error && !/^429|limit for 6 h/.test(e.error)).length;
   const log = [...(prevLog || []), { at: new Date(now).toISOString(), mode: run.mode, budget: run.budget, done: run.done, stoppedBy: run.stoppedBy }].slice(-48);
   const recent = log.slice(-8);
   const stopped = recent.filter((r) => r.stoppedBy === "6h limit" || r.stoppedBy === "429").length;

@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-15T04:32:36.964Z",
- "candidates": 818,
- "covered": 407,
+ "generatedAt": "2026-12-15T10:40:50.693Z",
+ "candidates": 820,
+ "covered": 429,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -2525,6 +2525,139 @@
    "total": 281,
    "min": 415,
    "hits": []
+  },
+  "The Harvest": {
+   "at": "2026-12-15T10:20:25.556Z",
+   "total": 198,
+   "min": 156,
+   "hits": []
+  },
+  "Kondo's Pride": {
+   "at": "2026-12-15T10:21:28.606Z",
+   "total": 202,
+   "min": 111,
+   "hits": []
+  },
+  "Lightbane Raiment": {
+   "at": "2026-12-15T10:22:31.649Z",
+   "total": 124,
+   "min": 197,
+   "hits": []
+  },
+  "Rigwald's Charge": {
+   "at": "2026-12-15T10:23:34.683Z",
+   "total": 158,
+   "min": 123,
+   "hits": []
+  },
+  "Vorana's March": {
+   "at": "2026-12-15T10:23:45.144Z",
+   "total": 0,
+   "min": 2142,
+   "hits": []
+  },
+  "Hyrri's Bite": {
+   "at": "2026-12-15T10:24:48.139Z",
+   "total": 119,
+   "min": 548,
+   "hits": []
+  },
+  "Bitterbind Point": {
+   "at": "2026-12-15T10:26:08.716Z",
+   "total": 65,
+   "min": 5660,
+   "hits": [
+    "LocalIncreaseSocketedMinionGemLevel",
+    "MinimumPowerCharges"
+   ]
+  },
+  "Bitter Instinct": {
+   "at": "2026-12-15T10:27:01.224Z",
+   "total": 19,
+   "min": 588,
+   "hits": []
+  },
+  "The Blood Thorn": {
+   "at": "2026-12-15T10:28:04.260Z",
+   "total": 38,
+   "min": 233,
+   "hits": []
+  },
+  "Apep's Rage": {
+   "at": "2026-12-15T10:29:17.823Z",
+   "total": 413,
+   "min": 166,
+   "hits": []
+  },
+  "Snakebite": {
+   "at": "2026-12-15T10:30:31.306Z",
+   "total": 360,
+   "min": 264,
+   "hits": []
+  },
+  "Bloodplay": {
+   "at": "2026-12-15T10:31:34.386Z",
+   "total": 112,
+   "min": 163,
+   "hits": []
+  },
+  "Realmshaper": {
+   "at": "2026-12-15T10:32:38.004Z",
+   "total": 175,
+   "min": 155,
+   "hits": []
+  },
+  "The Eternal Apple": {
+   "at": "2026-12-15T10:34:00.557Z",
+   "total": 316,
+   "min": 254,
+   "hits": []
+  },
+  "Rashkaldor's Patience": {
+   "at": "2026-12-15T10:35:03.546Z",
+   "total": 80,
+   "min": 274,
+   "hits": []
+  },
+  "Saqawal's Nest": {
+   "at": "2026-12-15T10:35:45.621Z",
+   "total": 10,
+   "min": 689,
+   "hits": [
+    "ReducedExtraDamageFromCrits",
+    "LocalIncreaseSocketedAuraLevelCorrupted",
+    "AllResistancesCorrupted"
+   ]
+  },
+  "Daresso's Defiance": {
+   "at": "2026-12-15T10:36:59.102Z",
+   "total": 363,
+   "min": 320,
+   "hits": []
+  },
+  "The Grey Spire": {
+   "at": "2026-12-15T10:37:09.599Z",
+   "total": 0,
+   "min": 312,
+   "hits": []
+  },
+  "Honourhome": {
+   "at": "2026-12-15T10:38:23.153Z",
+   "total": 118,
+   "min": 1765,
+   "hits": []
+  },
+  "Maligaro's Lens": {
+   "at": "2026-12-15T10:39:47.615Z",
+   "total": 144,
+   "min": 254,
+   "hits": []
+  },
+  "Agnerod West": {
+   "at": "2026-12-15T10:40:50.692Z",
+   "total": 118,
+   "min": 524,
+   "hits": []
   }
  },
  "pairs": [
@@ -2550,6 +2683,32 @@
    ],
    "cheaper": 1,
    "at": "2026-12-13T22:49:48.124Z"
+  },
+  {
+   "name": "Bitterbind Point",
+   "type": "Titanium Spirit Shield",
+   "slot": "Shield",
+   "sockets": true,
+   "basePrice": 35,
+   "baseListings": 784,
+   "mod": "V2SocketedMinionGemCorrupted",
+   "modType": "LocalIncreaseSocketedMinionGemLevel",
+   "text": "+# to Level of Socketed Minion Gems",
+   "tradeId": "implicit.stat_3604946673",
+   "weight": 1000,
+   "pool": 26500,
+   "level": 20,
+   "p": 0.00943396,
+   "breakEven": 3773.27,
+   "seen": [
+    127585,
+    141619.35,
+    178619,
+    178619,
+    178619
+   ],
+   "cheaper": 1,
+   "at": "2026-12-15T10:25:37.157Z"
   },
   {
    "name": "Olesya's Delight",
@@ -2854,6 +3013,29 @@
    "at": "2026-12-14T22:09:22.668Z"
   },
   {
+   "name": "Saqawal's Nest",
+   "type": "Blood Raiment",
+   "slot": "Body Armour",
+   "sockets": true,
+   "basePrice": 5,
+   "baseListings": 761,
+   "mod": "V2AllResistancesCorrupted",
+   "modType": "AllResistancesCorrupted",
+   "text": "+#% to all Elemental Resistances",
+   "tradeId": "implicit.stat_2901986750",
+   "weight": 1000,
+   "pool": 20500,
+   "level": 1,
+   "p": 0.01219512,
+   "breakEven": 458.95,
+   "seen": [
+    1275.85,
+    2041.36
+   ],
+   "cheaper": 1,
+   "at": "2026-12-15T10:35:45.621Z"
+  },
+  {
    "name": "Veil of Flesh",
    "type": "Callous Mask",
    "slot": "Helmet",
@@ -2926,6 +3108,29 @@
    ],
    "cheaper": 1,
    "at": "2026-12-15T04:12:24.120Z"
+  },
+  {
+   "name": "Saqawal's Nest",
+   "type": "Blood Raiment",
+   "slot": "Body Armour",
+   "sockets": true,
+   "basePrice": 5,
+   "baseListings": 761,
+   "mod": "V2SocketedAuraGemCorrupted",
+   "modType": "LocalIncreaseSocketedAuraLevelCorrupted",
+   "text": "+# to Level of Socketed Aura Gems",
+   "tradeId": "implicit.stat_2452998583",
+   "weight": 1000,
+   "pool": 20500,
+   "level": 20,
+   "p": 0.01219512,
+   "breakEven": 458.95,
+   "seen": [
+    1275.85,
+    1786.19
+   ],
+   "cheaper": 1,
+   "at": "2026-12-15T10:35:35.074Z"
   },
   {
    "name": "The Hallowed Monarch",
@@ -3027,6 +3232,31 @@
    ],
    "cheaper": 1,
    "at": "2026-12-13T13:47:05.980Z"
+  },
+  {
+   "name": "Bitterbind Point",
+   "type": "Titanium Spirit Shield",
+   "slot": "Shield",
+   "sockets": true,
+   "basePrice": 35,
+   "baseListings": 784,
+   "mod": "V2MinPowerChargesCorruptedNew",
+   "modType": "MinimumPowerCharges",
+   "text": "+# to Minimum Power Charges",
+   "tradeId": "implicit.stat_1999711879",
+   "weight": 1000,
+   "pool": 26500,
+   "level": 40,
+   "p": 0.00943396,
+   "breakEven": 3773.27,
+   "seen": [
+    12248.16,
+    12758.5,
+    12758.5,
+    20413.6
+   ],
+   "cheaper": 1,
+   "at": "2026-12-15T10:25:47.690Z"
   },
   {
    "name": "Mokou's Embrace",
@@ -3179,6 +3409,30 @@
    ],
    "cheaper": 0,
    "at": "2026-12-10T13:15:01.184Z"
+  },
+  {
+   "name": "Saqawal's Nest",
+   "type": "Blood Raiment",
+   "slot": "Body Armour",
+   "sockets": true,
+   "basePrice": 5,
+   "baseListings": 761,
+   "mod": "V2ReducedExtraDamageFromCriticalStrikesBodyCorrupted__",
+   "modType": "ReducedExtraDamageFromCrits",
+   "text": "You take #% reduced Extra Damage from Critical Strikes",
+   "tradeId": "implicit.stat_3855016469",
+   "weight": 1000,
+   "pool": 20500,
+   "level": 20,
+   "p": 0.01219512,
+   "breakEven": 458.95,
+   "seen": [
+    1275.85,
+    1275.85,
+    3827.55
+   ],
+   "cheaper": 0,
+   "at": "2026-12-15T10:35:24.600Z"
   },
   {
    "name": "Olesya's Delight",

@@ -2,10 +2,66 @@
  "generatedAt": "2026-12-14T14:38:09.563Z",
  "status": {
   "youtube": "14/14 channels",
-  "reddit": "off – add REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET secrets",
+  "reddit": "Claude's Google scan 2026-12-15 (3 new)",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "I logged the PoE 2 1.0 currency exchange every hour since launch",
+   "text": "Divine is climbing against Exalted as in 0.5.5 (there ~200 ex by day 4, ~270 after a week). Checked on our own poe.ninja data: 121 ex on 14 Dec, 145 ex on 15 Dec (+20 %). Keep savings in Divines, not Exalts; costs in Exalts get cheaper in Divine terms over the coming days.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22I%20logged%20the%20PoE%202%201.0%20currency%20exchange%20every%20hour%20since%20launch%22&restrict_sr=1",
+   "at": "2026-12-14T07:45:38.610Z",
+   "votes": null,
+   "comments": 10,
+   "relevance": 7,
+   "tags": [
+    "money",
+    "craft",
+    "league start"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-15T07:45:38.610Z",
+   "via": "claude",
+   "hidden": true
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Jewel crafting/economy questions",
+   "text": "Someone profit-crafts jewels (damage + defence prefix, crit damage suffix) but finds jewels weaker and cheaper this league. Not on the page yet: no stable jewel prices while most players are in the campaign. Revisit once endgame volume is up.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Jewel%20crafting%2Feconomy%20questions%22&restrict_sr=1",
+   "at": "2026-12-14T16:45:38.610Z",
+   "votes": null,
+   "comments": 10,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-15T07:45:38.610Z",
+   "via": "claude",
+   "hidden": true
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "PSA - Easy gold accumulation strat. Add 1 rule in filter",
+   "text": "One item-filter rule shows small items that vendor for good gold. Useful because trading now costs a lot of gold (see the gold fees post): free gold while mapping.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22PSA%20-%20Easy%20gold%20accumulation%20strat.%20Add%201%20rule%20in%20filter%22&restrict_sr=1",
+   "at": "2026-12-14T16:45:38.610Z",
+   "votes": null,
+   "comments": 5,
+   "relevance": 3,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-15T07:45:38.610Z",
+   "via": "claude",
+   "hidden": false
+  },
   {
    "src": "youtube",
    "who": "GhazzyTV",

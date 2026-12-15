@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-15T10:40:50.693Z",
+ "generatedAt": "2026-12-15T22:43:18.347Z",
  "candidates": 820,
- "covered": 429,
+ "covered": 449,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -2658,6 +2658,130 @@
    "total": 118,
    "min": 524,
    "hits": []
+  },
+  "Eclipse Solaris": {
+   "at": "2026-12-15T22:22:38.188Z",
+   "total": 26,
+   "min": 3168,
+   "hits": []
+  },
+  "Saemus' Gift": {
+   "at": "2026-12-15T22:23:41.142Z",
+   "total": 169,
+   "min": 191,
+   "hits": []
+  },
+  "The Blood Reaper": {
+   "at": "2026-12-15T22:24:44.258Z",
+   "total": 234,
+   "min": 157,
+   "hits": []
+  },
+  "Cyclopean Coil": {
+   "at": "2026-12-15T22:25:57.744Z",
+   "total": 150,
+   "min": 400,
+   "hits": []
+  },
+  "Augyre": {
+   "at": "2026-12-15T22:27:00.760Z",
+   "total": 271,
+   "min": 319,
+   "hits": []
+  },
+  "Soul Strike": {
+   "at": "2026-12-15T22:28:03.773Z",
+   "total": 373,
+   "min": 139,
+   "hits": []
+  },
+  "Call of the Brotherhood": {
+   "at": "2026-12-15T22:29:17.947Z",
+   "total": 82,
+   "min": 2186,
+   "hits": [
+    "IncreasedMaximumPowerCharges"
+   ]
+  },
+  "Soul Tether": {
+   "at": "2026-12-15T22:30:21.659Z",
+   "total": 143,
+   "min": 178,
+   "hits": []
+  },
+  "Death's Hand": {
+   "at": "2026-12-15T22:31:24.706Z",
+   "total": 205,
+   "min": 142,
+   "hits": []
+  },
+  "Chitus' Apex": {
+   "at": "2026-12-15T22:32:28.500Z",
+   "total": 49,
+   "min": 600,
+   "hits": []
+  },
+  "Hiltless": {
+   "at": "2026-12-15T22:33:32.218Z",
+   "total": 251,
+   "min": 123,
+   "hits": []
+  },
+  "Infractem": {
+   "at": "2026-12-15T22:34:03.710Z",
+   "total": 119,
+   "min": 192,
+   "hits": []
+  },
+  "Tavukai": {
+   "at": "2026-12-15T22:35:17.227Z",
+   "total": 117,
+   "min": 445,
+   "hits": []
+  },
+  "Brutus' Lead Sprinkler": {
+   "at": "2026-12-15T22:36:21.169Z",
+   "total": 305,
+   "min": 319,
+   "hits": []
+  },
+  "Obliteration": {
+   "at": "2026-12-15T22:37:34.582Z",
+   "total": 1013,
+   "min": 166,
+   "hits": []
+  },
+  "Incandescent Heart": {
+   "at": "2026-12-15T22:38:48.388Z",
+   "total": 387,
+   "min": 567,
+   "hits": [
+    "LocalIncreaseSocketedMinionGemLevel"
+   ]
+  },
+  "Jaws of Agony": {
+   "at": "2026-12-15T22:40:09.149Z",
+   "total": 154,
+   "min": 255,
+   "hits": []
+  },
+  "Doryani's Fist": {
+   "at": "2026-12-15T22:41:12.142Z",
+   "total": 33,
+   "min": 2080,
+   "hits": []
+  },
+  "Surgebinders": {
+   "at": "2026-12-15T22:42:25.701Z",
+   "total": 443,
+   "min": 265,
+   "hits": []
+  },
+  "Hrimnor's Hymn": {
+   "at": "2026-12-15T22:43:18.346Z",
+   "total": 118,
+   "min": 101,
+   "hits": []
   }
  },
  "pairs": [
@@ -2830,6 +2954,32 @@
    ],
    "cheaper": 0,
    "at": "2026-12-14T01:50:22.757Z"
+  },
+  {
+   "name": "Incandescent Heart",
+   "type": "Saintly Chainmail",
+   "slot": "Body Armour",
+   "sockets": true,
+   "basePrice": 4,
+   "baseListings": 712,
+   "mod": "V2SocketedMinionGemCorrupted",
+   "modType": "LocalIncreaseSocketedMinionGemLevel",
+   "text": "+# to Level of Socketed Minion Gems",
+   "tradeId": "implicit.stat_3604946673",
+   "weight": 1000,
+   "pool": 20500,
+   "level": 20,
+   "p": 0.01219512,
+   "breakEven": 377.35,
+   "seen": [
+    2510.7,
+    2510.7,
+    2510.7,
+    2510.7,
+    2510.7
+   ],
+   "cheaper": 1,
+   "at": "2026-12-15T22:38:16.804Z"
   },
   {
    "name": "Kurgal's Gaze",
@@ -3232,6 +3382,32 @@
    ],
    "cheaper": 1,
    "at": "2026-12-13T13:47:05.980Z"
+  },
+  {
+   "name": "Call of the Brotherhood",
+   "type": "Two-Stone Ring",
+   "slot": "Ring",
+   "sockets": false,
+   "basePrice": 11,
+   "baseListings": 736,
+   "mod": "V2MaxPowerChargesCorrupted",
+   "modType": "IncreasedMaximumPowerCharges",
+   "text": "+# to Maximum Power Charges",
+   "tradeId": "implicit.stat_227523295",
+   "weight": 50,
+   "pool": 31400,
+   "level": 75,
+   "p": 0.00039809,
+   "breakEven": 29143.72,
+   "seen": [
+    100428,
+    100428,
+    120513.6,
+    120513.6,
+    125535
+   ],
+   "cheaper": 0,
+   "at": "2026-12-15T22:29:07.468Z"
   },
   {
    "name": "Bitterbind Point",

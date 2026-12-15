@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-14T22:30:58.890Z",
- "candidates": 821,
- "covered": 386,
+ "generatedAt": "2026-12-15T04:32:36.964Z",
+ "candidates": 818,
+ "covered": 407,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -2397,6 +2397,134 @@
    "total": 85,
    "min": 258,
    "hits": []
+  },
+  "Solstice Vigil": {
+   "at": "2026-12-15T04:11:52.857Z",
+   "total": 31,
+   "min": 602,
+   "hits": []
+  },
+  "Skysunder": {
+   "at": "2026-12-15T04:12:45.158Z",
+   "total": 44,
+   "min": 269,
+   "hits": [
+    "LocalPhysicalDamagePercent"
+   ]
+  },
+  "Kaom's Roots": {
+   "at": "2026-12-15T04:12:55.684Z",
+   "total": 0,
+   "min": 1357,
+   "hits": []
+  },
+  "Queen of the Forest": {
+   "at": "2026-12-15T04:13:58.686Z",
+   "total": 411,
+   "min": 310,
+   "hits": []
+  },
+  "Daresso's Passion": {
+   "at": "2026-12-15T04:15:01.698Z",
+   "total": 321,
+   "min": 49,
+   "hits": []
+  },
+  "Nevalius Inheritance": {
+   "at": "2026-12-15T04:16:04.747Z",
+   "total": 67,
+   "min": 169,
+   "hits": []
+  },
+  "The Coming Calamity": {
+   "at": "2026-12-15T04:17:08.529Z",
+   "total": 222,
+   "min": 187,
+   "hits": []
+  },
+  "Dream Fragments": {
+   "at": "2026-12-15T04:18:21.999Z",
+   "total": 177,
+   "min": 286,
+   "hits": []
+  },
+  "Emberwake": {
+   "at": "2026-12-15T04:19:35.507Z",
+   "total": 224,
+   "min": 286,
+   "hits": []
+  },
+  "Lavianga's Wisdom": {
+   "at": "2026-12-15T04:20:39.181Z",
+   "total": 147,
+   "min": 85,
+   "hits": []
+  },
+  "Willclash": {
+   "at": "2026-12-15T04:21:52.721Z",
+   "total": 401,
+   "min": 253,
+   "hits": []
+  },
+  "Light of Lunaris": {
+   "at": "2026-12-15T04:22:55.761Z",
+   "total": 33,
+   "min": 2467,
+   "hits": []
+  },
+  "Shackles of the Wretched": {
+   "at": "2026-12-15T04:24:10.632Z",
+   "total": 166,
+   "min": 171,
+   "hits": []
+  },
+  "Jorrhast's Blacksteel": {
+   "at": "2026-12-15T04:25:13.662Z",
+   "total": 196,
+   "min": 121,
+   "hits": []
+  },
+  "Flesh and Spirit": {
+   "at": "2026-12-15T04:26:17.401Z",
+   "total": 76,
+   "min": 1240,
+   "hits": []
+  },
+  "Kingsguard": {
+   "at": "2026-12-15T04:27:21.123Z",
+   "total": 141,
+   "min": 187,
+   "hits": []
+  },
+  "Mark of the Shaper": {
+   "at": "2026-12-15T04:28:24.133Z",
+   "total": 26,
+   "min": 1040,
+   "hits": []
+  },
+  "Cameria's Maul": {
+   "at": "2026-12-15T04:29:27.167Z",
+   "total": 214,
+   "min": 85,
+   "hits": []
+  },
+  "Queen's Decree": {
+   "at": "2026-12-15T04:30:30.943Z",
+   "total": 288,
+   "min": 116,
+   "hits": []
+  },
+  "Servant of Decay": {
+   "at": "2026-12-15T04:31:23.419Z",
+   "total": 20,
+   "min": 1663,
+   "hits": []
+  },
+  "Haemophilia": {
+   "at": "2026-12-15T04:32:36.964Z",
+   "total": 281,
+   "min": 415,
+   "hits": []
   }
  },
  "pairs": [
@@ -2774,6 +2902,30 @@
    ],
    "cheaper": 0,
    "at": "2026-12-13T22:38:45.008Z"
+  },
+  {
+   "name": "Skysunder",
+   "type": "Exquisite Blade",
+   "slot": "Two Handed Sword",
+   "sockets": true,
+   "basePrice": 3,
+   "baseListings": 825,
+   "mod": "V2LocalIncreasedPhysicalDamageCorrupted1",
+   "modType": "LocalPhysicalDamagePercent",
+   "text": "#% increased Physical Damage",
+   "tradeId": "implicit.stat_1509134228",
+   "weight": 1000,
+   "pool": 12750,
+   "level": 1,
+   "p": 0.01960784,
+   "breakEven": 179.27,
+   "seen": [
+    483.1,
+    724.65,
+    966.2
+   ],
+   "cheaper": 1,
+   "at": "2026-12-15T04:12:24.120Z"
   },
   {
    "name": "The Hallowed Monarch",

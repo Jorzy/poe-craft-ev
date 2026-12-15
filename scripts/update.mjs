@@ -393,27 +393,46 @@ function noteRate(kind, headers) {
   RATE[kind].limits = headers.get("x-rate-limit-ip") || RATE[kind].limits;
   RATE[kind].state = headers.get("x-rate-limit-ip-state") || RATE[kind].state;
 }
-// ms to wait before the next call so no window overflows; Infinity = the long (6 h) window is nearly used up
+// When this run made each call, per endpoint: tells exactly when a window frees a slot
+const CALLS = { search: [], fetch: [] };
+// ms to wait before the next call so no window overflows; Infinity = the long (6 h) window is nearly used up.
+// A window with one slot left waits until our oldest call in it drops out (15 Dec 2026: the old guess of
+// period/max seconds was shorter than our own spacing, so it never waited, and every PoE 2 run hit a 429
+// after ~11 searches). GGG's count can be higher than ours (other users of the runner's IP): then it waits
+// a full slot's time instead.
 function rateWait(kind) {
   const lim = RATE[kind].limits.split(",").filter(Boolean).map((x) => x.split(":").map(Number));
   const st = RATE[kind].state.split(",").filter(Boolean).map((x) => x.split(":").map(Number));
+  const now = Date.now();
   let wait = 0;
   for (const [max, period] of lim) {
-    const used = st.find(([, p]) => p === period)?.[0] ?? 0;
+    const mine = CALLS[kind].filter((t) => now - t < period * 1000);
+    const used = Math.max(st.find(([, p]) => p === period)?.[0] ?? 0, mine.length);
     if (used < max - 1) continue;
     if (period >= 3600) return Infinity;
-    // roughly one slot frees every period/max seconds when calls are spread out like ours
-    wait = Math.max(wait, Math.ceil((period / max) * 1000) + 1000);
+    // the call that must leave the window before the next one fits
+    const k = used - (max - 2) - 1;
+    const t = k >= 0 && k < mine.length && mine.length === used ? mine[k] + period * 1000 - now : (period / max) * 1000;
+    wait = Math.max(wait, Math.ceil(t) + 1500);
   }
   return wait;
+}
+// One call per window share: no faster than the strictest window allows on average (30/300 s = 10 s)
+function rateSpacing(kind, floor) {
+  const lim = RATE[kind].limits.split(",").filter(Boolean).map((x) => x.split(":").map(Number));
+  return Math.max(floor, ...lim.filter(([, p]) => p < 3600).map(([max, p]) => Math.ceil((p / max) * 1000) + 300));
 }
 
 let lastFetch = 0, lastSearch = 0;
 
 // One trade search (spaced SEARCH_SPACING_MS from the last one). Returns the raw answer.
 async function tradeSearchRaw(league, body) {
-  await sleep(Math.max(0, SEARCH_SPACING_MS - (Date.now() - lastSearch)));
+  await sleep(Math.max(0, rateSpacing("search", SEARCH_SPACING_MS) - (Date.now() - lastSearch)));
+  const w = rateWait("search");
+  if (w === Infinity) { const e = new Error("search limit for 6 h nearly used up"); e.status = 429; throw e; }
+  if (w > 0) { log(`Search window nearly full (${RATE.search.limits} / ${RATE.search.state}) – waiting ${Math.round(w / 1000)} s`); await sleep(w); }
   lastSearch = Date.now();
+  CALLS.search.push(lastSearch);
   const res = await fetch(`${TRADE}/${SEARCH}/${encodeURIComponent(league)}`, {
     method: "POST",
     headers: { "User-Agent": UA, "Content-Type": "application/json", Accept: "application/json" },
@@ -421,6 +440,7 @@ async function tradeSearchRaw(league, body) {
   });
   noteRate("search", res.headers);
   if (res.status === 429) {
+    log(`429 from GGG – limits ${RATE.search.limits}, state ${RATE.search.state}`);
     const e = new Error("429 rate limited");
     e.status = 429;
     e.retryAfter = Number(res.headers.get("retry-after") || 60);
@@ -444,6 +464,7 @@ async function fetchIds(ids, queryId, all = false) {
     if (w === Infinity) { const e = new Error("fetch limit for 6 h nearly used up"); e.status = 429; throw e; }
     await sleep(Math.max(w, FETCH_SPACING_MS - (Date.now() - lastFetch)));
     lastFetch = Date.now();
+    CALLS.fetch.push(lastFetch);
     const { json, headers } = await getJson(`${TRADE}/fetch/${ids.slice(i, i + 10).join(",")}?query=${queryId}`);
     noteRate("fetch", headers);
     listings.push(...(json.result || []));
@@ -813,10 +834,19 @@ async function main() {
     // searches kept for the scan: ~2 per due group, at most the scan quota (more in fill mode)
     // In fill mode (new scan searches) the scan may take up to half the run, never more: on 12–13 Dec a new
     // scan kept fill mode on all night and the guide crafts got ~3 searches a run.
-    const scanCap = fill && neverScan ? Math.max(SCAN_BUDGET, Math.floor(left / 2)) : SCAN_BUDGET;
+    // Otherwise at most half the run is kept for the scan, so due craft searches always get the other half
+    // (13–15 Dec 2026: PoE 1 had 8 searches a run and a scan quota of 20, so its crafts got none for two days);
+    // what the crafts leave still goes to the scan below.
+    const scanCap = fill && neverScan ? Math.max(SCAN_BUDGET, Math.floor(left / 2)) : Math.min(SCAN_BUDGET, Math.ceil(left / 2));
     const scanReserve = Math.max(0, Math.min(left, 2 * dueGroups.length, scanCap));
-    const mainQ = all.filter(([k, e]) => !e.scan && !isNew.has(k)).sort(byDue).slice(0, Math.max(0, left - scanReserve));
+    // Guide searches that are due (age ≥ target) go before the scan; ones not yet due only fill what the
+    // scan leaves (15 Dec 2026: PoE 2's 28 guide searches were refreshed every run at a quarter of their
+    // target age while the essence scan, last in line, got nothing for a day)
+    const guideAll = all.filter(([k, e]) => !e.scan && !isNew.has(k)).sort(byDue);
+    const mainQ = guideAll.filter(([, e]) => due.get(e) >= 1).slice(0, Math.max(0, left - scanReserve));
     const queue = [...neverQ, ...mainQ];
+    const inMain = new Set(mainQ);
+    const extraQ = guideAll.filter((x) => !inMain.has(x) && due.get(x[1]) >= 0.5);
     if (fill) log(`Fill mode: ${never.length} searches have never run – up to ${budget} searches in ${maxMinutes} min`);
     log(`Trade: ${neverQ.length} new searches, refreshing ${mainQ.length} of ${all.filter(([, e]) => !e.scan).length} guide searches; scan: ${dueGroups.length} of ${groups.size} groups due (${all.filter(([, e]) => e.scan).length} searches), up to ${scanReserve} searches`);
     const deadline = Date.now() + maxMinutes * 60_000;
@@ -835,8 +865,9 @@ async function main() {
       e.attemptedAt = new Date().toISOString();
       if (err.status === 429) { log(`Rate limited – stopping trade for this run (retry-after ${err.retryAfter}s)`); stop = true; runInfo.stoppedBy = "429"; }
     };
-    const runGuide = async () => {
-      for (const [, e] of queue) {
+    const runGuide = async (list = queue, limit = Infinity) => {
+      for (const [, e] of list) {
+        if (done >= limit) break;
         if (!(await canSearch())) break;
         done++;
         const label = e.uses.map((u) => `${u.craft}/${u.role}`).join(", ");
@@ -883,6 +914,8 @@ async function main() {
     // run – lose least (13–14 Dec: the PoE 2 essence scan never ran because each run stopped earlier)
     if (fill && neverScan) { await runScan(scanReserve); await runGuide(); await runScan(scanDone + Math.max(0, budget - done)); }
     else { await runGuide(); await runScan(Math.max(scanReserve, budget - done)); }
+    // what's left: guide searches past half their target age
+    if (!stop && done < budget) await runGuide(extraQ, budget);
     log(`Scan: ${groupsDone} groups, ${scanDone} searches`);
     runInfo.done = done;
   }

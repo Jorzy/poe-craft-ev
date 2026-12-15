@@ -51,8 +51,9 @@ jobs:
 
       # Which game(s) this run updates: the page's buttons pass "games"; the ticker passes nothing, so
       # timed runs follow the AUTO_GAMES variable (set from the page's Settings; default poe1); a push
-      # updates both. Both games share GGG's trade limit per IP (600 searches / 6 h), so a run that does
-      # both splits the trade budget – PoE 2 gets a quarter, and only once it has crafts.
+      # updates both. PoE 1 (/api/trade) and PoE 2 (/api/trade2) have separate search limits: on 15 Dec 2026
+      # every PoE 1 step searched fine seconds after the PoE 2 step got a 429, run after run. So PoE 1 keeps the
+      # whole budget; PoE 2's is sized to its own searches.
       - name: Plan
         id: plan
         env:
@@ -67,7 +68,7 @@ jobs:
           # the day follows the owner's playing hours instead of day/night – see "mode" below.
           GATHER: ${{ vars.GATHER || 'on' }}
         run: |
-          # Mode by Stockholm hour. GGG allows 600 searches per 6 h, shared by everything:
+          # Mode by Stockholm hour. GGG allows 600 searches per 6 h per game (PoE 1 and PoE 2 count apart):
           #   gather (23–10): 30 price searches a run, full listing fetches, the Vaal scan every ~3 h
           #   mixed  (10–20, GATHER only – the owner may play): 40 searches, Vaal every ~6 h, started
           #          before 14 so its searches leave GGG's 6-hour window before 20
@@ -112,7 +113,7 @@ jobs:
               b2=$(( (s2 + 1) / 2 )); lo=$((BUDGET / 4)); hi=$((BUDGET * 3 / 4))
               [ $b2 -lt $lo ] && b2=$lo; [ $b2 -gt $hi ] && b2=$hi
             else b2=$((BUDGET / 4)); fi
-            b1=$((BUDGET - b2))
+            b1=$BUDGET
           elif [ $p2 = true ]; then b1=0; b2=$BUDGET
           else b1=$BUDGET; b2=0; fi
           echo "Focus: $FOCUS. Games: $GAMES – PoE 1: $p1 ($b1 searches), PoE 2: $p2 ($b2 searches, $n2 crafts, $s2 trade searches)"

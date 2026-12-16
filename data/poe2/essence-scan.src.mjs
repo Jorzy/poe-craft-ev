@@ -87,6 +87,7 @@ export function essenceScan(skip = new Set()) {
           steps: [`Buy a magic ${label.toLowerCase()} with ${buy.label}.`, `${e.essence}: rare with ${e.label} – no chance involved.`, "Optionally exalt the open slots before selling."],
           // the bought mod first: grouped searches vary the first mod (see runGroupSearch in update.mjs)
           sell: { category, rarity: "rare", mods: [mod(buy), mod(e.add)] },
+          sellLow: true, // the weakest match of its sell search – see sellLow in crafts.src.mjs
           methods: [{
             id: "ess", name: e.essence,
             base: { trade: { category, rarity: "magic", mods: [mod(buy)] }, note: `Magic ${label.toLowerCase()} with ${buy.label} (trade, 2nd cheapest)` },

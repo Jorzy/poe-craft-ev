@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T21:36:39.154Z",
+ "generatedAt": "2026-12-16T07:16:30.174Z",
  "recipes": {
   "Alt+Aug": [
    [
@@ -5454,6 +5454,398 @@
    ]
   },
   {
+   "id": "v-tecrod-s-gaze-elementalpenetration",
+   "name": "Tecrod's Gaze: Damage Penetrates #% Elemental Resistances (Vaal)",
+   "group": "Vaal",
+   "category": "Jewel",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-16)",
+   "summary": "Buy uncorrupted Tecrod's Gaze and Vaal Orb it until the corrupted implicit is \"Damage Penetrates #% Elemental Resistances\" (1/84). Found by the Vaal scan: corrupted Tecrod's Gaze with it were listed from 211761c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Tecrod's Gaze.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 21,000 weight in the pool – 1/84 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Tecrod's Gaze",
+    "type": "Murderous Eye Jewel",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_2101383955",
+      "text": "Damage Penetrates #% Elemental Resistances"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Tecrod's Gaze"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Tecrod's Gaze",
+       "type": "Murderous Eye Jewel"
+      },
+      "note": "Uncorrupted Tecrod's Gaze (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until Damage Penetrates #% Elemental Resistances",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01190476,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 21000 (its weight in the jewel corrupted pool, ilvl 84) = 1/84"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-hyperboreus-globalenergyshieldpercent",
+   "name": "Hyperboreus: #% increased maximum Energy Shield (Vaal)",
+   "group": "Vaal",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-13)",
+   "summary": "Buy uncorrupted Hyperboreus and Vaal Orb it until the corrupted implicit is \"#% increased maximum Energy Shield\" (1/74). Found by the Vaal scan: corrupted Hyperboreus with it were listed from 725c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Hyperboreus.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 18,500 weight in the pool – 1/74 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Hyperboreus",
+    "type": "Leather Belt",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_2482852589",
+      "text": "#% increased maximum Energy Shield"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Hyperboreus"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Hyperboreus",
+       "type": "Leather Belt"
+      },
+      "note": "Uncorrupted Hyperboreus (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until #% increased maximum Energy Shield",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01351351,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 18500 (its weight in the belt corrupted pool, ilvl 84) = 1/74"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-bitterbind-point-localincreasesocketedminiongemlevel",
+   "name": "Bitterbind Point: +# to Level of Socketed Minion Gems (Vaal)",
+   "group": "Vaal",
+   "category": "Shield",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-15)",
+   "summary": "Buy uncorrupted Bitterbind Point and Vaal Orb it until the corrupted implicit is \"+# to Level of Socketed Minion Gems\" (1/106). Found by the Vaal scan: corrupted Bitterbind Point with it were listed from 127585c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Bitterbind Point, at most 4-linked.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 26,500 weight in the pool – 1/106 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Bitterbind Point",
+    "type": "Titanium Spirit Shield",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "maxLinks": 4,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_3604946673",
+      "text": "+# to Level of Socketed Minion Gems"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Bitterbind Point"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Bitterbind Point",
+       "type": "Titanium Spirit Shield"
+      },
+      "note": "Uncorrupted Bitterbind Point (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until +# to Level of Socketed Minion Gems",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.00943396,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 26500 (its weight in the shield corrupted pool, ilvl 84) = 1/106"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-olesya-s-delight-allresistancescorrupted",
+   "name": "Olesya's Delight: +#% to all Elemental Resistances (Vaal)",
+   "group": "Vaal",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-14)",
+   "summary": "Buy uncorrupted Olesya's Delight and Vaal Orb it until the corrupted implicit is \"+#% to all Elemental Resistances\" (1/74). Found by the Vaal scan: corrupted Olesya's Delight with it were listed from 10123c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Olesya's Delight.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 18,500 weight in the pool – 1/74 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Olesya's Delight",
+    "type": "Cloth Belt",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_2901986750",
+      "text": "+#% to all Elemental Resistances"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Olesya's Delight"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Olesya's Delight",
+       "type": "Cloth Belt"
+      },
+      "note": "Uncorrupted Olesya's Delight (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until +#% to all Elemental Resistances",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01351351,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 18500 (its weight in the belt corrupted pool, ilvl 84) = 1/74"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-kurgal-s-gaze-corruptedbloodimmunity",
+   "name": "Kurgal's Gaze: Corrupted Blood cannot be inflicted on you (Vaal)",
+   "group": "Vaal",
+   "category": "Jewel",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-14)",
+   "summary": "Buy uncorrupted Kurgal's Gaze and Vaal Orb it until the corrupted implicit is \"Corrupted Blood cannot be inflicted on you\" (1/84). Found by the Vaal scan: corrupted Kurgal's Gaze with it were listed from 6564c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Kurgal's Gaze.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 21,000 weight in the pool – 1/84 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Kurgal's Gaze",
+    "type": "Hypnotic Eye Jewel",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_1658498488",
+      "text": "Corrupted Blood cannot be inflicted on you"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Kurgal's Gaze"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Kurgal's Gaze",
+       "type": "Hypnotic Eye Jewel"
+      },
+      "note": "Uncorrupted Kurgal's Gaze (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until Corrupted Blood cannot be inflicted on you",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01190476,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 21000 (its weight in the jewel corrupted pool, ilvl 84) = 1/84"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-the-devouring-diadem-socketedskillsmanamultiplier",
+   "name": "The Devouring Diadem: Socketed Skill Gems get a #% Cost & Reservation Multiplier (Vaal)",
+   "group": "Vaal",
+   "category": "Helmet",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-16)",
+   "summary": "Buy uncorrupted The Devouring Diadem and Vaal Orb it until the corrupted implicit is \"Socketed Skill Gems get a #% Cost & Reservation Multiplier\" (1/111). Found by the Vaal scan: corrupted The Devouring Diadem with it were listed from 8720c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn The Devouring Diadem, at most 4-linked.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 27,750 weight in the pool – 1/111 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "The Devouring Diadem",
+    "type": "Necromancer Circlet",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "maxLinks": 4,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_2865550257",
+      "text": "Socketed Skill Gems get a #% Cost & Reservation Multiplier"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "The Devouring Diadem"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "The Devouring Diadem",
+       "type": "Necromancer Circlet"
+      },
+      "note": "Uncorrupted The Devouring Diadem (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until Socketed Skill Gems get a #% Cost & Reservation Multiplier",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.00900901,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 27750 (its weight in the helmet corrupted pool, ilvl 84) = 1/111"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "v-triumvirate-authority-gracereservationefficiency",
    "name": "Triumvirate Authority: Grace has #% increased Mana Reservation Efficiency (Vaal)",
    "group": "Vaal",
@@ -5513,6 +5905,341 @@
        "chance": 0.00796178,
        "restart": true,
        "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 31400 (its weight in the ring corrupted pool, ilvl 84) = 1/126"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-the-devouring-diadem-increasedmaximumpowercharges",
+   "name": "The Devouring Diadem: +# to Maximum Power Charges (Vaal)",
+   "group": "Vaal",
+   "category": "Helmet",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-16)",
+   "summary": "Buy uncorrupted The Devouring Diadem and Vaal Orb it until the corrupted implicit is \"+# to Maximum Power Charges\" (1/111). Found by the Vaal scan: corrupted The Devouring Diadem with it were listed from 8720c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn The Devouring Diadem with item level 75+ (the implicit needs it), at most 4-linked.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 27,750 weight in the pool – 1/111 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "The Devouring Diadem",
+    "type": "Necromancer Circlet",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "maxLinks": 4,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_227523295",
+      "text": "+# to Maximum Power Charges"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "The Devouring Diadem"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "trade": {
+       "name": "The Devouring Diadem",
+       "type": "Necromancer Circlet",
+       "rarity": "unique",
+       "corrupted": false,
+       "mutated": false,
+       "ilvl": [
+        75
+       ],
+       "maxLinks": 4
+      },
+      "note": "Uncorrupted The Devouring Diadem, ilvl 75+ (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until +# to Maximum Power Charges",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.00900901,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 27750 (its weight in the helmet corrupted pool, ilvl 84) = 1/111"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-replica-paradoxica-resolutetechnique",
+   "name": "Replica Paradoxica: Resolute Technique (Vaal)",
+   "group": "Vaal",
+   "category": "One Handed Sword",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-13)",
+   "summary": "Buy uncorrupted Replica Paradoxica and Vaal Orb it until the corrupted implicit is \"Resolute Technique\" (1/36). Found by the Vaal scan: corrupted Replica Paradoxica with it were listed from 2425c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Replica Paradoxica, at most 4-linked.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 9,000 weight in the pool – 1/36 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Replica Paradoxica",
+    "type": "Vaal Rapier",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "maxLinks": 4,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_3943945975",
+      "text": "Resolute Technique"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Replica Paradoxica"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Replica Paradoxica",
+       "type": "Vaal Rapier"
+      },
+      "note": "Uncorrupted Replica Paradoxica (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until Resolute Technique",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.02777778,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 9000 (its weight in the one handed sword corrupted pool, ilvl 84) = 1/36"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-unending-hunger-corruptedbloodimmunity",
+   "name": "Unending Hunger: Corrupted Blood cannot be inflicted on you (Vaal)",
+   "group": "Vaal",
+   "category": "Jewel",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-14)",
+   "summary": "Buy uncorrupted Unending Hunger and Vaal Orb it until the corrupted implicit is \"Corrupted Blood cannot be inflicted on you\" (1/84). Found by the Vaal scan: corrupted Unending Hunger with it were listed from 9593c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Unending Hunger.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 21,000 weight in the pool – 1/84 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Unending Hunger",
+    "type": "Cobalt Jewel",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_1658498488",
+      "text": "Corrupted Blood cannot be inflicted on you"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Unending Hunger"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Unending Hunger",
+       "type": "Cobalt Jewel"
+      },
+      "note": "Uncorrupted Unending Hunger (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until Corrupted Blood cannot be inflicted on you",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01190476,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 21000 (its weight in the jewel corrupted pool, ilvl 84) = 1/84"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-incandescent-heart-localincreasesocketedminiongemlevel",
+   "name": "Incandescent Heart: +# to Level of Socketed Minion Gems (Vaal)",
+   "group": "Vaal",
+   "category": "Body Armour",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-15)",
+   "summary": "Buy uncorrupted Incandescent Heart and Vaal Orb it until the corrupted implicit is \"+# to Level of Socketed Minion Gems\" (1/82). Found by the Vaal scan: corrupted Incandescent Heart with it were listed from 2511c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Incandescent Heart, at most 4-linked.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 20,500 weight in the pool – 1/82 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Incandescent Heart",
+    "type": "Saintly Chainmail",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "maxLinks": 4,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_3604946673",
+      "text": "+# to Level of Socketed Minion Gems"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Incandescent Heart"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Incandescent Heart",
+       "type": "Saintly Chainmail"
+      },
+      "note": "Uncorrupted Incandescent Heart (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until +# to Level of Socketed Minion Gems",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01219512,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 20500 (its weight in the body armour corrupted pool, ilvl 84) = 1/82"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-kurgal-s-gaze-reservationefficiencyforjewel",
+   "name": "Kurgal's Gaze: #% increased Reservation Efficiency of Skills (Vaal)",
+   "group": "Vaal",
+   "category": "Jewel",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-14)",
+   "summary": "Buy uncorrupted Kurgal's Gaze and Vaal Orb it until the corrupted implicit is \"#% increased Reservation Efficiency of Skills\" (1/84). Found by the Vaal scan: corrupted Kurgal's Gaze with it were listed from 1262c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Kurgal's Gaze.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 21,000 weight in the pool – 1/84 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Kurgal's Gaze",
+    "type": "Hypnotic Eye Jewel",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_2587176568",
+      "text": "#% increased Reservation Efficiency of Skills"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Kurgal's Gaze"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Kurgal's Gaze",
+       "type": "Hypnotic Eye Jewel"
+      },
+      "note": "Uncorrupted Kurgal's Gaze (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until #% increased Reservation Efficiency of Skills",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01190476,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 21000 (its weight in the jewel corrupted pool, ilvl 84) = 1/84"
       }
      ]
     }
@@ -5658,6 +6385,867 @@
    ]
   },
   {
+   "id": "v-the-sands-of-time-increasedcastspeed",
+   "name": "The Sands of Time: #% increased Cast Speed (Vaal)",
+   "group": "Vaal",
+   "category": "One Handed Mace",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-14)",
+   "summary": "Buy uncorrupted The Sands of Time and Vaal Orb it until the corrupted implicit is \"#% increased Cast Speed\" (1/59). Found by the Vaal scan: corrupted The Sands of Time with it were listed from 2777c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn The Sands of Time, at most 4-linked.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 14,750 weight in the pool – 1/59 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "The Sands of Time",
+    "type": "Tyrant's Sekhem",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "maxLinks": 4,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_2891184298",
+      "text": "#% increased Cast Speed"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "The Sands of Time"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "The Sands of Time",
+       "type": "Tyrant's Sekhem"
+      },
+      "note": "Uncorrupted The Sands of Time (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until #% increased Cast Speed",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.016949150000000003,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 14750 (its weight in the one handed mace corrupted pool, ilvl 84) = 1/59"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-arn-s-anguish-allresistancescorrupted",
+   "name": "Arn's Anguish: +#% to all Elemental Resistances (Vaal)",
+   "group": "Vaal",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-13)",
+   "summary": "Buy uncorrupted Arn's Anguish and Vaal Orb it until the corrupted implicit is \"+#% to all Elemental Resistances\" (1/74). Found by the Vaal scan: corrupted Arn's Anguish with it were listed from 4324c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Arn's Anguish.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 18,500 weight in the pool – 1/74 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Arn's Anguish",
+    "type": "Cloth Belt",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_2901986750",
+      "text": "+#% to all Elemental Resistances"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Arn's Anguish"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Arn's Anguish",
+       "type": "Cloth Belt"
+      },
+      "note": "Uncorrupted Arn's Anguish (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until +#% to all Elemental Resistances",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01351351,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 18500 (its weight in the belt corrupted pool, ilvl 84) = 1/74"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-oskarm-maximumfrenzycharges",
+   "name": "Oskarm: +# to Maximum Frenzy Charges (Vaal)",
+   "group": "Vaal",
+   "category": "Gloves",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-13)",
+   "summary": "Buy uncorrupted Oskarm and Vaal Orb it until the corrupted implicit is \"+# to Maximum Frenzy Charges\" (1/110). Found by the Vaal scan: corrupted Oskarm with it were listed from 6062c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Oskarm with item level 75+ (the implicit needs it), at most 4-linked.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 27,500 weight in the pool – 1/110 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Oskarm",
+    "type": "Nubuck Gloves",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "maxLinks": 4,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_4078695",
+      "text": "+# to Maximum Frenzy Charges"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Oskarm"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "trade": {
+       "name": "Oskarm",
+       "type": "Nubuck Gloves",
+       "rarity": "unique",
+       "corrupted": false,
+       "mutated": false,
+       "ilvl": [
+        75
+       ],
+       "maxLinks": 4
+      },
+      "note": "Uncorrupted Oskarm, ilvl 75+ (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until +# to Maximum Frenzy Charges",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.00909091,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 27500 (its weight in the gloves corrupted pool, ilvl 84) = 1/110"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-tecrod-s-gaze-reservationefficiencyforjewel",
+   "name": "Tecrod's Gaze: #% increased Reservation Efficiency of Skills (Vaal)",
+   "group": "Vaal",
+   "category": "Jewel",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-16)",
+   "summary": "Buy uncorrupted Tecrod's Gaze and Vaal Orb it until the corrupted implicit is \"#% increased Reservation Efficiency of Skills\" (1/84). Found by the Vaal scan: corrupted Tecrod's Gaze with it were listed from 16193c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Tecrod's Gaze.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 21,000 weight in the pool – 1/84 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Tecrod's Gaze",
+    "type": "Murderous Eye Jewel",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_2587176568",
+      "text": "#% increased Reservation Efficiency of Skills"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Tecrod's Gaze"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Tecrod's Gaze",
+       "type": "Murderous Eye Jewel"
+      },
+      "note": "Uncorrupted Tecrod's Gaze (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until #% increased Reservation Efficiency of Skills",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01190476,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 21000 (its weight in the jewel corrupted pool, ilvl 84) = 1/84"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-kahuturoa-s-certainty-allresistancescorrupted",
+   "name": "Kahuturoa's Certainty: +#% to all Elemental Resistances (Vaal)",
+   "group": "Vaal",
+   "category": "Boots",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-16)",
+   "summary": "Buy uncorrupted Kahuturoa's Certainty and Vaal Orb it until the corrupted implicit is \"+#% to all Elemental Resistances\" (1/86). Found by the Vaal scan: corrupted Kahuturoa's Certainty with it were listed from 1495c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Kahuturoa's Certainty, at most 4-linked.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 21,500 weight in the pool – 1/86 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Kahuturoa's Certainty",
+    "type": "Ancient Greaves",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "maxLinks": 4,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_2901986750",
+      "text": "+#% to all Elemental Resistances"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Kahuturoa's Certainty"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Kahuturoa's Certainty",
+       "type": "Ancient Greaves"
+      },
+      "note": "Uncorrupted Kahuturoa's Certainty (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until +#% to all Elemental Resistances",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01162791,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 21500 (its weight in the boots corrupted pool, ilvl 84) = 1/86"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-amanamu-s-gaze-corruptedbloodimmunity",
+   "name": "Amanamu's Gaze: Corrupted Blood cannot be inflicted on you (Vaal)",
+   "group": "Vaal",
+   "category": "Jewel",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-14)",
+   "summary": "Buy uncorrupted Amanamu's Gaze and Vaal Orb it until the corrupted implicit is \"Corrupted Blood cannot be inflicted on you\" (1/84). Found by the Vaal scan: corrupted Amanamu's Gaze with it were listed from 22222c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Amanamu's Gaze.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 21,000 weight in the pool – 1/84 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Amanamu's Gaze",
+    "type": "Ghastly Eye Jewel",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_1658498488",
+      "text": "Corrupted Blood cannot be inflicted on you"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Amanamu's Gaze"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Amanamu's Gaze",
+       "type": "Ghastly Eye Jewel"
+      },
+      "note": "Uncorrupted Amanamu's Gaze (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until Corrupted Blood cannot be inflicted on you",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01190476,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 21000 (its weight in the jewel corrupted pool, ilvl 84) = 1/84"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-saqawal-s-nest-allresistancescorrupted",
+   "name": "Saqawal's Nest: +#% to all Elemental Resistances (Vaal)",
+   "group": "Vaal",
+   "category": "Body Armour",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-15)",
+   "summary": "Buy uncorrupted Saqawal's Nest and Vaal Orb it until the corrupted implicit is \"+#% to all Elemental Resistances\" (1/82). Found by the Vaal scan: corrupted Saqawal's Nest with it were listed from 1276c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Saqawal's Nest, at most 4-linked.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 20,500 weight in the pool – 1/82 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Saqawal's Nest",
+    "type": "Blood Raiment",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "maxLinks": 4,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_2901986750",
+      "text": "+#% to all Elemental Resistances"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Saqawal's Nest"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Saqawal's Nest",
+       "type": "Blood Raiment"
+      },
+      "note": "Uncorrupted Saqawal's Nest (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until +#% to all Elemental Resistances",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01219512,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 20500 (its weight in the body armour corrupted pool, ilvl 84) = 1/82"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-veil-of-flesh-socketedskillsmanamultiplier",
+   "name": "Veil of Flesh: Socketed Skill Gems get a #% Cost & Reservation Multiplier (Vaal)",
+   "group": "Vaal",
+   "category": "Helmet",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-13)",
+   "summary": "Buy uncorrupted Veil of Flesh and Vaal Orb it until the corrupted implicit is \"Socketed Skill Gems get a #% Cost & Reservation Multiplier\" (1/111). Found by the Vaal scan: corrupted Veil of Flesh with it were listed from 4836c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Veil of Flesh, at most 4-linked.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 27,750 weight in the pool – 1/111 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Veil of Flesh",
+    "type": "Callous Mask",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "maxLinks": 4,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_2865550257",
+      "text": "Socketed Skill Gems get a #% Cost & Reservation Multiplier"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Veil of Flesh"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Veil of Flesh",
+       "type": "Callous Mask"
+      },
+      "note": "Uncorrupted Veil of Flesh (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until Socketed Skill Gems get a #% Cost & Reservation Multiplier",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.00900901,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 27750 (its weight in the helmet corrupted pool, ilvl 84) = 1/111"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-intuitive-leap-corruptedbloodimmunity",
+   "name": "Intuitive Leap: Corrupted Blood cannot be inflicted on you (Vaal)",
+   "group": "Vaal",
+   "category": "Jewel",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-13)",
+   "summary": "Buy uncorrupted Intuitive Leap and Vaal Orb it until the corrupted implicit is \"Corrupted Blood cannot be inflicted on you\" (1/84). Found by the Vaal scan: corrupted Intuitive Leap with it were listed from 8462c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Intuitive Leap.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 21,000 weight in the pool – 1/84 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Intuitive Leap",
+    "type": "Viridian Jewel",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_1658498488",
+      "text": "Corrupted Blood cannot be inflicted on you"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Intuitive Leap"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Intuitive Leap",
+       "type": "Viridian Jewel"
+      },
+      "note": "Uncorrupted Intuitive Leap (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until Corrupted Blood cannot be inflicted on you",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01190476,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 21000 (its weight in the jewel corrupted pool, ilvl 84) = 1/84"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-skysunder-localphysicaldamagepercent",
+   "name": "Skysunder: #% increased Physical Damage (Vaal)",
+   "group": "Vaal",
+   "category": "Two Handed Sword",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-15)",
+   "summary": "Buy uncorrupted Skysunder and Vaal Orb it until the corrupted implicit is \"#% increased Physical Damage\" (1/51). Found by the Vaal scan: corrupted Skysunder with it were listed from 483c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Skysunder, at most 4-linked.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 12,750 weight in the pool – 1/51 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Skysunder",
+    "type": "Exquisite Blade",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "maxLinks": 4,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_1509134228",
+      "text": "#% increased Physical Damage"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Skysunder"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Skysunder",
+       "type": "Exquisite Blade"
+      },
+      "note": "Uncorrupted Skysunder (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until #% increased Physical Damage",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01960784,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 12750 (its weight in the two handed sword corrupted pool, ilvl 84) = 1/51"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-ghostwrithe-localincreasesocketedminiongemlevel",
+   "name": "Ghostwrithe: +# to Level of Socketed Minion Gems (Vaal)",
+   "group": "Vaal",
+   "category": "Body Armour",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-16)",
+   "summary": "Buy uncorrupted Ghostwrithe and Vaal Orb it until the corrupted implicit is \"+# to Level of Socketed Minion Gems\" (1/82). Found by the Vaal scan: corrupted Ghostwrithe with it were listed from 498c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Ghostwrithe, at most 4-linked.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 20,500 weight in the pool – 1/82 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Ghostwrithe",
+    "type": "Silken Vest",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "maxLinks": 4,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_3604946673",
+      "text": "+# to Level of Socketed Minion Gems"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Ghostwrithe"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Ghostwrithe",
+       "type": "Silken Vest"
+      },
+      "note": "Uncorrupted Ghostwrithe (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until +# to Level of Socketed Minion Gems",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01219512,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 20500 (its weight in the body armour corrupted pool, ilvl 84) = 1/82"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-saqawal-s-nest-localincreasesocketedauralevelcorrupted",
+   "name": "Saqawal's Nest: +# to Level of Socketed Aura Gems (Vaal)",
+   "group": "Vaal",
+   "category": "Body Armour",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-15)",
+   "summary": "Buy uncorrupted Saqawal's Nest and Vaal Orb it until the corrupted implicit is \"+# to Level of Socketed Aura Gems\" (1/82). Found by the Vaal scan: corrupted Saqawal's Nest with it were listed from 1276c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Saqawal's Nest, at most 4-linked.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 20,500 weight in the pool – 1/82 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Saqawal's Nest",
+    "type": "Blood Raiment",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "maxLinks": 4,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_2452998583",
+      "text": "+# to Level of Socketed Aura Gems"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Saqawal's Nest"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "Saqawal's Nest",
+       "type": "Blood Raiment"
+      },
+      "note": "Uncorrupted Saqawal's Nest (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until +# to Level of Socketed Aura Gems",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01219512,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 20500 (its weight in the body armour corrupted pool, ilvl 84) = 1/82"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-the-hallowed-monarch-lightradius",
+   "name": "The Hallowed Monarch: #% increased Light Radius (Vaal)",
+   "group": "Vaal",
+   "category": "Helmet",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-14)",
+   "summary": "Buy uncorrupted The Hallowed Monarch and Vaal Orb it until the corrupted implicit is \"#% increased Light Radius\" (1/111). Found by the Vaal scan: corrupted The Hallowed Monarch with it were listed from 5049c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn The Hallowed Monarch, at most 4-linked.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 27,750 weight in the pool – 1/111 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "The Hallowed Monarch",
+    "type": "Faithful Helmet",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "maxLinks": 4,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_1263695895",
+      "text": "#% increased Light Radius"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "The Hallowed Monarch"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "ninjaUnique": {
+       "name": "The Hallowed Monarch",
+       "type": "Faithful Helmet"
+      },
+      "note": "Uncorrupted The Hallowed Monarch (poe.ninja)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until #% increased Light Radius",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.00900901,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 27750 (its weight in the helmet corrupted pool, ilvl 84) = 1/111"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "v-triumvirate-authority-pridereservationefficiency",
    "name": "Triumvirate Authority: Pride has #% increased Mana Reservation Efficiency (Vaal)",
    "group": "Vaal",
@@ -5723,156 +7311,26 @@
    ]
   },
   {
-   "id": "v-ancestral-vision-corruptedbloodimmunity",
-   "name": "Ancestral Vision: Corrupted Blood cannot be inflicted on you (Vaal)",
+   "id": "v-legacy-of-fury-maximumendurancecharges",
+   "name": "Legacy of Fury: +# to Maximum Endurance Charges (Vaal)",
    "group": "Vaal",
-   "category": "Jewel",
+   "category": "Boots",
    "tier": "$$",
    "phases": [
     "mid",
     "late"
    ],
    "scanned": true,
-   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-12)",
-   "summary": "Buy uncorrupted Ancestral Vision and Vaal Orb it until the corrupted implicit is \"Corrupted Blood cannot be inflicted on you\" (1/84). Found by the Vaal scan: corrupted Ancestral Vision with it were listed from 2747c – check the trade listings before you start.",
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-14)",
+   "summary": "Buy uncorrupted Legacy of Fury and Vaal Orb it until the corrupted implicit is \"+# to Maximum Endurance Charges\" (1/86). Found by the Vaal scan: corrupted Legacy of Fury with it were listed from 2777c – check the trade listings before you start.",
    "steps": [
-    "Buy uncorrupted, non-Foulborn Ancestral Vision.",
-    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 21,000 weight in the pool – 1/84 per orb.",
+    "Buy uncorrupted, non-Foulborn Legacy of Fury with item level 75+ (the implicit needs it), at most 4-linked.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 21,500 weight in the pool – 1/86 per orb.",
     "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
    ],
    "sell": {
-    "name": "Ancestral Vision",
-    "type": "Viridian Jewel",
-    "rarity": "unique",
-    "corrupted": true,
-    "mutated": false,
-    "mods": [
-     {
-      "kind": "implicit",
-      "id": "implicit.stat_1658498488",
-      "text": "Corrupted Blood cannot be inflicted on you"
-     }
-    ]
-   },
-   "usage": {
-    "items": [
-     "Ancestral Vision"
-    ]
-   },
-   "methods": [
-    {
-     "id": "m0",
-     "name": "Vaal Orb spam",
-     "base": {
-      "ninjaUnique": {
-       "name": "Ancestral Vision",
-       "type": "Viridian Jewel"
-      },
-      "note": "Uncorrupted Ancestral Vision (poe.ninja)"
-     },
-     "stages": [
-      {
-       "label": "Vaal Orb until Corrupted Blood cannot be inflicted on you",
-       "cost": [
-        [
-         "Vaal Orb",
-         1
-        ]
-       ],
-       "chance": 0.01190476,
-       "restart": true,
-       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 21000 (its weight in the jewel corrupted pool, ilvl 84) = 1/84"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "v-immutable-force-corruptedbloodimmunity",
-   "name": "Immutable Force: Corrupted Blood cannot be inflicted on you (Vaal)",
-   "group": "Vaal",
-   "category": "Jewel",
-   "tier": "$$",
-   "phases": [
-    "mid",
-    "late"
-   ],
-   "scanned": true,
-   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-11)",
-   "summary": "Buy uncorrupted Immutable Force and Vaal Orb it until the corrupted implicit is \"Corrupted Blood cannot be inflicted on you\" (1/84). Found by the Vaal scan: corrupted Immutable Force with it were listed from 2577c – check the trade listings before you start.",
-   "steps": [
-    "Buy uncorrupted, non-Foulborn Immutable Force.",
-    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 21,000 weight in the pool – 1/84 per orb.",
-    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
-   ],
-   "sell": {
-    "name": "Immutable Force",
-    "type": "Crimson Jewel",
-    "rarity": "unique",
-    "corrupted": true,
-    "mutated": false,
-    "mods": [
-     {
-      "kind": "implicit",
-      "id": "implicit.stat_1658498488",
-      "text": "Corrupted Blood cannot be inflicted on you"
-     }
-    ]
-   },
-   "usage": {
-    "items": [
-     "Immutable Force"
-    ]
-   },
-   "methods": [
-    {
-     "id": "m0",
-     "name": "Vaal Orb spam",
-     "base": {
-      "ninjaUnique": {
-       "name": "Immutable Force",
-       "type": "Crimson Jewel"
-      },
-      "note": "Uncorrupted Immutable Force (poe.ninja)"
-     },
-     "stages": [
-      {
-       "label": "Vaal Orb until Corrupted Blood cannot be inflicted on you",
-       "cost": [
-        [
-         "Vaal Orb",
-         1
-        ]
-       ],
-       "chance": 0.01190476,
-       "restart": true,
-       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 21000 (its weight in the jewel corrupted pool, ilvl 84) = 1/84"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "v-aegis-aurora-glancingblows",
-   "name": "Aegis Aurora: Glancing Blows (Vaal)",
-   "group": "Vaal",
-   "category": "Shield",
-   "tier": "$$$",
-   "phases": [
-    "mid",
-    "late"
-   ],
-   "scanned": true,
-   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-10)",
-   "summary": "Buy uncorrupted Aegis Aurora and Vaal Orb it until the corrupted implicit is \"Glancing Blows\" (1/106). Found by the Vaal scan: corrupted Aegis Aurora with it were listed from 14226c – check the trade listings before you start.",
-   "steps": [
-    "Buy uncorrupted, non-Foulborn Aegis Aurora, at most 4-linked.",
-    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 26,500 weight in the pool – 1/106 per orb.",
-    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
-   ],
-   "sell": {
-    "name": "Aegis Aurora",
-    "type": "Champion Kite Shield",
+    "name": "Legacy of Fury",
+    "type": "Wyrmscale Boots",
     "rarity": "unique",
     "corrupted": true,
     "mutated": false,
@@ -5880,14 +7338,86 @@
     "mods": [
      {
       "kind": "implicit",
-      "id": "implicit.stat_4266776872",
-      "text": "Glancing Blows"
+      "id": "implicit.stat_1515657623",
+      "text": "+# to Maximum Endurance Charges"
      }
     ]
    },
    "usage": {
     "items": [
-     "Aegis Aurora"
+     "Legacy of Fury"
+    ]
+   },
+   "methods": [
+    {
+     "id": "m0",
+     "name": "Vaal Orb spam",
+     "base": {
+      "trade": {
+       "name": "Legacy of Fury",
+       "type": "Wyrmscale Boots",
+       "rarity": "unique",
+       "corrupted": false,
+       "mutated": false,
+       "ilvl": [
+        75
+       ],
+       "maxLinks": 4
+      },
+      "note": "Uncorrupted Legacy of Fury, ilvl 75+ (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Vaal Orb until +# to Maximum Endurance Charges",
+       "cost": [
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.01162791,
+       "restart": true,
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 21500 (its weight in the boots corrupted pool, ilvl 84) = 1/86"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-arn-s-anguish-additionalcriticalstrikemultiplierunderflaskeffect",
+   "name": "Arn's Anguish: +#% to Critical Strike Multiplier during any Flask Effect (Vaal)",
+   "group": "Vaal",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scanned": true,
+   "source": "Vaal scan (RePoE 3.30.0.6; screened 2026-12-13)",
+   "summary": "Buy uncorrupted Arn's Anguish and Vaal Orb it until the corrupted implicit is \"+#% to Critical Strike Multiplier during any Flask Effect\" (1/74). Found by the Vaal scan: corrupted Arn's Anguish with it were listed from 2402c – check the trade listings before you start.",
+   "steps": [
+    "Buy uncorrupted, non-Foulborn Arn's Anguish.",
+    "Vaal Orb: 1/4 gives a corrupted implicit, and this one is 1,000 of the 18,500 weight in the pool – 1/74 per orb.",
+    "A miss corrupts the item (no change, another implicit, a rare reroll or new sockets) – sell it or move on to the next one."
+   ],
+   "sell": {
+    "name": "Arn's Anguish",
+    "type": "Cloth Belt",
+    "rarity": "unique",
+    "corrupted": true,
+    "mutated": false,
+    "mods": [
+     {
+      "kind": "implicit",
+      "id": "implicit.stat_240289863",
+      "text": "+#% to Critical Strike Multiplier during any Flask Effect"
+     }
+    ]
+   },
+   "usage": {
+    "items": [
+     "Arn's Anguish"
     ]
    },
    "methods": [
@@ -5896,23 +7426,23 @@
      "name": "Vaal Orb spam",
      "base": {
       "ninjaUnique": {
-       "name": "Aegis Aurora",
-       "type": "Champion Kite Shield"
+       "name": "Arn's Anguish",
+       "type": "Cloth Belt"
       },
-      "note": "Uncorrupted Aegis Aurora (poe.ninja)"
+      "note": "Uncorrupted Arn's Anguish (poe.ninja)"
      },
      "stages": [
       {
-       "label": "Vaal Orb until Glancing Blows",
+       "label": "Vaal Orb until +#% to Critical Strike Multiplier during any Flask Effect",
        "cost": [
         [
          "Vaal Orb",
          1
         ]
        ],
-       "chance": 0.00943396,
+       "chance": 0.01351351,
        "restart": true,
-       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 26500 (its weight in the shield corrupted pool, ilvl 84) = 1/106"
+       "computed": "RePoE 3.30.0.6: 1/4 (corrupted implicit) × 1000 / 18500 (its weight in the belt corrupted pool, ilvl 84) = 1/74"
       }
      ]
     }
@@ -18163,8 +19693,8 @@
    }
   },
   {
-   "id": "fs-syndicate-s-garb-life",
-   "name": "Syndicate's Garb – fractured Life",
+   "id": "fs-astral-leather-life",
+   "name": "Astral Leather – fractured Life",
    "group": "Fractured",
    "category": "Body Armour",
    "tier": "$$",
@@ -18172,17 +19702,17 @@
     "mid",
     "late"
    ],
-   "summary": "Fractured Life (175–189) on Syndicate's Garb, the most-bought Evasion body armour base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
+   "summary": "Fractured Life (175–189) on Astral Leather, the most-bought Evasion body armour base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
    "steps": [
-    "Buy Syndicate's Garb (ilvl 86+).",
+    "Buy Astral Leather (ilvl 86+).",
     "Alt + Aug until Life (175–189), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base – the mod must roll and be the fractured one.",
-    "Or skip the rolling: buy a Syndicate's Garb that already has Life (175–189) (not fractured) and Fracturing Orb it – often the cheapest."
+    "Or skip the rolling: buy a Astral Leather that already has Life (175–189) (not fractured) and Fracturing Orb it – often the cheapest."
    ],
    "usedBy": [],
    "sell": {
-    "type": "Syndicate's Garb",
+    "type": "Astral Leather",
     "mods": [
      {
       "kind": "fractured",
@@ -18200,14 +19730,14 @@
      "name": "Fracturing Orb",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -18250,14 +19780,14 @@
      "name": "Fractured Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -18272,10 +19802,10 @@
          1
         ]
        ],
-       "chance": 0.008633,
+       "chance": 0.00885,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -18284,14 +19814,14 @@
      "name": "Fractured Fossil + Pristine Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -18310,10 +19840,10 @@
          1
         ]
        ],
-       "chance": 0.01793,
+       "chance": 0.01727,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -18322,7 +19852,7 @@
      "name": "Buy an item with the mod + Fracturing Orb",
      "base": {
       "trade": {
-       "type": "Syndicate's Garb",
+       "type": "Astral Leather",
        "rarity": "nonunique",
        "mods": [
         {
@@ -18334,7 +19864,7 @@
        "mirrored": false,
        "noInfluence": true
       },
-      "note": "Syndicate's Garb with Life (175–189), not fractured (trade, 2nd cheapest)"
+      "note": "Astral Leather with Life (175–189), not fractured (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -18367,8 +19897,8 @@
    "defence": "Evasion"
   },
   {
-   "id": "fs-syndicate-s-garb-def",
-   "name": "Syndicate's Garb – fractured %Evasion",
+   "id": "fs-astral-leather-def",
+   "name": "Astral Leather – fractured %Evasion",
    "group": "Fractured",
    "category": "Body Armour",
    "tier": "$$",
@@ -18376,17 +19906,17 @@
     "mid",
     "late"
    ],
-   "summary": "Fractured %Evasion (101–110) on Syndicate's Garb, the most-bought Evasion body armour base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
+   "summary": "Fractured %Evasion (101–110) on Astral Leather, the most-bought Evasion body armour base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
    "steps": [
-    "Buy Syndicate's Garb (ilvl 86+).",
+    "Buy Astral Leather (ilvl 86+).",
     "Alt + Aug until %Evasion (101–110), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base – the mod must roll and be the fractured one.",
-    "Or skip the rolling: buy a Syndicate's Garb that already has %Evasion (101–110) (not fractured) and Fracturing Orb it – often the cheapest."
+    "Or skip the rolling: buy a Astral Leather that already has %Evasion (101–110) (not fractured) and Fracturing Orb it – often the cheapest."
    ],
    "usedBy": [],
    "sell": {
-    "type": "Syndicate's Garb",
+    "type": "Astral Leather",
     "mods": [
      {
       "kind": "fractured",
@@ -18404,14 +19934,14 @@
      "name": "Fracturing Orb",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -18454,14 +19984,14 @@
      "name": "Fractured Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -18476,10 +20006,10 @@
          1
         ]
        ],
-       "chance": 0.01057,
+       "chance": 0.01064,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -18488,14 +20018,14 @@
      "name": "Fractured Fossil + Dense Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -18514,10 +20044,10 @@
          1
         ]
        ],
-       "chance": 0.02687,
+       "chance": 0.02531,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -18526,7 +20056,7 @@
      "name": "Buy an item with the mod + Fracturing Orb",
      "base": {
       "trade": {
-       "type": "Syndicate's Garb",
+       "type": "Astral Leather",
        "rarity": "nonunique",
        "mods": [
         {
@@ -18538,7 +20068,7 @@
        "mirrored": false,
        "noInfluence": true
       },
-      "note": "Syndicate's Garb with %Evasion (101–110), not fractured (trade, 2nd cheapest)"
+      "note": "Astral Leather with %Evasion (101–110), not fractured (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -18571,8 +20101,8 @@
    "defence": "Evasion"
   },
   {
-   "id": "fs-syndicate-s-garb-hybrid",
-   "name": "Syndicate's Garb – fractured %Evasion + Stun Recovery",
+   "id": "fs-astral-leather-hybrid",
+   "name": "Astral Leather – fractured %Evasion + Stun Recovery",
    "group": "Fractured",
    "category": "Body Armour",
    "tier": "$$",
@@ -18580,17 +20110,17 @@
     "mid",
     "late"
    ],
-   "summary": "Fractured %Evasion + Stun Recovery (39–42) on Syndicate's Garb, the most-bought Evasion body armour base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
+   "summary": "Fractured %Evasion + Stun Recovery (39–42) on Astral Leather, the most-bought Evasion body armour base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
    "steps": [
-    "Buy Syndicate's Garb (ilvl 86+).",
+    "Buy Astral Leather (ilvl 86+).",
     "Alt + Aug until %Evasion + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base – the mod must roll and be the fractured one.",
-    "Or skip the rolling: buy a Syndicate's Garb that already has %Evasion + Stun Recovery (39–42) (not fractured) and Fracturing Orb it – often the cheapest."
+    "Or skip the rolling: buy a Astral Leather that already has %Evasion + Stun Recovery (39–42) (not fractured) and Fracturing Orb it – often the cheapest."
    ],
    "usedBy": [],
    "sell": {
-    "type": "Syndicate's Garb",
+    "type": "Astral Leather",
     "mods": [
      {
       "kind": "fractured",
@@ -18613,14 +20143,14 @@
      "name": "Fracturing Orb",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -18663,14 +20193,14 @@
      "name": "Fractured Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -18697,14 +20227,14 @@
      "name": "Fractured Fossil + Dense Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -18735,7 +20265,7 @@
      "name": "Buy an item with the mod + Fracturing Orb",
      "base": {
       "trade": {
-       "type": "Syndicate's Garb",
+       "type": "Astral Leather",
        "rarity": "nonunique",
        "mods": [
         {
@@ -18751,7 +20281,7 @@
        "mirrored": false,
        "noInfluence": true
       },
-      "note": "Syndicate's Garb with %Evasion + Stun Recovery (39–42), not fractured (trade, 2nd cheapest)"
+      "note": "Astral Leather with %Evasion + Stun Recovery (39–42), not fractured (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -18784,8 +20314,8 @@
    "defence": "Evasion"
   },
   {
-   "id": "fs-syndicate-s-garb-fire",
-   "name": "Syndicate's Garb – fractured Fire Res",
+   "id": "fs-astral-leather-fire",
+   "name": "Astral Leather – fractured Fire Res",
    "group": "Fractured",
    "category": "Body Armour",
    "tier": "$$",
@@ -18793,17 +20323,17 @@
     "mid",
     "late"
    ],
-   "summary": "Fractured Fire Res (46–48) on Syndicate's Garb, the most-bought Evasion body armour base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
+   "summary": "Fractured Fire Res (46–48) on Astral Leather, the most-bought Evasion body armour base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
    "steps": [
-    "Buy Syndicate's Garb (ilvl 86+).",
+    "Buy Astral Leather (ilvl 86+).",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base – the mod must roll and be the fractured one.",
-    "Or skip the rolling: buy a Syndicate's Garb that already has Fire Res (46–48) (not fractured) and Fracturing Orb it – often the cheapest."
+    "Or skip the rolling: buy a Astral Leather that already has Fire Res (46–48) (not fractured) and Fracturing Orb it – often the cheapest."
    ],
    "usedBy": [],
    "sell": {
-    "type": "Syndicate's Garb",
+    "type": "Astral Leather",
     "mods": [
      {
       "kind": "fractured",
@@ -18821,14 +20351,14 @@
      "name": "Fracturing Orb",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -18869,14 +20399,14 @@
      "name": "Fractured Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -18891,10 +20421,10 @@
          1
         ]
        ],
-       "chance": 0.009233,
+       "chance": 0.009113,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -18903,14 +20433,14 @@
      "name": "Fractured Fossil + Scorched Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -18929,10 +20459,10 @@
          1
         ]
        ],
-       "chance": 0.02627,
+       "chance": 0.02755,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -18941,7 +20471,7 @@
      "name": "Buy an item with the mod + Fracturing Orb",
      "base": {
       "trade": {
-       "type": "Syndicate's Garb",
+       "type": "Astral Leather",
        "rarity": "nonunique",
        "mods": [
         {
@@ -18953,7 +20483,7 @@
        "mirrored": false,
        "noInfluence": true
       },
-      "note": "Syndicate's Garb with Fire Res (46–48), not fractured (trade, 2nd cheapest)"
+      "note": "Astral Leather with Fire Res (46–48), not fractured (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -18986,8 +20516,8 @@
    "defence": "Evasion"
   },
   {
-   "id": "fs-syndicate-s-garb-cold",
-   "name": "Syndicate's Garb – fractured Cold Res",
+   "id": "fs-astral-leather-cold",
+   "name": "Astral Leather – fractured Cold Res",
    "group": "Fractured",
    "category": "Body Armour",
    "tier": "$$",
@@ -18995,17 +20525,17 @@
     "mid",
     "late"
    ],
-   "summary": "Fractured Cold Res (46–48) on Syndicate's Garb, the most-bought Evasion body armour base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
+   "summary": "Fractured Cold Res (46–48) on Astral Leather, the most-bought Evasion body armour base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
    "steps": [
-    "Buy Syndicate's Garb (ilvl 86+).",
+    "Buy Astral Leather (ilvl 86+).",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base – the mod must roll and be the fractured one.",
-    "Or skip the rolling: buy a Syndicate's Garb that already has Cold Res (46–48) (not fractured) and Fracturing Orb it – often the cheapest."
+    "Or skip the rolling: buy a Astral Leather that already has Cold Res (46–48) (not fractured) and Fracturing Orb it – often the cheapest."
    ],
    "usedBy": [],
    "sell": {
-    "type": "Syndicate's Garb",
+    "type": "Astral Leather",
     "mods": [
      {
       "kind": "fractured",
@@ -19023,14 +20553,14 @@
      "name": "Fracturing Orb",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -19071,14 +20601,14 @@
      "name": "Fractured Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -19093,10 +20623,10 @@
          1
         ]
        ],
-       "chance": 0.0096,
+       "chance": 0.009025,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -19105,14 +20635,14 @@
      "name": "Fractured Fossil + Frigid Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -19131,10 +20661,10 @@
          1
         ]
        ],
-       "chance": 0.02627,
+       "chance": 0.02755,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -19143,7 +20673,7 @@
      "name": "Buy an item with the mod + Fracturing Orb",
      "base": {
       "trade": {
-       "type": "Syndicate's Garb",
+       "type": "Astral Leather",
        "rarity": "nonunique",
        "mods": [
         {
@@ -19155,7 +20685,7 @@
        "mirrored": false,
        "noInfluence": true
       },
-      "note": "Syndicate's Garb with Cold Res (46–48), not fractured (trade, 2nd cheapest)"
+      "note": "Astral Leather with Cold Res (46–48), not fractured (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -19188,8 +20718,8 @@
    "defence": "Evasion"
   },
   {
-   "id": "fs-syndicate-s-garb-light",
-   "name": "Syndicate's Garb – fractured Lightning Res",
+   "id": "fs-astral-leather-light",
+   "name": "Astral Leather – fractured Lightning Res",
    "group": "Fractured",
    "category": "Body Armour",
    "tier": "$$",
@@ -19197,17 +20727,17 @@
     "mid",
     "late"
    ],
-   "summary": "Fractured Lightning Res (46–48) on Syndicate's Garb, the most-bought Evasion body armour base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
+   "summary": "Fractured Lightning Res (46–48) on Astral Leather, the most-bought Evasion body armour base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
    "steps": [
-    "Buy Syndicate's Garb (ilvl 86+).",
+    "Buy Astral Leather (ilvl 86+).",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base – the mod must roll and be the fractured one.",
-    "Or skip the rolling: buy a Syndicate's Garb that already has Lightning Res (46–48) (not fractured) and Fracturing Orb it – often the cheapest."
+    "Or skip the rolling: buy a Astral Leather that already has Lightning Res (46–48) (not fractured) and Fracturing Orb it – often the cheapest."
    ],
    "usedBy": [],
    "sell": {
-    "type": "Syndicate's Garb",
+    "type": "Astral Leather",
     "mods": [
      {
       "kind": "fractured",
@@ -19225,14 +20755,14 @@
      "name": "Fracturing Orb",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -19273,14 +20803,14 @@
      "name": "Fractured Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -19295,10 +20825,10 @@
          1
         ]
        ],
-       "chance": 0.008533,
+       "chance": 0.009437,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -19307,14 +20837,14 @@
      "name": "Fractured Fossil + Metallic Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -19333,10 +20863,10 @@
          1
         ]
        ],
-       "chance": 0.02697,
+       "chance": 0.0272,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -19345,7 +20875,7 @@
      "name": "Buy an item with the mod + Fracturing Orb",
      "base": {
       "trade": {
-       "type": "Syndicate's Garb",
+       "type": "Astral Leather",
        "rarity": "nonunique",
        "mods": [
         {
@@ -19357,7 +20887,7 @@
        "mirrored": false,
        "noInfluence": true
       },
-      "note": "Syndicate's Garb with Lightning Res (46–48), not fractured (trade, 2nd cheapest)"
+      "note": "Astral Leather with Lightning Res (46–48), not fractured (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -19390,8 +20920,8 @@
    "defence": "Evasion"
   },
   {
-   "id": "fs-syndicate-s-garb-chaos",
-   "name": "Syndicate's Garb – fractured Chaos Res",
+   "id": "fs-astral-leather-chaos",
+   "name": "Astral Leather – fractured Chaos Res",
    "group": "Fractured",
    "category": "Body Armour",
    "tier": "$$",
@@ -19399,17 +20929,17 @@
     "mid",
     "late"
    ],
-   "summary": "Fractured Chaos Res (31–35) on Syndicate's Garb, the most-bought Evasion body armour base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
+   "summary": "Fractured Chaos Res (31–35) on Astral Leather, the most-bought Evasion body armour base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
    "steps": [
-    "Buy Syndicate's Garb (ilvl 86+).",
+    "Buy Astral Leather (ilvl 86+).",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base – the mod must roll and be the fractured one.",
-    "Or skip the rolling: buy a Syndicate's Garb that already has Chaos Res (31–35) (not fractured) and Fracturing Orb it – often the cheapest."
+    "Or skip the rolling: buy a Astral Leather that already has Chaos Res (31–35) (not fractured) and Fracturing Orb it – often the cheapest."
    ],
    "usedBy": [],
    "sell": {
-    "type": "Syndicate's Garb",
+    "type": "Astral Leather",
     "mods": [
      {
       "kind": "fractured",
@@ -19427,14 +20957,14 @@
      "name": "Fracturing Orb",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -19475,14 +21005,14 @@
      "name": "Fractured Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -19497,10 +21027,10 @@
          1
         ]
        ],
-       "chance": 0.0029,
+       "chance": 0.0028,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -19509,14 +21039,14 @@
      "name": "Fractured Fossil + Aberrant Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -19535,10 +21065,10 @@
          1
         ]
        ],
-       "chance": 0.0183,
+       "chance": 0.01947,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -19547,7 +21077,7 @@
      "name": "Buy an item with the mod + Fracturing Orb",
      "base": {
       "trade": {
-       "type": "Syndicate's Garb",
+       "type": "Astral Leather",
        "rarity": "nonunique",
        "mods": [
         {
@@ -19559,7 +21089,7 @@
        "mirrored": false,
        "noInfluence": true
       },
-      "note": "Syndicate's Garb with Chaos Res (31–35), not fractured (trade, 2nd cheapest)"
+      "note": "Astral Leather with Chaos Res (31–35), not fractured (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -19592,8 +21122,8 @@
    "defence": "Evasion"
   },
   {
-   "id": "fs-syndicate-s-garb-suppress",
-   "name": "Syndicate's Garb – fractured Suppress",
+   "id": "fs-astral-leather-suppress",
+   "name": "Astral Leather – fractured Suppress",
    "group": "Fractured",
    "category": "Body Armour",
    "tier": "$$",
@@ -19601,17 +21131,17 @@
     "mid",
     "late"
    ],
-   "summary": "Fractured Suppress (20–22) on Syndicate's Garb, the most-bought Evasion body armour base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
+   "summary": "Fractured Suppress (20–22) on Astral Leather, the most-bought Evasion body armour base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
    "steps": [
-    "Buy Syndicate's Garb (ilvl 86+).",
+    "Buy Astral Leather (ilvl 86+).",
     "Alt + Aug until Suppress (20–22), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil on a fresh base – the mod must roll and be the fractured one.",
-    "Or skip the rolling: buy a Syndicate's Garb that already has Suppress (20–22) (not fractured) and Fracturing Orb it – often the cheapest."
+    "Or skip the rolling: buy a Astral Leather that already has Suppress (20–22) (not fractured) and Fracturing Orb it – often the cheapest."
    ],
    "usedBy": [],
    "sell": {
-    "type": "Syndicate's Garb",
+    "type": "Astral Leather",
     "mods": [
      {
       "kind": "fractured",
@@ -19629,14 +21159,14 @@
      "name": "Fracturing Orb",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -19679,14 +21209,14 @@
      "name": "Fractured Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -19701,10 +21231,10 @@
          1
         ]
        ],
-       "chance": 0.0103,
+       "chance": 0.01011,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -19713,7 +21243,7 @@
      "name": "Buy an item with the mod + Fracturing Orb",
      "base": {
       "trade": {
-       "type": "Syndicate's Garb",
+       "type": "Astral Leather",
        "rarity": "nonunique",
        "mods": [
         {
@@ -19725,7 +21255,7 @@
        "mirrored": false,
        "noInfluence": true
       },
-      "note": "Syndicate's Garb with Suppress (20–22), not fractured (trade, 2nd cheapest)"
+      "note": "Astral Leather with Suppress (20–22), not fractured (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -19758,8 +21288,8 @@
    "defence": "Evasion"
   },
   {
-   "id": "fs-syndicate-s-garb-abyss",
-   "name": "Syndicate's Garb – fractured Abyssal Socket",
+   "id": "fs-astral-leather-abyss",
+   "name": "Astral Leather – fractured Abyssal Socket",
    "group": "Fractured",
    "category": "Body Armour",
    "tier": "$$",
@@ -19767,17 +21297,17 @@
     "mid",
     "late"
    ],
-   "summary": "Fractured the Abyssal Socket on Syndicate's Garb, the most-bought Evasion body armour base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
+   "summary": "Fractured the Abyssal Socket on Astral Leather, the most-bought Evasion body armour base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
    "steps": [
-    "Buy Syndicate's Garb (ilvl 86+).",
+    "Buy Astral Leather (ilvl 86+).",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base – the mod must roll and be the fractured one.",
-    "Or skip the rolling: buy a Syndicate's Garb that already has the Abyssal Socket (not fractured) and Fracturing Orb it – often the cheapest."
+    "Or skip the rolling: buy a Astral Leather that already has the Abyssal Socket (not fractured) and Fracturing Orb it – often the cheapest."
    ],
    "usedBy": [],
    "sell": {
-    "type": "Syndicate's Garb",
+    "type": "Astral Leather",
     "mods": [
      {
       "kind": "fractured",
@@ -19795,14 +21325,14 @@
      "name": "Fracturing Orb",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -19847,14 +21377,14 @@
      "name": "Fractured Fossil + Hollow Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Syndicate's Garb",
+       "name": "Astral Leather",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Syndicate's Garb ilvl 86–86 (poe.ninja)"
+      "note": "Astral Leather ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -19884,7 +21414,7 @@
      "name": "Buy an item with the mod + Fracturing Orb",
      "base": {
       "trade": {
-       "type": "Syndicate's Garb",
+       "type": "Astral Leather",
        "rarity": "nonunique",
        "mods": [
         {
@@ -19896,7 +21426,7 @@
        "mirrored": false,
        "noInfluence": true
       },
-      "note": "Syndicate's Garb with the Abyssal Socket, not fractured (trade, 2nd cheapest)"
+      "note": "Astral Leather with the Abyssal Socket, not fractured (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -28204,10 +29734,10 @@
          1
         ]
        ],
-       "chance": 0.01113,
+       "chance": 0.01089,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -28242,10 +29772,10 @@
          1
         ]
        ],
-       "chance": 0.0237,
+       "chance": 0.02415,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -28408,10 +29938,10 @@
          1
         ]
        ],
-       "chance": 0.0115,
+       "chance": 0.01112,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -28446,10 +29976,10 @@
          1
         ]
        ],
-       "chance": 0.02733,
+       "chance": 0.0285,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -28823,10 +30353,10 @@
          1
         ]
        ],
-       "chance": 0.009833,
+       "chance": 0.009463,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -28861,10 +30391,10 @@
          1
         ]
        ],
-       "chance": 0.02803,
+       "chance": 0.02816,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -29025,10 +30555,10 @@
          1
         ]
        ],
-       "chance": 0.009633,
+       "chance": 0.009987,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -29063,10 +30593,10 @@
          1
         ]
        ],
-       "chance": 0.02803,
+       "chance": 0.02816,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -29227,10 +30757,10 @@
          1
         ]
        ],
-       "chance": 0.009033,
+       "chance": 0.009737,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -29265,10 +30795,10 @@
          1
         ]
        ],
-       "chance": 0.0268,
+       "chance": 0.02739,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -29429,10 +30959,10 @@
          1
         ]
        ],
-       "chance": 0.003233,
+       "chance": 0.003012,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -29467,10 +30997,10 @@
          1
         ]
        ],
-       "chance": 0.02093,
+       "chance": 0.02017,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -29633,10 +31163,10 @@
          1
         ]
        ],
-       "chance": 0.0103,
+       "chance": 0.01034,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -29799,10 +31329,10 @@
          1
         ]
        ],
-       "chance": 0.0105,
+       "chance": 0.01077,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -54528,10 +56058,10 @@
          1
         ]
        ],
-       "chance": 0.0097,
+       "chance": 0.009687,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -54566,10 +56096,10 @@
          1
         ]
        ],
-       "chance": 0.02347,
+       "chance": 0.02295,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -54732,10 +56262,10 @@
          1
         ]
        ],
-       "chance": 0.009867,
+       "chance": 0.01019,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -54770,10 +56300,10 @@
          1
         ]
        ],
-       "chance": 0.0293,
+       "chance": 0.02851,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -55147,10 +56677,10 @@
          1
         ]
        ],
-       "chance": 0.008267,
+       "chance": 0.008125,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -55185,10 +56715,10 @@
          1
         ]
        ],
-       "chance": 0.02627,
+       "chance": 0.02661,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -55349,10 +56879,10 @@
          1
         ]
        ],
-       "chance": 0.007467,
+       "chance": 0.007638,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -55387,10 +56917,10 @@
          1
         ]
        ],
-       "chance": 0.02627,
+       "chance": 0.02661,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -55551,10 +57081,10 @@
          1
         ]
        ],
-       "chance": 0.006733,
+       "chance": 0.007275,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -55589,10 +57119,10 @@
          1
         ]
        ],
-       "chance": 0.02637,
+       "chance": 0.02551,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -55753,10 +57283,10 @@
          1
         ]
        ],
-       "chance": 0.001867,
+       "chance": 0.002112,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -55791,10 +57321,10 @@
          1
         ]
        ],
-       "chance": 0.01633,
+       "chance": 0.01701,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -59385,8 +60915,8 @@
    "defence": "Armour/ES"
   },
   {
-   "id": "fs-imperial-buckler-life",
-   "name": "Imperial Buckler – fractured Life",
+   "id": "fs-crusader-buckler-life",
+   "name": "Crusader Buckler – fractured Life",
    "group": "Fractured",
    "category": "Shield",
    "tier": "$$",
@@ -59394,17 +60924,17 @@
     "mid",
     "late"
    ],
-   "summary": "Fractured Life (145–159) on Imperial Buckler, the most-bought Evasion shield base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
+   "summary": "Fractured Life (145–159) on Crusader Buckler, the most-bought Evasion shield base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
    "steps": [
-    "Buy Imperial Buckler (ilvl 86+).",
+    "Buy Crusader Buckler (ilvl 86+).",
     "Alt + Aug until Life (145–159), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base – the mod must roll and be the fractured one.",
-    "Or skip the rolling: buy a Imperial Buckler that already has Life (145–159) (not fractured) and Fracturing Orb it – often the cheapest."
+    "Or skip the rolling: buy a Crusader Buckler that already has Life (145–159) (not fractured) and Fracturing Orb it – often the cheapest."
    ],
    "usedBy": [],
    "sell": {
-    "type": "Imperial Buckler",
+    "type": "Crusader Buckler",
     "mods": [
      {
       "kind": "fractured",
@@ -59422,14 +60952,14 @@
      "name": "Fracturing Orb",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -59472,14 +61002,14 @@
      "name": "Fractured Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -59494,10 +61024,10 @@
          1
         ]
        ],
-       "chance": 0.007533,
+       "chance": 0.0075,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -59506,14 +61036,14 @@
      "name": "Fractured Fossil + Pristine Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -59532,10 +61062,10 @@
          1
         ]
        ],
-       "chance": 0.02033,
+       "chance": 0.02057,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -59544,7 +61074,7 @@
      "name": "Buy an item with the mod + Fracturing Orb",
      "base": {
       "trade": {
-       "type": "Imperial Buckler",
+       "type": "Crusader Buckler",
        "rarity": "nonunique",
        "mods": [
         {
@@ -59556,7 +61086,7 @@
        "mirrored": false,
        "noInfluence": true
       },
-      "note": "Imperial Buckler with Life (145–159), not fractured (trade, 2nd cheapest)"
+      "note": "Crusader Buckler with Life (145–159), not fractured (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -59589,8 +61119,8 @@
    "defence": "Evasion"
   },
   {
-   "id": "fs-imperial-buckler-def",
-   "name": "Imperial Buckler – fractured %Evasion",
+   "id": "fs-crusader-buckler-def",
+   "name": "Crusader Buckler – fractured %Evasion",
    "group": "Fractured",
    "category": "Shield",
    "tier": "$$",
@@ -59598,17 +61128,17 @@
     "mid",
     "late"
    ],
-   "summary": "Fractured %Evasion (101–110) on Imperial Buckler, the most-bought Evasion shield base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
+   "summary": "Fractured %Evasion (101–110) on Crusader Buckler, the most-bought Evasion shield base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
    "steps": [
-    "Buy Imperial Buckler (ilvl 86+).",
+    "Buy Crusader Buckler (ilvl 86+).",
     "Alt + Aug until %Evasion (101–110), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base – the mod must roll and be the fractured one.",
-    "Or skip the rolling: buy a Imperial Buckler that already has %Evasion (101–110) (not fractured) and Fracturing Orb it – often the cheapest."
+    "Or skip the rolling: buy a Crusader Buckler that already has %Evasion (101–110) (not fractured) and Fracturing Orb it – often the cheapest."
    ],
    "usedBy": [],
    "sell": {
-    "type": "Imperial Buckler",
+    "type": "Crusader Buckler",
     "mods": [
      {
       "kind": "fractured",
@@ -59626,14 +61156,14 @@
      "name": "Fracturing Orb",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -59676,14 +61206,14 @@
      "name": "Fractured Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -59698,10 +61228,10 @@
          1
         ]
        ],
-       "chance": 0.006933,
+       "chance": 0.007112,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -59710,14 +61240,14 @@
      "name": "Fractured Fossil + Dense Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -59736,10 +61266,10 @@
          1
         ]
        ],
-       "chance": 0.02253,
+       "chance": 0.02295,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -59748,7 +61278,7 @@
      "name": "Buy an item with the mod + Fracturing Orb",
      "base": {
       "trade": {
-       "type": "Imperial Buckler",
+       "type": "Crusader Buckler",
        "rarity": "nonunique",
        "mods": [
         {
@@ -59760,7 +61290,7 @@
        "mirrored": false,
        "noInfluence": true
       },
-      "note": "Imperial Buckler with %Evasion (101–110), not fractured (trade, 2nd cheapest)"
+      "note": "Crusader Buckler with %Evasion (101–110), not fractured (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -59793,8 +61323,8 @@
    "defence": "Evasion"
   },
   {
-   "id": "fs-imperial-buckler-hybrid",
-   "name": "Imperial Buckler – fractured %Evasion + Stun Recovery",
+   "id": "fs-crusader-buckler-hybrid",
+   "name": "Crusader Buckler – fractured %Evasion + Stun Recovery",
    "group": "Fractured",
    "category": "Shield",
    "tier": "$$",
@@ -59802,17 +61332,17 @@
     "mid",
     "late"
    ],
-   "summary": "Fractured %Evasion + Stun Recovery (39–42) on Imperial Buckler, the most-bought Evasion shield base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
+   "summary": "Fractured %Evasion + Stun Recovery (39–42) on Crusader Buckler, the most-bought Evasion shield base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
    "steps": [
-    "Buy Imperial Buckler (ilvl 86+).",
+    "Buy Crusader Buckler (ilvl 86+).",
     "Alt + Aug until %Evasion + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base – the mod must roll and be the fractured one.",
-    "Or skip the rolling: buy a Imperial Buckler that already has %Evasion + Stun Recovery (39–42) (not fractured) and Fracturing Orb it – often the cheapest."
+    "Or skip the rolling: buy a Crusader Buckler that already has %Evasion + Stun Recovery (39–42) (not fractured) and Fracturing Orb it – often the cheapest."
    ],
    "usedBy": [],
    "sell": {
-    "type": "Imperial Buckler",
+    "type": "Crusader Buckler",
     "mods": [
      {
       "kind": "fractured",
@@ -59835,14 +61365,14 @@
      "name": "Fracturing Orb",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -59885,14 +61415,14 @@
      "name": "Fractured Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -59919,14 +61449,14 @@
      "name": "Fractured Fossil + Dense Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -59957,7 +61487,7 @@
      "name": "Buy an item with the mod + Fracturing Orb",
      "base": {
       "trade": {
-       "type": "Imperial Buckler",
+       "type": "Crusader Buckler",
        "rarity": "nonunique",
        "mods": [
         {
@@ -59973,7 +61503,7 @@
        "mirrored": false,
        "noInfluence": true
       },
-      "note": "Imperial Buckler with %Evasion + Stun Recovery (39–42), not fractured (trade, 2nd cheapest)"
+      "note": "Crusader Buckler with %Evasion + Stun Recovery (39–42), not fractured (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -60006,8 +61536,8 @@
    "defence": "Evasion"
   },
   {
-   "id": "fs-imperial-buckler-fire",
-   "name": "Imperial Buckler – fractured Fire Res",
+   "id": "fs-crusader-buckler-fire",
+   "name": "Crusader Buckler – fractured Fire Res",
    "group": "Fractured",
    "category": "Shield",
    "tier": "$$",
@@ -60015,17 +61545,17 @@
     "mid",
     "late"
    ],
-   "summary": "Fractured Fire Res (46–48) on Imperial Buckler, the most-bought Evasion shield base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
+   "summary": "Fractured Fire Res (46–48) on Crusader Buckler, the most-bought Evasion shield base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
    "steps": [
-    "Buy Imperial Buckler (ilvl 86+).",
+    "Buy Crusader Buckler (ilvl 86+).",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base – the mod must roll and be the fractured one.",
-    "Or skip the rolling: buy a Imperial Buckler that already has Fire Res (46–48) (not fractured) and Fracturing Orb it – often the cheapest."
+    "Or skip the rolling: buy a Crusader Buckler that already has Fire Res (46–48) (not fractured) and Fracturing Orb it – often the cheapest."
    ],
    "usedBy": [],
    "sell": {
-    "type": "Imperial Buckler",
+    "type": "Crusader Buckler",
     "mods": [
      {
       "kind": "fractured",
@@ -60043,14 +61573,14 @@
      "name": "Fracturing Orb",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -60091,14 +61621,14 @@
      "name": "Fractured Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -60113,10 +61643,10 @@
          1
         ]
        ],
-       "chance": 0.007833,
+       "chance": 0.007238,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -60125,14 +61655,14 @@
      "name": "Fractured Fossil + Scorched Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -60151,10 +61681,10 @@
          1
         ]
        ],
-       "chance": 0.02607,
+       "chance": 0.02585,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -60163,7 +61693,7 @@
      "name": "Buy an item with the mod + Fracturing Orb",
      "base": {
       "trade": {
-       "type": "Imperial Buckler",
+       "type": "Crusader Buckler",
        "rarity": "nonunique",
        "mods": [
         {
@@ -60175,7 +61705,7 @@
        "mirrored": false,
        "noInfluence": true
       },
-      "note": "Imperial Buckler with Fire Res (46–48), not fractured (trade, 2nd cheapest)"
+      "note": "Crusader Buckler with Fire Res (46–48), not fractured (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -60208,8 +61738,8 @@
    "defence": "Evasion"
   },
   {
-   "id": "fs-imperial-buckler-cold",
-   "name": "Imperial Buckler – fractured Cold Res",
+   "id": "fs-crusader-buckler-cold",
+   "name": "Crusader Buckler – fractured Cold Res",
    "group": "Fractured",
    "category": "Shield",
    "tier": "$$",
@@ -60217,17 +61747,17 @@
     "mid",
     "late"
    ],
-   "summary": "Fractured Cold Res (46–48) on Imperial Buckler, the most-bought Evasion shield base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
+   "summary": "Fractured Cold Res (46–48) on Crusader Buckler, the most-bought Evasion shield base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
    "steps": [
-    "Buy Imperial Buckler (ilvl 86+).",
+    "Buy Crusader Buckler (ilvl 86+).",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base – the mod must roll and be the fractured one.",
-    "Or skip the rolling: buy a Imperial Buckler that already has Cold Res (46–48) (not fractured) and Fracturing Orb it – often the cheapest."
+    "Or skip the rolling: buy a Crusader Buckler that already has Cold Res (46–48) (not fractured) and Fracturing Orb it – often the cheapest."
    ],
    "usedBy": [],
    "sell": {
-    "type": "Imperial Buckler",
+    "type": "Crusader Buckler",
     "mods": [
      {
       "kind": "fractured",
@@ -60245,14 +61775,14 @@
      "name": "Fracturing Orb",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -60293,14 +61823,14 @@
      "name": "Fractured Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -60315,10 +61845,10 @@
          1
         ]
        ],
-       "chance": 0.007767,
+       "chance": 0.007375,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -60327,14 +61857,14 @@
      "name": "Fractured Fossil + Frigid Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -60353,10 +61883,10 @@
          1
         ]
        ],
-       "chance": 0.02607,
+       "chance": 0.02585,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -60365,7 +61895,7 @@
      "name": "Buy an item with the mod + Fracturing Orb",
      "base": {
       "trade": {
-       "type": "Imperial Buckler",
+       "type": "Crusader Buckler",
        "rarity": "nonunique",
        "mods": [
         {
@@ -60377,7 +61907,7 @@
        "mirrored": false,
        "noInfluence": true
       },
-      "note": "Imperial Buckler with Cold Res (46–48), not fractured (trade, 2nd cheapest)"
+      "note": "Crusader Buckler with Cold Res (46–48), not fractured (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -60410,8 +61940,8 @@
    "defence": "Evasion"
   },
   {
-   "id": "fs-imperial-buckler-light",
-   "name": "Imperial Buckler – fractured Lightning Res",
+   "id": "fs-crusader-buckler-light",
+   "name": "Crusader Buckler – fractured Lightning Res",
    "group": "Fractured",
    "category": "Shield",
    "tier": "$$",
@@ -60419,17 +61949,17 @@
     "mid",
     "late"
    ],
-   "summary": "Fractured Lightning Res (46–48) on Imperial Buckler, the most-bought Evasion shield base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
+   "summary": "Fractured Lightning Res (46–48) on Crusader Buckler, the most-bought Evasion shield base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
    "steps": [
-    "Buy Imperial Buckler (ilvl 86+).",
+    "Buy Crusader Buckler (ilvl 86+).",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base – the mod must roll and be the fractured one.",
-    "Or skip the rolling: buy a Imperial Buckler that already has Lightning Res (46–48) (not fractured) and Fracturing Orb it – often the cheapest."
+    "Or skip the rolling: buy a Crusader Buckler that already has Lightning Res (46–48) (not fractured) and Fracturing Orb it – often the cheapest."
    ],
    "usedBy": [],
    "sell": {
-    "type": "Imperial Buckler",
+    "type": "Crusader Buckler",
     "mods": [
      {
       "kind": "fractured",
@@ -60447,14 +61977,14 @@
      "name": "Fracturing Orb",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -60495,14 +62025,14 @@
      "name": "Fractured Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -60517,10 +62047,10 @@
          1
         ]
        ],
-       "chance": 0.007267,
+       "chance": 0.006888,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -60529,14 +62059,14 @@
      "name": "Fractured Fossil + Metallic Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -60555,10 +62085,10 @@
          1
         ]
        ],
-       "chance": 0.02297,
+       "chance": 0.02371,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -60567,7 +62097,7 @@
      "name": "Buy an item with the mod + Fracturing Orb",
      "base": {
       "trade": {
-       "type": "Imperial Buckler",
+       "type": "Crusader Buckler",
        "rarity": "nonunique",
        "mods": [
         {
@@ -60579,7 +62109,7 @@
        "mirrored": false,
        "noInfluence": true
       },
-      "note": "Imperial Buckler with Lightning Res (46–48), not fractured (trade, 2nd cheapest)"
+      "note": "Crusader Buckler with Lightning Res (46–48), not fractured (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -60612,8 +62142,8 @@
    "defence": "Evasion"
   },
   {
-   "id": "fs-imperial-buckler-chaos",
-   "name": "Imperial Buckler – fractured Chaos Res",
+   "id": "fs-crusader-buckler-chaos",
+   "name": "Crusader Buckler – fractured Chaos Res",
    "group": "Fractured",
    "category": "Shield",
    "tier": "$$",
@@ -60621,17 +62151,17 @@
     "mid",
     "late"
    ],
-   "summary": "Fractured Chaos Res (31–35) on Imperial Buckler, the most-bought Evasion shield base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
+   "summary": "Fractured Chaos Res (31–35) on Crusader Buckler, the most-bought Evasion shield base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
    "steps": [
-    "Buy Imperial Buckler (ilvl 86+).",
+    "Buy Crusader Buckler (ilvl 86+).",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base – the mod must roll and be the fractured one.",
-    "Or skip the rolling: buy a Imperial Buckler that already has Chaos Res (31–35) (not fractured) and Fracturing Orb it – often the cheapest."
+    "Or skip the rolling: buy a Crusader Buckler that already has Chaos Res (31–35) (not fractured) and Fracturing Orb it – often the cheapest."
    ],
    "usedBy": [],
    "sell": {
-    "type": "Imperial Buckler",
+    "type": "Crusader Buckler",
     "mods": [
      {
       "kind": "fractured",
@@ -60649,14 +62179,14 @@
      "name": "Fracturing Orb",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -60697,14 +62227,14 @@
      "name": "Fractured Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -60719,10 +62249,10 @@
          1
         ]
        ],
-       "chance": 0.0019,
+       "chance": 0.001775,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -60731,14 +62261,14 @@
      "name": "Fractured Fossil + Aberrant Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -60757,10 +62287,10 @@
          1
         ]
        ],
-       "chance": 0.01597,
+       "chance": 0.01644,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -60769,7 +62299,7 @@
      "name": "Buy an item with the mod + Fracturing Orb",
      "base": {
       "trade": {
-       "type": "Imperial Buckler",
+       "type": "Crusader Buckler",
        "rarity": "nonunique",
        "mods": [
         {
@@ -60781,7 +62311,7 @@
        "mirrored": false,
        "noInfluence": true
       },
-      "note": "Imperial Buckler with Chaos Res (31–35), not fractured (trade, 2nd cheapest)"
+      "note": "Crusader Buckler with Chaos Res (31–35), not fractured (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -60814,8 +62344,8 @@
    "defence": "Evasion"
   },
   {
-   "id": "fs-imperial-buckler-suppress",
-   "name": "Imperial Buckler – fractured Suppress",
+   "id": "fs-crusader-buckler-suppress",
+   "name": "Crusader Buckler – fractured Suppress",
    "group": "Fractured",
    "category": "Shield",
    "tier": "$$",
@@ -60823,17 +62353,17 @@
     "mid",
     "late"
    ],
-   "summary": "Fractured Suppress (20–22) on Imperial Buckler, the most-bought Evasion shield base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
+   "summary": "Fractured Suppress (20–22) on Crusader Buckler, the most-bought Evasion shield base on poe.ninja. Generated by the fracture scan – check the trade listings before you start.",
    "steps": [
-    "Buy Imperial Buckler (ilvl 86+).",
+    "Buy Crusader Buckler (ilvl 86+).",
     "Alt + Aug until Suppress (20–22), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4 to fracture the right mod – a miss means starting over.",
     "Alternative: Fractured Fossil on a fresh base – the mod must roll and be the fractured one.",
-    "Or skip the rolling: buy a Imperial Buckler that already has Suppress (20–22) (not fractured) and Fracturing Orb it – often the cheapest."
+    "Or skip the rolling: buy a Crusader Buckler that already has Suppress (20–22) (not fractured) and Fracturing Orb it – often the cheapest."
    ],
    "usedBy": [],
    "sell": {
-    "type": "Imperial Buckler",
+    "type": "Crusader Buckler",
     "mods": [
      {
       "kind": "fractured",
@@ -60851,14 +62381,14 @@
      "name": "Fracturing Orb",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -60901,14 +62431,14 @@
      "name": "Fractured Fossil",
      "base": {
       "ninjaBase": {
-       "name": "Imperial Buckler",
+       "name": "Crusader Buckler",
        "influence": "",
        "ilvl": [
         86,
         86
        ]
       },
-      "note": "Imperial Buckler ilvl 86–86 (poe.ninja)"
+      "note": "Crusader Buckler ilvl 86–86 (poe.ninja)"
      },
      "stages": [
       {
@@ -60923,10 +62453,10 @@
          1
         ]
        ],
-       "chance": 0.007867,
+       "chance": 0.007938,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -60935,7 +62465,7 @@
      "name": "Buy an item with the mod + Fracturing Orb",
      "base": {
       "trade": {
-       "type": "Imperial Buckler",
+       "type": "Crusader Buckler",
        "rarity": "nonunique",
        "mods": [
         {
@@ -60947,7 +62477,7 @@
        "mirrored": false,
        "noInfluence": true
       },
-      "note": "Imperial Buckler with Suppress (20–22), not fractured (trade, 2nd cheapest)"
+      "note": "Crusader Buckler with Suppress (20–22), not fractured (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -61089,10 +62619,10 @@
          1
         ]
        ],
-       "chance": 0.0067,
+       "chance": 0.0068,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -61127,10 +62657,10 @@
          1
         ]
        ],
-       "chance": 0.0212,
+       "chance": 0.02022,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -61293,10 +62823,10 @@
          1
         ]
        ],
-       "chance": 0.0074,
+       "chance": 0.007175,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -61331,10 +62861,10 @@
          1
         ]
        ],
-       "chance": 0.02153,
+       "chance": 0.02109,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -61708,10 +63238,10 @@
          1
         ]
        ],
-       "chance": 0.005833,
+       "chance": 0.005738,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -61746,10 +63276,10 @@
          1
         ]
        ],
-       "chance": 0.0251,
+       "chance": 0.02505,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -61910,10 +63440,10 @@
          1
         ]
        ],
-       "chance": 0.006167,
+       "chance": 0.006038,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -61948,10 +63478,10 @@
          1
         ]
        ],
-       "chance": 0.0251,
+       "chance": 0.02505,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -62112,10 +63642,10 @@
          1
         ]
        ],
-       "chance": 0.005733,
+       "chance": 0.0059,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -62150,10 +63680,10 @@
          1
         ]
        ],
-       "chance": 0.02193,
+       "chance": 0.0223,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -62314,10 +63844,10 @@
          1
         ]
        ],
-       "chance": 0.001767,
+       "chance": 0.00165,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -62352,10 +63882,10 @@
          1
         ]
        ],
-       "chance": 0.01307,
+       "chance": 0.01325,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },
@@ -62518,10 +64048,10 @@
          1
         ]
        ],
-       "chance": 0.004,
+       "chance": 0.003413,
        "restart": true,
        "est": false,
-       "computed": "RePoE 3.30.0.6: 30,000 simulated fossil rerolls"
+       "computed": "RePoE 3.30.0.6: 80,000 simulated fossil rerolls"
       }
      ]
     },

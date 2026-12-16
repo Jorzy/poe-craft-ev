@@ -32,6 +32,10 @@ const essence = (o) => ({
   summary: o.summary,
   steps: [`Buy a magic ${o.baseLabel} with ${o.buyLabel}.`, `${o.essence}: rare with ${o.addLabel} – no chance involved.`, "Optionally exalt the open slots before selling."],
   sell: { ...(o.type ? { type: o.type } : { category: o.tradeCategory }), rarity: "rare", mods: [o.buy, o.add] },
+  // priced at the 2nd cheapest listing, not the lower quartile: the sell search matches any base with these two
+  // mods, and the listings above the bottom have better bases or more good mods (16 Dec 2026: six body armours
+  // listed at 2–200 ex didn't sell overnight; the quartile said ~50–145 ex)
+  sellLow: true,
   methods: [{
     id: "ess", name: o.essence,
     base: { trade: { ...(o.type ? { type: o.type } : { category: o.tradeCategory }), rarity: "magic", mods: [o.buy] }, note: `Magic ${o.baseLabel} with ${o.buyLabel} (trade, 2nd cheapest)` },

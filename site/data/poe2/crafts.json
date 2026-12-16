@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T09:30:54.788Z",
+ "generatedAt": "2026-12-16T07:16:29.663Z",
  "recipes": {},
  "fallbackPrices": {},
  "crafts": [
@@ -36,6 +36,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -101,6 +102,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -166,6 +168,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -231,6 +234,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -296,6 +300,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -361,6 +366,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -426,6 +432,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -491,6 +498,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -556,6 +564,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -621,6 +630,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -686,6 +696,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -751,6 +762,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -816,6 +828,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -881,6 +894,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -4185,6 +4199,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -4252,6 +4267,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -4319,6 +4335,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -4386,6 +4403,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -4453,6 +4471,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -4520,6 +4539,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -4587,6 +4607,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -4654,6 +4675,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -4721,6 +4743,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -4788,6 +4811,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -4855,6 +4879,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -4922,6 +4947,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -4989,6 +5015,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -5056,6 +5083,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -5123,6 +5151,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -5190,6 +5219,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -5257,6 +5287,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -5324,6 +5355,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -5391,6 +5423,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -5458,6 +5491,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -5525,6 +5559,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -5592,6 +5627,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -5659,6 +5695,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -5726,6 +5763,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -5793,6 +5831,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -5860,6 +5899,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -5927,6 +5967,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -5994,6 +6035,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -6061,6 +6103,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -6128,6 +6171,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -6195,6 +6239,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -6262,6 +6307,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -6329,6 +6375,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -6396,6 +6443,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -6463,6 +6511,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -6530,6 +6579,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -6597,6 +6647,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -6664,6 +6715,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -6731,6 +6783,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -6798,6 +6851,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -6865,6 +6919,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -6932,6 +6987,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -6999,6 +7055,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -7066,6 +7123,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -7133,6 +7191,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -7200,6 +7259,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -7267,6 +7327,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -7334,6 +7395,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -7401,6 +7463,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -7468,6 +7531,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -7535,6 +7599,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -7602,6 +7667,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -7669,6 +7735,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",
@@ -7736,6 +7803,7 @@
     ],
     "anyKind": []
    },
+   "sellLow": true,
    "methods": [
     {
      "id": "ess",

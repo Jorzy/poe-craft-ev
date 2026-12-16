@@ -131,6 +131,7 @@ export const crafts = [
     essence: "Greater Essence of the Body", addLabel: "+(120–139) to maximum Life", add: { text: "# to maximum Life", min: 120 },
   }),
   ...bench(),
+  ...combine(),
   // the essence scan, minus the pairs hand-picked above (same item class, mod and essence)
   ...essenceScan(new Set([
     "armour.boots|ms30|body100", "accessory.amulet|spell3|body100", "accessory.amulet|minion3|body100", "accessory.belt|life140|insulation",
@@ -138,6 +139,20 @@ export const crafts = [
     "weapon.staff|spell4|alacrityStaff", "weapon.wand|spell3|alacrityWand",
   ])),
 ];
+
+// ---------------- Splinters: a full stack becomes the item ----------------
+// From the 1.0 item texts (RePoE 1.0.0.4 base_items): "Combine 300 Splinters to create a Simulacrum." Both sides
+// are on poe.ninja, so no trade searches. Breach Splinters make a Revelatory Wombgift, which poe.ninja doesn't
+// price yet – add it when it does.
+function combine() {
+  return [["Simulacrum Splinter", 300, "Simulacrum", "Fragment"]].map(([from, n, to, category]) => ({
+    id: `p2-combine-${to.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, name: `${n}× ${from} → ${to}`, group: "Combine", category, tier: "$", phases: ["v1", "mid", "late"],
+    summary: `Buy ${n} ${from}s in bulk; a full stack becomes a ${to} (right-click the stack). Both prices from poe.ninja – sell the ${to} in bulk or run it yourself.`,
+    steps: [`Buy ${n} ${from} (bulk exchange).`, `Right-click the full stack of ${n}: it becomes a ${to}.`, `Sell the ${to} on the exchange.`],
+    sellNinja: to,
+    methods: [{ id: "combine", name: `Combine ${n} → 1`, stages: [{ label: `${n}× ${from}`, cost: [[from, n]], chance: 1 }] }],
+  }));
+}
 
 // ---------------- Reforging Bench: 3 → 1 recipes ----------------
 // The 1.0 league bench (poe2db: Reforging_Bench, HideoutConquerorsCraftingBench) upgrades 3 of an item

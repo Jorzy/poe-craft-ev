@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T07:16:29.663Z",
+ "generatedAt": "2026-12-16T07:24:43.597Z",
  "recipes": {},
  "fallbackPrices": {},
  "crafts": [
@@ -4156,6 +4156,43 @@
         [
          "Concentrated Liquid Suffering",
          3
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-combine-simulacrum",
+   "name": "300× Simulacrum Splinter → Simulacrum",
+   "group": "Combine",
+   "category": "Fragment",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Buy 300 Simulacrum Splinters in bulk; a full stack becomes a Simulacrum (right-click the stack). Both prices from poe.ninja – sell the Simulacrum in bulk or run it yourself.",
+   "steps": [
+    "Buy 300 Simulacrum Splinter (bulk exchange).",
+    "Right-click the full stack of 300: it becomes a Simulacrum.",
+    "Sell the Simulacrum on the exchange."
+   ],
+   "sellNinja": "Simulacrum",
+   "methods": [
+    {
+     "id": "combine",
+     "name": "Combine 300 → 1",
+     "stages": [
+      {
+       "label": "300× Simulacrum Splinter",
+       "cost": [
+        [
+         "Simulacrum Splinter",
+         300
         ]
        ],
        "chance": 1

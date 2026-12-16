@@ -1,10 +1,10 @@
 {
- "note": "Owner's in-game tests of Vaal Orb on skill gems in 1.0, for the level 21 gem craft (level 19 gem corrupted to 19+1, then a level 20 Uncut Skill Gem raises it to 20+1 = 21). Confirmed working in 1.0 on 16 Dec 2026: an uncut gem still raises a corrupted gem's base level and the +1 stays. Not read by any script yet.",
+ "note": "Owner's in-game tests of Vaal Orb on skill gems in 1.0, for the level 21 gem craft (level 19 gem corrupted to 19+1, then a level 20 Uncut Skill Gem raises it to 20+1 = 21). Confirmed working in 1.0 on 16 Dec 2026: an uncut gem still raises a corrupted gem's base level and the +1 stays. Outcomes on gems (Maxroll 1.0 page): nothing, +1/-1 level, +1/-1 support socket, -7% to +3% quality; weights not published, often quoted as 25% per group, so +1 level ~12.5% without an omen. Not read by any script yet.",
  "results": [
   {
    "date": "2026-12-16",
    "gem": "low-level skill gems (cheap test)",
-   "omen": "unknown",
+   "omen": "none",
    "tries": 20,
    "plusOneLevel": 1
   }

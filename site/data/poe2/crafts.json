@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T08:22:03.767Z",
+ "generatedAt": "2026-12-16T08:54:37.518Z",
  "recipes": {},
  "fallbackPrices": {},
  "crafts": [
@@ -939,11 +939,11 @@
     "mid",
     "late"
    ],
-   "summary": "Reforging Bench: 3 Lesser Essences become 1 random Lesser Essence. Buy the cheapest type, hope for an expensive one. Confirmed in 1.0 (3 Greater Essence of Battle gave a Greater Essence of the Infinite). The odds per type are unknown: each type is assumed equally likely. Feed cheap results back in – a miss costs only one cheap essence.",
+   "summary": "Reforging Bench: 3 Lesser Essences become 1 random Lesser Essence. Buy the cheapest type, hope for an expensive one. Confirmed in 1.0: free, the 3 must be the same essence (mixed types are refused), and the result can be the same type. The odds per type are unknown: each type is assumed equally likely. A cheap result can only go back in once you have 3 of it.",
    "steps": [
-    "Buy 3 of the cheapest Lesser Essence.",
-    "Reforging Bench: reforge them into 1 random essence of the same tier.",
-    "Sell the result; repeat with the cheap ones."
+    "Buy 3 of the cheapest Lesser Essence – all the same type (the bench refuses mixed types).",
+    "Reforging Bench: reforge them into 1 random essence of the same tier (free).",
+    "Sell the good results; save cheap ones until you have 3 of a kind and reforge those."
    ],
    "sellNinjaAvg": [
     "Lesser Essence of Abrasion",
@@ -997,11 +997,11 @@
     "mid",
     "late"
    ],
-   "summary": "Reforging Bench: 3 Essences become 1 random Essence. Buy the cheapest type, hope for an expensive one. Confirmed in 1.0 (3 Greater Essence of Battle gave a Greater Essence of the Infinite). The odds per type are unknown: each type is assumed equally likely. Feed cheap results back in – a miss costs only one cheap essence.",
+   "summary": "Reforging Bench: 3 Essences become 1 random Essence. Buy the cheapest type, hope for an expensive one. Confirmed in 1.0: free, the 3 must be the same essence (mixed types are refused), and the result can be the same type. The odds per type are unknown: each type is assumed equally likely. A cheap result can only go back in once you have 3 of it.",
    "steps": [
-    "Buy 3 of the cheapest Essence.",
-    "Reforging Bench: reforge them into 1 random essence of the same tier.",
-    "Sell the result; repeat with the cheap ones."
+    "Buy 3 of the cheapest Essence – all the same type (the bench refuses mixed types).",
+    "Reforging Bench: reforge them into 1 random essence of the same tier (free).",
+    "Sell the good results; save cheap ones until you have 3 of a kind and reforge those."
    ],
    "sellNinjaAvg": [
     "Essence of Abrasion",
@@ -1056,11 +1056,11 @@
     "mid",
     "late"
    ],
-   "summary": "Reforging Bench: 3 Greater Essences become 1 random Greater Essence. Buy the cheapest type, hope for an expensive one. Confirmed in 1.0 (3 Greater Essence of Battle gave a Greater Essence of the Infinite). The odds per type are unknown: each type is assumed equally likely. Feed cheap results back in – a miss costs only one cheap essence.",
+   "summary": "Reforging Bench: 3 Greater Essences become 1 random Greater Essence. Buy the cheapest type, hope for an expensive one. Confirmed in 1.0: free, the 3 must be the same essence (mixed types are refused), and the result can be the same type. The odds per type are unknown: each type is assumed equally likely. A cheap result can only go back in once you have 3 of it.",
    "steps": [
-    "Buy 3 of the cheapest Greater Essence.",
-    "Reforging Bench: reforge them into 1 random essence of the same tier.",
-    "Sell the result; repeat with the cheap ones."
+    "Buy 3 of the cheapest Greater Essence – all the same type (the bench refuses mixed types).",
+    "Reforging Bench: reforge them into 1 random essence of the same tier (free).",
+    "Sell the good results; save cheap ones until you have 3 of a kind and reforge those."
    ],
    "sellNinjaAvg": [
     "Greater Essence of Abrasion",
@@ -1115,11 +1115,11 @@
     "mid",
     "late"
    ],
-   "summary": "Reforging Bench: 3 Perfect Essences become 1 random Perfect Essence. Buy the cheapest type, hope for an expensive one. Confirmed in 1.0 (3 Greater Essence of Battle gave a Greater Essence of the Infinite). The odds per type are unknown: each type is assumed equally likely. Feed cheap results back in – a miss costs only one cheap essence.",
+   "summary": "Reforging Bench: 3 Perfect Essences become 1 random Perfect Essence. Buy the cheapest type, hope for an expensive one. Confirmed in 1.0: free, the 3 must be the same essence (mixed types are refused), and the result can be the same type. The odds per type are unknown: each type is assumed equally likely. A cheap result can only go back in once you have 3 of it.",
    "steps": [
-    "Buy 3 of the cheapest Perfect Essence.",
-    "Reforging Bench: reforge them into 1 random essence of the same tier.",
-    "Sell the result; repeat with the cheap ones."
+    "Buy 3 of the cheapest Perfect Essence – all the same type (the bench refuses mixed types).",
+    "Reforging Bench: reforge them into 1 random essence of the same tier (free).",
+    "Sell the good results; save cheap ones until you have 3 of a kind and reforge those."
    ],
    "sellNinjaAvg": [
     "Perfect Essence of Abrasion",

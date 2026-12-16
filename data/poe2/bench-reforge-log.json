@@ -6,17 +6,21 @@
    "input": "mostly Greater Essence of Battle",
    "out": {
     "the Infinite": 2,
-    "the Body": 4,
+    "the Body": 5,
     "Flames": 3,
-    "Abrasion": 2,
+    "Abrasion": 3,
     "Haste": 2,
     "Battle": 1,
-    "Electricity": 2,
+    "Electricity": 3,
     "Ruin": 1,
     "Grounding": 2,
-    "Insulation": 2
+    "Insulation": 3,
+    "Ice": 1,
+    "the Mind": 1,
+    "Enhancement": 1
    },
-   "n": 21
+   "n": 28,
+   "note": "Gold cost: the owner paid ~14k gold for 30 Greater Essence of Battle on the exchange (~470 gold each)."
   }
  }
 }

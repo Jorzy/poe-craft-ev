@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T10:33:10.769Z",
+ "generatedAt": "2026-12-16T21:01:31.348Z",
  "recipes": {},
  "fallbackPrices": {},
  "crafts": [
@@ -4193,6 +4193,558 @@
         [
          "Simulacrum Splinter",
          300
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem21-eviscerate",
+   "name": "Eviscerate: level 21 gem (19+1 corrupt, then level 20 uncut)",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "summary": "Level 21 Eviscerate with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum.",
+   "steps": [
+    "Engrave a level 19 Uncut Skill Gem into Eviscerate.",
+    "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
+    "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
+    "Use a level 20 Uncut Skill Gem on the 19+1 gem: it becomes 20+1 = level 21.",
+    "Sell it below the cheapest comparable listing – level 21 gems sell to few buyers."
+   ],
+   "sell": {
+    "type": "Eviscerate",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     21,
+     21
+    ],
+    "gemSockets": [
+     4
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal level 19 gems, then a level 20 uncut",
+     "stages": [
+      {
+       "label": "Level 19 uncut + Greater Jeweller's Orb + Vaal Orb, until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      },
+      {
+       "label": "Level 20 uncut on the 19+1 gem",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem21-sandblast",
+   "name": "Sandblast: level 21 gem (19+1 corrupt, then level 20 uncut)",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "summary": "Level 21 Sandblast with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum.",
+   "steps": [
+    "Engrave a level 19 Uncut Skill Gem into Sandblast.",
+    "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
+    "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
+    "Use a level 20 Uncut Skill Gem on the 19+1 gem: it becomes 20+1 = level 21.",
+    "Sell it below the cheapest comparable listing – level 21 gems sell to few buyers."
+   ],
+   "sell": {
+    "type": "Sandblast",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     21,
+     21
+    ],
+    "gemSockets": [
+     4
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal level 19 gems, then a level 20 uncut",
+     "stages": [
+      {
+       "label": "Level 19 uncut + Greater Jeweller's Orb + Vaal Orb, until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      },
+      {
+       "label": "Level 20 uncut on the 19+1 gem",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem21-snipe",
+   "name": "Snipe: level 21 gem (19+1 corrupt, then level 20 uncut)",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "summary": "Level 21 Snipe with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum.",
+   "steps": [
+    "Engrave a level 19 Uncut Skill Gem into Snipe.",
+    "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
+    "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
+    "Use a level 20 Uncut Skill Gem on the 19+1 gem: it becomes 20+1 = level 21.",
+    "Sell it below the cheapest comparable listing – level 21 gems sell to few buyers."
+   ],
+   "sell": {
+    "type": "Snipe",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     21,
+     21
+    ],
+    "gemSockets": [
+     4
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal level 19 gems, then a level 20 uncut",
+     "stages": [
+      {
+       "label": "Level 19 uncut + Greater Jeweller's Orb + Vaal Orb, until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      },
+      {
+       "label": "Level 20 uncut on the 19+1 gem",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem21-ice-shot",
+   "name": "Ice Shot: level 21 gem (19+1 corrupt, then level 20 uncut)",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "summary": "Level 21 Ice Shot with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum.",
+   "steps": [
+    "Engrave a level 19 Uncut Skill Gem into Ice Shot.",
+    "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
+    "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
+    "Use a level 20 Uncut Skill Gem on the 19+1 gem: it becomes 20+1 = level 21.",
+    "Sell it below the cheapest comparable listing – level 21 gems sell to few buyers."
+   ],
+   "sell": {
+    "type": "Ice Shot",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     21,
+     21
+    ],
+    "gemSockets": [
+     4
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal level 19 gems, then a level 20 uncut",
+     "stages": [
+      {
+       "label": "Level 19 uncut + Greater Jeweller's Orb + Vaal Orb, until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      },
+      {
+       "label": "Level 20 uncut on the 19+1 gem",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem21-frost-bomb",
+   "name": "Frost Bomb: level 21 gem (19+1 corrupt, then level 20 uncut)",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "summary": "Level 21 Frost Bomb with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum.",
+   "steps": [
+    "Engrave a level 19 Uncut Skill Gem into Frost Bomb.",
+    "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
+    "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
+    "Use a level 20 Uncut Skill Gem on the 19+1 gem: it becomes 20+1 = level 21.",
+    "Sell it below the cheapest comparable listing – level 21 gems sell to few buyers."
+   ],
+   "sell": {
+    "type": "Frost Bomb",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     21,
+     21
+    ],
+    "gemSockets": [
+     4
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal level 19 gems, then a level 20 uncut",
+     "stages": [
+      {
+       "label": "Level 19 uncut + Greater Jeweller's Orb + Vaal Orb, until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      },
+      {
+       "label": "Level 20 uncut on the 19+1 gem",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem21-lightning-arrow",
+   "name": "Lightning Arrow: level 21 gem (19+1 corrupt, then level 20 uncut)",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "summary": "Level 21 Lightning Arrow with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum.",
+   "steps": [
+    "Engrave a level 19 Uncut Skill Gem into Lightning Arrow.",
+    "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
+    "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
+    "Use a level 20 Uncut Skill Gem on the 19+1 gem: it becomes 20+1 = level 21.",
+    "Sell it below the cheapest comparable listing – level 21 gems sell to few buyers."
+   ],
+   "sell": {
+    "type": "Lightning Arrow",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     21,
+     21
+    ],
+    "gemSockets": [
+     4
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal level 19 gems, then a level 20 uncut",
+     "stages": [
+      {
+       "label": "Level 19 uncut + Greater Jeweller's Orb + Vaal Orb, until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      },
+      {
+       "label": "Level 20 uncut on the 19+1 gem",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem21-spark",
+   "name": "Spark: level 21 gem (19+1 corrupt, then level 20 uncut)",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "summary": "Level 21 Spark with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum.",
+   "steps": [
+    "Engrave a level 19 Uncut Skill Gem into Spark.",
+    "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
+    "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
+    "Use a level 20 Uncut Skill Gem on the 19+1 gem: it becomes 20+1 = level 21.",
+    "Sell it below the cheapest comparable listing – level 21 gems sell to few buyers."
+   ],
+   "sell": {
+    "type": "Spark",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     21,
+     21
+    ],
+    "gemSockets": [
+     4
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal level 19 gems, then a level 20 uncut",
+     "stages": [
+      {
+       "label": "Level 19 uncut + Greater Jeweller's Orb + Vaal Orb, until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      },
+      {
+       "label": "Level 20 uncut on the 19+1 gem",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem21-ember-fusillade",
+   "name": "Ember Fusillade: level 21 gem (19+1 corrupt, then level 20 uncut)",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "summary": "Level 21 Ember Fusillade with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum.",
+   "steps": [
+    "Engrave a level 19 Uncut Skill Gem into Ember Fusillade.",
+    "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
+    "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
+    "Use a level 20 Uncut Skill Gem on the 19+1 gem: it becomes 20+1 = level 21.",
+    "Sell it below the cheapest comparable listing – level 21 gems sell to few buyers."
+   ],
+   "sell": {
+    "type": "Ember Fusillade",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     21,
+     21
+    ],
+    "gemSockets": [
+     4
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal level 19 gems, then a level 20 uncut",
+     "stages": [
+      {
+       "label": "Level 19 uncut + Greater Jeweller's Orb + Vaal Orb, until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      },
+      {
+       "label": "Level 20 uncut on the 19+1 gem",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
         ]
        ],
        "chance": 1

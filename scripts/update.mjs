@@ -58,7 +58,7 @@ const MIN_FRESH = 3; // need this many recent listings to price from recent ones
 const SCAN_BUDGET = Number(process.env.SCAN_BUDGET ?? 20);
 
 const EXCHANGE_TYPES = P2
-  ? ["Currency", "Essences", "Fragments", "Runes", "Ritual", "Abyss", "Breach", "Delirium", "SoulCores", "Idols", "Expedition", "Verisium"]
+  ? ["Currency", "Essences", "Fragments", "Runes", "Ritual", "Abyss", "Breach", "Delirium", "SoulCores", "Idols", "Expedition", "Verisium", "UncutGems"]
   : ["Currency", "Fragment", "Essence", "Fossil", "Resonator", "Omen", "DeliriumOrb", "Oil", "Scarab", "Tattoo", "Runegraft", "Artifact", "Ducat"];
 const STASH_TYPES = P2 ? [] : ["Beast"];
 
@@ -297,6 +297,9 @@ export function buildQuery(spec) {
   const misc = { corrupted: { option: String(!!spec.corrupted) } };
   if (spec.ilvl) misc.ilvl = { min: spec.ilvl[0], ...(spec.ilvl[1] ? { max: spec.ilvl[1] } : {}) };
   if (spec.quality) misc.quality = { min: spec.quality };
+  // Skill gems: [min, max] gem level and support sockets (PoE 2 trade2 misc filters gem_level / gem_sockets)
+  if (spec.gemLevel) misc.gem_level = { min: spec.gemLevel[0], ...(spec.gemLevel[1] ? { max: spec.gemLevel[1] } : {}) };
+  if (spec.gemSockets) misc.gem_sockets = { min: spec.gemSockets[0], ...(spec.gemSockets[1] ? { max: spec.gemSockets[1] } : {}) };
   // Influence is a pseudo stat on the trade API ("Has Shaper Influence"); there is no misc filter for it
   for (const inf of spec.influences || []) and.push({ id: `pseudo.pseudo_has_${inf}_influence` });
   if (spec.fractured === true) misc.fractured_item = { option: "true" };
@@ -318,7 +321,8 @@ export function buildQuery(spec) {
   }
   if (spec.type) query.type = spec.type;
   if (spec.name) query.name = spec.name; // a unique's name (with its base type in `type`)
-  const typeFilters = { rarity: { option: spec.rarity || "nonunique" } };
+  // rarity "any": no rarity filter (skill gems have none)
+  const typeFilters = spec.rarity === "any" ? {} : { rarity: { option: spec.rarity || "nonunique" } };
   if (spec.category) typeFilters.category = { option: spec.category };
   query.filters.type_filters = { filters: typeFilters };
   return { query, sort: { price: "asc" } };

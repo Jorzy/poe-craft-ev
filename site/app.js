@@ -477,9 +477,11 @@ function describeItem(c) {
   const s = c.sell || {};
   const lines = [];
   const header = [s.name, s.type].filter(Boolean).join(" ") || CATEGORY_NAMES[s.category] || c.category;
-  const rarity = c.group === "Fractured" ? "Fractured base" : s.rarity === "unique" ? (s.corrupted ? "Unique, corrupted" : "Unique") : s.rarity === "magic" ? "Magic" : "Rare";
+  const rarity = s.gemLevel ? (s.corrupted ? "Skill gem, corrupted" : "Skill gem") : c.group === "Fractured" ? "Fractured base" : s.rarity === "unique" ? (s.corrupted ? "Unique, corrupted" : "Unique") : s.rarity === "magic" ? "Magic" : "Rare";
   if (s.influences?.length) lines.push([s.influences.map((x) => x[0].toUpperCase() + x.slice(1)).join(" + ") + " influenced", "searched"]);
   if (s.enchant) lines.push([`Adds ${s.passives?.[0]} Passive Skills`, "enchant"], [`Added Small Passive Skills grant: ${s.enchant}`, "enchant"]);
+  if (s.gemLevel) lines.push([`Level ${s.gemLevel[0]}${s.gemLevel[1] === s.gemLevel[0] ? "" : "+"}`, "searched"]);
+  if (s.gemSockets) lines.push([`${s.gemSockets[0]}+ support sockets`, "searched"]);
   if (s.pdps) lines.push([`Physical DPS ${s.pdps}+`, "searched"]);
   if (s.es) lines.push([`Energy Shield ${s.es}+`, "searched"]);
   for (const m of s.anyKind || []) lines.push([modLine(m), "either", hasMin(m)]);

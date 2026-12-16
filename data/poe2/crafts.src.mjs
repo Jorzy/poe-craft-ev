@@ -132,6 +132,7 @@ export const crafts = [
   }),
   ...bench(),
   ...combine(),
+  ...gems(),
   // the essence scan, minus the pairs hand-picked above (same item class, mod and essence)
   ...essenceScan(new Set([
     "armour.boots|ms30|body100", "accessory.amulet|spell3|body100", "accessory.amulet|minion3|body100", "accessory.belt|life140|insulation",
@@ -139,6 +140,43 @@ export const crafts = [
     "weapon.staff|spell4|alacrityStaff", "weapon.wand|spell3|alacrityWand",
   ])),
 ];
+
+// ---------------- Level 21 skill gems ----------------
+// Engrave a level 19 Uncut Skill Gem into the skill, give it 4 support sockets (Greater Jeweller's Orb), Vaal it
+// hoping for +1 level (19+1). A level 20 Uncut Skill Gem then raises the base level to 20, and the corruption's +1
+// stays: a 21/20 gem. Confirmed in 1.0 by the owner on 16 Dec 2026 (data/poe2/gem-corrupt-log.json). Vaal Orb
+// outcomes on gems (Maxroll, 1.0): nothing, +1/-1 level, +1/-1 support socket, -7% to +3% quality. The weights
+// aren't published; 25 % per group is the usual figure, so +1 level is ~1/8 without an omen (the owner hit 1 in 20).
+// Sockets can't be added after corruption, so every gem you Vaal needs them first: 5 sockets (Perfect Jeweller's
+// Orb, ~150 ex each) costs far too much per hit, so this prices 4 sockets. Misses are left out of the sum: most
+// are corrupted level 19 gems worth little (a +1 socket miss becomes a 20/5 gem with a level 20 uncut).
+// Both uncut gems are on poe.ninja (UncutGems); the sell side is one trade search per skill: level 21, 4+
+// sockets, corrupted. Skills: the most played damage skills on poe.ninja builds on 16 Dec 2026, plus a few
+// mid-popularity ones from the Reddit guide this idea came from.
+function gems() {
+  const SKILLS = ["Eviscerate", "Sandblast", "Snipe", "Ice Shot", "Frost Bomb", "Lightning Arrow", "Spark", "Ember Fusillade"];
+  const slug = (x) => x.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  return SKILLS.map((g) => ({
+    id: `p2-gem21-${slug(g)}`, name: `${g}: level 21 gem (19+1 corrupt, then level 20 uncut)`, group: "Gem", category: "Skill Gem", tier: "$$", phases: ["mid", "late"],
+    summary: `Level 21 ${g} with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum.`,
+    steps: [
+      `Engrave a level 19 Uncut Skill Gem into ${g}.`,
+      "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
+      "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
+      "Use a level 20 Uncut Skill Gem on the 19+1 gem: it becomes 20+1 = level 21.",
+      "Sell it below the cheapest comparable listing – level 21 gems sell to few buyers.",
+    ],
+    sell: { type: g, rarity: "any", corrupted: true, gemLevel: [21, 21], gemSockets: [4] },
+    sellLow: true,
+    methods: [{
+      id: "vaal", name: "Vaal level 19 gems, then a level 20 uncut",
+      stages: [
+        { label: "Level 19 uncut + Greater Jeweller's Orb + Vaal Orb, until +1 level", cost: [["Uncut Skill Gem (Level 19)", 1], ["Greater Jeweller's Orb", 1], ["Vaal Orb", 1]], chance: 0.125, est: true },
+        { label: "Level 20 uncut on the 19+1 gem", cost: [["Uncut Skill Gem (Level 20)", 1]], chance: 1 },
+      ],
+    }],
+  }));
+}
 
 // ---------------- Splinters: a full stack becomes the item ----------------
 // From the 1.0 item texts (RePoE 1.0.0.4 base_items): "Combine 300 Splinters to create a Simulacrum." Both sides

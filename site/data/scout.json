@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-15T10:50:25.856Z",
+ "generatedAt": "2026-12-16T06:53:30.399Z",
  "status": {
-  "youtube": "14/14 channels",
+  "youtube": "0/14 channels",
   "reddit": "off – add REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET secrets",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },

@@ -154,17 +154,17 @@ export const crafts = [
 // sockets, corrupted. Skills: the most played damage skills on poe.ninja builds on 16 Dec 2026, plus a few
 // mid-popularity ones from the Reddit guide this idea came from.
 function gems() {
-  // Gem level 20 requirements (poe2db 1.0 level tables; level 19 is 84 and 80/80 or 147). Upgrading the gem may need
-  // them – the owner (16 Dec 2026) expects the attributes to matter; not confirmed whether the level does.
+  // Gem level 20 requirements (poe2db 1.0 level tables; level 19 is 84 and 80/80 or 147). The gem has to be equipped
+  // to level it with an uncut gem (the owner, 16 Dec 2026), so the last step needs character level 90 and these.
   const REQ = { str_dex: "86 Str + 86 Dex", dex: "157 Dex", int: "157 Int" };
   const SKILL_REQ = { Eviscerate: "str_dex", Sandblast: "str_dex", Snipe: "dex", "Ice Shot": "dex", "Frost Bomb": "int", "Lightning Arrow": "dex", Spark: "int", "Ember Fusillade": "int" };
   const SKILLS = Object.keys(SKILL_REQ);
   const slug = (x) => x.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   return SKILLS.map((g) => ({
     id: `p2-gem21-${slug(g)}`, name: `${g}: level 21 gem (19+1 corrupt, then level 20 uncut)`, group: "Gem", category: "Skill Gem", tier: "$$", phases: ["mid", "late"],
-    summary: `Level 21 ${g} with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. A level 20 ${g} needs character level 90 and ${REQ[SKILL_REQ[g]]} – you may need them to level the gem.`,
+    summary: `Level 21 ${g} with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. Needs a level 90 character with ${REQ[SKILL_REQ[g]]}: the gem must be equipped to level it with the uncut gem.`,
     steps: [
-      `Check the requirements first: level 19 needs character level 84, level 20 needs 90 and ${REQ[SKILL_REQ[g]]}. Test with one cheap level 19 uncut before buying in bulk.`,
+      `Requirements: the gem must be equipped to level it with an uncut gem, so you need character level 90 and ${REQ[SKILL_REQ[g]]} (level 20 gem).`,
       `Engrave a level 19 Uncut Skill Gem into ${g}.`,
       "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
       "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",

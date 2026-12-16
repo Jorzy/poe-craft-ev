@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T21:11:13.095Z",
+ "generatedAt": "2026-12-16T21:15:07.464Z",
  "recipes": {},
  "fallbackPrices": {},
  "crafts": [
@@ -4211,9 +4211,9 @@
     "mid",
     "late"
    ],
-   "summary": "Level 21 Eviscerate with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. A level 20 Eviscerate needs character level 90 and 86 Str + 86 Dex – you may need them to level the gem.",
+   "summary": "Level 21 Eviscerate with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. Needs a level 90 character with 86 Str + 86 Dex: the gem must be equipped to level it with the uncut gem.",
    "steps": [
-    "Check the requirements first: level 19 needs character level 84, level 20 needs 90 and 86 Str + 86 Dex. Test with one cheap level 19 uncut before buying in bulk.",
+    "Requirements: the gem must be equipped to level it with an uncut gem, so you need character level 90 and 86 Str + 86 Dex (level 20 gem).",
     "Engrave a level 19 Uncut Skill Gem into Eviscerate.",
     "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
     "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
@@ -4281,9 +4281,9 @@
     "mid",
     "late"
    ],
-   "summary": "Level 21 Sandblast with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. A level 20 Sandblast needs character level 90 and 86 Str + 86 Dex – you may need them to level the gem.",
+   "summary": "Level 21 Sandblast with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. Needs a level 90 character with 86 Str + 86 Dex: the gem must be equipped to level it with the uncut gem.",
    "steps": [
-    "Check the requirements first: level 19 needs character level 84, level 20 needs 90 and 86 Str + 86 Dex. Test with one cheap level 19 uncut before buying in bulk.",
+    "Requirements: the gem must be equipped to level it with an uncut gem, so you need character level 90 and 86 Str + 86 Dex (level 20 gem).",
     "Engrave a level 19 Uncut Skill Gem into Sandblast.",
     "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
     "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
@@ -4351,9 +4351,9 @@
     "mid",
     "late"
    ],
-   "summary": "Level 21 Snipe with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. A level 20 Snipe needs character level 90 and 157 Dex – you may need them to level the gem.",
+   "summary": "Level 21 Snipe with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. Needs a level 90 character with 157 Dex: the gem must be equipped to level it with the uncut gem.",
    "steps": [
-    "Check the requirements first: level 19 needs character level 84, level 20 needs 90 and 157 Dex. Test with one cheap level 19 uncut before buying in bulk.",
+    "Requirements: the gem must be equipped to level it with an uncut gem, so you need character level 90 and 157 Dex (level 20 gem).",
     "Engrave a level 19 Uncut Skill Gem into Snipe.",
     "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
     "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
@@ -4421,9 +4421,9 @@
     "mid",
     "late"
    ],
-   "summary": "Level 21 Ice Shot with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. A level 20 Ice Shot needs character level 90 and 157 Dex – you may need them to level the gem.",
+   "summary": "Level 21 Ice Shot with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. Needs a level 90 character with 157 Dex: the gem must be equipped to level it with the uncut gem.",
    "steps": [
-    "Check the requirements first: level 19 needs character level 84, level 20 needs 90 and 157 Dex. Test with one cheap level 19 uncut before buying in bulk.",
+    "Requirements: the gem must be equipped to level it with an uncut gem, so you need character level 90 and 157 Dex (level 20 gem).",
     "Engrave a level 19 Uncut Skill Gem into Ice Shot.",
     "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
     "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
@@ -4491,9 +4491,9 @@
     "mid",
     "late"
    ],
-   "summary": "Level 21 Frost Bomb with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. A level 20 Frost Bomb needs character level 90 and 157 Int – you may need them to level the gem.",
+   "summary": "Level 21 Frost Bomb with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. Needs a level 90 character with 157 Int: the gem must be equipped to level it with the uncut gem.",
    "steps": [
-    "Check the requirements first: level 19 needs character level 84, level 20 needs 90 and 157 Int. Test with one cheap level 19 uncut before buying in bulk.",
+    "Requirements: the gem must be equipped to level it with an uncut gem, so you need character level 90 and 157 Int (level 20 gem).",
     "Engrave a level 19 Uncut Skill Gem into Frost Bomb.",
     "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
     "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
@@ -4561,9 +4561,9 @@
     "mid",
     "late"
    ],
-   "summary": "Level 21 Lightning Arrow with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. A level 20 Lightning Arrow needs character level 90 and 157 Dex – you may need them to level the gem.",
+   "summary": "Level 21 Lightning Arrow with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. Needs a level 90 character with 157 Dex: the gem must be equipped to level it with the uncut gem.",
    "steps": [
-    "Check the requirements first: level 19 needs character level 84, level 20 needs 90 and 157 Dex. Test with one cheap level 19 uncut before buying in bulk.",
+    "Requirements: the gem must be equipped to level it with an uncut gem, so you need character level 90 and 157 Dex (level 20 gem).",
     "Engrave a level 19 Uncut Skill Gem into Lightning Arrow.",
     "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
     "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
@@ -4631,9 +4631,9 @@
     "mid",
     "late"
    ],
-   "summary": "Level 21 Spark with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. A level 20 Spark needs character level 90 and 157 Int – you may need them to level the gem.",
+   "summary": "Level 21 Spark with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. Needs a level 90 character with 157 Int: the gem must be equipped to level it with the uncut gem.",
    "steps": [
-    "Check the requirements first: level 19 needs character level 84, level 20 needs 90 and 157 Int. Test with one cheap level 19 uncut before buying in bulk.",
+    "Requirements: the gem must be equipped to level it with an uncut gem, so you need character level 90 and 157 Int (level 20 gem).",
     "Engrave a level 19 Uncut Skill Gem into Spark.",
     "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
     "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
@@ -4701,9 +4701,9 @@
     "mid",
     "late"
    ],
-   "summary": "Level 21 Ember Fusillade with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. A level 20 Ember Fusillade needs character level 90 and 157 Int – you may need them to level the gem.",
+   "summary": "Level 21 Ember Fusillade with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. Needs a level 90 character with 157 Int: the gem must be equipped to level it with the uncut gem.",
    "steps": [
-    "Check the requirements first: level 19 needs character level 84, level 20 needs 90 and 157 Int. Test with one cheap level 19 uncut before buying in bulk.",
+    "Requirements: the gem must be equipped to level it with an uncut gem, so you need character level 90 and 157 Int (level 20 gem).",
     "Engrave a level 19 Uncut Skill Gem into Ember Fusillade.",
     "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
     "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",

@@ -160,7 +160,24 @@ function gems() {
   const SKILL_REQ = { Eviscerate: "str_dex", Sandblast: "str_dex", Snipe: "dex", "Ice Shot": "dex", "Frost Bomb": "int", "Lightning Arrow": "dex", Spark: "int", "Ember Fusillade": "int" };
   const SKILLS = Object.keys(SKILL_REQ);
   const slug = (x) => x.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-  return SKILLS.map((g) => ({
+  const STAGE19 = { label: "Level 19 uncut + Greater Jeweller's Orb + Vaal Orb, until +1 level", cost: [["Uncut Skill Gem (Level 19)", 1], ["Greater Jeweller's Orb", 1], ["Vaal Orb", 1]], chance: 0.125, est: true };
+  // The hit on its own: a 19+1 gem plays as a level 20 gem and needs no equipping to make – only engraving the
+  // level 19 uncut, which at character level 74 isn't possible (the owner can engrave up to level 17), so likely 84.
+  // Sold against every corrupted level 20 gem with 4+ sockets (trade can't tell 19+1 from 20/20 corrupted).
+  const hit = SKILLS.map((g) => ({
+    id: `p2-gem20c-${slug(g)}`, name: `${g}: 19+1 corrupted gem (plays as level 20)`, group: "Gem", category: "Skill Gem", tier: "$", phases: ["v1", "mid", "late"],
+    summary: `Level 19 ${g} with 4 support sockets, Vaal Orb until one gets +1 level: a corrupted gem that plays as level 20 – sold to players who would otherwise pay for a level 20 uncut. No level 20 uncut and no equipping needed. +1 level is ~1 in 8 (assumed); the misses are left out of the sum. Engraving a level 19 gem probably needs character level 84 (at 74 only level 17 can be engraved).`,
+    steps: [
+      `Engrave a level 19 Uncut Skill Gem into ${g} (probably needs character level 84).`,
+      "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
+      "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
+      "Sell the 19+1 gem as a level 20 gem – or keep it for a level 21 once you are level 90.",
+    ],
+    sell: { type: g, rarity: "any", corrupted: true, gemLevel: [20, 20], gemSockets: [4] },
+    sellLow: true,
+    methods: [{ id: "vaal", name: "Vaal level 19 gems", stages: [STAGE19] }],
+  }));
+  return [...hit, ...SKILLS.map((g) => ({
     id: `p2-gem21-${slug(g)}`, name: `${g}: level 21 gem (19+1 corrupt, then level 20 uncut)`, group: "Gem", category: "Skill Gem", tier: "$$", phases: ["mid", "late"],
     summary: `Level 21 ${g} with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. Needs a level 90 character with ${REQ[SKILL_REQ[g]]}: the gem must be equipped to level it with the uncut gem.`,
     steps: [
@@ -176,11 +193,11 @@ function gems() {
     methods: [{
       id: "vaal", name: "Vaal level 19 gems, then a level 20 uncut",
       stages: [
-        { label: "Level 19 uncut + Greater Jeweller's Orb + Vaal Orb, until +1 level", cost: [["Uncut Skill Gem (Level 19)", 1], ["Greater Jeweller's Orb", 1], ["Vaal Orb", 1]], chance: 0.125, est: true },
+        STAGE19,
         { label: "Level 20 uncut on the 19+1 gem", cost: [["Uncut Skill Gem (Level 20)", 1]], chance: 1 },
       ],
     }],
-  }));
+  }))];
 }
 
 // ---------------- Splinters: a full stack becomes the item ----------------

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T21:15:07.464Z",
+ "generatedAt": "2026-12-16T21:17:30.559Z",
  "recipes": {},
  "fallbackPrices": {},
  "crafts": [
@@ -4196,6 +4196,478 @@
         ]
        ],
        "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem20c-eviscerate",
+   "name": "Eviscerate: 19+1 corrupted gem (plays as level 20)",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Level 19 Eviscerate with 4 support sockets, Vaal Orb until one gets +1 level: a corrupted gem that plays as level 20 – sold to players who would otherwise pay for a level 20 uncut. No level 20 uncut and no equipping needed. +1 level is ~1 in 8 (assumed); the misses are left out of the sum. Engraving a level 19 gem probably needs character level 84 (at 74 only level 17 can be engraved).",
+   "steps": [
+    "Engrave a level 19 Uncut Skill Gem into Eviscerate (probably needs character level 84).",
+    "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
+    "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
+    "Sell the 19+1 gem as a level 20 gem – or keep it for a level 21 once you are level 90."
+   ],
+   "sell": {
+    "type": "Eviscerate",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     20,
+     20
+    ],
+    "gemSockets": [
+     4
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal level 19 gems",
+     "stages": [
+      {
+       "label": "Level 19 uncut + Greater Jeweller's Orb + Vaal Orb, until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem20c-sandblast",
+   "name": "Sandblast: 19+1 corrupted gem (plays as level 20)",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Level 19 Sandblast with 4 support sockets, Vaal Orb until one gets +1 level: a corrupted gem that plays as level 20 – sold to players who would otherwise pay for a level 20 uncut. No level 20 uncut and no equipping needed. +1 level is ~1 in 8 (assumed); the misses are left out of the sum. Engraving a level 19 gem probably needs character level 84 (at 74 only level 17 can be engraved).",
+   "steps": [
+    "Engrave a level 19 Uncut Skill Gem into Sandblast (probably needs character level 84).",
+    "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
+    "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
+    "Sell the 19+1 gem as a level 20 gem – or keep it for a level 21 once you are level 90."
+   ],
+   "sell": {
+    "type": "Sandblast",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     20,
+     20
+    ],
+    "gemSockets": [
+     4
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal level 19 gems",
+     "stages": [
+      {
+       "label": "Level 19 uncut + Greater Jeweller's Orb + Vaal Orb, until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem20c-snipe",
+   "name": "Snipe: 19+1 corrupted gem (plays as level 20)",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Level 19 Snipe with 4 support sockets, Vaal Orb until one gets +1 level: a corrupted gem that plays as level 20 – sold to players who would otherwise pay for a level 20 uncut. No level 20 uncut and no equipping needed. +1 level is ~1 in 8 (assumed); the misses are left out of the sum. Engraving a level 19 gem probably needs character level 84 (at 74 only level 17 can be engraved).",
+   "steps": [
+    "Engrave a level 19 Uncut Skill Gem into Snipe (probably needs character level 84).",
+    "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
+    "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
+    "Sell the 19+1 gem as a level 20 gem – or keep it for a level 21 once you are level 90."
+   ],
+   "sell": {
+    "type": "Snipe",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     20,
+     20
+    ],
+    "gemSockets": [
+     4
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal level 19 gems",
+     "stages": [
+      {
+       "label": "Level 19 uncut + Greater Jeweller's Orb + Vaal Orb, until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem20c-ice-shot",
+   "name": "Ice Shot: 19+1 corrupted gem (plays as level 20)",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Level 19 Ice Shot with 4 support sockets, Vaal Orb until one gets +1 level: a corrupted gem that plays as level 20 – sold to players who would otherwise pay for a level 20 uncut. No level 20 uncut and no equipping needed. +1 level is ~1 in 8 (assumed); the misses are left out of the sum. Engraving a level 19 gem probably needs character level 84 (at 74 only level 17 can be engraved).",
+   "steps": [
+    "Engrave a level 19 Uncut Skill Gem into Ice Shot (probably needs character level 84).",
+    "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
+    "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
+    "Sell the 19+1 gem as a level 20 gem – or keep it for a level 21 once you are level 90."
+   ],
+   "sell": {
+    "type": "Ice Shot",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     20,
+     20
+    ],
+    "gemSockets": [
+     4
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal level 19 gems",
+     "stages": [
+      {
+       "label": "Level 19 uncut + Greater Jeweller's Orb + Vaal Orb, until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem20c-frost-bomb",
+   "name": "Frost Bomb: 19+1 corrupted gem (plays as level 20)",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Level 19 Frost Bomb with 4 support sockets, Vaal Orb until one gets +1 level: a corrupted gem that plays as level 20 – sold to players who would otherwise pay for a level 20 uncut. No level 20 uncut and no equipping needed. +1 level is ~1 in 8 (assumed); the misses are left out of the sum. Engraving a level 19 gem probably needs character level 84 (at 74 only level 17 can be engraved).",
+   "steps": [
+    "Engrave a level 19 Uncut Skill Gem into Frost Bomb (probably needs character level 84).",
+    "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
+    "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
+    "Sell the 19+1 gem as a level 20 gem – or keep it for a level 21 once you are level 90."
+   ],
+   "sell": {
+    "type": "Frost Bomb",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     20,
+     20
+    ],
+    "gemSockets": [
+     4
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal level 19 gems",
+     "stages": [
+      {
+       "label": "Level 19 uncut + Greater Jeweller's Orb + Vaal Orb, until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem20c-lightning-arrow",
+   "name": "Lightning Arrow: 19+1 corrupted gem (plays as level 20)",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Level 19 Lightning Arrow with 4 support sockets, Vaal Orb until one gets +1 level: a corrupted gem that plays as level 20 – sold to players who would otherwise pay for a level 20 uncut. No level 20 uncut and no equipping needed. +1 level is ~1 in 8 (assumed); the misses are left out of the sum. Engraving a level 19 gem probably needs character level 84 (at 74 only level 17 can be engraved).",
+   "steps": [
+    "Engrave a level 19 Uncut Skill Gem into Lightning Arrow (probably needs character level 84).",
+    "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
+    "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
+    "Sell the 19+1 gem as a level 20 gem – or keep it for a level 21 once you are level 90."
+   ],
+   "sell": {
+    "type": "Lightning Arrow",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     20,
+     20
+    ],
+    "gemSockets": [
+     4
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal level 19 gems",
+     "stages": [
+      {
+       "label": "Level 19 uncut + Greater Jeweller's Orb + Vaal Orb, until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem20c-spark",
+   "name": "Spark: 19+1 corrupted gem (plays as level 20)",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Level 19 Spark with 4 support sockets, Vaal Orb until one gets +1 level: a corrupted gem that plays as level 20 – sold to players who would otherwise pay for a level 20 uncut. No level 20 uncut and no equipping needed. +1 level is ~1 in 8 (assumed); the misses are left out of the sum. Engraving a level 19 gem probably needs character level 84 (at 74 only level 17 can be engraved).",
+   "steps": [
+    "Engrave a level 19 Uncut Skill Gem into Spark (probably needs character level 84).",
+    "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
+    "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
+    "Sell the 19+1 gem as a level 20 gem – or keep it for a level 21 once you are level 90."
+   ],
+   "sell": {
+    "type": "Spark",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     20,
+     20
+    ],
+    "gemSockets": [
+     4
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal level 19 gems",
+     "stages": [
+      {
+       "label": "Level 19 uncut + Greater Jeweller's Orb + Vaal Orb, until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem20c-ember-fusillade",
+   "name": "Ember Fusillade: 19+1 corrupted gem (plays as level 20)",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Level 19 Ember Fusillade with 4 support sockets, Vaal Orb until one gets +1 level: a corrupted gem that plays as level 20 – sold to players who would otherwise pay for a level 20 uncut. No level 20 uncut and no equipping needed. +1 level is ~1 in 8 (assumed); the misses are left out of the sum. Engraving a level 19 gem probably needs character level 84 (at 74 only level 17 can be engraved).",
+   "steps": [
+    "Engrave a level 19 Uncut Skill Gem into Ember Fusillade (probably needs character level 84).",
+    "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
+    "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
+    "Sell the 19+1 gem as a level 20 gem – or keep it for a level 21 once you are level 90."
+   ],
+   "sell": {
+    "type": "Ember Fusillade",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     20,
+     20
+    ],
+    "gemSockets": [
+     4
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal level 19 gems",
+     "stages": [
+      {
+       "label": "Level 19 uncut + Greater Jeweller's Orb + Vaal Orb, until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
       }
      ]
     }

@@ -142,8 +142,8 @@ export const crafts = [
 ];
 
 // ---------------- Level 21 skill gems ----------------
-// Engrave a level 19 Uncut Skill Gem into the skill, give it 4 support sockets (Greater Jeweller's Orb), Vaal it
-// hoping for +1 level (19+1). A level 20 Uncut Skill Gem then raises the base level to 20, and the corruption's +1
+// Engrave cheap Uncut Skill Gems into the skill, give each 20 % quality and 4 support sockets (Greater Jeweller's Orb), Vaal
+// them hoping for +1 level. A level 20 Uncut Skill Gem then raises the base level to 20, and the corruption's +1
 // stays: a 21/20 gem. Confirmed in 1.0 by the owner on 16 Dec 2026 (data/poe2/gem-corrupt-log.json). Vaal Orb
 // outcomes on gems (Maxroll, 1.0): nothing, +1/-1 level, +1/-1 support socket, -7% to +3% quality. The weights
 // aren't published; 25 % per group is the usual figure, so +1 level is ~1/8 without an omen (the owner hit 1 in 20).
@@ -160,7 +160,14 @@ function gems() {
   const SKILL_REQ = { Eviscerate: "str_dex", Sandblast: "str_dex", Snipe: "dex", "Ice Shot": "dex", "Frost Bomb": "int", "Lightning Arrow": "dex", Spark: "int", "Ember Fusillade": "int" };
   const SKILLS = Object.keys(SKILL_REQ);
   const slug = (x) => x.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-  const STAGE19 = { label: "Level 19 uncut + Greater Jeweller's Orb + Vaal Orb, until +1 level", cost: [["Uncut Skill Gem (Level 19)", 1], ["Greater Jeweller's Orb", 1], ["Vaal Orb", 1]], chance: 0.125, est: true };
+  // The owner's method (16 Dec 2026): the corruption's +1 stays whatever the base level, so the level 21 gem can start
+  // from any cheap uncut gem – the level 20 uncut sets the base to 20 later. Every gem gets 20 % quality and 4 sockets
+  // before the Vaal (corrupted gems can't be changed). PRISMS: Gemcutter's Prisms for 20 % – assumed 5 % each (poe2db
+  // gives no amount; some sources say 1 %, which would make it 20).
+  const PRISMS = 4;
+  const prep = (uncut) => [[uncut, 1], ["Gemcutter's Prism", PRISMS], ["Greater Jeweller's Orb", 1], ["Vaal Orb", 1]];
+  const STAGE19 = { label: "Level 19 uncut + 20 % quality + Greater Jeweller's Orb + Vaal Orb, until +1 level", cost: prep("Uncut Skill Gem (Level 19)"), chance: 0.125, est: true };
+  const STAGE_LOW = { label: "Cheap uncut (level 18) + 20 % quality + Greater Jeweller's Orb + Vaal Orb, until +1 level", cost: prep("Uncut Skill Gem (Level 18)"), chance: 0.125, est: true };
   // The hit on its own: a 19+1 gem plays as a level 20 gem and needs no equipping to make – only engraving the
   // level 19 uncut, which at character level 74 isn't possible (the owner can engrave up to level 17), so likely 84.
   // Sold against every corrupted level 20 gem with 4+ sockets (trade can't tell 19+1 from 20/20 corrupted).
@@ -169,32 +176,32 @@ function gems() {
     summary: `Level 19 ${g} with 4 support sockets, Vaal Orb until one gets +1 level: a corrupted gem that plays as level 20 – sold to players who would otherwise pay for a level 20 uncut. No level 20 uncut and no equipping needed. +1 level is ~1 in 8 (assumed); the misses are left out of the sum. Engraving a level 19 gem probably needs character level 84 (at 74 only level 17 can be engraved).`,
     steps: [
       `Engrave a level 19 Uncut Skill Gem into ${g} (probably needs character level 84).`,
-      "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
+      `20 % quality (Gemcutter's Prisms) and a Greater Jeweller's Orb (4 support sockets) BEFORE the Vaal – corrupted gems can't be changed.`,
       "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
       "Sell the 19+1 gem as a level 20 gem – or keep it for a level 21 once you are level 90.",
     ],
-    sell: { type: g, rarity: "any", corrupted: true, gemLevel: [20, 20], gemSockets: [4] },
+    sell: { type: g, rarity: "any", corrupted: true, gemLevel: [20, 20], gemSockets: [4], quality: 20 },
     sellLow: true,
     methods: [{ id: "vaal", name: "Vaal level 19 gems", stages: [STAGE19] }],
   }));
   return [...hit, ...SKILLS.map((g) => ({
-    id: `p2-gem21-${slug(g)}`, name: `${g}: level 21 gem (19+1 corrupt, then level 20 uncut)`, group: "Gem", category: "Skill Gem", tier: "$$", phases: ["mid", "late"],
-    summary: `Level 21 ${g} with 4 support sockets: engrave level 19 uncut gems, Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. Needs a level 90 character with ${REQ[SKILL_REQ[g]]}: the gem must be equipped to level it with the uncut gem.`,
+    id: `p2-gem21-${slug(g)}`, name: `${g}: level 21 gem (cheap gem +1 corrupt, then level 20 uncut)`, group: "Gem", category: "Skill Gem", tier: "$$", phases: ["mid", "late"],
+    summary: `Level 21 ${g}, 20 % quality, 4 support sockets: engrave cheap uncut gems (any level the skill allows), quality and Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut – the +1 stays. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. Needs a level 90 character with ${REQ[SKILL_REQ[g]]}: the gem must be equipped to level it with the uncut gem.`,
     steps: [
       `Requirements: the gem must be equipped to level it with an uncut gem, so you need character level 90 and ${REQ[SKILL_REQ[g]]} (level 20 gem).`,
-      `Engrave a level 19 Uncut Skill Gem into ${g}.`,
-      "Greater Jeweller's Orb: 4 support sockets (skip if it already has 4). Do this BEFORE the Vaal – corrupted gems can't be changed.",
-      "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
-      "Use a level 20 Uncut Skill Gem on the 19+1 gem: it becomes 20+1 = level 21.",
+      `Buy cheap low-level Uncut Skill Gems (level 17–18 cost under 1 ex) and engrave them all into ${g}.`,
+      `20 % quality (Gemcutter's Prisms) and a Greater Jeweller's Orb (4 support sockets) on each, BEFORE the Vaal – corrupted gems can't be changed.`,
+      "Vaal Orb on all of them; keep the ones that got +1 level (~1 in 8).",
+      "Equip a +1 gem and use a level 20 Uncut Skill Gem on it: the base becomes 20 and the +1 stays = level 21.",
       "Sell it below the cheapest comparable listing – level 21 gems sell to few buyers.",
     ],
-    sell: { type: g, rarity: "any", corrupted: true, gemLevel: [21, 21], gemSockets: [4] },
+    sell: { type: g, rarity: "any", corrupted: true, gemLevel: [21, 21], gemSockets: [4], quality: 20 },
     sellLow: true,
     methods: [{
-      id: "vaal", name: "Vaal level 19 gems, then a level 20 uncut",
+      id: "vaal", name: "Vaal cheap gems, then a level 20 uncut",
       stages: [
-        STAGE19,
-        { label: "Level 20 uncut on the 19+1 gem", cost: [["Uncut Skill Gem (Level 20)", 1]], chance: 1 },
+        STAGE_LOW,
+        { label: "Level 20 uncut on the +1 gem", cost: [["Uncut Skill Gem (Level 20)", 1]], chance: 1 },
       ],
     }],
   }))];

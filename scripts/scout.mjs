@@ -28,6 +28,10 @@ const GROUPS = [
   { tag: "money", w: 3, re: /money[- ]?mak|profit|div(ine)?s? ?(\/|per|an?) ?h(ou)?r|currency|flip|arbitrage|\bmarket|econom|bulk|get rich|\brich\b|cheap(est)?|\bsell(ing)?\b|\btrad(e|ing)\b|money/i },
   { tag: "craft", w: 3, re: /(?<!theory|war|mine|star)craft|essence|fractur|harvest|recomb|reforg|\bbench\b|omen|fossil|annul|exalt|alt spam|chaos spam|vaal|corrupt|mirror|desecrat|unveil/i },
   { tag: "farm", w: 2, re: /farm|strateg|atlas|juic|scarab|delirium|breach|ritual|expedition|abyss|legion|harbinger|essence farm/i },
+  // Write-ups that teach a method or list several strategies with costs and steps – the owner's examples (16 Dec 2026):
+  // "Guide to Profit Crafting - How I made 2 mirrors in 5 days" and "Low to not-so-high investment profit crafting
+  // strategies you need to know"
+  { tag: "guide", w: 2, re: /\bguides?\b|how i made|strategies|low[- ]invest|investment|methodolog|step[- ]by[- ]step|newbies?|beginners?|you need to know|\bmvp\b/i },
   { tag: "league start", w: 1, re: /league start|\bday [1-7]\b|early league|starter|day one|week one/i },
 ];
 const GAME2 = /poe ?2|path of exile 2|\b1\.0\b|wraeclast|conquerors|poe2/i;

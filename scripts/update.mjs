@@ -392,6 +392,7 @@ const RATE = { search: { limits: "", state: "" }, fetch: { limits: "", state: ""
 function noteRate(kind, headers) {
   RATE[kind].limits = headers.get("x-rate-limit-ip") || RATE[kind].limits;
   RATE[kind].state = headers.get("x-rate-limit-ip-state") || RATE[kind].state;
+  RATE[kind].rules = headers.get("x-rate-limit-rules") || RATE[kind].rules;
 }
 // When this run made each call, per endpoint: tells exactly when a window frees a slot
 const CALLS = { search: [], fetch: [] };
@@ -601,7 +602,7 @@ export function checkHealth({ entries, profits, tradeUp, tradeError, run, prevLo
   const never = es.filter((e) => !e.updatedAt && !e.attemptedAt).length;
   // a 429 only means the run hit GGG's limit before that search – it is retried, not broken
   const errors = es.filter((e) => e.error && !/^429|limit for 6 h/.test(e.error)).length;
-  const log = [...(prevLog || []), { at: new Date(now).toISOString(), mode: run.mode, budget: run.budget, done: run.done, stoppedBy: run.stoppedBy }].slice(-48);
+  const log = [...(prevLog || []), { at: new Date(now).toISOString(), mode: run.mode, budget: run.budget, done: run.done, stoppedBy: run.stoppedBy, ...(run.rate ? { rate: run.rate } : {}) }].slice(-48);
   const recent = log.slice(-8);
   const stopped = recent.filter((r) => r.stoppedBy === "6h limit" || r.stoppedBy === "429").length;
   const messages = [];
@@ -863,7 +864,10 @@ async function main() {
     const onError = (e, err) => {
       e.error = err.message;
       e.attemptedAt = new Date().toISOString();
-      if (err.status === 429) { log(`Rate limited – stopping trade for this run (retry-after ${err.retryAfter}s)`); stop = true; runInfo.stoppedBy = "429"; }
+      if (err.status === 429) { log(`Rate limited – stopping trade for this run (retry-after ${err.retryAfter}s)`); stop = true; runInfo.stoppedBy = "429";
+        // GGG's headers on the 429, kept in the health log: the Actions logs need a sign-in to read (16 Dec 2026:
+        // PoE 2 runs still stop after ~11 searches although our waits keep inside the advertised windows)
+        runInfo.rate = { after: done, retryAfter: err.retryAfter, rules: RATE.search.rules || null, limits: RATE.search.limits, state: RATE.search.state }; }
     };
     const runGuide = async (list = queue, limit = Infinity) => {
       for (const [, e] of list) {

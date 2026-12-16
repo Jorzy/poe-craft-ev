@@ -2,10 +2,46 @@
  "generatedAt": "2026-12-16T06:53:30.399Z",
  "status": {
   "youtube": "0/14 channels",
-  "reddit": "Claude's Google scan 2026-12-16 (5 new)",
+  "reddit": "Claude's Google scan 2026-12-16 (2 new)",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Well guys... this league mechanic it's pretty insane",
+   "text": "Crimson Copper (league Forgemark) raises one modifier's tier at the bench; players buy cheap bases with the right mods and upgrade them to sell. Only usable on item level 35 or lower (guides), so it is a levelling-gear craft, not an endgame one. Not priced.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Well%20guys...%20this%20league%20mechanic%20it's%20pretty%20insane%22&restrict_sr=1",
+   "at": "2026-12-16T02:57:37.453Z",
+   "votes": null,
+   "comments": 240,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-16T21:57:37.453Z",
+   "via": "claude",
+   "hidden": false
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "The nerfs wouldn't bother me if GGG was willing to buff",
+   "text": "Players say the recombinator was nerfed hard in 1.0 ('nuked the recombinator and crafted mods'), so the 0.4 recombinator crafts (t1+t2 phys talismans, +3 amulets with spirit) likely no longer work as before.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22The%20nerfs%20wouldn't%20bother%20me%20if%20GGG%20was%20willing%20to%20buff%22&restrict_sr=1",
+   "at": "2026-12-11T21:57:37.453Z",
+   "votes": null,
+   "comments": 220,
+   "relevance": 3,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-16T21:57:37.453Z",
+   "via": "claude",
+   "hidden": false
+  },
   {
    "src": "reddit",
    "who": "r/PathOfExile2",

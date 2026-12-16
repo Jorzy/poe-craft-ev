@@ -169,9 +169,9 @@ function bench() {
   for (let i = 0; i + 1 < LIQUIDS.length; i++) steps.push(["Delirium", LIQUIDS[i], LIQUIDS[i + 1]]);
   const slug = (x) => x.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   // The bench also reforges 3 essences of one tier into 1 RANDOM essence of that tier (RankedBoost, Dec 2026;
-  // the same as in Early Access). Confirmed in 1.0 on 16 Dec 2026 by the owner, 12 Greater reforges so far
+  // the same as in Early Access). Confirmed in 1.0 on 16 Dec 2026 by the owner, 21 Greater reforges so far
   // (data/poe2/bench-reforge-log.json): free, the 3 must be the SAME essence (mixed types are refused), and the result
-  // can be the input type. Odds per type unknown – assumed equal; 12 results over 7 types fit that so far. Low volume in the first week is expected: most players are still in the campaign.
+  // can be the input type. Odds per type unknown – assumed equal; 21 results over 10 types fit that so far. Low volume in the first week is expected: most players are still in the campaign.
   // The page prices it as 3 of the cheapest essence of the tier → the average price of all of them.
   const random = ["Lesser ", "", "Greater ", "Perfect "].map((t) => ({
     id: `p2-bench-random-${(t.trim() || "normal").toLowerCase()}-essence`, name: `3× cheapest ${t}Essence → random ${t}Essence`, group: "Bench", category: "Essence", tier: "$", phases: ["start", "v1", "mid", "late"],

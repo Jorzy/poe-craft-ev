@@ -1,6 +1,22 @@
 {
  "note": "Owner's in-game results of the Reforging Bench random essence reforge in 1.0 (3 essences of ONE type → 1 random essence of the same tier). Free, mixed types are refused, the result can be the input type. Not read by any script yet: once a tier has ~100 results its odds can replace the equal-odds assumption in data/poe2/crafts.src.mjs.",
  "results": {
-  "Greater": { "date": "2026-12-16", "input": "mostly Greater Essence of Battle", "out": { "the Infinite": 2, "the Body": 2, "Flames": 2, "Abrasion": 2, "Haste": 2, "Battle": 1, "Electricity": 1 } }
+  "Greater": {
+   "date": "2026-12-16",
+   "input": "mostly Greater Essence of Battle",
+   "out": {
+    "the Infinite": 2,
+    "the Body": 4,
+    "Flames": 3,
+    "Abrasion": 2,
+    "Haste": 2,
+    "Battle": 1,
+    "Electricity": 2,
+    "Ruin": 1,
+    "Grounding": 2,
+    "Insulation": 2
+   },
+   "n": 21
+  }
  }
 }

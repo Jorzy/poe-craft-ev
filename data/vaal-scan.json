@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-16T04:43:45.826Z",
- "candidates": 821,
- "covered": 468,
+ "generatedAt": "2026-12-16T10:48:03.908Z",
+ "candidates": 820,
+ "covered": 488,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -2912,6 +2912,122 @@
    "total": 137,
    "min": 119,
    "hits": []
+  },
+  "Elegant Hubris": {
+   "at": "2026-12-16T10:27:35.787Z",
+   "total": 205,
+   "min": 6369,
+   "hits": []
+  },
+  "Heatshiver": {
+   "at": "2026-12-16T10:28:49.349Z",
+   "total": 241,
+   "min": 1756,
+   "hits": [
+    "IncreasedMaximumPowerCharges"
+   ]
+  },
+  "Gravebind": {
+   "at": "2026-12-16T10:29:52.359Z",
+   "total": 69,
+   "min": 6690,
+   "hits": []
+  },
+  "Viridi's Veil": {
+   "at": "2026-12-16T10:31:05.990Z",
+   "total": 84,
+   "min": 1423,
+   "hits": []
+  },
+  "Rathpith Globe": {
+   "at": "2026-12-16T10:32:20.202Z",
+   "total": 319,
+   "min": 3267,
+   "hits": []
+  },
+  "Winterweave": {
+   "at": "2026-12-16T10:33:33.698Z",
+   "total": 167,
+   "min": 1610,
+   "hits": []
+  },
+  "Wideswing": {
+   "at": "2026-12-16T10:34:36.751Z",
+   "total": 277,
+   "min": 151,
+   "hits": []
+  },
+  "Cowards' Wail": {
+   "at": "2026-12-16T10:35:59.195Z",
+   "total": 164,
+   "min": 405,
+   "hits": []
+  },
+  "Veil of the Night": {
+   "at": "2026-12-16T10:37:12.780Z",
+   "total": 89,
+   "min": 258,
+   "hits": []
+  },
+  "Snakepit": {
+   "at": "2026-12-16T10:38:26.281Z",
+   "total": 121,
+   "min": 668,
+   "hits": []
+  },
+  "Flesh-Eater": {
+   "at": "2026-12-16T10:39:29.386Z",
+   "total": 138,
+   "min": 61,
+   "hits": []
+  },
+  "Voidwalker": {
+   "at": "2026-12-16T10:40:21.900Z",
+   "total": 26,
+   "min": 458,
+   "hits": []
+  },
+  "Storm's Gift": {
+   "at": "2026-12-16T10:41:35.436Z",
+   "total": 226,
+   "min": 420,
+   "hits": []
+  },
+  "Quecholli": {
+   "at": "2026-12-16T10:42:18.110Z",
+   "total": 132,
+   "min": 123,
+   "hits": []
+  },
+  "Bramblejack": {
+   "at": "2026-12-16T10:43:21.779Z",
+   "total": 126,
+   "min": 190,
+   "hits": []
+  },
+  "Fractal Thoughts": {
+   "at": "2026-12-16T10:44:35.301Z",
+   "total": 297,
+   "min": 424,
+   "hits": []
+  },
+  "Venopuncture": {
+   "at": "2026-12-16T10:45:57.797Z",
+   "total": 335,
+   "min": 292,
+   "hits": []
+  },
+  "The Poised Prism": {
+   "at": "2026-12-16T10:47:00.762Z",
+   "total": 186,
+   "min": 184,
+   "hits": []
+  },
+  "Crest of Perandus": {
+   "at": "2026-12-16T10:48:03.908Z",
+   "total": 87,
+   "min": 405,
+   "hits": []
   }
  },
  "pairs": [
@@ -3792,6 +3908,32 @@
    ],
    "cheaper": 0,
    "at": "2026-12-13T04:10:52.115Z"
+  },
+  {
+   "name": "Heatshiver",
+   "type": "Leather Hood",
+   "slot": "Helmet",
+   "sockets": true,
+   "basePrice": 10,
+   "baseListings": 686,
+   "mod": "V2MaxPowerChargesCorrupted",
+   "modType": "IncreasedMaximumPowerCharges",
+   "text": "+# to Maximum Power Charges",
+   "tradeId": "implicit.stat_227523295",
+   "weight": 1000,
+   "pool": 27750,
+   "level": 75,
+   "p": 0.00900901,
+   "breakEven": 1170.45,
+   "seen": [
+    3905.28,
+    3905.28,
+    4149.36,
+    4149.36,
+    4393.44
+   ],
+   "cheaper": 0,
+   "at": "2026-12-16T10:28:17.813Z"
   },
   {
    "name": "Ancestral Vision",

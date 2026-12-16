@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-15T22:43:18.347Z",
- "candidates": 820,
- "covered": 449,
+ "generatedAt": "2026-12-16T04:43:45.826Z",
+ "candidates": 821,
+ "covered": 468,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -2782,9 +2782,164 @@
    "total": 118,
    "min": 101,
    "hits": []
+  },
+  "Yoke of Suffering": {
+   "at": "2026-12-16T04:22:56.216Z",
+   "total": 14,
+   "min": 10355,
+   "hits": []
+  },
+  "Southbound": {
+   "at": "2026-12-16T04:24:09.804Z",
+   "total": 273,
+   "min": 1741,
+   "hits": []
+  },
+  "Trolltimber Spire": {
+   "at": "2026-12-16T04:25:23.343Z",
+   "total": 114,
+   "min": 247,
+   "hits": []
+  },
+  "Fragility": {
+   "at": "2026-12-16T04:26:36.864Z",
+   "total": 77,
+   "min": 1078,
+   "hits": []
+  },
+  "Midnight Bargain": {
+   "at": "2026-12-16T04:27:39.893Z",
+   "total": 97,
+   "min": 264,
+   "hits": []
+  },
+  "Emperor's Vigilance": {
+   "at": "2026-12-16T04:28:53.387Z",
+   "total": 104,
+   "min": 883,
+   "hits": []
+  },
+  "Rive": {
+   "at": "2026-12-16T04:29:56.483Z",
+   "total": 267,
+   "min": 128,
+   "hits": []
+  },
+  "Thousand Teeth Temu": {
+   "at": "2026-12-16T04:31:00.207Z",
+   "total": 121,
+   "min": 214,
+   "hits": []
+  },
+  "The Devouring Diadem": {
+   "at": "2026-12-16T04:32:03.242Z",
+   "total": 43,
+   "min": 1258,
+   "hits": [
+    "IncreasedMaximumPowerCharges",
+    "SocketedSkillsManaMultiplier"
+   ]
+  },
+  "Ghostwrithe": {
+   "at": "2026-12-16T04:33:17.519Z",
+   "total": 459,
+   "min": 191,
+   "hits": [
+    "LocalIncreaseSocketedMinionGemLevel"
+   ]
+  },
+  "Umbilicus Immortalis": {
+   "at": "2026-12-16T04:34:21.215Z",
+   "total": 38,
+   "min": 173,
+   "hits": []
+  },
+  "Tecrod's Gaze": {
+   "at": "2026-12-16T04:34:52.736Z",
+   "total": 14,
+   "min": 5110,
+   "hits": [
+    "ReservationEfficiencyForJewel",
+    "ElementalPenetration"
+   ]
+  },
+  "Shadows and Dust": {
+   "at": "2026-12-16T04:35:55.804Z",
+   "total": 189,
+   "min": 1081,
+   "hits": []
+  },
+  "Maw of Mischief": {
+   "at": "2026-12-16T04:36:49.130Z",
+   "total": 15,
+   "min": 925,
+   "hits": []
+  },
+  "Kahuturoa's Certainty": {
+   "at": "2026-12-16T04:38:09.667Z",
+   "total": 188,
+   "min": 458,
+   "hits": [
+    "AllResistancesCorrupted"
+   ]
+  },
+  "The Supreme Truth": {
+   "at": "2026-12-16T04:39:12.686Z",
+   "total": 80,
+   "min": 492,
+   "hits": []
+  },
+  "The Hand of Phrecia": {
+   "at": "2026-12-16T04:40:26.238Z",
+   "total": 309,
+   "min": 2566,
+   "hits": []
+  },
+  "Dyadian Dawn": {
+   "at": "2026-12-16T04:41:29.234Z",
+   "total": 240,
+   "min": 284,
+   "hits": []
+  },
+  "Mind of the Council": {
+   "at": "2026-12-16T04:42:42.818Z",
+   "total": 197,
+   "min": 425,
+   "hits": []
+  },
+  "Shiversting": {
+   "at": "2026-12-16T04:43:45.826Z",
+   "total": 137,
+   "min": 119,
+   "hits": []
   }
  },
  "pairs": [
+  {
+   "name": "Tecrod's Gaze",
+   "type": "Murderous Eye Jewel",
+   "slot": "Jewel",
+   "sockets": false,
+   "basePrice": 40,
+   "baseListings": 677,
+   "mod": "V2ElementalPenetrationAbyssalJewelCorrupted_",
+   "modType": "ElementalPenetration",
+   "text": "Damage Penetrates #% Elemental Resistances",
+   "tradeId": "implicit.stat_2101383955",
+   "weight": 1000,
+   "pool": 21000,
+   "level": 1,
+   "p": 0.01190476,
+   "breakEven": 3406.19,
+   "seen": [
+    211760.5,
+    224217,
+    249130,
+    333208
+   ],
+   "cheaper": 0,
+   "at": "2026-12-16T04:34:52.736Z"
+  },
   {
    "name": "Hyperboreus",
    "type": "Leather Belt",
@@ -2885,6 +3040,31 @@
    "at": "2026-12-14T01:53:45.629Z"
   },
   {
+   "name": "The Devouring Diadem",
+   "type": "Necromancer Circlet",
+   "slot": "Helmet",
+   "sockets": true,
+   "basePrice": 7,
+   "baseListings": 685,
+   "mod": "V2SocketedSkillsManaMultiplierCorrupted__",
+   "modType": "SocketedSkillsManaMultiplier",
+   "text": "Socketed Skill Gems get a #% Cost & Reservation Multiplier",
+   "tradeId": "implicit.stat_2865550257",
+   "weight": 1000,
+   "pool": 27750,
+   "level": 1,
+   "p": 0.00900901,
+   "breakEven": 838.04,
+   "seen": [
+    8719.55,
+    12456.5,
+    24913,
+    49826
+   ],
+   "cheaper": 0,
+   "at": "2026-12-16T04:31:42.255Z"
+  },
+  {
    "name": "Triumvirate Authority",
    "type": "Unset Ring",
    "slot": "Ring",
@@ -2906,6 +3086,32 @@
    ],
    "cheaper": 1,
    "at": "2026-12-10T22:32:19.522Z"
+  },
+  {
+   "name": "The Devouring Diadem",
+   "type": "Necromancer Circlet",
+   "slot": "Helmet",
+   "sockets": true,
+   "basePrice": 7,
+   "baseListings": 685,
+   "mod": "V2MaxPowerChargesCorrupted",
+   "modType": "IncreasedMaximumPowerCharges",
+   "text": "+# to Maximum Power Charges",
+   "tradeId": "implicit.stat_227523295",
+   "weight": 1000,
+   "pool": 27750,
+   "level": 75,
+   "p": 0.00900901,
+   "breakEven": 838.04,
+   "seen": [
+    8719.55,
+    11210.85,
+    12456.5,
+    37369.5,
+    37369.5
+   ],
+   "cheaper": 0,
+   "at": "2026-12-16T04:31:31.692Z"
   },
   {
    "name": "Replica Paradoxica",
@@ -3137,6 +3343,58 @@
    "at": "2026-12-13T10:44:01.133Z"
   },
   {
+   "name": "Tecrod's Gaze",
+   "type": "Murderous Eye Jewel",
+   "slot": "Jewel",
+   "sockets": false,
+   "basePrice": 40,
+   "baseListings": 677,
+   "mod": "V2ReducedManaReservationCorruptedEfficiency_____",
+   "modType": "ReservationEfficiencyForJewel",
+   "text": "#% increased Reservation Efficiency of Skills",
+   "tradeId": "implicit.stat_2587176568",
+   "weight": 1000,
+   "pool": 21000,
+   "level": 1,
+   "p": 0.01190476,
+   "breakEven": 3406.19,
+   "seen": [
+    16193.45,
+    16940.84,
+    18684.75,
+    19930.4,
+    19930.4
+   ],
+   "cheaper": 0,
+   "at": "2026-12-16T04:34:42.188Z"
+  },
+  {
+   "name": "Kahuturoa's Certainty",
+   "type": "Ancient Greaves",
+   "slot": "Boots",
+   "sockets": true,
+   "basePrice": 3,
+   "baseListings": 674,
+   "mod": "V2AllResistancesCorrupted",
+   "modType": "AllResistancesCorrupted",
+   "text": "+#% to all Elemental Resistances",
+   "tradeId": "implicit.stat_2901986750",
+   "weight": 1000,
+   "pool": 21500,
+   "level": 1,
+   "p": 0.01162791,
+   "breakEven": 305.29,
+   "seen": [
+    1494.78,
+    1494.78,
+    1993.04,
+    1993.04,
+    1993.04
+   ],
+   "cheaper": 1,
+   "at": "2026-12-16T04:37:38.054Z"
+  },
+  {
    "name": "Amanamu's Gaze",
    "type": "Ghastly Eye Jewel",
    "slot": "Jewel",
@@ -3258,6 +3516,32 @@
    ],
    "cheaper": 1,
    "at": "2026-12-15T04:12:24.120Z"
+  },
+  {
+   "name": "Ghostwrithe",
+   "type": "Silken Vest",
+   "slot": "Body Armour",
+   "sockets": true,
+   "basePrice": 1,
+   "baseListings": 683,
+   "mod": "V2SocketedMinionGemCorrupted",
+   "modType": "LocalIncreaseSocketedMinionGemLevel",
+   "text": "+# to Level of Socketed Minion Gems",
+   "tradeId": "implicit.stat_3604946673",
+   "weight": 1000,
+   "pool": 20500,
+   "level": 20,
+   "p": 0.01219512,
+   "breakEven": 127.09,
+   "seen": [
+    498.26,
+    498.26,
+    747.39,
+    747.39,
+    747.39
+   ],
+   "cheaper": 0,
+   "at": "2026-12-16T04:33:07.052Z"
   },
   {
    "name": "Saqawal's Nest",

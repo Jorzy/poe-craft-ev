@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T07:24:43.597Z",
+ "generatedAt": "2026-12-16T08:22:03.767Z",
  "recipes": {},
  "fallbackPrices": {},
  "crafts": [
@@ -939,7 +939,7 @@
     "mid",
     "late"
    ],
-   "summary": "Reforging Bench: 3 Lesser Essences become 1 random Lesser Essence. Buy the cheapest type, hope for an expensive one. Works as in Early Access (assumed unchanged in 1.0); each type is assumed equally likely. Volume is low while most players are in the campaign.",
+   "summary": "Reforging Bench: 3 Lesser Essences become 1 random Lesser Essence. Buy the cheapest type, hope for an expensive one. Confirmed in 1.0 (3 Greater Essence of Battle gave a Greater Essence of the Infinite). The odds per type are unknown: each type is assumed equally likely. Feed cheap results back in – a miss costs only one cheap essence.",
    "steps": [
     "Buy 3 of the cheapest Lesser Essence.",
     "Reforging Bench: reforge them into 1 random essence of the same tier.",
@@ -997,7 +997,7 @@
     "mid",
     "late"
    ],
-   "summary": "Reforging Bench: 3 Essences become 1 random Essence. Buy the cheapest type, hope for an expensive one. Works as in Early Access (assumed unchanged in 1.0); each type is assumed equally likely. Volume is low while most players are in the campaign.",
+   "summary": "Reforging Bench: 3 Essences become 1 random Essence. Buy the cheapest type, hope for an expensive one. Confirmed in 1.0 (3 Greater Essence of Battle gave a Greater Essence of the Infinite). The odds per type are unknown: each type is assumed equally likely. Feed cheap results back in – a miss costs only one cheap essence.",
    "steps": [
     "Buy 3 of the cheapest Essence.",
     "Reforging Bench: reforge them into 1 random essence of the same tier.",
@@ -1056,7 +1056,7 @@
     "mid",
     "late"
    ],
-   "summary": "Reforging Bench: 3 Greater Essences become 1 random Greater Essence. Buy the cheapest type, hope for an expensive one. Works as in Early Access (assumed unchanged in 1.0); each type is assumed equally likely. Volume is low while most players are in the campaign.",
+   "summary": "Reforging Bench: 3 Greater Essences become 1 random Greater Essence. Buy the cheapest type, hope for an expensive one. Confirmed in 1.0 (3 Greater Essence of Battle gave a Greater Essence of the Infinite). The odds per type are unknown: each type is assumed equally likely. Feed cheap results back in – a miss costs only one cheap essence.",
    "steps": [
     "Buy 3 of the cheapest Greater Essence.",
     "Reforging Bench: reforge them into 1 random essence of the same tier.",
@@ -1115,7 +1115,7 @@
     "mid",
     "late"
    ],
-   "summary": "Reforging Bench: 3 Perfect Essences become 1 random Perfect Essence. Buy the cheapest type, hope for an expensive one. Works as in Early Access (assumed unchanged in 1.0); each type is assumed equally likely. Volume is low while most players are in the campaign.",
+   "summary": "Reforging Bench: 3 Perfect Essences become 1 random Perfect Essence. Buy the cheapest type, hope for an expensive one. Confirmed in 1.0 (3 Greater Essence of Battle gave a Greater Essence of the Infinite). The odds per type are unknown: each type is assumed equally likely. Feed cheap results back in – a miss costs only one cheap essence.",
    "steps": [
     "Buy 3 of the cheapest Perfect Essence.",
     "Reforging Bench: reforge them into 1 random essence of the same tier.",

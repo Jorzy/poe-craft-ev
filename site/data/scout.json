@@ -2,10 +2,101 @@
  "generatedAt": "2026-12-16T06:53:30.399Z",
  "status": {
   "youtube": "0/14 channels",
-  "reddit": "off – add REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET secrets",
+  "reddit": "Claude's Google scan 2026-12-16 (5 new)",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Most entry level Exped farm outpaces highest investment Abyss, Splinter, and Ritual farm",
+   "text": "Feedback thread: a cheap Expedition map setup earns more than expensive Abyss, Breach-splinter or Ritual setups right now. Matches Fubgun's 'Expedition Alch & Go' video – the farm to start endgame with.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Most%20entry%20level%20Exped%20farm%20outpaces%20highest%20investment%20Abyss%2C%20Splinter%2C%20and%20Ritual%20farm%22&restrict_sr=1",
+   "at": "2026-12-16T04:06:24.418Z",
+   "votes": null,
+   "comments": 10,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-16T07:06:24.418Z",
+   "via": "claude",
+   "hidden": true
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Just hit maps with no currency strategies leveled. What",
+   "text": "Top advice for fresh maps: head for the Atlas fortress and run its specialty maps – currency seems to drop more there.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Just%20hit%20maps%20with%20no%20currency%20strategies%20leveled.%20What%22&restrict_sr=1",
+   "at": "2026-12-15T19:06:24.418Z",
+   "votes": null,
+   "comments": 9,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-16T07:06:24.418Z",
+   "via": "claude",
+   "hidden": true
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "It seem like we are moving to Chaos Orbs as basic trading currency",
+   "text": "More and more listings are in Chaos as the Exalted falls: on our poe.ninja data a Divine went from 121 ex (14 Dec) to 195 ex (16 Dec). The page converts every listing, so its prices are unaffected; keep savings in Divines.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22It%20seem%20like%20we%20are%20moving%20to%20Chaos%20Orbs%20as%20basic%20trading%20currency%22&restrict_sr=1",
+   "at": "2026-12-16T06:06:24.418Z",
+   "votes": null,
+   "comments": 4,
+   "relevance": 6,
+   "tags": [
+    "money",
+    "craft"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-16T07:06:24.418Z",
+   "via": "claude",
+   "hidden": false
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Gold is a huge problem.",
+   "text": "Big thread: players have currency but not the gold to trade (4–5k gold per unique purchase, 2k per currency trade). Top gold tip elsewhere: pick up everything, make it rare, vendor it. Gold fees are still not in the page's costs.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Gold%20is%20a%20huge%20problem.%22&restrict_sr=1",
+   "at": "2026-12-15T15:06:24.418Z",
+   "votes": null,
+   "comments": 260,
+   "relevance": 3,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-16T07:06:24.418Z",
+   "via": "claude",
+   "hidden": false
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "It looks like the price switching bug/exploit isn't fixed yet",
+   "text": "Warning, not a money idea: a video shows sellers changing the price during a trade. Check the amount in the trade window before accepting.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22It%20looks%20like%20the%20price%20switching%20bug%2Fexploit%20isn't%20fixed%20yet%22&restrict_sr=1",
+   "at": "2026-12-15T23:06:24.418Z",
+   "votes": null,
+   "comments": null,
+   "relevance": 3,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-16T07:06:24.418Z",
+   "via": "claude",
+   "hidden": false
+  },
   {
    "src": "youtube",
    "who": "GhazzyTV",

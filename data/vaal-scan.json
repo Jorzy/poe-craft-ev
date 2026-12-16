@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-16T10:48:03.908Z",
- "candidates": 820,
- "covered": 488,
+ "generatedAt": "2026-12-16T22:27:08.168Z",
+ "candidates": 818,
+ "covered": 508,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -3028,6 +3028,142 @@
    "total": 87,
    "min": 405,
    "hits": []
+  },
+  "Blackgleam": {
+   "at": "2026-12-16T22:06:11.108Z",
+   "total": 271,
+   "min": 124,
+   "hits": []
+  },
+  "Wheel of the Stormsail": {
+   "at": "2026-12-16T22:07:14.177Z",
+   "total": 113,
+   "min": 242,
+   "hits": []
+  },
+  "Mutewind Whispersteps": {
+   "at": "2026-12-16T22:08:06.739Z",
+   "total": 12,
+   "min": 196,
+   "hits": []
+  },
+  "Hegemony's Era": {
+   "at": "2026-12-16T22:09:09.788Z",
+   "total": 157,
+   "min": 303,
+   "hits": []
+  },
+  "Kitava's Thirst": {
+   "at": "2026-12-16T22:10:23.363Z",
+   "total": 494,
+   "min": 253,
+   "hits": []
+  },
+  "Reaper's Pursuit": {
+   "at": "2026-12-16T22:11:26.986Z",
+   "total": 247,
+   "min": 149,
+   "hits": []
+  },
+  "Lycosidae": {
+   "at": "2026-12-16T22:12:30.709Z",
+   "total": 79,
+   "min": 878,
+   "hits": []
+  },
+  "Eber's Unification": {
+   "at": "2026-12-16T22:13:44.303Z",
+   "total": 131,
+   "min": 586,
+   "hits": []
+  },
+  "Debeon's Dirge": {
+   "at": "2026-12-16T22:14:36.892Z",
+   "total": 195,
+   "min": 149,
+   "hits": []
+  },
+  "Ulaman's Gaze": {
+   "at": "2026-12-16T22:15:31.995Z",
+   "total": 36,
+   "min": 570,
+   "hits": [
+    "ReservationEfficiencyForJewel"
+   ]
+  },
+  "Ashcaller": {
+   "at": "2026-12-16T22:16:35.102Z",
+   "total": 59,
+   "min": 365,
+   "hits": []
+  },
+  "Callinellus Malleus": {
+   "at": "2026-12-16T22:17:38.160Z",
+   "total": 144,
+   "min": 61,
+   "hits": []
+  },
+  "The Felbog Fang": {
+   "at": "2026-12-16T22:18:20.806Z",
+   "total": 11,
+   "min": 260,
+   "hits": [
+    "IncreasedAuraEffectDeterminationCorrupted"
+   ]
+  },
+  "Tainted Pact": {
+   "at": "2026-12-16T22:19:34.222Z",
+   "total": 199,
+   "min": 260,
+   "hits": []
+  },
+  "Pillar of the Caged God": {
+   "at": "2026-12-16T22:20:37.259Z",
+   "total": 125,
+   "min": 183,
+   "hits": []
+  },
+  "Dying Breath": {
+   "at": "2026-12-16T22:21:41.055Z",
+   "total": 25,
+   "min": 1023,
+   "hits": []
+  },
+  "Obscurantis": {
+   "at": "2026-12-16T22:22:54.545Z",
+   "total": 173,
+   "min": 420,
+   "hits": []
+  },
+  "Wildslash": {
+   "at": "2026-12-16T22:23:57.528Z",
+   "total": 200,
+   "min": 126,
+   "hits": []
+  },
+  "The Grey Wind": {
+   "at": "2026-12-16T22:24:50.810Z",
+   "total": 28,
+   "min": 524,
+   "hits": []
+  },
+  "Nycta's Lantern": {
+   "at": "2026-12-16T22:25:53.761Z",
+   "total": 175,
+   "min": 312,
+   "hits": []
+  },
+  "Voidfletcher": {
+   "at": "2026-12-16T22:26:04.441Z",
+   "total": 4,
+   "min": 1849,
+   "hits": []
+  },
+  "Advancing Fortress": {
+   "at": "2026-12-16T22:27:08.168Z",
+   "total": 234,
+   "min": 126,
+   "hits": []
   }
  },
  "pairs": [
@@ -3154,6 +3290,29 @@
    ],
    "cheaper": 0,
    "at": "2026-12-14T01:53:45.629Z"
+  },
+  {
+   "name": "The Felbog Fang",
+   "type": "Citrine Amulet",
+   "slot": "Amulet",
+   "sockets": false,
+   "basePrice": 1,
+   "baseListings": 612,
+   "mod": "V2IncreasedAuraEffectDeterminationCorrupted",
+   "modType": "IncreasedAuraEffectDeterminationCorrupted",
+   "text": "Determination has #% increased Aura Effect",
+   "tradeId": "implicit.stat_3653400807",
+   "weight": 1000,
+   "pool": 28500,
+   "level": 45,
+   "p": 0.00877193,
+   "breakEven": 173.17,
+   "seen": [
+    2410.8,
+    3616.2
+   ],
+   "cheaper": 0,
+   "at": "2026-12-16T22:18:10.202Z"
   },
   {
    "name": "The Devouring Diadem",
@@ -3960,6 +4119,32 @@
    ],
    "cheaper": 0,
    "at": "2026-12-12T05:27:56.328Z"
+  },
+  {
+   "name": "Ulaman's Gaze",
+   "type": "Searching Eye Jewel",
+   "slot": "Jewel",
+   "sockets": false,
+   "basePrice": 4,
+   "baseListings": 615,
+   "mod": "V2ReducedManaReservationCorruptedEfficiency_____",
+   "modType": "ReservationEfficiencyForJewel",
+   "text": "#% increased Reservation Efficiency of Skills",
+   "tradeId": "implicit.stat_2587176568",
+   "weight": 1000,
+   "pool": 21000,
+   "level": 1,
+   "p": 0.01190476,
+   "breakEven": 379.6,
+   "seen": [
+    964.32,
+    1205.4,
+    1205.4,
+    1205.4,
+    1446.48
+   ],
+   "cheaper": 0,
+   "at": "2026-12-16T22:15:10.966Z"
   },
   {
    "name": "Immutable Force",

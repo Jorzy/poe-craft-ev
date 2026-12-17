@@ -592,7 +592,8 @@ function renderTabChrome() {
   $("groupWrap").hidden = fr;
   $("sourceWrap").hidden = !fr;
   $("defenceWrap").hidden = !fr;
-  $("tabnote").hidden = !fr;
+  $("tabnote").hidden = !fr || P2;
+  $("tabnote2").hidden = !fr || !P2;
   $("groupmodsWrap").hidden = !fr;
   $("colName").textContent = fr ? "Fractured base" : "Craft";
   const cats = [...new Set(ROWS.filter(inTab).map((r) => r.c.category))].sort();

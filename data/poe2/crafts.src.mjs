@@ -241,13 +241,15 @@ function fracture() {
   // candidates: scripts/gen-fracture2.mjs → data/poe2/fracture-scan.json (every class × mod worth fracturing, T1
   // from RePoE PoE 2). Searched by item class (trade category), so one class's searches group into a few.
   const { candidates } = JSON.parse(readFileSync(new URL("./fracture-scan.json", import.meta.url), "utf8"));
-  const C = candidates.map((c) => [c.id, c.label, c.slot, { category: c.category }, c.bone, c.side, { text: c.text, min: c.min, label: c.modLabel }]);
+  // On the "Fractured Bases" tab like PoE 1's (group "Fractured", named "Base – fractured mod" so the tab groups them by
+  // slot and mod); weapons are their own slot there (Bow, Crossbow…), as in PoE 1
+  const C = candidates.map((c) => [c.id, c.label, c.slot === "Weapon" ? c.label : c.slot, { category: c.category }, c.bone, c.side, { text: c.text, min: c.min, label: c.modLabel }]);
   return C.map(([id, label, slot, base, bone, side, m]) => {
     const other = side === "prefix" ? "suffix" : "prefix";
     const omen = side === "prefix" ? "Omen of Dextral Necromancy" : "Omen of Sinistral Necromancy";
     const mod = { text: m.text, min: m.min };
     return {
-      id: `p2-frac-${id}`, name: `Fractured ${label}: ${m.label}`, group: "Fracture", category: slot, tier: "$$$", phases: ["mid", "late"], scan: true,
+      id: `p2-frac-${id}`, name: `${label} – fractured ${m.label}`, group: "Fractured", category: slot, tier: "$$$", phases: ["v1", "mid", "late"], scan: true,
       summary: `Fracture a ${m.label} ${label.toLowerCase()}: buy a rare with the mod and only 3 mods, desecrate a ${other} (${bone} + ${omen}) so the unrevealed mod makes 4 – a fracture can't hit it – then Fracturing Orb: the wanted mod is fractured 1 time in 3. A miss needs a new base.`,
       steps: [
         `Buy a rare ${label.toLowerCase()} with ${m.label} and exactly 3 mods, with a free ${other} slot (the base link).`,
@@ -256,7 +258,6 @@ function fracture() {
         "Hit: sell as a fractured base (or reveal and keep crafting). Miss: start again with a new base.",
       ],
       sell: { ...base, rarity: "rare", mods: [{ kind: "fractured", ...mod }] },
-      sellLow: true,
       methods: [{
         id: "frac3", name: "Desecrate the other side, Fracturing Orb (1/3)",
         base: { trade: { ...base, rarity: "rare", fractured: false, mods: [mod, { id: "pseudo.pseudo_number_of_affix_mods", min: 3, max: 3 }, { id: `pseudo.pseudo_number_of_empty_${other}_mods`, min: 1 }] }, note: `Rare ${label.toLowerCase()}, ${m.label}, exactly 3 mods, a free ${other} (trade, 2nd cheapest)` },

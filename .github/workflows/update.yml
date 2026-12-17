@@ -64,9 +64,9 @@ jobs:
           # The game the owner is focusing on (Actions variable FOCUS: poe1, poe2 or none). Default poe2 from
           # 13 Dec 2026 for about four weeks. Timed runs always update the focus game, and it gets the bigger share.
           FOCUS: ${{ vars.FOCUS || 'poe2' }}
-          # GATHER=on (from 13 Dec 2026, while the owner isn't in endgame; Actions variable GATHER=off to stop):
+          # GATHER=on from 13 Dec 2026 while the owner levelled; off from 17 Dec (endgame). Actions variable GATHER=on to gather again:
           # the day follows the owner's playing hours instead of day/night – see "mode" below.
-          GATHER: ${{ vars.GATHER || 'on' }}
+          GATHER: ${{ vars.GATHER || 'off' }}
         run: |
           # Mode by Stockholm hour. GGG allows 600 searches per 6 h per game (PoE 1 and PoE 2 count apart):
           #   gather (23–10): 30 price searches a run, full listing fetches, the Vaal scan every ~3 h

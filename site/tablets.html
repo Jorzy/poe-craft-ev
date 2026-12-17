@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PoE Craft EV – Tablet rolling (PoE 2)</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .guide { max-width: 980px; margin: 0 auto; padding: 16px 24px 40px; }
+    .guide h2 { font-size: 17px; margin: 24px 0 6px; }
+    .guide p, .guide li { font-size: 14px; line-height: 1.5; }
+    .guide .note { color: var(--muted); font-size: 13px; }
+    .guide table { width: 100%; border-collapse: collapse; margin: 6px 0 4px; }
+    .guide th, .guide td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); font-size: 13px; vertical-align: top; }
+    .guide th { color: var(--muted); font-weight: 500; }
+    .guide td.go { white-space: nowrap; width: 1%; }
+    .guide .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1><a href="./?game=poe2" style="color: inherit">PoE Craft EV</a> · Tablet rolling</h1>
+      <p class="sub">PoE 2: roll the tablets you pick up anyway and sell the ones with mods mappers pay for. No automatic trade searches – each link below is one search on your own trade limit, when you click it.</p>
+    </div>
+  </header>
+  <main class="guide">
+    <div class="card">
+      <strong>How</strong>
+      <ol>
+        <li>Pick up every tablet while mapping (they drop in maps, item level 65+; each has 10 uses). Dump them in one stash tab.</li>
+        <li>After the session: <strong>Orb of Transmutation</strong>, then <strong>Orb of Augmentation</strong> on each normal tablet – a magic tablet with one prefix and one suffix. Cost per tablet right now: <strong id="cost">…</strong>.</li>
+        <li>Check the mods against the lists below. Keep the good ones, vendor or use the rest.</li>
+        <li>Price check the keepers before listing: click the matching link (cheapest first), or use a price-check overlay such as Exiled Exchange 2 on the tablet itself, which also weighs the roll. List a little below the cheapest comparable one – tablets are bought by mappers in bulk and sell fast when cheap.</li>
+      </ol>
+      <p class="note">From a Reddit guide written for an earlier patch ("Low to not-so-high investment profit crafting strategies", 2025). The mod texts and tablet names below are 1.0's (trade site lists, Dec 2026); whether Transmutation + Augmentation is still the best way to roll them in 1.0 is not checked yet – poe2db says tablets can also be rare. Breach and Irradiated were the ones the guide said sell; the others are the same idea applied to each mechanic.</p>
+    </div>
+    <div id="lists"></div>
+    <p class="note" id="league"></p>
+  </main>
+  <script>
+    // [tablet, why, [[stat id, mod text, why it sells]]] – stat ids from trade2's stat list (1.0)
+    const RARITY = ["explicit.stat_2306002879", "#% increased Rarity of Items found in Map", "more loot from every map – wanted for every tablet type"];
+    const QUANT = ["explicit.stat_2390685262", "#% increased Quantity of Items found in Map", "near-max rolls still sell well"];
+    const RARES = ["explicit.stat_3793155082", "Map has #% increased number of Rare Monsters", "more rares, more drops"];
+    const TABLETS = [
+      ["Breach Tablet", "the guide's best seller", [
+        ["explicit.stat_2440265466", "Map has #% chance to contain three additional Breaches", "the big one"],
+        ["explicit.stat_3049505189", "Map has #% chance to contain an additional Breach", ""],
+        ["explicit.stat_624534143", "#% increased Quantity of Breach Splinters dropped by Breach Monsters in Map", "splinters are the Breach income"],
+        ["explicit.stat_1653625239", "Breaches in Map spawn an additional Rare Monster", ""],
+        RARITY, RARES, QUANT,
+      ]],
+      ["Irradiated Tablet", "the guide's other seller", [
+        ["explicit.stat_3550168289", "Map is inhabited by # additional Rogue Exile", "very expensive (guide)"],
+        ["explicit.stat_588512487", "Map has # additional random Modifier", "very expensive (guide)"],
+        RARITY, RARES,
+        ["explicit.stat_57434274", "#% increased Experience gain in Map", "some sell"],
+      ]],
+      ["Abyss Tablet", "", [
+        ["explicit.stat_2890355696", "Map has #% chance to contain four additional Abysses", ""],
+        ["explicit.stat_3490187949", "Map contains # additional Abysses", ""],
+        ["explicit.stat_4256531808", "Abyss Pits in Map are twice as likely to have Rewards", ""],
+        ["explicit.stat_1710200734", "#% increased chance for Desecrated Currency from Abysses in Map", "desecrated currency and omens are pricey"],
+        RARITY,
+      ]],
+      ["Expedition Tablet", "Expedition is a popular farm in 1.0", [
+        ["explicit.stat_1083387327", "#% increased Quantity of Expedition Logbooks dropped by Runic Monsters in Map", "logbooks ~35 ex each"],
+        ["explicit.stat_779964546", "Expeditions have +#% Surpassing chance to Duplicate Runic Monsters in Map", ""],
+        ["explicit.stat_3653794255", "Expeditions have +#% Surpassing chance to contain an additional Verisium Remnant", ""],
+        ["explicit.stat_4219583418", "#% increased quantity of Expedition Artifacts dropped by Monsters in Map", ""],
+        RARITY,
+      ]],
+      ["Delirium Tablet", "", [
+        ["explicit.stat_3836551197", "#% increased Stack size of Simulacrum Splinters found in Map", "splinters ~5–6 ex each"],
+        ["explicit.stat_3962960008", "Delirium Encounters in Map are #% more likely to spawn Unique Bosses", ""],
+        ["explicit.stat_3465791711", "Delirium Monsters in Map have #% increased Pack Size", ""],
+        RARITY,
+      ]],
+      ["Ritual Tablet", "", [
+        ["explicit.stat_4219853180", "Ritual Favours in Map have #% increased chance to be Omens", "omens are the Ritual jackpot"],
+        ["explicit.stat_120737942", "Ritual Altars in Map allow rerolling Favours an additional time", ""],
+        ["explicit.stat_937291386", "Favours Rerolled at Ritual Altars in Map have #% chance to cost no Tribute", ""],
+        RARITY,
+      ]],
+    ];
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    let league = "Conquerors of Wraeclast";
+    const link = (type, id) => {
+      const q = { query: { status: { option: "securable" }, type, stats: [{ type: "and", filters: [{ id }] }], filters: { type_filters: { filters: { rarity: { option: "nonunique" } } } } }, sort: { price: "asc" } };
+      return `https://www.pathofexile.com/trade2/search/poe2/${encodeURIComponent(league)}?q=${encodeURIComponent(JSON.stringify(q))}`;
+    };
+    function render() {
+      document.getElementById("lists").innerHTML = TABLETS.map(([type, why, mods]) => `
+        <h2>${esc(type)}${why ? ` <span class="note">– ${esc(why)}</span>` : ""}</h2>
+        <table><tr><th>Keep if it has</th><th>Why</th><th></th></tr>
+        ${mods.map(([id, text, w]) => `<tr><td>${esc(text)}</td><td class="note">${esc(w)}</td><td class="go"><a href="${link(type, id)}" target="_blank" rel="noopener">Price on trade ↗</a></td></tr>`).join("")}
+        </table>`).join("");
+    }
+    render();
+    fetch("data/poe2/prices.json").then((r) => r.json()).then((p) => {
+      league = p.league || league;
+      const t = p.prices?.["Orb of Transmutation"]?.c, a = p.prices?.["Orb of Augmentation"]?.c;
+      document.getElementById("cost").textContent = t != null && a != null ? `${(t + a).toFixed(2)} ex (Transmutation ${t} + Augmentation ${a}, poe.ninja)` : "a fraction of an exalt";
+      document.getElementById("league").textContent = `League: ${league}. Prices from poe.ninja, updated ${new Date(p.updatedAt).toLocaleString()}.`;
+      render();
+    }).catch(() => { document.getElementById("cost").textContent = "a fraction of an exalt"; });
+  </script>
+</body>
+</html>

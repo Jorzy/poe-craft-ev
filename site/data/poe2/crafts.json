@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T21:48:45.372Z",
+ "generatedAt": "2026-12-17T06:47:59.426Z",
  "recipes": {},
  "fallbackPrices": {},
  "crafts": [
@@ -4195,6 +4195,50 @@
          300
         ]
        ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem-reshape-20",
+   "name": "Level 20 skill gem → Hooded One reshape → Uncut Skill Gem (Level 20)",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "Buy the cheapest uncorrupted level 20 skill gem, have The Hooded One reshape it into an Uncut Skill Gem (Level 20) for gold, and sell that on the exchange. The gold cost isn't counted. Check the gem is a skill gem, not a spirit gem (a spirit gem becomes an Uncut Spirit Gem, worth less), and that it isn't corrupted.",
+   "steps": [
+    "Buy an uncorrupted level 20 skill gem – the cheapest any skill (the base link opens the search).",
+    "The Hooded One: reshape it into an uncut gem (costs gold). Test with one first.",
+    "Sell the Uncut Skill Gem (Level 20) on the currency exchange."
+   ],
+   "sellNinja": "Uncut Skill Gem (Level 20)",
+   "methods": [
+    {
+     "id": "reshape",
+     "name": "The Hooded One: reshape",
+     "base": {
+      "trade": {
+       "category": "gem.activegem",
+       "rarity": "any",
+       "corrupted": false,
+       "gemLevel": [
+        20,
+        20
+       ]
+      },
+      "note": "Uncorrupted level 20 skill gem, any skill (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Reshape into an uncut gem (gold, not counted)",
+       "cost": [],
        "chance": 1
       }
      ]

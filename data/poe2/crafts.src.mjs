@@ -184,7 +184,27 @@ function gems() {
     sellLow: true,
     methods: [{ id: "vaal", name: "Vaal level 19 gems", stages: [STAGE19] }],
   }));
-  return [...hit, ...SKILLS.map((g) => ({
+  // Reshaping (new in 1.0, patch notes): "The Hooded One can now reshape your skill and support gems in exchange for
+  // gold, turning them into an uncut gem" of the same level. So any uncorrupted level 20 skill gem that sells for less
+  // than an Uncut Skill Gem (Level 20) is profit (17 Dec 2026: 531 ex). Corrupted gems are assumed not to reshape
+  // (the owner). The gold cost isn't known, so it isn't counted. The base search is any skill gem: a spirit gem in it
+  // would reshape into an Uncut Spirit Gem (Level 20), worth less.
+  const reshape = {
+    id: "p2-gem-reshape-20", name: "Level 20 skill gem → Hooded One reshape → Uncut Skill Gem (Level 20)", group: "Gem", category: "Skill Gem", tier: "$$", phases: ["v1", "mid", "late"],
+    summary: "Buy the cheapest uncorrupted level 20 skill gem, have The Hooded One reshape it into an Uncut Skill Gem (Level 20) for gold, and sell that on the exchange. The gold cost isn't counted. Check the gem is a skill gem, not a spirit gem (a spirit gem becomes an Uncut Spirit Gem, worth less), and that it isn't corrupted.",
+    steps: [
+      "Buy an uncorrupted level 20 skill gem – the cheapest any skill (the base link opens the search).",
+      "The Hooded One: reshape it into an uncut gem (costs gold). Test with one first.",
+      "Sell the Uncut Skill Gem (Level 20) on the currency exchange.",
+    ],
+    sellNinja: "Uncut Skill Gem (Level 20)",
+    methods: [{
+      id: "reshape", name: "The Hooded One: reshape",
+      base: { trade: { category: "gem.activegem", rarity: "any", corrupted: false, gemLevel: [20, 20] }, note: "Uncorrupted level 20 skill gem, any skill (trade, 2nd cheapest)" },
+      stages: [{ label: "Reshape into an uncut gem (gold, not counted)", cost: [], chance: 1 }],
+    }],
+  };
+  return [reshape, ...hit, ...SKILLS.map((g) => ({
     id: `p2-gem21-${slug(g)}`, name: `${g}: level 21 gem (cheap gem +1 corrupt, then level 20 uncut)`, group: "Gem", category: "Skill Gem", tier: "$$", phases: ["mid", "late"],
     summary: `Level 21 ${g}, 20 % quality, 4 support sockets: engrave cheap uncut gems (any level the skill allows), quality and Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut – the +1 stays. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. Needs a level 90 character with ${REQ[SKILL_REQ[g]]}: the gem must be equipped to level it with the uncut gem.`,
     steps: [

@@ -56,7 +56,9 @@ ul.used li { margin-bottom: 3px; }
 .ms-opt, .controls .ms-opt, .scout .bar .ms-opt { display: flex; flex-direction: row; align-items: center; gap: 6px; font-size: 13px; color: var(--text); padding: 3px 6px; border-radius: 4px; white-space: nowrap; cursor: pointer; }
 .ms-opt:hover { background: var(--panel-2); }
 .ms-opt input, .controls .ms-opt input { margin: 0; padding: 0; width: auto; background: none; border: 0; accent-color: var(--accent); }
-.ms-clear { margin-top: 4px; background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 4px; padding: 3px 6px; font: inherit; font-size: 12px; cursor: pointer; }
+.ms-bar { display: flex; gap: 4px; padding: 0 2px 4px; margin-bottom: 2px; border-bottom: 1px solid var(--line); }
+.ms-act { flex: 1; background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 4px; padding: 2px 6px; font: inherit; font-size: 12px; cursor: pointer; }
+.ms-act:hover { color: var(--accent); border-color: var(--accent); }
 #q { min-width: 240px; flex: 1 1 240px; }
 
 main { padding: 8px 24px 24px; overflow-x: auto; }

@@ -574,7 +574,8 @@ function renderTabChrome() {
   const cats = [...new Set(ROWS.filter(inTab).map((r) => r.c.category))].sort();
   const was = picked("category"), saved = SETTINGS.ui?.filters?.category;
   const cur = new Set(was.length ? was : Array.isArray(saved) ? saved : saved ? [saved] : []);
-  $("category").innerHTML = cats.map((c) => `<option${cur.has(c) ? " selected" : ""}>${esc(c)}</option>`).join("");
+  // nothing saved = all ticked; a slot this tab didn't have before starts ticked only then
+  $("category").innerHTML = cats.map((c) => `<option${!cur.size || cur.has(c) ? " selected" : ""}>${esc(c)}</option>`).join("");
   MultiSelect.enhance($("category"));
 }
 

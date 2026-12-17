@@ -1,17 +1,24 @@
 // Checkbox dropdown on top of a <select multiple>: the select keeps the state (its id, options and selection),
-// this draws a button and a list of checkboxes. Nothing ticked means "all". Changing a box fires "input" and
-// "change" on the select, so code that listens to the select keeps working.
+// this draws a button and a list of checkboxes. Every box ticked means "all" – untick what you don't want to see
+// (owner, 17 Dec 2026: "untick Gem" instead of ticking everything else). No box ticked shows nothing.
+// Changing a box fires "input" and "change" on the select, so code that listens to the select keeps working.
 //   MultiSelect.enhance(select)  – once; again after the options changed, to redraw
-//   MultiSelect.values(select)   – the ticked values
-//   MultiSelect.set(select, [values])
+//   MultiSelect.values(select)   – [] when all are ticked (= no filter), [NONE] when none, else the ticked values
+//   MultiSelect.set(select, [values])  – [] or nothing = all ticked
 (function () {
+  const NONE = "\u0000none"; // matches no item
   const realValues = (sel) => [...sel.options].filter((o) => o.value !== "");
+  const valuesOf = (sel) => {
+    const opts = realValues(sel), on = opts.filter((o) => o.selected);
+    return on.length === opts.length ? [] : on.length === 0 ? [NONE] : on.map((o) => o.value);
+  };
 
   function enhance(sel) {
     if (sel._ms) { sel._ms.refresh(); return sel._ms; }
     sel.multiple = true;
     sel.hidden = true;
-    for (const o of [...sel.options]) if (o.value === "") o.remove(); // the old "All" option: nothing ticked is all now
+    for (const o of [...sel.options]) if (o.value === "") o.remove(); // the old "All" option
+    if (!sel.selectedOptions.length) for (const o of sel.options) o.selected = true; // start with all
     // a <label> around it would forward clicks on the checkboxes to the button – make it a plain field
     const parent = sel.parentElement;
     if (parent && parent.tagName === "LABEL") {
@@ -37,6 +44,17 @@
     function refresh() {
       const opts = realValues(sel);
       pop.replaceChildren();
+      const bar = document.createElement("div");
+      bar.className = "ms-bar";
+      for (const [act, text] of [["all", "All"], ["none", "None"]]) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "ms-act";
+        b.dataset.act = act;
+        b.textContent = text;
+        bar.appendChild(b);
+      }
+      pop.appendChild(bar);
       opts.forEach((o, i) => {
         const l = document.createElement("label");
         l.className = "ms-opt";
@@ -47,17 +65,15 @@
         l.append(cb, document.createTextNode(" " + o.textContent));
         pop.appendChild(l);
       });
-      const on = opts.filter((o) => o.selected);
-      if (on.length) {
-        const clear = document.createElement("button");
-        clear.type = "button";
-        clear.className = "ms-clear";
-        clear.textContent = "Clear (show all)";
-        pop.appendChild(clear);
-      }
-      btn.textContent = on.length === 0 ? "All" : on.length === 1 ? on[0].textContent : `${on.length} selected`;
-      btn.title = on.length ? on.map((o) => o.textContent).join(", ") : "All – tick one or more to filter";
-      btn.classList.toggle("on", on.length > 0);
+      const on = opts.filter((o) => o.selected), off = opts.filter((o) => !o.selected);
+      btn.textContent = !off.length ? "All"
+        : !on.length ? "None"
+        : on.length === 1 ? on[0].textContent
+        : off.length === 1 ? `All but ${off[0].textContent}`
+        : off.length < on.length ? `All but ${off.length}`
+        : `${on.length} selected`;
+      btn.title = !off.length ? "All – untick what you don't want to see" : `Showing: ${on.map((o) => o.textContent).join(", ") || "nothing"}`;
+      btn.classList.toggle("on", off.length > 0);
     }
     // the boxes' own input events would reach the page's filter listeners before the select changed
     pop.addEventListener("input", (e) => e.stopPropagation());
@@ -70,8 +86,9 @@
       fire();
     });
     pop.addEventListener("click", (e) => {
-      if (!e.target.classList.contains("ms-clear")) return;
-      for (const o of sel.options) o.selected = false;
+      const act = e.target.dataset?.act;
+      if (!act) return;
+      for (const o of realValues(sel)) o.selected = act === "all";
       refresh();
       fire();
     });
@@ -85,10 +102,11 @@
 
     sel._ms = {
       refresh,
-      values: () => realValues(sel).filter((o) => o.selected).map((o) => o.value),
+      values: () => valuesOf(sel),
       set(v) {
-        const s = new Set(Array.isArray(v) ? v : v ? [v] : []);
-        for (const o of sel.options) o.selected = s.has(o.value);
+        const list = Array.isArray(v) ? v : v ? [v] : [];
+        const s = new Set(list);
+        for (const o of realValues(sel)) o.selected = !list.length || s.has(o.value);
         refresh();
       },
     };
@@ -97,8 +115,9 @@
   }
 
   window.MultiSelect = {
+    NONE,
     enhance,
-    values: (sel) => (sel._ms ? sel._ms.values() : [...sel.selectedOptions].map((o) => o.value).filter((v) => v !== "")),
+    values: (sel) => (sel._ms ? sel._ms.values() : valuesOf(sel)),
     set: (sel, v) => enhance(sel).set(v),
   };
 })();

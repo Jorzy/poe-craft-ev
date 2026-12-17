@@ -4,6 +4,9 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const SEEN_KEY = "poe-craft-ev.scout.lastVisit";
 const UI_KEY = "poe-craft-ev.scout.ui";
 let DATA = null;
+// PoE 1 or PoE 2, shared with the main page: ?game=poe2 in the address, otherwise the last choice there
+const GAME_KEY = "poe-craft-ev.game";
+let GAME = (new URLSearchParams(location.search).get("game") || localStorage.getItem(GAME_KEY)) === "poe2" ? "poe2" : "poe1";
 const lastVisit = localStorage.getItem(SEEN_KEY) || "";
 
 function ago(iso) {
@@ -18,7 +21,6 @@ function card(x) {
     <div class="meta">
       <span>${x.src === "reddit" ? "Reddit" : "YouTube"} · ${esc(x.who)}</span>
       <span>${ago(x.at)}</span>
-      ${x.game ? `<span class="tag">${x.game === "poe2" ? "PoE 2" : "PoE 1"}</span>` : ""}
       ${x.tags.map((t) => `<span class="tag ${t === "money" ? "money" : t === "craft" ? "craft" : ""}">${esc(t)}</span>`).join("")}
       ${x.hidden ? `<span class="tag gem" title="Few votes, but it talks about money and crafting – easy to miss">overlooked?</span>` : ""}
       ${isNew ? `<span class="tag" style="color: var(--accent)">new</span>` : ""}
@@ -30,9 +32,10 @@ function card(x) {
 }
 
 function render() {
-  const ui = { game: $("game").value, src: $("src").value, tag: $("tag").value, sort: $("sort").value };
+  const ui = { src: $("src").value, tag: $("tag").value, sort: $("sort").value };
   localStorage.setItem(UI_KEY, JSON.stringify(ui));
-  let items = DATA.items.filter((x) => (!ui.game || x.game === ui.game) && (!ui.src || x.src === ui.src) && (!ui.tag || x.tags.includes(ui.tag)));
+  // items whose game the scout couldn't tell show in both
+  let items = DATA.items.filter((x) => (!x.game || x.game === GAME) && (!ui.src || x.src === ui.src) && (!ui.tag || x.tags.includes(ui.tag)));
   if (ui.sort === "rel") items = [...items].sort((a, b) => b.relevance - a.relevance || b.at.localeCompare(a.at));
   if (!items.length) { $("list").innerHTML = `<p class="status-line">Nothing matches.</p>`; return; }
   if (ui.sort === "rel") { $("list").innerHTML = items.map(card).join(""); return; }
@@ -45,6 +48,17 @@ function render() {
   $("list").innerHTML = html;
 }
 
+function setGame(g) {
+  GAME = g;
+  try { localStorage.setItem(GAME_KEY, g); } catch { /* private mode */ }
+  document.querySelectorAll("#game button[data-game]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.game === g)));
+  const u = new URL(location.href);
+  if (g === "poe2") u.searchParams.set("game", "poe2"); else u.searchParams.delete("game");
+  history.replaceState(null, "", u.toString());
+  $("home").href = g === "poe2" ? "./?game=poe2" : "./";
+  document.title = `PoE ${g === "poe2" ? "2 " : ""}Craft EV – Scout`;
+}
+
 async function load() {
   try {
     DATA = await (await fetch(`data/scout.json?t=${Date.now()}`)).json();
@@ -54,8 +68,10 @@ async function load() {
   }
   const s = DATA.status || {};
   $("status").innerHTML = `Updated ${ago(DATA.generatedAt)} · ${DATA.items.length} items<br>YouTube: ${esc(s.youtube)} · Reddit: ${esc(s.reddit)} · YouTube search: ${esc(s.youtubeSearch)}`;
-  try { const ui = JSON.parse(localStorage.getItem(UI_KEY) || "{}"); for (const k of ["game", "src", "tag", "sort"]) if (ui[k] != null) $(k).value = ui[k]; } catch { /* defaults */ }
-  for (const k of ["game", "src", "tag", "sort"]) $(k).addEventListener("change", render);
+  try { const ui = JSON.parse(localStorage.getItem(UI_KEY) || "{}"); for (const k of ["src", "tag", "sort"]) if (ui[k] != null) $(k).value = ui[k]; } catch { /* defaults */ }
+  for (const k of ["src", "tag", "sort"]) $(k).addEventListener("change", render);
+  setGame(GAME);
+  document.querySelectorAll("#game button[data-game]").forEach((b) => b.addEventListener("click", () => { setGame(b.dataset.game); render(); }));
   render();
   // the next visit highlights what was found after this one
   localStorage.setItem(SEEN_KEY, DATA.generatedAt);

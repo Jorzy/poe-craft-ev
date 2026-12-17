@@ -26,14 +26,19 @@
 <body>
   <header class="top">
     <div class="brand">
-      <h1><a href="./" style="color: inherit">PoE Craft EV</a> · Scout</h1>
+      <div class="titlerow" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <h1><a id="home" href="./" style="color: inherit">PoE Craft EV</a> · Scout</h1>
+        <div id="game" class="gameswitch" role="group" aria-label="Game">
+          <button type="button" data-game="poe1" aria-pressed="true">PoE 1</button>
+          <button type="button" data-game="poe2" aria-pressed="false">PoE 2</button>
+        </div>
+      </div>
       <p class="sub">New videos and Reddit posts that may hold a money-making or crafting idea – ranked by what they talk about, not by votes</p>
     </div>
     <div class="status-line" id="status"></div>
   </header>
   <main class="scout">
     <div class="bar">
-      <label>Game <select id="game"><option value="">All</option><option value="poe1">PoE 1</option><option value="poe2">PoE 2</option></select></label>
       <label>Source <select id="src"><option value="">All</option><option value="youtube">YouTube</option><option value="reddit">Reddit</option></select></label>
       <label>Topic <select id="tag"><option value="">All</option><option value="money">Money</option><option value="craft">Crafting</option><option value="farm">Farming</option><option value="guide">Guides</option><option value="league start">League start</option></select></label>
       <label>Sort <select id="sort"><option value="seen">Newest found</option><option value="rel">Most relevant</option></select></label>

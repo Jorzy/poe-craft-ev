@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-16T22:27:08.168Z",
- "candidates": 818,
- "covered": 508,
+ "generatedAt": "2026-12-17T04:22:18.001Z",
+ "candidates": 817,
+ "covered": 529,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -3164,6 +3164,149 @@
    "total": 234,
    "min": 126,
    "hits": []
+  },
+  "Nuro's Harp": {
+   "at": "2026-12-17T04:01:19.227Z",
+   "total": 129,
+   "min": 181,
+   "hits": []
+  },
+  "Rigwald's Curse": {
+   "at": "2026-12-17T04:02:22.180Z",
+   "total": 57,
+   "min": 784,
+   "hits": [
+    "IncreasedAttackSpeed",
+    "ChaosResistance",
+    "AllResistancesCorrupted"
+   ]
+  },
+  "Rime Gaze": {
+   "at": "2026-12-17T04:03:25.308Z",
+   "total": 103,
+   "min": 431,
+   "hits": []
+  },
+  "Witchbane": {
+   "at": "2026-12-17T04:04:28.230Z",
+   "total": 32,
+   "min": 200,
+   "hits": []
+  },
+  "The Brass Dome": {
+   "at": "2026-12-17T04:05:31.333Z",
+   "total": 38,
+   "min": 1917,
+   "hits": []
+  },
+  "Badge of the Brotherhood": {
+   "at": "2026-12-17T04:06:34.307Z",
+   "total": 54,
+   "min": 5076,
+   "hits": []
+  },
+  "Geofri's Baptism": {
+   "at": "2026-12-17T04:07:17.036Z",
+   "total": 160,
+   "min": 126,
+   "hits": []
+  },
+  "Bear's Girdle": {
+   "at": "2026-12-17T04:08:20.715Z",
+   "total": 39,
+   "min": 176,
+   "hits": []
+  },
+  "Kaom's Binding": {
+   "at": "2026-12-17T04:09:34.212Z",
+   "total": 215,
+   "min": 287,
+   "hits": []
+  },
+  "Dead Reckoning": {
+   "at": "2026-12-17T04:10:26.728Z",
+   "total": 33,
+   "min": 200,
+   "hits": []
+  },
+  "The Red Dream": {
+   "at": "2026-12-17T04:10:47.751Z",
+   "total": 3,
+   "min": 3224,
+   "hits": []
+  },
+  "Lioneye's Vision": {
+   "at": "2026-12-17T04:11:57.914Z",
+   "total": 150,
+   "min": 459,
+   "hits": []
+  },
+  "Squirming Terror": {
+   "at": "2026-12-17T04:13:11.394Z",
+   "total": 186,
+   "min": 864,
+   "hits": [
+    "CannotBeIgnited"
+   ]
+  },
+  "Drillneck": {
+   "at": "2026-12-17T04:14:14.364Z",
+   "total": 157,
+   "min": 189,
+   "hits": []
+  },
+  "Maloney's Mechanism": {
+   "at": "2026-12-17T04:15:07.057Z",
+   "total": 18,
+   "min": 1857,
+   "hits": []
+  },
+  "Relentless Fury": {
+   "at": "2026-12-17T04:16:09.983Z",
+   "total": 219,
+   "min": 98,
+   "hits": [
+    "AreaOfEffect"
+   ]
+  },
+  "Ylfeban's Trickery": {
+   "at": "2026-12-17T04:17:23.470Z",
+   "total": 100,
+   "min": 431,
+   "hits": []
+  },
+  "Ambu's Charge": {
+   "at": "2026-12-17T04:18:47.880Z",
+   "total": 163,
+   "min": 195,
+   "hits": []
+  },
+  "Agnerod South": {
+   "at": "2026-12-17T04:19:50.936Z",
+   "total": 93,
+   "min": 522,
+   "hits": []
+  },
+  "Waxen Soul": {
+   "at": "2026-12-17T04:20:01.510Z",
+   "total": 1,
+   "min": 3393,
+   "hits": []
+  },
+  "Cloak of Defiance": {
+   "at": "2026-12-17T04:21:04.609Z",
+   "total": 72,
+   "min": 1056,
+   "hits": [
+    "IncreasedSocketedAoEGemLevel",
+    "LocalIncreaseSocketedGemLevel"
+   ]
+  },
+  "Ravenous Passion": {
+   "at": "2026-12-17T04:22:18.000Z",
+   "total": 129,
+   "min": 764,
+   "hits": []
   }
  },
  "pairs": [
@@ -3340,6 +3483,32 @@
    "at": "2026-12-16T04:31:42.255Z"
   },
   {
+   "name": "Cloak of Defiance",
+   "type": "Lacquered Garb",
+   "slot": "Body Armour",
+   "sockets": true,
+   "basePrice": 8,
+   "baseListings": 521,
+   "mod": "V2SocketedAoEGemCorrupted",
+   "modType": "IncreasedSocketedAoEGemLevel",
+   "text": "+# to Level of Socketed AoE Gems",
+   "tradeId": "implicit.stat_2551600084",
+   "weight": 1000,
+   "pool": 20500,
+   "level": 20,
+   "p": 0.01219512,
+   "breakEven": 703.86,
+   "seen": [
+    8482.95,
+    9694.8,
+    9694.8,
+    12118.5,
+    18662.49
+   ],
+   "cheaper": 0,
+   "at": "2026-12-17T04:20:32.974Z"
+  },
+  {
    "name": "Triumvirate Authority",
    "type": "Unset Ring",
    "slot": "Ring",
@@ -3435,6 +3604,31 @@
    ],
    "cheaper": 0,
    "at": "2026-12-14T01:50:22.757Z"
+  },
+  {
+   "name": "Rigwald's Curse",
+   "type": "Wolf Alpha Talisman",
+   "slot": "Amulet",
+   "sockets": false,
+   "basePrice": 4,
+   "baseListings": 588,
+   "mod": "V2ChaosResistanceCorrupted",
+   "modType": "ChaosResistance",
+   "text": "+#% to Chaos Resistance",
+   "tradeId": "implicit.stat_2923486259",
+   "weight": 500,
+   "pool": 28500,
+   "level": 1,
+   "p": 0.00438596,
+   "breakEven": 1045.08,
+   "seen": [
+    7271.1,
+    7271.1,
+    12118.5,
+    19389.6
+   ],
+   "cheaper": 0,
+   "at": "2026-12-17T04:02:01.153Z"
   },
   {
    "name": "Incandescent Heart",
@@ -3769,6 +3963,32 @@
    "at": "2026-12-13T22:38:45.008Z"
   },
   {
+   "name": "Squirming Terror",
+   "type": "Unset Ring",
+   "slot": "Ring",
+   "sockets": false,
+   "basePrice": 4,
+   "baseListings": 544,
+   "mod": "V2AvoidIgniteCorrupted",
+   "modType": "CannotBeIgnited",
+   "text": "Cannot be Ignited",
+   "tradeId": "implicit.stat_331731406",
+   "weight": 1000,
+   "pool": 31400,
+   "level": 40,
+   "p": 0.00796178,
+   "breakEven": 575.71,
+   "seen": [
+    2423.7,
+    2423.7,
+    2908.44,
+    2908.44,
+    3393.18
+   ],
+   "cheaper": 0,
+   "at": "2026-12-17T04:12:39.792Z"
+  },
+  {
    "name": "Skysunder",
    "type": "Exquisite Blade",
    "slot": "Two Handed Sword",
@@ -3891,6 +4111,31 @@
    "at": "2026-12-10T22:32:09.020Z"
   },
   {
+   "name": "Rigwald's Curse",
+   "type": "Wolf Alpha Talisman",
+   "slot": "Amulet",
+   "sockets": false,
+   "basePrice": 4,
+   "baseListings": 588,
+   "mod": "V2AttackSpeedCorrupted",
+   "modType": "IncreasedAttackSpeed",
+   "text": "#% increased Attack Speed",
+   "tradeId": "implicit.stat_681332047",
+   "weight": 1000,
+   "pool": 28500,
+   "level": 1,
+   "p": 0.00877193,
+   "breakEven": 522.54,
+   "seen": [
+    1211.85,
+    1938.96,
+    2423.7,
+    2423.7
+   ],
+   "cheaper": 1,
+   "at": "2026-12-17T04:01:50.633Z"
+  },
+  {
    "name": "Legacy of Fury",
    "type": "Wyrmscale Boots",
    "slot": "Boots",
@@ -3967,6 +4212,32 @@
    ],
    "cheaper": 0,
    "at": "2026-12-15T22:29:07.468Z"
+  },
+  {
+   "name": "Cloak of Defiance",
+   "type": "Lacquered Garb",
+   "slot": "Body Armour",
+   "sockets": true,
+   "basePrice": 8,
+   "baseListings": 521,
+   "mod": "V2GemLevelCorrupted",
+   "modType": "LocalIncreaseSocketedGemLevel",
+   "text": "+# to Level of Socketed Gems",
+   "tradeId": "implicit.stat_2843100721",
+   "weight": 1000,
+   "pool": 20500,
+   "level": 1,
+   "p": 0.01219512,
+   "breakEven": 703.86,
+   "seen": [
+    2181.33,
+    2423.7,
+    2423.7,
+    2423.7,
+    2666.07
+   ],
+   "cheaper": 0,
+   "at": "2026-12-17T04:20:43.431Z"
   },
   {
    "name": "Bitterbind Point",
@@ -4093,6 +4364,29 @@
    ],
    "cheaper": 0,
    "at": "2026-12-16T10:28:17.813Z"
+  },
+  {
+   "name": "Rigwald's Curse",
+   "type": "Wolf Alpha Talisman",
+   "slot": "Amulet",
+   "sockets": false,
+   "basePrice": 4,
+   "baseListings": 588,
+   "mod": "V2AllResistancesCorrupted",
+   "modType": "AllResistancesCorrupted",
+   "text": "+#% to all Elemental Resistances",
+   "tradeId": "implicit.stat_2901986750",
+   "weight": 1000,
+   "pool": 28500,
+   "level": 1,
+   "p": 0.00877193,
+   "breakEven": 522.54,
+   "seen": [
+    1211.85,
+    1696.59
+   ],
+   "cheaper": 1,
+   "at": "2026-12-17T04:02:22.180Z"
   },
   {
    "name": "Ancestral Vision",
@@ -4318,6 +4612,32 @@
    ],
    "cheaper": 0,
    "at": "2026-12-13T13:36:10.823Z"
+  },
+  {
+   "name": "Relentless Fury",
+   "type": "Decorative Axe",
+   "slot": "One Handed Axe",
+   "sockets": true,
+   "basePrice": 1,
+   "baseListings": 534,
+   "mod": "V2IncreasedAreaOfEffect1hCorrupted",
+   "modType": "AreaOfEffect",
+   "text": "#% increased Area of Effect",
+   "tradeId": "implicit.stat_280731498",
+   "weight": 1000,
+   "pool": 10250,
+   "level": 1,
+   "p": 0.02439024,
+   "breakEven": 64.93,
+   "seen": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "cheaper": 1,
+   "at": "2026-12-17T04:15:48.932Z"
   }
  ]
 }

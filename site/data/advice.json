@@ -121,13 +121,41 @@
     },
     {
      "game": "poe1",
-     "title": "Fractured bases",
-     "status": "guide",
-     "text": "A fractured mod can never be removed, so a base with a fractured T1 mod is a safe start for any spam method. Fracture with a Fracturing Orb or a Fractured Fossil. The site's Fractured Bases tab lists the best ones and uses the cheaper of buying the base or fracturing it yourself.",
-     "prices": [
-      "Fracturing Orb"
+     "title": "From a fractured base to a finished rare",
+     "status": "tested",
+     "steps": [
+      "Buy a base with a fractured mod you want – ideally the one with the lowest weight, since it is the hardest to hit later. In practice the price usually decides.",
+      "Work on the OTHER side: fractured prefix → build the suffixes first, and vice versa.",
+      "Essence spam or fossils until you have the two mods you want on that side.",
+      "The last mod on that side: usually slam it (Exalted Orb) rather than bench craft it – then the bench stays free to block mods later.",
+      "Eldritch currency to hit the two mods still missing (Eldritch Chaos / Exalted / Annulment work on one side only – the base needs Exarch and Eater implicits).",
+      "Bench craft the last mod."
      ],
-     "source": "the owner"
+     "text": "A fractured mod can never be removed, so every reroll keeps it. Fracture it yourself with a Fracturing Orb or a Fractured Fossil when that is cheaper – the Fractured Bases tab shows both costs and uses the cheaper.",
+     "prices": [
+      "Fracturing Orb",
+      "Exalted Orb",
+      "Eldritch Chaos Orb",
+      "Eldritch Exalted Orb"
+     ],
+     "source": "the owner (Dec 2026)"
+    },
+    {
+     "game": "poe1",
+     "title": "Body armour where defence is everything",
+     "status": "tested",
+     "steps": [
+      "Buy a body armour with a fractured T1 mod that is NOT the flat armour / evasion / energy shield one (e.g. T1 life or a T1 suffix).",
+      "Fossils until triple T1 defence, or T1 + T2 – a fairly likely hit.",
+      "Eldritch currency for the two suffixes you want.",
+      "Bench craft the last mod."
+     ],
+     "text": "The defence mods carry the value of a body armour, so the fossils go after those and the fractured mod covers something else.",
+     "prices": [
+      "Eldritch Chaos Orb",
+      "Eldritch Exalted Orb"
+     ],
+     "source": "the owner (Dec 2026)"
     }
    ]
   },

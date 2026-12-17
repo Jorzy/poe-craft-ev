@@ -30,6 +30,22 @@
     },
     {
      "game": "poe2",
+     "title": "Same route with a Perfect Essence mod",
+     "status": "tested",
+     "steps": [
+      "Orb of Transmutation + Orb of Augmentation for the two mods you want – or buy that magic base.",
+      "Regal Orb → rare.",
+      "Perfect Essence: it works on a rare – removes a mod and adds its own, stronger mod (an omen can pick which side is removed).",
+      "Desecrate and Exalt to fill the rest, as in the route above."
+     ],
+     "text": "Use this when the normal essence mod isn't good enough and you want the Perfect one.",
+     "prices": [
+      "Regal Orb"
+     ],
+     "source": "the owner (Dec 2026)"
+    },
+    {
+     "game": "poe2",
      "title": "Fracture a T1 mod at 1 in 4",
      "status": "guide",
      "steps": [
@@ -128,7 +144,7 @@
       "Work on the OTHER side: fractured prefix → build the suffixes first, and vice versa.",
       "Essence spam or fossils until you have the two mods you want on that side.",
       "The last mod on that side: usually slam it (Exalted Orb) rather than bench craft it – then the bench stays free to block mods later.",
-      "Eldritch currency to hit the two mods still missing (Eldritch Chaos / Exalted / Annulment work on one side only – the base needs Exarch and Eater implicits).",
+      "Eldritch currency to hit the two mods still missing (Eldritch Chaos / Exalted / Annulment work on one side only – the base needs Exarch and Eater implicits). Before each slam, bench craft a mod you don't want the slam to hit (often an attribute such as Dexterity or Intelligence – check the weights on Craft of Exile): a crafted mod's group can't be rolled, so the slam lands on something else. Remove it before the last bench craft.",
       "Bench craft the last mod."
      ],
      "text": "A fractured mod can never be removed, so every reroll keeps it. Fracture it yourself with a Fracturing Orb or a Fractured Fossil when that is cheaper – the Fractured Bases tab shows both costs and uses the cheaper.",
@@ -147,7 +163,7 @@
      "steps": [
       "Buy a body armour with a fractured T1 mod that is NOT the flat armour / evasion / energy shield one (e.g. T1 life or a T1 suffix).",
       "Fossils until triple T1 defence, or T1 + T2 – a fairly likely hit.",
-      "Eldritch currency for the two suffixes you want.",
+      "Eldritch currency for the two suffixes you want. Before each slam, bench craft a mod you don't want the slam to hit (often an attribute such as Dexterity or Intelligence – check the weights on Craft of Exile): a crafted mod's group can't be rolled, so the slam lands on something else. Remove it before the last bench craft.",
       "Bench craft the last mod."
      ],
      "text": "The defence mods carry the value of a body armour, so the fossils go after those and the fractured mod covers something else.",

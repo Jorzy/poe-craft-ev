@@ -19,6 +19,7 @@
 // Essence values from poe2db (1.0 class pages); trade's "Adds # to # Physical Damage" filters the
 // average of the two numbers.
 
+import { readFileSync } from "node:fs";
 import { essenceScan } from "./essence-scan.src.mjs";
 
 export const recipes = {};
@@ -234,22 +235,13 @@ function gems() {
 // the unrevealed desecrated mod makes 4 mods, enough for a Fracturing Orb, and a fracture can't hit it – so the
 // wanted mod is fractured 1 time in 3. A miss fractures another mod, so the next try needs a new base (restart).
 // No mod weights needed (RePoE's PoE 2 weights are placeholders). Bones: Preserved Jawbone on weapons, Preserved
-// Rib on armour. T1 values from RePoE 1.0.0.4. Buying a base with more mods and annulling is left out (the owner:
+// Rib on armour, Preserved Collarbone on jewellery. T1 values from RePoE. Buying a base with more mods and annulling is left out (the owner:
 // a case-by-case risk). Buy search: rare, the mod, exactly 3 mods, a free slot on the other side, nothing fractured.
 function fracture() {
-  const PHYS1 = { text: "#% increased Physical Damage", min: 170, label: "T1 170%+ increased Physical Damage" };
-  const C = [ // [id, label, slot, type or category, bone, side of the wanted mod, mod]
-    ["gemini-phys", "Gemini Crossbow", "Weapon", { type: "Gemini Crossbow" }, "Preserved Jawbone", "prefix", PHYS1],
-    ["bow-phys", "Bow", "Weapon", { category: "weapon.bow" }, "Preserved Jawbone", "prefix", PHYS1],
-    ["qstaff-phys", "Quarterstaff", "Weapon", { category: "weapon.warstaff" }, "Preserved Jawbone", "prefix", PHYS1],
-    ["staff-spell4", "Staff", "Weapon", { category: "weapon.staff" }, "Preserved Jawbone", "prefix", { text: "# to Level of all Spell Skills", min: 4, label: "+4 to Level of all Spell Skills" }],
-    ["wand-spell3", "Wand", "Weapon", { category: "weapon.wand" }, "Preserved Jawbone", "prefix", { text: "# to Level of all Spell Skills", min: 3, label: "+3 to Level of all Spell Skills" }],
-    ["boots-ms35", "Boots", "Boots", { category: "armour.boots" }, "Preserved Rib", "prefix", { text: "#% increased Movement Speed", min: 35, label: "35% increased Movement Speed" }],
-    ["body-life225", "Body Armour", "Body Armour", { category: "armour.chest" }, "Preserved Rib", "prefix", { text: "# to maximum Life", min: 225, label: "T1 +225 or more maximum Life" }],
-    ["2hsword-melee5", "Two-Handed Sword", "Weapon", { category: "weapon.twosword" }, "Preserved Jawbone", "suffix", { text: "# to Level of all Melee Skills", min: 5, label: "+5 to Level of all Melee Skills" }],
-    ["bow-proj4", "Bow", "Weapon", { category: "weapon.bow" }, "Preserved Jawbone", "suffix", { text: "# to Level of all Projectile Skills", min: 4, label: "+4 to Level of all Projectile Skills" }],
-    ["xbow-proj5", "Crossbow", "Weapon", { category: "weapon.crossbow" }, "Preserved Jawbone", "suffix", { text: "# to Level of all Projectile Skills", min: 5, label: "+5 to Level of all Projectile Skills" }],
-  ];
+  // candidates: scripts/gen-fracture2.mjs → data/poe2/fracture-scan.json (every class × mod worth fracturing, T1
+  // from RePoE PoE 2). Searched by item class (trade category), so one class's searches group into a few.
+  const { candidates } = JSON.parse(readFileSync(new URL("./fracture-scan.json", import.meta.url), "utf8"));
+  const C = candidates.map((c) => [c.id, c.label, c.slot, { category: c.category }, c.bone, c.side, { text: c.text, min: c.min, label: c.modLabel }]);
   return C.map(([id, label, slot, base, bone, side, m]) => {
     const other = side === "prefix" ? "suffix" : "prefix";
     const omen = side === "prefix" ? "Omen of Dextral Necromancy" : "Omen of Sinistral Necromancy";

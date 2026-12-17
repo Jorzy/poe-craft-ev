@@ -517,7 +517,9 @@ function buildRows() {
     const cur = evalCraft(ctx, c);
     const r = {
       c, cur, t: cur.t, sellC: cur.sellC, sellSrc: cur.sellSrc, profit: cur.profit, margin: cur.margin,
-      listings: c.sellNinja ? DATA.prices.prices[c.sellNinja]?.v ?? null : cur.t?.entry?.total ?? null,
+      listings: c.sellNinja ? DATA.prices.prices[c.sellNinja]?.v ?? null : cur.t?.entry?.total ?? cur.t?.entry?.totalMin ?? null,
+      // grouped scan searches only know a lower bound when they didn't see every listing
+      listingsMin: !c.sellNinja && cur.t?.entry?.total == null && cur.t?.entry?.totalMin != null,
       search: [c.name, c.category, c.summary, ...(c.sell?.notables || []), ...((c.sell?.anyOf || []).map((x) => x.text))].join(" ").toLowerCase(),
     };
     r.risk = simulate(cur.best, cur.sellC);
@@ -647,7 +649,7 @@ function rowHtml(r, group = null, level = 0) {
     <td class="num ${lossCls}" title="Share of simulated runs that cost more than the sell price">${risk?.loss == null ? '<span class="muted">–</span>' : pct(risk.loss)}</td>
     <td><span class="conf conf${r.conf.level}" title="${esc(r.conf.reasons.join("\n"))}">${r.conf.label}</span></td>
     <td class="trendcell">${sparkline(r.trend)}</td>
-    <td class="num">${r.listings ?? '<span class="muted">–</span>'}${staleHtml(r.t)}${salesCellHtml(r.t)}</td>
+    <td class="num">${r.listings == null ? '<span class="muted">–</span>' : r.listingsMin ? `<span title="At least this many: one search covered several mods and didn't reach the end of this one's listings">≥${r.listings}</span>` : r.listings}${staleHtml(r.t)}${salesCellHtml(r.t)}</td>
     <td class="links">
       ${sellUrl ? `<a href="${esc(sellUrl)}" target="_blank" rel="noopener">${c.group === "Fractured" ? "Fractured base" : "Finished item"} ↗</a>` : ""}
       ${baseUrl ? `<a href="${esc(baseUrl)}" target="_blank" rel="noopener">${c.group === "Fractured" ? "Plain base" : "Base"} ↗</a>` : ""}

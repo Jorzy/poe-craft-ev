@@ -584,7 +584,8 @@ async function runGroupSearch(league, list, curMap, take) {
   const results = list.map((_, i) => {
     if (rows[i] == null || (open.has(i) && !rows[i].length)) return null; // not searched, or still unseen: keep the old price
     const r = priceFromListings(rows[i], curMap);
-    return { ...r, sample: sampleOf(rows[i]), total: sawAll[i] ? rows[i].length : null, grouped: true };
+    // not all seen: at least this many are listed (shown as "≥N" instead of nothing)
+    return { ...r, sample: sampleOf(rows[i]), total: sawAll[i] ? rows[i].length : null, totalMin: sawAll[i] ? null : rows[i].length, grouped: true };
   });
   return { label, searches, results, tried: list.map((_, i) => rows[i] != null) };
 }
@@ -633,7 +634,7 @@ function applyResult(e, r, curMap, label) {
   e.sales = [...(e.sales || []).filter(([, at]) => Date.parse(at) >= keepAfter), ...sold.map((c) => [c, nowIso])];
   if (!e.observedSince && r.items?.length) e.observedSince = nowIso;
   else if (e.observedSince && Date.parse(e.observedSince) < keepAfter) e.observedSince = new Date(keepAfter).toISOString();
-  Object.assign(e, r, { total: r.total ?? e.total ?? null, updatedAt: nowIso, error: null });
+  Object.assign(e, r, { total: r.total ?? e.total ?? null, totalMin: r.total != null ? null : r.totalMin ?? null, updatedAt: nowIso, error: null });
   if (sold.length) log(`    ${sold.length} sold since last look (${sold.map((c) => `${c}c`).join(", ")})`);
   log(`  ${label}: ${r.total ?? "?"} listed, ${r.chaos ?? "-"} ${UNIT.id} (${r.fresh ?? 0}/${r.vals.length} cheapest listed within ${MAX_LISTING_AGE_DAYS} d)`);
 }
@@ -760,7 +761,7 @@ async function main() {
           entries[key] = {
             body, uses: [],
             chaos: old?.chaos ?? null, low: old?.low ?? null, vals: old?.vals ?? [], indexed: old?.indexed ?? [], fresh: old?.fresh ?? null, usedFresh: old?.usedFresh ?? null,
-            total: old?.total ?? null, sample: old?.sample ?? [],
+            total: old?.total ?? null, totalMin: old?.totalMin ?? null, sample: old?.sample ?? [],
             updatedAt: legacy ? null : old?.updatedAt ?? null, error: old?.error ?? null, attemptedAt: legacy ? null : old?.attemptedAt ?? null,
             items: legacy ? [] : old?.items ?? [], sales: legacy ? [] : old?.sales ?? [], observedSince: legacy ? null : old?.observedSince ?? null,
           };

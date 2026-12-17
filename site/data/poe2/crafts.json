@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T07:37:59.562Z",
+ "generatedAt": "2026-12-17T07:56:49.986Z",
  "recipes": {},
  "fallbackPrices": {},
  "crafts": [
@@ -5352,6 +5352,816 @@
         ]
        ],
        "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-gemini-phys",
+   "name": "Fractured Gemini Crossbow: T1 170%+ increased Physical Damage",
+   "group": "Fracture",
+   "category": "Weapon",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Fracture a T1 170%+ increased Physical Damage gemini crossbow: buy a rare with the mod and only 3 mods, desecrate a suffix (Preserved Jawbone + Omen of Dextral Necromancy) so the unrevealed mod makes 4 – a fracture can't hit it – then Fracturing Orb: the wanted mod is fractured 1 time in 3. A miss needs a new base.",
+   "steps": [
+    "Buy a rare gemini crossbow with T1 170%+ increased Physical Damage and exactly 3 mods, with a free suffix slot (the base link).",
+    "Omen of Dextral Necromancy + Preserved Jawbone: desecrate a suffix. Leave it unrevealed – a fracture can't hit an unrevealed desecrated mod.",
+    "Fracturing Orb: one of the 3 revealed mods is fractured – the wanted one 1 time in 3.",
+    "Hit: sell as a fractured base (or reveal and keep crafting). Miss: start again with a new base."
+   ],
+   "sell": {
+    "type": "Gemini Crossbow",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170
+     }
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "frac3",
+     "name": "Desecrate the other side, Fracturing Orb (1/3)",
+     "base": {
+      "trade": {
+       "type": "Gemini Crossbow",
+       "rarity": "rare",
+       "fractured": false,
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "min": 3,
+         "max": 3
+        },
+        {
+         "id": "pseudo.pseudo_number_of_empty_suffix_mods",
+         "min": 1
+        }
+       ]
+      },
+      "note": "Rare gemini crossbow, T1 170%+ increased Physical Damage, exactly 3 mods, a free suffix (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Preserved Jawbone + Omen of Dextral Necromancy + Fracturing Orb – the wanted mod 1 in 3",
+       "cost": [
+        [
+         "Preserved Jawbone",
+         1
+        ],
+        [
+         "Omen of Dextral Necromancy",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-bow-phys",
+   "name": "Fractured Bow: T1 170%+ increased Physical Damage",
+   "group": "Fracture",
+   "category": "Weapon",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Fracture a T1 170%+ increased Physical Damage bow: buy a rare with the mod and only 3 mods, desecrate a suffix (Preserved Jawbone + Omen of Dextral Necromancy) so the unrevealed mod makes 4 – a fracture can't hit it – then Fracturing Orb: the wanted mod is fractured 1 time in 3. A miss needs a new base.",
+   "steps": [
+    "Buy a rare bow with T1 170%+ increased Physical Damage and exactly 3 mods, with a free suffix slot (the base link).",
+    "Omen of Dextral Necromancy + Preserved Jawbone: desecrate a suffix. Leave it unrevealed – a fracture can't hit an unrevealed desecrated mod.",
+    "Fracturing Orb: one of the 3 revealed mods is fractured – the wanted one 1 time in 3.",
+    "Hit: sell as a fractured base (or reveal and keep crafting). Miss: start again with a new base."
+   ],
+   "sell": {
+    "category": "weapon.bow",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170
+     }
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "frac3",
+     "name": "Desecrate the other side, Fracturing Orb (1/3)",
+     "base": {
+      "trade": {
+       "category": "weapon.bow",
+       "rarity": "rare",
+       "fractured": false,
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "min": 3,
+         "max": 3
+        },
+        {
+         "id": "pseudo.pseudo_number_of_empty_suffix_mods",
+         "min": 1
+        }
+       ]
+      },
+      "note": "Rare bow, T1 170%+ increased Physical Damage, exactly 3 mods, a free suffix (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Preserved Jawbone + Omen of Dextral Necromancy + Fracturing Orb – the wanted mod 1 in 3",
+       "cost": [
+        [
+         "Preserved Jawbone",
+         1
+        ],
+        [
+         "Omen of Dextral Necromancy",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-qstaff-phys",
+   "name": "Fractured Quarterstaff: T1 170%+ increased Physical Damage",
+   "group": "Fracture",
+   "category": "Weapon",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Fracture a T1 170%+ increased Physical Damage quarterstaff: buy a rare with the mod and only 3 mods, desecrate a suffix (Preserved Jawbone + Omen of Dextral Necromancy) so the unrevealed mod makes 4 – a fracture can't hit it – then Fracturing Orb: the wanted mod is fractured 1 time in 3. A miss needs a new base.",
+   "steps": [
+    "Buy a rare quarterstaff with T1 170%+ increased Physical Damage and exactly 3 mods, with a free suffix slot (the base link).",
+    "Omen of Dextral Necromancy + Preserved Jawbone: desecrate a suffix. Leave it unrevealed – a fracture can't hit an unrevealed desecrated mod.",
+    "Fracturing Orb: one of the 3 revealed mods is fractured – the wanted one 1 time in 3.",
+    "Hit: sell as a fractured base (or reveal and keep crafting). Miss: start again with a new base."
+   ],
+   "sell": {
+    "category": "weapon.warstaff",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170
+     }
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "frac3",
+     "name": "Desecrate the other side, Fracturing Orb (1/3)",
+     "base": {
+      "trade": {
+       "category": "weapon.warstaff",
+       "rarity": "rare",
+       "fractured": false,
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "min": 3,
+         "max": 3
+        },
+        {
+         "id": "pseudo.pseudo_number_of_empty_suffix_mods",
+         "min": 1
+        }
+       ]
+      },
+      "note": "Rare quarterstaff, T1 170%+ increased Physical Damage, exactly 3 mods, a free suffix (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Preserved Jawbone + Omen of Dextral Necromancy + Fracturing Orb – the wanted mod 1 in 3",
+       "cost": [
+        [
+         "Preserved Jawbone",
+         1
+        ],
+        [
+         "Omen of Dextral Necromancy",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-staff-spell4",
+   "name": "Fractured Staff: +4 to Level of all Spell Skills",
+   "group": "Fracture",
+   "category": "Weapon",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Fracture a +4 to Level of all Spell Skills staff: buy a rare with the mod and only 3 mods, desecrate a suffix (Preserved Jawbone + Omen of Dextral Necromancy) so the unrevealed mod makes 4 – a fracture can't hit it – then Fracturing Orb: the wanted mod is fractured 1 time in 3. A miss needs a new base.",
+   "steps": [
+    "Buy a rare staff with +4 to Level of all Spell Skills and exactly 3 mods, with a free suffix slot (the base link).",
+    "Omen of Dextral Necromancy + Preserved Jawbone: desecrate a suffix. Leave it unrevealed – a fracture can't hit an unrevealed desecrated mod.",
+    "Fracturing Orb: one of the 3 revealed mods is fractured – the wanted one 1 time in 3.",
+    "Hit: sell as a fractured base (or reveal and keep crafting). Miss: start again with a new base."
+   ],
+   "sell": {
+    "category": "weapon.staff",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "# to Level of all Spell Skills",
+      "min": 4
+     }
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "frac3",
+     "name": "Desecrate the other side, Fracturing Orb (1/3)",
+     "base": {
+      "trade": {
+       "category": "weapon.staff",
+       "rarity": "rare",
+       "fractured": false,
+       "mods": [
+        {
+         "text": "# to Level of all Spell Skills",
+         "min": 4
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "min": 3,
+         "max": 3
+        },
+        {
+         "id": "pseudo.pseudo_number_of_empty_suffix_mods",
+         "min": 1
+        }
+       ]
+      },
+      "note": "Rare staff, +4 to Level of all Spell Skills, exactly 3 mods, a free suffix (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Preserved Jawbone + Omen of Dextral Necromancy + Fracturing Orb – the wanted mod 1 in 3",
+       "cost": [
+        [
+         "Preserved Jawbone",
+         1
+        ],
+        [
+         "Omen of Dextral Necromancy",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-wand-spell3",
+   "name": "Fractured Wand: +3 to Level of all Spell Skills",
+   "group": "Fracture",
+   "category": "Weapon",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Fracture a +3 to Level of all Spell Skills wand: buy a rare with the mod and only 3 mods, desecrate a suffix (Preserved Jawbone + Omen of Dextral Necromancy) so the unrevealed mod makes 4 – a fracture can't hit it – then Fracturing Orb: the wanted mod is fractured 1 time in 3. A miss needs a new base.",
+   "steps": [
+    "Buy a rare wand with +3 to Level of all Spell Skills and exactly 3 mods, with a free suffix slot (the base link).",
+    "Omen of Dextral Necromancy + Preserved Jawbone: desecrate a suffix. Leave it unrevealed – a fracture can't hit an unrevealed desecrated mod.",
+    "Fracturing Orb: one of the 3 revealed mods is fractured – the wanted one 1 time in 3.",
+    "Hit: sell as a fractured base (or reveal and keep crafting). Miss: start again with a new base."
+   ],
+   "sell": {
+    "category": "weapon.wand",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "# to Level of all Spell Skills",
+      "min": 3
+     }
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "frac3",
+     "name": "Desecrate the other side, Fracturing Orb (1/3)",
+     "base": {
+      "trade": {
+       "category": "weapon.wand",
+       "rarity": "rare",
+       "fractured": false,
+       "mods": [
+        {
+         "text": "# to Level of all Spell Skills",
+         "min": 3
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "min": 3,
+         "max": 3
+        },
+        {
+         "id": "pseudo.pseudo_number_of_empty_suffix_mods",
+         "min": 1
+        }
+       ]
+      },
+      "note": "Rare wand, +3 to Level of all Spell Skills, exactly 3 mods, a free suffix (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Preserved Jawbone + Omen of Dextral Necromancy + Fracturing Orb – the wanted mod 1 in 3",
+       "cost": [
+        [
+         "Preserved Jawbone",
+         1
+        ],
+        [
+         "Omen of Dextral Necromancy",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-boots-ms35",
+   "name": "Fractured Boots: 35% increased Movement Speed",
+   "group": "Fracture",
+   "category": "Boots",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Fracture a 35% increased Movement Speed boots: buy a rare with the mod and only 3 mods, desecrate a suffix (Preserved Rib + Omen of Dextral Necromancy) so the unrevealed mod makes 4 – a fracture can't hit it – then Fracturing Orb: the wanted mod is fractured 1 time in 3. A miss needs a new base.",
+   "steps": [
+    "Buy a rare boots with 35% increased Movement Speed and exactly 3 mods, with a free suffix slot (the base link).",
+    "Omen of Dextral Necromancy + Preserved Rib: desecrate a suffix. Leave it unrevealed – a fracture can't hit an unrevealed desecrated mod.",
+    "Fracturing Orb: one of the 3 revealed mods is fractured – the wanted one 1 time in 3.",
+    "Hit: sell as a fractured base (or reveal and keep crafting). Miss: start again with a new base."
+   ],
+   "sell": {
+    "category": "armour.boots",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Movement Speed",
+      "min": 35
+     }
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "frac3",
+     "name": "Desecrate the other side, Fracturing Orb (1/3)",
+     "base": {
+      "trade": {
+       "category": "armour.boots",
+       "rarity": "rare",
+       "fractured": false,
+       "mods": [
+        {
+         "text": "#% increased Movement Speed",
+         "min": 35
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "min": 3,
+         "max": 3
+        },
+        {
+         "id": "pseudo.pseudo_number_of_empty_suffix_mods",
+         "min": 1
+        }
+       ]
+      },
+      "note": "Rare boots, 35% increased Movement Speed, exactly 3 mods, a free suffix (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Preserved Rib + Omen of Dextral Necromancy + Fracturing Orb – the wanted mod 1 in 3",
+       "cost": [
+        [
+         "Preserved Rib",
+         1
+        ],
+        [
+         "Omen of Dextral Necromancy",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-body-life225",
+   "name": "Fractured Body Armour: T1 +225 or more maximum Life",
+   "group": "Fracture",
+   "category": "Body Armour",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Fracture a T1 +225 or more maximum Life body armour: buy a rare with the mod and only 3 mods, desecrate a suffix (Preserved Rib + Omen of Dextral Necromancy) so the unrevealed mod makes 4 – a fracture can't hit it – then Fracturing Orb: the wanted mod is fractured 1 time in 3. A miss needs a new base.",
+   "steps": [
+    "Buy a rare body armour with T1 +225 or more maximum Life and exactly 3 mods, with a free suffix slot (the base link).",
+    "Omen of Dextral Necromancy + Preserved Rib: desecrate a suffix. Leave it unrevealed – a fracture can't hit an unrevealed desecrated mod.",
+    "Fracturing Orb: one of the 3 revealed mods is fractured – the wanted one 1 time in 3.",
+    "Hit: sell as a fractured base (or reveal and keep crafting). Miss: start again with a new base."
+   ],
+   "sell": {
+    "category": "armour.chest",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "# to maximum Life",
+      "min": 225
+     }
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "frac3",
+     "name": "Desecrate the other side, Fracturing Orb (1/3)",
+     "base": {
+      "trade": {
+       "category": "armour.chest",
+       "rarity": "rare",
+       "fractured": false,
+       "mods": [
+        {
+         "text": "# to maximum Life",
+         "min": 225
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "min": 3,
+         "max": 3
+        },
+        {
+         "id": "pseudo.pseudo_number_of_empty_suffix_mods",
+         "min": 1
+        }
+       ]
+      },
+      "note": "Rare body armour, T1 +225 or more maximum Life, exactly 3 mods, a free suffix (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Preserved Rib + Omen of Dextral Necromancy + Fracturing Orb – the wanted mod 1 in 3",
+       "cost": [
+        [
+         "Preserved Rib",
+         1
+        ],
+        [
+         "Omen of Dextral Necromancy",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-2hsword-melee5",
+   "name": "Fractured Two-Handed Sword: +5 to Level of all Melee Skills",
+   "group": "Fracture",
+   "category": "Weapon",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Fracture a +5 to Level of all Melee Skills two-handed sword: buy a rare with the mod and only 3 mods, desecrate a prefix (Preserved Jawbone + Omen of Sinistral Necromancy) so the unrevealed mod makes 4 – a fracture can't hit it – then Fracturing Orb: the wanted mod is fractured 1 time in 3. A miss needs a new base.",
+   "steps": [
+    "Buy a rare two-handed sword with +5 to Level of all Melee Skills and exactly 3 mods, with a free prefix slot (the base link).",
+    "Omen of Sinistral Necromancy + Preserved Jawbone: desecrate a prefix. Leave it unrevealed – a fracture can't hit an unrevealed desecrated mod.",
+    "Fracturing Orb: one of the 3 revealed mods is fractured – the wanted one 1 time in 3.",
+    "Hit: sell as a fractured base (or reveal and keep crafting). Miss: start again with a new base."
+   ],
+   "sell": {
+    "category": "weapon.twosword",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "# to Level of all Melee Skills",
+      "min": 5
+     }
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "frac3",
+     "name": "Desecrate the other side, Fracturing Orb (1/3)",
+     "base": {
+      "trade": {
+       "category": "weapon.twosword",
+       "rarity": "rare",
+       "fractured": false,
+       "mods": [
+        {
+         "text": "# to Level of all Melee Skills",
+         "min": 5
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "min": 3,
+         "max": 3
+        },
+        {
+         "id": "pseudo.pseudo_number_of_empty_prefix_mods",
+         "min": 1
+        }
+       ]
+      },
+      "note": "Rare two-handed sword, +5 to Level of all Melee Skills, exactly 3 mods, a free prefix (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Preserved Jawbone + Omen of Sinistral Necromancy + Fracturing Orb – the wanted mod 1 in 3",
+       "cost": [
+        [
+         "Preserved Jawbone",
+         1
+        ],
+        [
+         "Omen of Sinistral Necromancy",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-bow-proj4",
+   "name": "Fractured Bow: +4 to Level of all Projectile Skills",
+   "group": "Fracture",
+   "category": "Weapon",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Fracture a +4 to Level of all Projectile Skills bow: buy a rare with the mod and only 3 mods, desecrate a prefix (Preserved Jawbone + Omen of Sinistral Necromancy) so the unrevealed mod makes 4 – a fracture can't hit it – then Fracturing Orb: the wanted mod is fractured 1 time in 3. A miss needs a new base.",
+   "steps": [
+    "Buy a rare bow with +4 to Level of all Projectile Skills and exactly 3 mods, with a free prefix slot (the base link).",
+    "Omen of Sinistral Necromancy + Preserved Jawbone: desecrate a prefix. Leave it unrevealed – a fracture can't hit an unrevealed desecrated mod.",
+    "Fracturing Orb: one of the 3 revealed mods is fractured – the wanted one 1 time in 3.",
+    "Hit: sell as a fractured base (or reveal and keep crafting). Miss: start again with a new base."
+   ],
+   "sell": {
+    "category": "weapon.bow",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "# to Level of all Projectile Skills",
+      "min": 4
+     }
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "frac3",
+     "name": "Desecrate the other side, Fracturing Orb (1/3)",
+     "base": {
+      "trade": {
+       "category": "weapon.bow",
+       "rarity": "rare",
+       "fractured": false,
+       "mods": [
+        {
+         "text": "# to Level of all Projectile Skills",
+         "min": 4
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "min": 3,
+         "max": 3
+        },
+        {
+         "id": "pseudo.pseudo_number_of_empty_prefix_mods",
+         "min": 1
+        }
+       ]
+      },
+      "note": "Rare bow, +4 to Level of all Projectile Skills, exactly 3 mods, a free prefix (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Preserved Jawbone + Omen of Sinistral Necromancy + Fracturing Orb – the wanted mod 1 in 3",
+       "cost": [
+        [
+         "Preserved Jawbone",
+         1
+        ],
+        [
+         "Omen of Sinistral Necromancy",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-xbow-proj5",
+   "name": "Fractured Crossbow: +5 to Level of all Projectile Skills",
+   "group": "Fracture",
+   "category": "Weapon",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Fracture a +5 to Level of all Projectile Skills crossbow: buy a rare with the mod and only 3 mods, desecrate a prefix (Preserved Jawbone + Omen of Sinistral Necromancy) so the unrevealed mod makes 4 – a fracture can't hit it – then Fracturing Orb: the wanted mod is fractured 1 time in 3. A miss needs a new base.",
+   "steps": [
+    "Buy a rare crossbow with +5 to Level of all Projectile Skills and exactly 3 mods, with a free prefix slot (the base link).",
+    "Omen of Sinistral Necromancy + Preserved Jawbone: desecrate a prefix. Leave it unrevealed – a fracture can't hit an unrevealed desecrated mod.",
+    "Fracturing Orb: one of the 3 revealed mods is fractured – the wanted one 1 time in 3.",
+    "Hit: sell as a fractured base (or reveal and keep crafting). Miss: start again with a new base."
+   ],
+   "sell": {
+    "category": "weapon.crossbow",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "# to Level of all Projectile Skills",
+      "min": 5
+     }
+    ]
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "frac3",
+     "name": "Desecrate the other side, Fracturing Orb (1/3)",
+     "base": {
+      "trade": {
+       "category": "weapon.crossbow",
+       "rarity": "rare",
+       "fractured": false,
+       "mods": [
+        {
+         "text": "# to Level of all Projectile Skills",
+         "min": 5
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "min": 3,
+         "max": 3
+        },
+        {
+         "id": "pseudo.pseudo_number_of_empty_prefix_mods",
+         "min": 1
+        }
+       ]
+      },
+      "note": "Rare crossbow, +5 to Level of all Projectile Skills, exactly 3 mods, a free prefix (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Preserved Jawbone + Omen of Sinistral Necromancy + Fracturing Orb – the wanted mod 1 in 3",
+       "cost": [
+        [
+         "Preserved Jawbone",
+         1
+        ],
+        [
+         "Omen of Sinistral Necromancy",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true
       }
      ]
     }

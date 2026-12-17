@@ -13,5 +13,11 @@
  "explicit::#% to Cold Resistance": "explicit.stat_4220027924",
  "explicit::#% to Fire Resistance": "explicit.stat_3372524247",
  "explicit::#% to Lightning Resistance": "explicit.stat_1671376347",
- "explicit::Adds # to # Physical Damage": "explicit.stat_1940865751"
+ "explicit::Adds # to # Physical Damage": "explicit.stat_1940865751",
+ "fractured::# to Level of all Melee Skills": "fractured.stat_9187492",
+ "fractured::# to Level of all Projectile Skills": "fractured.stat_1202301673",
+ "fractured::# to Level of all Spell Skills": "fractured.stat_124131830",
+ "fractured::# to maximum Life": "fractured.stat_3299347043",
+ "fractured::#% increased Movement Speed": "fractured.stat_2250533757",
+ "fractured::#% increased Physical Damage": "fractured.stat_1509134228"
 }

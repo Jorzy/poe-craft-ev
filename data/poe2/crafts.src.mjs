@@ -133,6 +133,7 @@ export const crafts = [
   ...bench(),
   ...combine(),
   ...gems(),
+  ...fracture(),
   // the essence scan, minus the pairs hand-picked above (same item class, mod and essence)
   ...essenceScan(new Set([
     "armour.boots|ms30|body100", "accessory.amulet|spell3|body100", "accessory.amulet|minion3|body100", "accessory.belt|life140|insulation",
@@ -225,6 +226,52 @@ function gems() {
       ],
     }],
   }))];
+}
+
+// ---------------- Fracture: buy a 3-mod rare with a T1 mod, block the other side, fracture at 1 in 3 ----------------
+// The owner's method (17 Dec 2026): a rare with the wanted mod and only 3 mods; desecrate the OTHER side (a suffix
+// if the wanted mod is a prefix – Omen of Dextral Necromancy – and vice versa with Omen of Sinistral Necromancy);
+// the unrevealed desecrated mod makes 4 mods, enough for a Fracturing Orb, and a fracture can't hit it – so the
+// wanted mod is fractured 1 time in 3. A miss fractures another mod, so the next try needs a new base (restart).
+// No mod weights needed (RePoE's PoE 2 weights are placeholders). Bones: Preserved Jawbone on weapons, Preserved
+// Rib on armour. T1 values from RePoE 1.0.0.4. Buying a base with more mods and annulling is left out (the owner:
+// a case-by-case risk). Buy search: rare, the mod, exactly 3 mods, a free slot on the other side, nothing fractured.
+function fracture() {
+  const PHYS1 = { text: "#% increased Physical Damage", min: 170, label: "T1 170%+ increased Physical Damage" };
+  const C = [ // [id, label, slot, type or category, bone, side of the wanted mod, mod]
+    ["gemini-phys", "Gemini Crossbow", "Weapon", { type: "Gemini Crossbow" }, "Preserved Jawbone", "prefix", PHYS1],
+    ["bow-phys", "Bow", "Weapon", { category: "weapon.bow" }, "Preserved Jawbone", "prefix", PHYS1],
+    ["qstaff-phys", "Quarterstaff", "Weapon", { category: "weapon.warstaff" }, "Preserved Jawbone", "prefix", PHYS1],
+    ["staff-spell4", "Staff", "Weapon", { category: "weapon.staff" }, "Preserved Jawbone", "prefix", { text: "# to Level of all Spell Skills", min: 4, label: "+4 to Level of all Spell Skills" }],
+    ["wand-spell3", "Wand", "Weapon", { category: "weapon.wand" }, "Preserved Jawbone", "prefix", { text: "# to Level of all Spell Skills", min: 3, label: "+3 to Level of all Spell Skills" }],
+    ["boots-ms35", "Boots", "Boots", { category: "armour.boots" }, "Preserved Rib", "prefix", { text: "#% increased Movement Speed", min: 35, label: "35% increased Movement Speed" }],
+    ["body-life225", "Body Armour", "Body Armour", { category: "armour.chest" }, "Preserved Rib", "prefix", { text: "# to maximum Life", min: 225, label: "T1 +225 or more maximum Life" }],
+    ["2hsword-melee5", "Two-Handed Sword", "Weapon", { category: "weapon.twosword" }, "Preserved Jawbone", "suffix", { text: "# to Level of all Melee Skills", min: 5, label: "+5 to Level of all Melee Skills" }],
+    ["bow-proj4", "Bow", "Weapon", { category: "weapon.bow" }, "Preserved Jawbone", "suffix", { text: "# to Level of all Projectile Skills", min: 4, label: "+4 to Level of all Projectile Skills" }],
+    ["xbow-proj5", "Crossbow", "Weapon", { category: "weapon.crossbow" }, "Preserved Jawbone", "suffix", { text: "# to Level of all Projectile Skills", min: 5, label: "+5 to Level of all Projectile Skills" }],
+  ];
+  return C.map(([id, label, slot, base, bone, side, m]) => {
+    const other = side === "prefix" ? "suffix" : "prefix";
+    const omen = side === "prefix" ? "Omen of Dextral Necromancy" : "Omen of Sinistral Necromancy";
+    const mod = { text: m.text, min: m.min };
+    return {
+      id: `p2-frac-${id}`, name: `Fractured ${label}: ${m.label}`, group: "Fracture", category: slot, tier: "$$$", phases: ["mid", "late"], scan: true,
+      summary: `Fracture a ${m.label} ${label.toLowerCase()}: buy a rare with the mod and only 3 mods, desecrate a ${other} (${bone} + ${omen}) so the unrevealed mod makes 4 – a fracture can't hit it – then Fracturing Orb: the wanted mod is fractured 1 time in 3. A miss needs a new base.`,
+      steps: [
+        `Buy a rare ${label.toLowerCase()} with ${m.label} and exactly 3 mods, with a free ${other} slot (the base link).`,
+        `${omen} + ${bone}: desecrate a ${other}. Leave it unrevealed – a fracture can't hit an unrevealed desecrated mod.`,
+        "Fracturing Orb: one of the 3 revealed mods is fractured – the wanted one 1 time in 3.",
+        "Hit: sell as a fractured base (or reveal and keep crafting). Miss: start again with a new base.",
+      ],
+      sell: { ...base, rarity: "rare", mods: [{ kind: "fractured", ...mod }] },
+      sellLow: true,
+      methods: [{
+        id: "frac3", name: "Desecrate the other side, Fracturing Orb (1/3)",
+        base: { trade: { ...base, rarity: "rare", fractured: false, mods: [mod, { id: "pseudo.pseudo_number_of_affix_mods", min: 3, max: 3 }, { id: `pseudo.pseudo_number_of_empty_${other}_mods`, min: 1 }] }, note: `Rare ${label.toLowerCase()}, ${m.label}, exactly 3 mods, a free ${other} (trade, 2nd cheapest)` },
+        stages: [{ label: `${bone} + ${omen} + Fracturing Orb – the wanted mod 1 in 3`, cost: [[bone, 1], [omen, 1], ["Fracturing Orb", 1]], chance: 1 / 3, restart: true }],
+      }],
+    };
+  });
 }
 
 // ---------------- Splinters: a full stack becomes the item ----------------

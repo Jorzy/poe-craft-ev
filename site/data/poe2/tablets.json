@@ -1,0 +1,1096 @@
+{
+ "generatedAt": "2026-12-17T13:47:04.151Z",
+ "source": "RePoE PoE 2 + trade2 stat list",
+ "tablets": [
+  {
+   "name": "Expedition Tablet",
+   "line": "the most valuable type (0.5.5 guides; Expedition is a top farm in 1.0)",
+   "combo": "Verisium Remnant + Duplicate Runic Monsters (both suffixes, so the tablet must be rare), with Item Rarity or Rare Monsters as prefix. 0.5.5 guides: Remnant + extra map mod + rarity/rares sold for 150–300 div. Magic: Remnant + Item Rarity or Rare Monsters.",
+   "mods": [
+    {
+     "id": "TowerExpeditionChanceForVerisiumRemnant",
+     "side": "suffix",
+     "text": "Expeditions have +(30-40)% Surpassing chance to contain an additional Verisium Remnant",
+     "stat": "explicit.stat_3653794255",
+     "note": "the jackpot suffix",
+     "best": true,
+     "re": "in an",
+     "generic": false
+    },
+    {
+     "id": "TowerExpeditionChanceForTwinnedElites",
+     "side": "suffix",
+     "text": "Expeditions have +(30-40)% Surpassing chance to Duplicate Runic Monsters in Map",
+     "stat": "explicit.stat_779964546",
+     "note": "more runic monsters, more logbooks",
+     "best": true,
+     "re": "to du",
+     "generic": false
+    },
+    {
+     "id": "TowerExpeditionLogbookIncrease",
+     "side": "suffix",
+     "text": "(15-25)% increased Quantity of Expedition Logbooks dropped by Runic Monsters in Map",
+     "stat": "explicit.stat_1083387327",
+     "note": "logbooks are the Expedition income",
+     "best": true,
+     "re": "of ex",
+     "generic": false
+    },
+    {
+     "id": "TowerExpeditionAdditionalSentinels",
+     "side": "suffix",
+     "text": "Expeditions contain (1-2) Additional Verisium Sentries in Map",
+     "stat": "explicit.stat_1109460697",
+     "note": "",
+     "best": false,
+     "re": "ium s",
+     "generic": false
+    },
+    {
+     "id": "TowerExpeditionFrozenBosses",
+     "side": "suffix",
+     "text": "Expeditions contain 1 Additional Boss encased in ice in Map",
+     "stat": "explicit.stat_1183698646",
+     "note": "",
+     "best": false,
+     "re": "nal b",
+     "generic": false
+    },
+    {
+     "id": "TowerExpeditionExplosionRadius",
+     "side": "suffix",
+     "text": "(5-10)% increased Expedition Explosive Area of Effect in Map",
+     "stat": "explicit.stat_3039133122",
+     "note": "",
+     "best": false,
+     "re": "ion e",
+     "generic": false
+    },
+    {
+     "id": "TowerExpeditionRunicMonsters",
+     "side": "suffix",
+     "text": "Map contains (15-25)% increased number of Runic Monster Markers",
+     "stat": "explicit.stat_1640965354",
+     "note": "",
+     "best": false,
+     "re": "ter m",
+     "generic": false
+    },
+    {
+     "id": "TowerExpeditionIncreasedMonsterRarity",
+     "side": "suffix",
+     "text": "(15-25)% increased Expedition Monster Rarity in Map",
+     "stat": "explicit.stat_2905096233",
+     "note": "",
+     "best": false,
+     "re": "ion m",
+     "generic": false
+    },
+    {
+     "id": "TowerMapAdditionalModifier",
+     "side": "suffix",
+     "text": "Map has 1 additional random Modifier",
+     "stat": "explicit.stat_588512487",
+     "note": "the money mod on any tablet – mappers pay for the extra map mod",
+     "best": true,
+     "re": "l ran",
+     "generic": true
+    },
+    {
+     "id": "TowerDroppedItemRarityIncrease1",
+     "side": "prefix",
+     "text": "(8-12)% increased Rarity of Items found in Map",
+     "stat": "explicit.stat_2306002879",
+     "note": "more loot from every map",
+     "best": true,
+     "re": "sed r",
+     "generic": true
+    },
+    {
+     "id": "TowerRarePackIncrease1",
+     "side": "prefix",
+     "text": "Map has (25-35)% increased number of Rare Monsters",
+     "stat": "explicit.stat_3793155082",
+     "note": "more rares, more drops",
+     "best": true,
+     "re": "of ra",
+     "generic": true
+    },
+    {
+     "id": "TowerMonsterRarityIncrease1",
+     "side": "prefix",
+     "text": "Map has (15-20)% increased Monster Rarity",
+     "stat": "explicit.stat_4142653832",
+     "note": "more magic/rare monsters",
+     "best": false,
+     "re": "ed mo",
+     "generic": true
+    },
+    {
+     "id": "TowerPackSizeIncrease1",
+     "side": "prefix",
+     "text": "(5-7)% increased Pack Size in Map",
+     "stat": "explicit.stat_2017682521",
+     "note": "more monsters",
+     "best": false,
+     "re": "sed p",
+     "generic": true
+    },
+    {
+     "id": "TowerMapDroppedMapsIncrease",
+     "side": "suffix",
+     "text": "(30-40)% increased Quantity of Waystones found in Map",
+     "stat": "explicit.stat_2777224821",
+     "note": "waystone sustain",
+     "best": false,
+     "re": "of wa",
+     "generic": true
+    },
+    {
+     "id": "TowerAdditionalExile1",
+     "side": "prefix",
+     "text": "Map is inhabited by 1 additional Rogue Exile",
+     "stat": "explicit.stat_3550168289",
+     "note": "rogue exiles drop well",
+     "best": false,
+     "re": "al ro",
+     "generic": true
+    },
+    {
+     "id": "TowerExperienceGainIncrease1",
+     "side": "prefix",
+     "text": "(12-18)% increased Experience gain in Map",
+     "stat": "explicit.stat_57434274",
+     "note": "some sell to levellers",
+     "best": false,
+     "re": "exper",
+     "generic": true
+    }
+   ],
+   "regexBest": "\"in an|to du|of ex|l ran|sed r|of ra\"",
+   "regexAll": "\"in an|to du|of ex|ium s|nal b|ion e|ter m|ion m|l ran|sed r|of ra|ed mo|sed p|of wa|al ro|exper\"",
+   "rollable": 37
+  },
+  {
+   "name": "Ritual Tablet",
+   "line": "second best in the 0.5.5 guides",
+   "combo": "Additional rerolls + Omen chance (both suffixes, so rare): 50+ div in 0.5.5, rerolls alone ~25 div. Magic: rerolls or Omens + Item Rarity.",
+   "mods": [
+    {
+     "id": "TowerRitualAdditionalReroll",
+     "side": "suffix",
+     "text": "Ritual Altars in Map allow rerolling Favours (1-3) additional times",
+     "stat": "explicit.stat_120737942",
+     "note": "more rerolls, more chances at omens",
+     "best": true,
+     "re": "nal t",
+     "generic": false
+    },
+    {
+     "id": "TowerRitualOmenChance",
+     "side": "suffix",
+     "text": "Ritual Favours in Map have (35-70)% increased chance to be Omens",
+     "stat": "explicit.stat_4219853180",
+     "note": "omens are the Ritual jackpot",
+     "best": true,
+     "re": "be om",
+     "generic": false
+    },
+    {
+     "id": "TowerRitualChanceForNoCost",
+     "side": "suffix",
+     "text": "Favours Rerolled at Ritual Altars in Map have (3-6)% chance to cost no Tribute",
+     "stat": "explicit.stat_937291386",
+     "note": "",
+     "best": false,
+     "re": "o cos",
+     "generic": false
+    },
+    {
+     "id": "TowerRitualTributeIncrease",
+     "side": "suffix",
+     "text": "Monsters Sacrificed at Ritual Altars in Map grant (18-30)% increased Tribute",
+     "stat": "explicit.stat_159726667",
+     "note": "",
+     "best": false,
+     "re": "sed t",
+     "generic": false
+    },
+    {
+     "id": "TowerMapAdditionalModifier",
+     "side": "suffix",
+     "text": "Map has 1 additional random Modifier",
+     "stat": "explicit.stat_588512487",
+     "note": "the money mod on any tablet – mappers pay for the extra map mod",
+     "best": true,
+     "re": "l ran",
+     "generic": true
+    },
+    {
+     "id": "TowerDroppedItemRarityIncrease1",
+     "side": "prefix",
+     "text": "(8-12)% increased Rarity of Items found in Map",
+     "stat": "explicit.stat_2306002879",
+     "note": "more loot from every map",
+     "best": true,
+     "re": "sed r",
+     "generic": true
+    },
+    {
+     "id": "TowerRarePackIncrease1",
+     "side": "prefix",
+     "text": "Map has (25-35)% increased number of Rare Monsters",
+     "stat": "explicit.stat_3793155082",
+     "note": "more rares, more drops",
+     "best": true,
+     "re": "sed n",
+     "generic": true
+    },
+    {
+     "id": "TowerMonsterRarityIncrease1",
+     "side": "prefix",
+     "text": "Map has (15-20)% increased Monster Rarity",
+     "stat": "explicit.stat_4142653832",
+     "note": "more magic/rare monsters",
+     "best": false,
+     "re": "ter r",
+     "generic": true
+    },
+    {
+     "id": "TowerPackSizeIncrease1",
+     "side": "prefix",
+     "text": "(5-7)% increased Pack Size in Map",
+     "stat": "explicit.stat_2017682521",
+     "note": "more monsters",
+     "best": false,
+     "re": "sed p",
+     "generic": true
+    },
+    {
+     "id": "TowerMapDroppedMapsIncrease",
+     "side": "suffix",
+     "text": "(30-40)% increased Quantity of Waystones found in Map",
+     "stat": "explicit.stat_2777224821",
+     "note": "waystone sustain",
+     "best": false,
+     "re": "sed q",
+     "generic": true
+    },
+    {
+     "id": "TowerAdditionalExile1",
+     "side": "prefix",
+     "text": "Map is inhabited by 1 additional Rogue Exile",
+     "stat": "explicit.stat_3550168289",
+     "note": "rogue exiles drop well",
+     "best": false,
+     "re": "al ro",
+     "generic": true
+    },
+    {
+     "id": "TowerExperienceGainIncrease1",
+     "side": "prefix",
+     "text": "(12-18)% increased Experience gain in Map",
+     "stat": "explicit.stat_57434274",
+     "note": "some sell to levellers",
+     "best": false,
+     "re": "ed ex",
+     "generic": true
+    }
+   ],
+   "regexBest": "\"nal t|be om|l ran|sed r|sed n\"",
+   "regexAll": "\"nal t|be om|o cos|sed t|l ran|sed r|sed n|ter r|sed p|sed q|al ro|ed ex\"",
+   "rollable": 33
+  },
+  {
+   "name": "Breach Tablet",
+   "line": "",
+   "combo": "Wombgift quantity + Wombgifts one level higher (both suffixes, so rare). Magic: Wombgift quantity + Item Rarity or Rare Monsters. Not priced by any guide yet – check trade.",
+   "mods": [
+    {
+     "id": "TowerBreachWombgiftQuantity",
+     "side": "suffix",
+     "text": "(30-60)% increased Quantity of Wombgifts found in Map",
+     "stat": "explicit.stat_472809816",
+     "note": "wombgifts are the Breach income in 1.0",
+     "best": true,
+     "re": "f wom",
+     "generic": false
+    },
+    {
+     "id": "TowerBreachWombgiftLevelChance",
+     "side": "suffix",
+     "text": "Wombgifts have (10-30)% chance to drop one Level higher in Map",
+     "stat": "explicit.stat_2889272422",
+     "note": "higher-level wombgifts",
+     "best": true,
+     "re": "to dr",
+     "generic": false
+    },
+    {
+     "id": "TowerBreachHivebloodQuantity",
+     "side": "suffix",
+     "text": "(30-60)% increased Quantity of Hiveblood found in Map",
+     "stat": "explicit.stat_2778285247",
+     "note": "",
+     "best": false,
+     "re": "of hi",
+     "generic": false
+    },
+    {
+     "id": "TowerBreachBossChance",
+     "side": "suffix",
+     "text": "Unstable Breaches in Map have (20-50)% increased chance to contain Vruun, Marshal of Xesht",
+     "stat": "explicit.stat_2433436306",
+     "note": "",
+     "best": false,
+     "re": "marsh",
+     "generic": false
+    },
+    {
+     "id": "TowerBreachMonsterQuantity",
+     "side": "suffix",
+     "text": "Breaches in Map have (5-15)% increased Pack Size",
+     "stat": "explicit.stat_1210760818",
+     "note": "",
+     "best": false,
+     "re": "ave.+increased p",
+     "generic": false
+    },
+    {
+     "id": "TowerBreachAdditionalRares",
+     "side": "suffix",
+     "text": "Unstable Breaches in Map spawn (1-2) additional Rare Monsters when Stabilised",
+     "stat": "explicit.stat_3762913035",
+     "note": "",
+     "best": false,
+     "re": "ers w",
+     "generic": false
+    },
+    {
+     "id": "TowerMapAdditionalModifier",
+     "side": "suffix",
+     "text": "Map has 1 additional random Modifier",
+     "stat": "explicit.stat_588512487",
+     "note": "the money mod on any tablet – mappers pay for the extra map mod",
+     "best": true,
+     "re": "l ran",
+     "generic": true
+    },
+    {
+     "id": "TowerDroppedItemRarityIncrease1",
+     "side": "prefix",
+     "text": "(8-12)% increased Rarity of Items found in Map",
+     "stat": "explicit.stat_2306002879",
+     "note": "more loot from every map",
+     "best": true,
+     "re": "sed r",
+     "generic": true
+    },
+    {
+     "id": "TowerRarePackIncrease1",
+     "side": "prefix",
+     "text": "Map has (25-35)% increased number of Rare Monsters",
+     "stat": "explicit.stat_3793155082",
+     "note": "more rares, more drops",
+     "best": true,
+     "re": "sed n",
+     "generic": true
+    },
+    {
+     "id": "TowerMonsterRarityIncrease1",
+     "side": "prefix",
+     "text": "Map has (15-20)% increased Monster Rarity",
+     "stat": "explicit.stat_4142653832",
+     "note": "more magic/rare monsters",
+     "best": false,
+     "re": "ed mo",
+     "generic": true
+    },
+    {
+     "id": "TowerPackSizeIncrease1",
+     "side": "prefix",
+     "text": "(5-7)% increased Pack Size in Map",
+     "stat": "explicit.stat_2017682521",
+     "note": "more monsters",
+     "best": false,
+     "re": "ize i",
+     "generic": true
+    },
+    {
+     "id": "TowerMapDroppedMapsIncrease",
+     "side": "suffix",
+     "text": "(30-40)% increased Quantity of Waystones found in Map",
+     "stat": "explicit.stat_2777224821",
+     "note": "waystone sustain",
+     "best": false,
+     "re": "of wa",
+     "generic": true
+    },
+    {
+     "id": "TowerAdditionalExile1",
+     "side": "prefix",
+     "text": "Map is inhabited by 1 additional Rogue Exile",
+     "stat": "explicit.stat_3550168289",
+     "note": "rogue exiles drop well",
+     "best": false,
+     "re": "al ro",
+     "generic": true
+    },
+    {
+     "id": "TowerExperienceGainIncrease1",
+     "side": "prefix",
+     "text": "(12-18)% increased Experience gain in Map",
+     "stat": "explicit.stat_57434274",
+     "note": "some sell to levellers",
+     "best": false,
+     "re": "ed ex",
+     "generic": true
+    }
+   ],
+   "regexBest": "\"f wom|to dr|l ran|sed r|sed n\"",
+   "regexAll": "\"f wom|to dr|of hi|marsh|ave.+increased p|ers w|l ran|sed r|sed n|ed mo|ize i|of wa|al ro|ed ex\"",
+   "rollable": 31
+  },
+  {
+   "name": "Abyss Tablet",
+   "line": "",
+   "combo": "Four additional Abysses + Desecrated Currency (both suffixes, so rare). Magic: four Abysses + Item Rarity or Rare Monsters. Not priced by any guide yet – check trade.",
+   "mods": [
+    {
+     "id": "TowerAbyss4AdditionalChance",
+     "side": "suffix",
+     "text": "Map has (20-40)% chance to contain four additional Abysses",
+     "stat": "explicit.stat_2890355696",
+     "note": "",
+     "best": true,
+     "re": "ain f",
+     "generic": false
+    },
+    {
+     "id": "TowerAbyssExtraTickets",
+     "side": "suffix",
+     "text": "(20-30)% increased chance for Desecrated Currency from Abysses in Map",
+     "stat": "explicit.stat_1710200734",
+     "note": "desecrated currency and omens are pricey",
+     "best": true,
+     "re": "for d",
+     "generic": false
+    },
+    {
+     "id": "TowerAbyssIncreasedRewards",
+     "side": "suffix",
+     "text": "Abyss Pits in Map are twice as likely to have Rewards",
+     "stat": "explicit.stat_4256531808",
+     "note": "",
+     "best": true,
+     "re": "yss p",
+     "generic": false
+    },
+    {
+     "id": "TowerAbyssAdditionalChance",
+     "side": "suffix",
+     "text": "Map contains an additional Abyss",
+     "stat": "explicit.stat_1070816711",
+     "note": "",
+     "best": false,
+     "re": "n additional a",
+     "generic": false
+    },
+    {
+     "id": "TowerAbyssDepthsChance",
+     "side": "suffix",
+     "text": "Abysses in Map have (10-20)% increased chance to lead to an Abyssal Depths",
+     "stat": "explicit.stat_2722831300",
+     "note": "",
+     "best": false,
+     "re": "to le",
+     "generic": false
+    },
+    {
+     "id": "TowerAbyssRareMonsterIncrease",
+     "side": "suffix",
+     "text": "(2-3) additional Rare Monsters are spawned from Abysses in Map",
+     "stat": "explicit.stat_243380454",
+     "note": "",
+     "best": false,
+     "re": "ers a",
+     "generic": false
+    },
+    {
+     "id": "TowerMapAdditionalModifier",
+     "side": "suffix",
+     "text": "Map has 1 additional random Modifier",
+     "stat": "explicit.stat_588512487",
+     "note": "the money mod on any tablet – mappers pay for the extra map mod",
+     "best": true,
+     "re": "l ran",
+     "generic": true
+    },
+    {
+     "id": "TowerDroppedItemRarityIncrease1",
+     "side": "prefix",
+     "text": "(8-12)% increased Rarity of Items found in Map",
+     "stat": "explicit.stat_2306002879",
+     "note": "more loot from every map",
+     "best": true,
+     "re": "sed r",
+     "generic": true
+    },
+    {
+     "id": "TowerRarePackIncrease1",
+     "side": "prefix",
+     "text": "Map has (25-35)% increased number of Rare Monsters",
+     "stat": "explicit.stat_3793155082",
+     "note": "more rares, more drops",
+     "best": true,
+     "re": "sed n",
+     "generic": true
+    },
+    {
+     "id": "TowerMonsterRarityIncrease1",
+     "side": "prefix",
+     "text": "Map has (15-20)% increased Monster Rarity",
+     "stat": "explicit.stat_4142653832",
+     "note": "more magic/rare monsters",
+     "best": false,
+     "re": "ter r",
+     "generic": true
+    },
+    {
+     "id": "TowerPackSizeIncrease1",
+     "side": "prefix",
+     "text": "(5-7)% increased Pack Size in Map",
+     "stat": "explicit.stat_2017682521",
+     "note": "more monsters",
+     "best": false,
+     "re": "ed pa",
+     "generic": true
+    },
+    {
+     "id": "TowerMapDroppedMapsIncrease",
+     "side": "suffix",
+     "text": "(30-40)% increased Quantity of Waystones found in Map",
+     "stat": "explicit.stat_2777224821",
+     "note": "waystone sustain",
+     "best": false,
+     "re": "sed q",
+     "generic": true
+    },
+    {
+     "id": "TowerAdditionalExile1",
+     "side": "prefix",
+     "text": "Map is inhabited by 1 additional Rogue Exile",
+     "stat": "explicit.stat_3550168289",
+     "note": "rogue exiles drop well",
+     "best": false,
+     "re": "al ro",
+     "generic": true
+    },
+    {
+     "id": "TowerExperienceGainIncrease1",
+     "side": "prefix",
+     "text": "(12-18)% increased Experience gain in Map",
+     "stat": "explicit.stat_57434274",
+     "note": "some sell to levellers",
+     "best": false,
+     "re": "ed ex",
+     "generic": true
+    }
+   ],
+   "regexBest": "\"ain f|for d|yss p|l ran|sed r|sed n\"",
+   "regexAll": "\"ain f|for d|yss p|n additional a|to le|ers a|l ran|sed r|sed n|ter r|ed pa|sed q|al ro|ed ex\"",
+   "rollable": 33
+  },
+  {
+   "name": "Delirium Tablet",
+   "line": "",
+   "combo": "Simulacrum Splinter stack size + Unique Bosses (both suffixes, so rare). Magic: splinters + Item Rarity. Not priced by any guide yet – check trade.",
+   "mods": [
+    {
+     "id": "TowerDeliriumMonsterSplinterIncrease",
+     "side": "suffix",
+     "text": "(15-30)% increased Stack size of Simulacrum Splinters found in Map",
+     "stat": "explicit.stat_3836551197",
+     "note": "splinters ~5–6 ex each",
+     "best": true,
+     "re": "sed s",
+     "generic": false
+    },
+    {
+     "id": "TowerDeliriumBossChance",
+     "side": "suffix",
+     "text": "Delirium Encounters in Map are (15-30)% more likely to spawn Unique Bosses",
+     "stat": "explicit.stat_3962960008",
+     "note": "",
+     "best": true,
+     "re": "ore l",
+     "generic": false
+    },
+    {
+     "id": "TowerDeliriumPackSizeIncrease",
+     "side": "suffix",
+     "text": "Delirium Monsters in Map have (15-30)% increased Pack Size",
+     "stat": "explicit.stat_3465791711",
+     "note": "",
+     "best": false,
+     "re": "um mo",
+     "generic": false
+    },
+    {
+     "id": "TowerDeliriumAdditionalShardsChance",
+     "side": "suffix",
+     "text": "Delirium Fog in Map spawns (12-26)% increased Mirror Shards",
+     "stat": "explicit.stat_900933517",
+     "note": "",
+     "best": false,
+     "re": "ed mi",
+     "generic": false
+    },
+    {
+     "id": "TowerDeliriumDoodadsIncrease",
+     "side": "suffix",
+     "text": "Delirium Fog in Map spawns (15-30)% increased Fracturing Mirrors",
+     "stat": "explicit.stat_551040294",
+     "note": "",
+     "best": false,
+     "re": "sed f",
+     "generic": false
+    },
+    {
+     "id": "TowerDeliriumFogDissipationDelayNew",
+     "side": "suffix",
+     "text": "Delirium Fog in Map lasts (6-12) additional seconds before dissipating",
+     "stat": "explicit.stat_3226351972",
+     "note": "",
+     "best": false,
+     "re": "al se",
+     "generic": false
+    },
+    {
+     "id": "TowerMapAdditionalModifier",
+     "side": "suffix",
+     "text": "Map has 1 additional random Modifier",
+     "stat": "explicit.stat_588512487",
+     "note": "the money mod on any tablet – mappers pay for the extra map mod",
+     "best": true,
+     "re": "l ran",
+     "generic": true
+    },
+    {
+     "id": "TowerDroppedItemRarityIncrease1",
+     "side": "prefix",
+     "text": "(8-12)% increased Rarity of Items found in Map",
+     "stat": "explicit.stat_2306002879",
+     "note": "more loot from every map",
+     "best": true,
+     "re": "sed r",
+     "generic": true
+    },
+    {
+     "id": "TowerRarePackIncrease1",
+     "side": "prefix",
+     "text": "Map has (25-35)% increased number of Rare Monsters",
+     "stat": "explicit.stat_3793155082",
+     "note": "more rares, more drops",
+     "best": true,
+     "re": "sed n",
+     "generic": true
+    },
+    {
+     "id": "TowerMonsterRarityIncrease1",
+     "side": "prefix",
+     "text": "Map has (15-20)% increased Monster Rarity",
+     "stat": "explicit.stat_4142653832",
+     "note": "more magic/rare monsters",
+     "best": false,
+     "re": "ed mo",
+     "generic": true
+    },
+    {
+     "id": "TowerPackSizeIncrease1",
+     "side": "prefix",
+     "text": "(5-7)% increased Pack Size in Map",
+     "stat": "explicit.stat_2017682521",
+     "note": "more monsters",
+     "best": false,
+     "re": "ize i",
+     "generic": true
+    },
+    {
+     "id": "TowerMapDroppedMapsIncrease",
+     "side": "suffix",
+     "text": "(30-40)% increased Quantity of Waystones found in Map",
+     "stat": "explicit.stat_2777224821",
+     "note": "waystone sustain",
+     "best": false,
+     "re": "sed q",
+     "generic": true
+    },
+    {
+     "id": "TowerAdditionalExile1",
+     "side": "prefix",
+     "text": "Map is inhabited by 1 additional Rogue Exile",
+     "stat": "explicit.stat_3550168289",
+     "note": "rogue exiles drop well",
+     "best": false,
+     "re": "al ro",
+     "generic": true
+    },
+    {
+     "id": "TowerExperienceGainIncrease1",
+     "side": "prefix",
+     "text": "(12-18)% increased Experience gain in Map",
+     "stat": "explicit.stat_57434274",
+     "note": "some sell to levellers",
+     "best": false,
+     "re": "ed ex",
+     "generic": true
+    }
+   ],
+   "regexBest": "\"sed s|ore l|l ran|sed r|sed n\"",
+   "regexAll": "\"sed s|ore l|um mo|ed mi|sed f|al se|l ran|sed r|sed n|ed mo|ize i|sed q|al ro|ed ex\"",
+   "rollable": 33
+  },
+  {
+   "name": "Overseer Tablet",
+   "line": "map boss tablets",
+   "combo": "Boss Item Quantity + Boss Item Rarity (both suffixes, so rare). Magic: boss Quantity + Item Rarity. Not priced by any guide yet – check trade.",
+   "mods": [
+    {
+     "id": "TowerMapBossQuantity",
+     "side": "suffix",
+     "text": "(13-20)% increased Quantity of Items dropped by Map Bosses",
+     "stat": "explicit.stat_3119172063",
+     "note": "",
+     "best": true,
+     "re": "tity of i",
+     "generic": false
+    },
+    {
+     "id": "TowerMapBossRarity",
+     "side": "suffix",
+     "text": "(35-60)% increased Rarity of Items dropped by Map Bosses",
+     "stat": "explicit.stat_4255069232",
+     "note": "",
+     "best": true,
+     "re": "rity of items d",
+     "generic": false
+    },
+    {
+     "id": "TowerMapBossWaystoneChance",
+     "side": "suffix",
+     "text": "(18-30)% increased Quantity of Waystones dropped by Map Bosses",
+     "stat": "explicit.stat_1457896329",
+     "note": "",
+     "best": false,
+     "re": "nes d",
+     "generic": false
+    },
+    {
+     "id": "TowerMapAdditionalModifier",
+     "side": "suffix",
+     "text": "Map has 1 additional random Modifier",
+     "stat": "explicit.stat_588512487",
+     "note": "the money mod on any tablet – mappers pay for the extra map mod",
+     "best": true,
+     "re": "l ran",
+     "generic": true
+    },
+    {
+     "id": "TowerDroppedItemRarityIncrease1",
+     "side": "prefix",
+     "text": "(8-12)% increased Rarity of Items found in Map",
+     "stat": "explicit.stat_2306002879",
+     "note": "more loot from every map",
+     "best": true,
+     "re": "ems f",
+     "generic": true
+    },
+    {
+     "id": "TowerRarePackIncrease1",
+     "side": "prefix",
+     "text": "Map has (25-35)% increased number of Rare Monsters",
+     "stat": "explicit.stat_3793155082",
+     "note": "more rares, more drops",
+     "best": true,
+     "re": "sed n",
+     "generic": true
+    },
+    {
+     "id": "TowerMonsterRarityIncrease1",
+     "side": "prefix",
+     "text": "Map has (15-20)% increased Monster Rarity",
+     "stat": "explicit.stat_4142653832",
+     "note": "more magic/rare monsters",
+     "best": false,
+     "re": "ed mo",
+     "generic": true
+    },
+    {
+     "id": "TowerPackSizeIncrease1",
+     "side": "prefix",
+     "text": "(5-7)% increased Pack Size in Map",
+     "stat": "explicit.stat_2017682521",
+     "note": "more monsters",
+     "best": false,
+     "re": "sed p",
+     "generic": true
+    },
+    {
+     "id": "TowerMapDroppedMapsIncrease",
+     "side": "suffix",
+     "text": "(30-40)% increased Quantity of Waystones found in Map",
+     "stat": "explicit.stat_2777224821",
+     "note": "waystone sustain",
+     "best": false,
+     "re": "nes f",
+     "generic": true
+    },
+    {
+     "id": "TowerAdditionalExile1",
+     "side": "prefix",
+     "text": "Map is inhabited by 1 additional Rogue Exile",
+     "stat": "explicit.stat_3550168289",
+     "note": "rogue exiles drop well",
+     "best": false,
+     "re": "al ro",
+     "generic": true
+    },
+    {
+     "id": "TowerExperienceGainIncrease1",
+     "side": "prefix",
+     "text": "(12-18)% increased Experience gain in Map",
+     "stat": "explicit.stat_57434274",
+     "note": "some sell to levellers",
+     "best": false,
+     "re": "nce g",
+     "generic": true
+    }
+   ],
+   "regexBest": "\"tity of i|rity of items d|l ran|ems f|sed n\"",
+   "regexAll": "\"tity of i|rity of items d|nes d|l ran|ems f|sed n|ed mo|sed p|nes f|al ro|nce g\"",
+   "rollable": 32
+  },
+  {
+   "name": "Temple Tablet",
+   "line": "Vaal Beacons (Atziri's Temple)",
+   "combo": "Additional Crystal + Vaal Beacon Unique Monster (both suffixes, so rare). Magic: Crystal + Item Rarity. Not priced by any guide yet – check trade.",
+   "mods": [
+    {
+     "id": "TowerIncursionTokenChance",
+     "side": "suffix",
+     "text": "(5-10)% chance to gain an additional Crystal from Vaal Beacons in Map",
+     "stat": "explicit.stat_1940774881",
+     "note": "",
+     "best": true,
+     "re": "to ga",
+     "generic": false
+    },
+    {
+     "id": "TowerIncursionBossChance",
+     "side": "suffix",
+     "text": "(10-25)% chance to add a Vaal Beacon Unique Monster to the Map",
+     "stat": "explicit.stat_3937291366",
+     "note": "",
+     "best": true,
+     "re": "add a",
+     "generic": false
+    },
+    {
+     "id": "TowerIncursionRareChestChance",
+     "side": "suffix",
+     "text": "(30-60)% increased chance Vaal Beacon Chests are Rare in Map",
+     "stat": "explicit.stat_2514439422",
+     "note": "",
+     "best": false,
+     "re": "con c",
+     "generic": false
+    },
+    {
+     "id": "TowerIncursionSecondaryEncounters",
+     "side": "suffix",
+     "text": "(25-50)% increased chance Vaal Beacons summon additional Monsters in Map",
+     "stat": "explicit.stat_632698321",
+     "note": "",
+     "best": false,
+     "re": "ons s",
+     "generic": false
+    },
+    {
+     "id": "TowerMapAdditionalModifier",
+     "side": "suffix",
+     "text": "Map has 1 additional random Modifier",
+     "stat": "explicit.stat_588512487",
+     "note": "the money mod on any tablet – mappers pay for the extra map mod",
+     "best": true,
+     "re": "l ran",
+     "generic": true
+    },
+    {
+     "id": "TowerDroppedItemRarityIncrease1",
+     "side": "prefix",
+     "text": "(8-12)% increased Rarity of Items found in Map",
+     "stat": "explicit.stat_2306002879",
+     "note": "more loot from every map",
+     "best": true,
+     "re": "sed r",
+     "generic": true
+    },
+    {
+     "id": "TowerRarePackIncrease1",
+     "side": "prefix",
+     "text": "Map has (25-35)% increased number of Rare Monsters",
+     "stat": "explicit.stat_3793155082",
+     "note": "more rares, more drops",
+     "best": true,
+     "re": "sed n",
+     "generic": true
+    },
+    {
+     "id": "TowerMonsterRarityIncrease1",
+     "side": "prefix",
+     "text": "Map has (15-20)% increased Monster Rarity",
+     "stat": "explicit.stat_4142653832",
+     "note": "more magic/rare monsters",
+     "best": false,
+     "re": "ed mo",
+     "generic": true
+    },
+    {
+     "id": "TowerPackSizeIncrease1",
+     "side": "prefix",
+     "text": "(5-7)% increased Pack Size in Map",
+     "stat": "explicit.stat_2017682521",
+     "note": "more monsters",
+     "best": false,
+     "re": "ize i",
+     "generic": true
+    },
+    {
+     "id": "TowerMapDroppedMapsIncrease",
+     "side": "suffix",
+     "text": "(30-40)% increased Quantity of Waystones found in Map",
+     "stat": "explicit.stat_2777224821",
+     "note": "waystone sustain",
+     "best": false,
+     "re": "sed q",
+     "generic": true
+    },
+    {
+     "id": "TowerAdditionalExile1",
+     "side": "prefix",
+     "text": "Map is inhabited by 1 additional Rogue Exile",
+     "stat": "explicit.stat_3550168289",
+     "note": "rogue exiles drop well",
+     "best": false,
+     "re": "al ro",
+     "generic": true
+    },
+    {
+     "id": "TowerExperienceGainIncrease1",
+     "side": "prefix",
+     "text": "(12-18)% increased Experience gain in Map",
+     "stat": "explicit.stat_57434274",
+     "note": "some sell to levellers",
+     "best": false,
+     "re": "ed ex",
+     "generic": true
+    }
+   ],
+   "regexBest": "\"to ga|add a|l ran|sed r|sed n\"",
+   "regexAll": "\"to ga|add a|con c|ons s|l ran|sed r|sed n|ed mo|ize i|sed q|al ro|ed ex\"",
+   "rollable": 31
+  },
+  {
+   "name": "Irradiated Tablet",
+   "line": "only the general mods – the extra map mod is what sells",
+   "combo": "Extra random map mod (suffix) + Item Rarity or Rare Monsters (prefix) – works on magic. Rogue Exile is a decent prefix too.",
+   "mods": [
+    {
+     "id": "TowerMapAdditionalModifier",
+     "side": "suffix",
+     "text": "Map has 1 additional random Modifier",
+     "stat": "explicit.stat_588512487",
+     "note": "the money mod on any tablet – mappers pay for the extra map mod",
+     "best": true,
+     "re": "l ran",
+     "generic": true
+    },
+    {
+     "id": "TowerDroppedItemRarityIncrease1",
+     "side": "prefix",
+     "text": "(8-12)% increased Rarity of Items found in Map",
+     "stat": "explicit.stat_2306002879",
+     "note": "more loot from every map",
+     "best": true,
+     "re": "sed r",
+     "generic": true
+    },
+    {
+     "id": "TowerRarePackIncrease1",
+     "side": "prefix",
+     "text": "Map has (25-35)% increased number of Rare Monsters",
+     "stat": "explicit.stat_3793155082",
+     "note": "more rares, more drops",
+     "best": true,
+     "re": "sed n",
+     "generic": true
+    },
+    {
+     "id": "TowerMonsterRarityIncrease1",
+     "side": "prefix",
+     "text": "Map has (15-20)% increased Monster Rarity",
+     "stat": "explicit.stat_4142653832",
+     "note": "more magic/rare monsters",
+     "best": false,
+     "re": "ed mo",
+     "generic": true
+    },
+    {
+     "id": "TowerPackSizeIncrease1",
+     "side": "prefix",
+     "text": "(5-7)% increased Pack Size in Map",
+     "stat": "explicit.stat_2017682521",
+     "note": "more monsters",
+     "best": false,
+     "re": "sed p",
+     "generic": true
+    },
+    {
+     "id": "TowerMapDroppedMapsIncrease",
+     "side": "suffix",
+     "text": "(30-40)% increased Quantity of Waystones found in Map",
+     "stat": "explicit.stat_2777224821",
+     "note": "waystone sustain",
+     "best": false,
+     "re": "sed q",
+     "generic": true
+    },
+    {
+     "id": "TowerAdditionalExile1",
+     "side": "prefix",
+     "text": "Map is inhabited by 1 additional Rogue Exile",
+     "stat": "explicit.stat_3550168289",
+     "note": "rogue exiles drop well",
+     "best": false,
+     "re": "al ro",
+     "generic": true
+    },
+    {
+     "id": "TowerExperienceGainIncrease1",
+     "side": "prefix",
+     "text": "(12-18)% increased Experience gain in Map",
+     "stat": "explicit.stat_57434274",
+     "note": "some sell to levellers",
+     "best": false,
+     "re": "ed ex",
+     "generic": true
+    }
+   ],
+   "regexBest": "\"l ran|sed r|sed n\"",
+   "regexAll": "\"l ran|sed r|sed n|ed mo|sed p|sed q|al ro|ed ex\"",
+   "rollable": 24
+  }
+ ]
+}

@@ -47,7 +47,7 @@ PoE 2, level 74, Str 150 / Dex 101 / Int 42, about 6 div + 38 chaos + 66 ex (~1 
 - **Combine:** 300 Simulacrum Splinters → Simulacrum.
 - **Level 21 skill gems:** cheap uncut gem (level 18) + 20 % quality + Greater Jeweller's Orb (sets 4 sockets) + Vaal until +1 level (~1/8 assumed), then a level 20 uncut (the +1 stays). Confirmed working in 1.0 by the owner. Also **19+1 rows** (sold as corrupted level 20) and a **reshape row** (The Hooded One turns an uncorrupted level 20 gem into a level 20 uncut for gold; level 20 gems list at ~1 alch vs ~530 ex for the uncut – *unverified*, see open items).
 - **Fracture scan** on the **Fractured Bases** tab: owner's method – rare with the mod and exactly 3 mods, desecrate the other side (Preserved bone + Omen of Dextral/Sinistral Necromancy) and leave it unrevealed, Fracturing Orb → 1/3. ~137 candidates from RePoE (every class × mod at T1), searched grouped per class. A grouped search that didn't see all listings shows "≥N".
-- **Tablet rolling guide** (`tablets.html`, PoE 2 only): manual – each mod has a ready trade link; nothing is searched automatically (the owner prefers that).
+- **Tablet rolling guide** (`tablets.html`, PoE 2 only): manual – each mod has a ready trade link; nothing is searched automatically (the owner prefers that). Per tablet type a "best combo" text and two stash-search regexes ("best" < 50 chars, "all" < 100) with copy buttons. Data: `site/data/poe2/tablets.json` from `scripts/gen-tablets2.mjs` (RePoE 1.0 mods that can actually roll + a saved trade2 stat list; run it again after a patch). In 1.0 several mods older guides named (three additional Breaches, Breach Splinters, Quantity of Items found, Expedition Artifacts) are unique-tablet only. Combo values come from 0.5.5 guides (Expedition Remnant + Duplicate Runic, Ritual rerolls + Omens); 1.0 prices and whether Regal/Exalt work on tablets are unverified.
 - Site: Scout page split into PoE 1 / PoE 2; page buttons (Crafts / Scout / Tablet guide); checkbox-dropdown filters (all ticked = all); craft cost uses the cheaper of buying a fractured base and fracturing it yourself (both games).
 
 ## Open items
@@ -59,6 +59,7 @@ PoE 2, level 74, Str 150 / Dex 101 / Int 42, about 6 div + 38 chaos + 66 ex (~1 
 - Bench random reforge: switch from equal odds to logged odds once a tier has ~100 results.
 - Add **Revelatory Wombgift** (300 Breach Splinters) as a Combine row when poe.ninja prices it.
 - First full pass of the new fracture scan (~75 grouped searches at ~5 per run) – the health warning "new searches still waiting" goes away when done.
+- **Tablet regexes**: not yet tried in the game (stash search length limit in 1.0 unknown, 50 or 250). Also open: can Regal/Exalted Orbs make tablets rare in 1.0, and what do the combos sell for? Ask the owner after they try.
 - If healthLog runs between 19 and 23 show `mode: gather`, the Actions variable `GATHER=on` is set – ask the owner to clear it.
 
 ## Keeping this file current

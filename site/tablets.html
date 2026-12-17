@@ -7,14 +7,24 @@
   <link rel="stylesheet" href="style.css?v=6">
   <style>
     .guide { max-width: 980px; margin: 0 auto; padding: 16px 24px 40px; }
-    .guide h2 { font-size: 17px; margin: 24px 0 6px; }
+    .guide h2 { font-size: 17px; margin: 28px 0 4px; }
     .guide p, .guide li { font-size: 14px; line-height: 1.5; }
     .guide .note { color: var(--muted); font-size: 13px; }
     .guide table { width: 100%; border-collapse: collapse; margin: 6px 0 4px; }
     .guide th, .guide td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); font-size: 13px; vertical-align: top; }
     .guide th { color: var(--muted); font-weight: 500; }
-    .guide td.go { white-space: nowrap; width: 1%; }
+    .guide td.go, .guide td.side { white-space: nowrap; width: 1%; }
+    .guide td.side { color: var(--muted); }
+    .guide tr.gen td:first-child { opacity: .85; }
+    .guide .star { color: var(--accent); }
     .guide .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+    .guide .combo { background: var(--panel); border-left: 3px solid var(--accent); padding: 6px 10px; margin: 6px 0 8px; font-size: 13px; line-height: 1.5; }
+    .rx { display: flex; gap: 8px; align-items: center; margin: 4px 0; flex-wrap: wrap; }
+    .rx .lbl { color: var(--muted); font-size: 12px; min-width: 76px; }
+    .rx code { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; font-size: 13px; color: var(--text); word-break: break-all; flex: 1; min-width: 200px; }
+    .rx button { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; font-size: 12px; cursor: pointer; }
+    .rx button:hover { border-color: var(--accent); }
+    .rx button.ok { border-color: var(--pos); color: var(--pos); }
   </style>
 </head>
 <body>
@@ -33,76 +43,68 @@
     <div class="card">
       <strong>How</strong>
       <ol>
-        <li>Pick up every tablet while mapping (they drop in maps, item level 65+; each has 10 uses). Dump them in one stash tab.</li>
+        <li>Pick up every tablet while mapping (they drop in maps, item level 65+; each has 10 uses). Dump them in one stash tab, sorted by type.</li>
         <li>After the session: <strong>Orb of Transmutation</strong>, then <strong>Orb of Augmentation</strong> on each normal tablet – a magic tablet with one prefix and one suffix. Cost per tablet right now: <strong id="cost">…</strong>.</li>
-        <li>Check the mods against the lists below. Keep the good ones, vendor or use the rest.</li>
-        <li>Price check the keepers before listing: click the matching link (cheapest first), or use a price-check overlay such as Exiled Exchange 2 on the tablet itself, which also weighs the roll. List a little below the cheapest comparable one – tablets are bought by mappers in bulk and sell fast when cheap.</li>
+        <li>Paste the tablet type's regex below into the stash search (Ctrl+F): the tablets with a mod worth keeping light up. "Best" lights up only the top mods (★), "All" every mod in the list.</li>
+        <li>The big money is in <strong>two good mechanic suffixes on one tablet</strong> (see "Best combo" per type) – a magic tablet has room for only one suffix. Tablets can be rare (up to four mods), so a magic tablet with a top suffix is the one to try a Regal Orb and Exalted Orbs on. Not checked in 1.0 – try it on one cheap tablet first.</li>
+        <li>Price check the keepers before listing: click the matching link (cheapest first), or use a price-check overlay such as Exiled Exchange 2 on the tablet itself, which also weighs the roll. List a little below the cheapest comparable one – mappers buy tablets in bulk and cheap ones sell fast.</li>
       </ol>
-      <p class="note">From a Reddit guide written for an earlier patch ("Low to not-so-high investment profit crafting strategies", 2025). The mod texts and tablet names below are 1.0's (trade site lists, Dec 2026); whether Transmutation + Augmentation is still the best way to roll them in 1.0 is not checked yet – poe2db says tablets can also be rare. Breach and Irradiated were the ones the guide said sell; the others are the same idea applied to each mechanic.</p>
+      <p class="note">Mod lists from the game data for 1.0 (RePoE): only mods that can actually roll on each tablet. Some mods earlier guides named (three additional Breaches, Breach Splinters, Quantity of Items found, Expedition Artifacts) exist only on unique tablets in 1.0 and are left out. Combos and prices are from guides for 0.5.5 (Oct 2026: timesaver.gg, mmoso.com) – nobody has priced 1.0 tablets yet, so check trade. The stash search may cut long text: the "Best" strings are under 50 characters, the "All" strings under 100.</p>
     </div>
-    <div id="lists"></div>
+    <div class="card">
+      <strong>What sells, in short</strong>
+      <ul>
+        <li><strong>Any tablet:</strong> "Map has 1 additional random Modifier" is the floor – a few exalts on any type (0.5.5: ~7–8 ex).</li>
+        <li><strong>Expedition</strong> is the jackpot: Verisium Remnant + Duplicate Runic Monsters, plus Item Rarity or Rare Monsters (0.5.5: 150–300 div).</li>
+        <li><strong>Ritual</strong>: extra rerolls + Omen chance (0.5.5: 50+ div; rerolls alone ~25 div).</li>
+        <li>The other types: the mechanic's loot mod (Wombgifts, Desecrated Currency, Simulacrum Splinters, boss loot, Crystals) with Item Rarity or Rare Monsters. Unpriced – check trade.</li>
+      </ul>
+    </div>
+    <div id="lists"><p class="note">Loading…</p></div>
     <p class="note" id="league"></p>
   </main>
   <script>
-    // [tablet, why, [[stat id, mod text, why it sells]]] – stat ids from trade2's stat list (1.0)
-    const RARITY = ["explicit.stat_2306002879", "#% increased Rarity of Items found in Map", "more loot from every map – wanted for every tablet type"];
-    const QUANT = ["explicit.stat_2390685262", "#% increased Quantity of Items found in Map", "near-max rolls still sell well"];
-    const RARES = ["explicit.stat_3793155082", "Map has #% increased number of Rare Monsters", "more rares, more drops"];
-    const TABLETS = [
-      ["Breach Tablet", "the guide's best seller", [
-        ["explicit.stat_2440265466", "Map has #% chance to contain three additional Breaches", "the big one"],
-        ["explicit.stat_3049505189", "Map has #% chance to contain an additional Breach", ""],
-        ["explicit.stat_624534143", "#% increased Quantity of Breach Splinters dropped by Breach Monsters in Map", "splinters are the Breach income"],
-        ["explicit.stat_1653625239", "Breaches in Map spawn an additional Rare Monster", ""],
-        RARITY, RARES, QUANT,
-      ]],
-      ["Irradiated Tablet", "the guide's other seller", [
-        ["explicit.stat_3550168289", "Map is inhabited by # additional Rogue Exile", "very expensive (guide)"],
-        ["explicit.stat_588512487", "Map has # additional random Modifier", "very expensive (guide)"],
-        RARITY, RARES,
-        ["explicit.stat_57434274", "#% increased Experience gain in Map", "some sell"],
-      ]],
-      ["Abyss Tablet", "", [
-        ["explicit.stat_2890355696", "Map has #% chance to contain four additional Abysses", ""],
-        ["explicit.stat_3490187949", "Map contains # additional Abysses", ""],
-        ["explicit.stat_4256531808", "Abyss Pits in Map are twice as likely to have Rewards", ""],
-        ["explicit.stat_1710200734", "#% increased chance for Desecrated Currency from Abysses in Map", "desecrated currency and omens are pricey"],
-        RARITY,
-      ]],
-      ["Expedition Tablet", "Expedition is a popular farm in 1.0", [
-        ["explicit.stat_1083387327", "#% increased Quantity of Expedition Logbooks dropped by Runic Monsters in Map", "logbooks ~35 ex each"],
-        ["explicit.stat_779964546", "Expeditions have +#% Surpassing chance to Duplicate Runic Monsters in Map", ""],
-        ["explicit.stat_3653794255", "Expeditions have +#% Surpassing chance to contain an additional Verisium Remnant", ""],
-        ["explicit.stat_4219583418", "#% increased quantity of Expedition Artifacts dropped by Monsters in Map", ""],
-        RARITY,
-      ]],
-      ["Delirium Tablet", "", [
-        ["explicit.stat_3836551197", "#% increased Stack size of Simulacrum Splinters found in Map", "splinters ~5–6 ex each"],
-        ["explicit.stat_3962960008", "Delirium Encounters in Map are #% more likely to spawn Unique Bosses", ""],
-        ["explicit.stat_3465791711", "Delirium Monsters in Map have #% increased Pack Size", ""],
-        RARITY,
-      ]],
-      ["Ritual Tablet", "", [
-        ["explicit.stat_4219853180", "Ritual Favours in Map have #% increased chance to be Omens", "omens are the Ritual jackpot"],
-        ["explicit.stat_120737942", "Ritual Altars in Map allow rerolling Favours an additional time", ""],
-        ["explicit.stat_937291386", "Favours Rerolled at Ritual Altars in Map have #% chance to cost no Tribute", ""],
-        RARITY,
-      ]],
-    ];
+    // site/data/poe2/tablets.json comes from scripts/gen-tablets2.mjs (mods that can roll in 1.0, trade stat ids, regexes)
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    let league = "Conquerors of Wraeclast";
-    const link = (type, id) => {
-      const q = { query: { status: { option: "securable" }, type, stats: [{ type: "and", filters: [{ id }] }], filters: { type_filters: { filters: { rarity: { option: "nonunique" } } } } }, sort: { price: "asc" } };
+    let league = "Conquerors of Wraeclast", DATA = null;
+    const link = (type, ids) => {
+      const q = { query: { status: { option: "securable" }, type, stats: [{ type: "and", filters: ids.map((id) => ({ id })) }], filters: { type_filters: { filters: { rarity: { option: "nonunique" } } } } }, sort: { price: "asc" } };
       return `https://www.pathofexile.com/trade2/search/poe2/${encodeURIComponent(league)}?q=${encodeURIComponent(JSON.stringify(q))}`;
     };
+    const rx = (label, s) => `<div class="rx"><span class="lbl">${label}</span><code>${esc(s)}</code><button type="button" data-copy="${esc(s)}">Copy</button></div>`;
     function render() {
-      document.getElementById("lists").innerHTML = TABLETS.map(([type, why, mods]) => `
-        <h2>${esc(type)}${why ? ` <span class="note">– ${esc(why)}</span>` : ""}</h2>
-        <table><tr><th>Keep if it has</th><th>Why</th><th></th></tr>
-        ${mods.map(([id, text, w]) => `<tr><td>${esc(text)}</td><td class="note">${esc(w)}</td><td class="go"><a href="${link(type, id)}" target="_blank" rel="noopener">Price on trade ↗</a></td></tr>`).join("")}
-        </table>`).join("");
+      if (!DATA) return;
+      document.getElementById("lists").innerHTML = DATA.tablets.map((t) => {
+        const comboIds = t.mods.filter((m) => !m.generic && m.best && m.stat).slice(0, 2).map((m) => m.stat);
+        return `
+        <h2>${esc(t.name)}${t.line ? ` <span class="note">– ${esc(t.line)}</span>` : ""}</h2>
+        <div class="combo"><strong>Best combo:</strong> ${esc(t.combo)}${comboIds.length === 2 ? ` <a href="${link(t.name, comboIds)}" target="_blank" rel="noopener">Price the two suffixes together ↗</a>` : ""}</div>
+        ${rx("Regex: best", t.regexBest)}
+        ${rx("Regex: all", t.regexAll)}
+        <table><tr><th>Keep if it has</th><th>Side</th><th>Why</th><th></th></tr>
+        ${t.mods.map((m) => `<tr class="${m.generic ? "gen" : ""}"><td>${m.best ? '<span class="star" title="in the Best regex">★</span> ' : ""}${esc(m.text)}</td><td class="side">${esc(m.side)}</td><td class="note">${esc(m.note || (m.generic ? "general mod – rolls on every tablet" : ""))}</td><td class="go">${m.stat ? `<a href="${link(t.name, [m.stat])}" target="_blank" rel="noopener">Price on trade ↗</a>` : ""}</td></tr>`).join("")}
+        </table>`;
+      }).join("");
     }
-    render();
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-copy]");
+      if (!b) return;
+      const done = (ok) => {
+        b.textContent = ok ? "Copied" : "Press Ctrl+C"; b.classList.toggle("ok", ok);
+        setTimeout(() => { b.textContent = "Copy"; b.classList.remove("ok"); }, 1800);
+      };
+      // fallback when the clipboard API is refused: select the text so Ctrl+C (or execCommand) copies it
+      const fallback = () => {
+        const code = b.previousElementSibling, r = document.createRange();
+        r.selectNodeContents(code); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        let ok = false; try { ok = document.execCommand("copy"); } catch {}
+        done(ok);
+      };
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(b.dataset.copy).then(() => done(true), fallback);
+      else fallback();
+    });
+    fetch("data/poe2/tablets.json").then((r) => r.json()).then((d) => { DATA = d; render(); })
+      .catch(() => { document.getElementById("lists").innerHTML = '<p class="note">Could not load the tablet list.</p>'; });
     fetch("data/poe2/prices.json").then((r) => r.json()).then((p) => {
       league = p.league || league;
       const t = p.prices?.["Orb of Transmutation"]?.c, a = p.prices?.["Orb of Augmentation"]?.c;

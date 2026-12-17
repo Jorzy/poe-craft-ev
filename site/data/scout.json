@@ -1,11 +1,232 @@
 {
- "generatedAt": "2026-12-16T06:53:30.399Z",
+ "generatedAt": "2026-12-17T03:00:18.670Z",
  "status": {
-  "youtube": "0/14 channels",
-  "reddit": "Claude's Google scan 2026-12-16 (2 new)",
+  "youtube": "14/14 channels",
+  "reddit": "off – add REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET secrets",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "youtube",
+   "who": "GhazzyTV",
+   "title": "Why BREACH is OP for Minion Crafting in PoE2",
+   "text": "Get our PoE inspired MERCH! https://ghazzytv.com/\n\n\n\nFOLLOW GHAZZY!\n💗 Subscribe: https://bit.ly/Subscribe2GhazzyTV\n💗 Twitch: http://twitch.tv/GhazzyTV\n💗 Discord: https://www.discord.gg/GhazzyTV\n💗 Twitter: https://twitter.com/GhazzyTV\n💗 Patreon: https://www.patreon.com/ghazzytv\n\n\n········································­········································­····\n\n♬  FREQUENTLY USED MUSIC FROM EPIDEMICSOUND\nhttps://www.epidemicsound.com\n\n········································­···········",
+   "url": "https://www.youtube.com/watch?v=KUCjr02v9jI",
+   "at": "2026-12-15T11:15:32+00:00",
+   "views": 45759,
+   "relevance": 5,
+   "tags": [
+    "craft",
+    "farm"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-17T03:00:18.670Z",
+   "hidden": false
+  },
+  {
+   "src": "youtube",
+   "who": "Fubgun",
+   "title": "Updated Atlas & Tree Guide for 1.0 - Path of Exile 2",
+   "text": "Streaming daily:\nhttps://www.twitch.tv/fubgun \n\n*Timestamps:*\n00:00 hey guuys\n00:28 Atlas progression tips (Doryani & upgrading map tiers)\n01:20 Main Atlas questline\n02:05 How to get the rest of your Atlas points\n03:10 Conquerors of the Atlas (rarity bonus)\n05:30 League Mechanic Questlines\n06:30 Masters (Doryani, Hilda & Jado)\n08:03 Atlas passive Tree Breakdown\n09:47 Rushing shrine nodes & Progression Order\n10:28 Atlas Masteries& Biome Selection\n\n*Socials:*\nDiscord: https://discord.gg/XQneBuqJc5",
+   "url": "https://www.youtube.com/watch?v=bWgTECplAQQ",
+   "at": "2026-12-15T14:44:11+00:00",
+   "views": 145434,
+   "relevance": 4,
+   "tags": [
+    "farm",
+    "guide"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-17T03:00:18.670Z",
+   "hidden": false
+  },
+  {
+   "src": "youtube",
+   "who": "GhazzyTV",
+   "title": "What To Do After the Campaign in PoE2 1.0 - Quick Endgame Atlas Guide",
+   "text": "Get our PoE inspired MERCH! https://ghazzytv.com/\n\n\n\nFOLLOW GHAZZY!\n💗 Subscribe: https://bit.ly/Subscribe2GhazzyTV\n💗 Twitch: http://twitch.tv/GhazzyTV\n💗 Discord: https://www.discord.gg/GhazzyTV\n💗 Twitter: https://twitter.com/GhazzyTV\n💗 Patreon: https://www.patreon.com/ghazzytv\n\n\n········································­········································­····\n\n♬  FREQUENTLY USED MUSIC FROM EPIDEMICSOUND\nhttps://www.epidemicsound.com\n\n········································­···········",
+   "url": "https://www.youtube.com/watch?v=J8eQQMGDiXo",
+   "at": "2026-12-14T17:00:12+00:00",
+   "views": 115387,
+   "relevance": 4,
+   "tags": [
+    "farm",
+    "guide"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-17T03:00:18.670Z",
+   "hidden": false
+  },
+  {
+   "src": "youtube",
+   "who": "Raxxanterax",
+   "title": "Path of Exile 2 Plant Daddy Oracle Druid Leveling Build Guide",
+   "text": "I'm Raxxanterax and I make Build Guides, Leveling Guides, Tier Lists and More for Diablo 4, Last Epoch, Path of Exile and Path of Exile 2.\n--------------------------------\nPOE2 Beginner's Guide ► https://youtu.be/qTfJ8jgkcMs\nPOE2 Campaign Guide ► https://youtu.be/fB9wlyjrabI\nPOE2 Trading Guide ► https://youtu.be/f_kKWmzQ66Q\nPOE2 Crafting Guide  https://youtu.be/klx06RTceM8\n--------------------------------\nWritten Guide ► https://mobalytics.gg/poe-2/builds/plant-oracle-druid-leveling-build-guide\n",
+   "url": "https://www.youtube.com/watch?v=EZ46yGnARew",
+   "at": "2026-12-10T13:00:05+00:00",
+   "views": 199112,
+   "relevance": 4,
+   "tags": [
+    "money",
+    "craft",
+    "guide"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-17T03:00:18.670Z",
+   "hidden": false
+  },
+  {
+   "src": "youtube",
+   "who": "Palsteron",
+   "title": "PoE 2 Beginner Guide: How to Play Path of Exile 2 (Start to Endgame)",
+   "text": "The ULTIMATE Path of Exile 2 Beginner Guide for the 1.0 release. This PoE2 guide covers everything from character creation to endgame maps, classes, skill gems, passive tree, crafting, trading, and loot filters. \n\nWhether you're brand new or returning for 1.0, this is your easy start. In this guide you'll learn: how to pick the right class, how the skill & support gem system works, how damage scaling and defenses actually work, how to craft and trade, and which stash tabs to buy first. \n\n↓ All R",
+   "url": "https://www.youtube.com/watch?v=224dmrKNtL0",
+   "at": "2026-12-08T23:58:32+00:00",
+   "views": 50502,
+   "relevance": 4,
+   "tags": [
+    "money",
+    "craft",
+    "guide"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-17T03:00:18.670Z",
+   "hidden": false
+  },
+  {
+   "src": "youtube",
+   "who": "GhazzyTV",
+   "title": "This craft just made me 200 DIVINES",
+   "text": "Get our PoE inspired MERCH! https://ghazzytv.com/\n\n\n\nFOLLOW GHAZZY!\n💗 Subscribe: https://bit.ly/Subscribe2GhazzyTV\n💗 Twitch: http://twitch.tv/GhazzyTV\n💗 Discord: https://www.discord.gg/GhazzyTV\n💗 Twitter: https://twitter.com/GhazzyTV\n💗 Patreon: https://www.patreon.com/ghazzytv\n\n\n········································­········································­····\n\n♬  FREQUENTLY USED MUSIC FROM EPIDEMICSOUND\nhttps://www.epidemicsound.com\n\n········································­···········",
+   "url": "https://www.youtube.com/watch?v=VtHX4dxAdww",
+   "at": "2026-12-16T17:45:11+00:00",
+   "views": 18144,
+   "relevance": 3,
+   "tags": [
+    "craft"
+   ],
+   "game": "",
+   "firstSeen": "2026-12-17T03:00:18.670Z",
+   "hidden": false
+  },
+  {
+   "src": "youtube",
+   "who": "Empyriangaming",
+   "title": "Juicing Grand Expeditions & bricking our leaguemechanic! - Day 3-4 - PoE2 #107",
+   "text": "Stream: https://www.twitch.tv/empyriangaming\nTwitter: https://twitter.com/empyriangaming\nMerch: https://teespring.com/stores/empyriangaming\nMy Discord: https://discord.gg/CrWw3MW\n\nClick Join to become a member and support my channel:\nhttps://www.youtube.com/channel/UCx6GR83AbXiSX2gesCxSPPw/join\n\nOutro:\nPath of Exile 2 OST - Square of the Saviour\nhttps://youtu.be/w2iK41Vw_XA\n\n#pathofexile2  #poe2 #pathofexile #poe",
+   "url": "https://www.youtube.com/watch?v=-Urp5e6BS7k",
+   "at": "2026-12-15T19:30:25+00:00",
+   "views": 75573,
+   "relevance": 3,
+   "tags": [
+    "farm",
+    "league start"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-17T03:00:18.670Z",
+   "hidden": false
+  },
+  {
+   "src": "youtube",
+   "who": "CaptainLance9",
+   "title": "How To Craft Leveling & Mid-Budget Daggers Path of Exile 2",
+   "text": "Chaos Dagger Chayula Moba: https://mobalytics.gg/poe-2/builds/chaos-dagger-chayula-shade-master\n\nPoE 2 Mobalytics profile: https://mobalytics.gg/poe-2/profile/captainlance\n\nPoE  Mobalytics Profile: https://mobalytics.gg/poe/profile/captainlance\n\nsolved exile profile to follow public builds: https://app.solvedexile.com/u/captainlance9\n\nhttps://www.twitch.tv/captainlance9 Streaming Sometimes\n\nMobalytics Build Tracker Service: mobalytics.gg/poe-2?creator=captainlance\n\nhttps://discord.com/invite/GAY",
+   "url": "https://www.youtube.com/watch?v=DI97aD13I-U",
+   "at": "2026-12-15T17:56:16+00:00",
+   "views": 36381,
+   "relevance": 3,
+   "tags": [
+    "craft"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-17T03:00:18.670Z",
+   "hidden": false
+  },
+  {
+   "src": "youtube",
+   "who": "Fubgun",
+   "title": "i love expedition boxes 📦📦📦",
+   "text": "Streaming daily:\nhttps://www.twitch.tv/fubgun \n\n*Timestamps:*\n\n*Socials:*\nDiscord: https://discord.gg/XQneBuqJc5\nTwitter: https://x.com/fubgun\nTwitch: https://www.twitch.tv/fubgun \n--Extra support\nBecome a channel member: https://www.youtube.com/@Fubgun/join\n\nEditor: Fiamess (reach out on discord for any information)\n\n#pathofexile #poe2 #Conquerors #1.0 #guide",
+   "url": "https://www.youtube.com/watch?v=VE-d7xij-w8",
+   "at": "2026-12-13T20:31:50+00:00",
+   "views": 50898,
+   "relevance": 3,
+   "tags": [
+    "farm",
+    "guide"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-17T03:00:18.670Z",
+   "hidden": false
+  },
+  {
+   "src": "youtube",
+   "who": "Fubgun",
+   "title": "day 2 - shadow league start !guide - poe2",
+   "text": "Also streaming on Twitch:\nhttps://www.twitch.tv/fubgun \n\nBuilds/filters: https://docs.google.com/spreadsheets/d/e/2PACX-1vR35NJkrhF1Zf9SZZOPlsdpqbTibL2AqOiZosya0NSjEN5A1Dx8a_MeQox9VDLQw3kB0ibZCNb_e6VJ/pubhtml#\n\n*Socials:*\ndiscord: https://discord.gg/XQneBuqJc5\nTwitter: https://x.com/fubgun\nTwitch: https://www.twitch.tv/fubgun \n--Extra support\nBecome a channel member: https://www.youtube.com/@Fubgun/join\nDonate: https://streamelements.com/fubgun/tip\n\n- stream\n\n#pathofexile #pathofexile2 #guide #s",
+   "url": "https://www.youtube.com/watch?v=CfrDk73TEJc",
+   "at": "2026-12-13T11:46:16+00:00",
+   "views": 197573,
+   "relevance": 3,
+   "tags": [
+    "guide",
+    "league start"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-17T03:00:18.670Z",
+   "hidden": false
+  },
+  {
+   "src": "youtube",
+   "who": "Fubgun",
+   "title": "1.0 Launch, shadow league start !guide - Part 2",
+   "text": "Also streaming on Twitch:\nhttps://www.twitch.tv/fubgun \n\nBuilds/filters: https://docs.google.com/spreadsheets/d/e/2PACX-1vR35NJkrhF1Zf9SZZOPlsdpqbTibL2AqOiZosya0NSjEN5A1Dx8a_MeQox9VDLQw3kB0ibZCNb_e6VJ/pubhtml#\n\n*Socials:*\ndiscord: https://discord.gg/XQneBuqJc5\nTwitter: https://x.com/fubgun\nTwitch: https://www.twitch.tv/fubgun \n--Extra support\nBecome a channel member: https://www.youtube.com/@Fubgun/join\nDonate: https://streamelements.com/fubgun/tip\n\n- stream\n\n#pathofexile #pathofexile2 #guide #s",
+   "url": "https://www.youtube.com/watch?v=b3z8GRWccZM",
+   "at": "2026-12-12T14:42:31+00:00",
+   "views": 110039,
+   "relevance": 3,
+   "tags": [
+    "guide",
+    "league start"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-17T03:00:18.670Z",
+   "hidden": false
+  },
+  {
+   "src": "youtube",
+   "who": "Fubgun",
+   "title": "1.0 Launch, shadow league start !guide - Path of exile 2",
+   "text": "Also streaming on Twitch:\nhttps://www.twitch.tv/fubgun \n\nBuilds/filters: https://docs.google.com/spreadsheets/d/e/2PACX-1vR35NJkrhF1Zf9SZZOPlsdpqbTibL2AqOiZosya0NSjEN5A1Dx8a_MeQox9VDLQw3kB0ibZCNb_e6VJ/pubhtml#\n\n*Socials:*\ndiscord: https://discord.gg/XQneBuqJc5\nTwitter: https://x.com/fubgun\nTwitch: https://www.twitch.tv/fubgun \n--Extra support\nBecome a channel member: https://www.youtube.com/@Fubgun/join\nDonate: https://streamelements.com/fubgun/tip\n\n- stream\n\n#pathofexile #pathofexile2 #guide #s",
+   "url": "https://www.youtube.com/watch?v=-ve6SfF8xhQ",
+   "at": "2026-12-12T08:44:30+00:00",
+   "views": 356278,
+   "relevance": 3,
+   "tags": [
+    "guide",
+    "league start"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-17T03:00:18.670Z",
+   "hidden": false
+  },
+  {
+   "src": "youtube",
+   "who": "Palsteron",
+   "title": "100 PoE 2 Tips and Tricks | Beginner to Advanced",
+   "text": "100x PoE2 Tips and Tricks for both Beginners and Veterans of Path of Exile 2. Enjoy! \n\n#PathofExile2 #PoE2 \n\nFull Beginner Series\nPoE 2 Beginner's Guide: https://youtu.be/224dmrKNtL0\nClasses Guide: COMING SOON\n\nExtra Resources:\nRegex: https://poe2.re/vendor\nMake Your Own Loot Fitler: https://www.filterblade.xyz/?game=Poe2\nOfficial Trade in Path of Exile 2: https://www.pathofexile.com/trade2\nItem Modifiers: https://poe2db.tw/us/Modifiers\nPoE 2 Shortcuts (there are overlaps): https://reddit.com/r/",
+   "url": "https://www.youtube.com/watch?v=v_U4k9koKrc",
+   "at": "2026-12-10T13:28:59+00:00",
+   "views": 86400,
+   "relevance": 3,
+   "tags": [
+    "money",
+    "guide"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-17T03:00:18.670Z",
+   "hidden": false
+  },
   {
    "src": "reddit",
    "who": "r/PathOfExile2",
@@ -39,6 +260,25 @@
    ],
    "game": "poe2",
    "firstSeen": "2026-12-16T21:57:37.453Z",
+   "via": "claude",
+   "hidden": false
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "It seem like we are moving to Chaos Orbs as basic trading currency",
+   "text": "More and more listings are in Chaos as the Exalted falls: on our poe.ninja data a Divine went from 121 ex (14 Dec) to 195 ex (16 Dec). The page converts every listing, so its prices are unaffected; keep savings in Divines.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22It%20seem%20like%20we%20are%20moving%20to%20Chaos%20Orbs%20as%20basic%20trading%20currency%22&restrict_sr=1",
+   "at": "2026-12-16T06:06:24.418Z",
+   "votes": null,
+   "comments": 4,
+   "relevance": 6,
+   "tags": [
+    "money",
+    "craft"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-16T07:06:24.418Z",
    "via": "claude",
    "hidden": false
   },
@@ -81,16 +321,15 @@
   {
    "src": "reddit",
    "who": "r/PathOfExile2",
-   "title": "It seem like we are moving to Chaos Orbs as basic trading currency",
-   "text": "More and more listings are in Chaos as the Exalted falls: on our poe.ninja data a Divine went from 121 ex (14 Dec) to 195 ex (16 Dec). The page converts every listing, so its prices are unaffected; keep savings in Divines.",
-   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22It%20seem%20like%20we%20are%20moving%20to%20Chaos%20Orbs%20as%20basic%20trading%20currency%22&restrict_sr=1",
-   "at": "2026-12-16T06:06:24.418Z",
+   "title": "It looks like the price switching bug/exploit isn't fixed yet",
+   "text": "Warning, not a money idea: a video shows sellers changing the price during a trade. Check the amount in the trade window before accepting.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22It%20looks%20like%20the%20price%20switching%20bug%2Fexploit%20isn't%20fixed%20yet%22&restrict_sr=1",
+   "at": "2026-12-15T23:06:24.418Z",
    "votes": null,
-   "comments": 4,
-   "relevance": 6,
+   "comments": null,
+   "relevance": 3,
    "tags": [
-    "money",
-    "craft"
+    "money"
    ],
    "game": "poe2",
    "firstSeen": "2026-12-16T07:06:24.418Z",
@@ -116,31 +355,13 @@
    "hidden": false
   },
   {
-   "src": "reddit",
-   "who": "r/PathOfExile2",
-   "title": "It looks like the price switching bug/exploit isn't fixed yet",
-   "text": "Warning, not a money idea: a video shows sellers changing the price during a trade. Check the amount in the trade window before accepting.",
-   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22It%20looks%20like%20the%20price%20switching%20bug%2Fexploit%20isn't%20fixed%20yet%22&restrict_sr=1",
-   "at": "2026-12-15T23:06:24.418Z",
-   "votes": null,
-   "comments": null,
-   "relevance": 3,
-   "tags": [
-    "money"
-   ],
-   "game": "poe2",
-   "firstSeen": "2026-12-16T07:06:24.418Z",
-   "via": "claude",
-   "hidden": false
-  },
-  {
    "src": "youtube",
    "who": "GhazzyTV",
    "title": "How to use the NEW Crafting Currency in PoE2 1.0",
    "text": "Get our PoE inspired MERCH! https://ghazzytv.com/\n\n\n\nFOLLOW GHAZZY!\n💗 Subscribe: https://bit.ly/Subscribe2GhazzyTV\n💗 Twitch: http://twitch.tv/GhazzyTV\n💗 Discord: https://www.discord.gg/GhazzyTV\n💗 Twitter: https://twitter.com/GhazzyTV\n💗 Patreon: https://www.patreon.com/ghazzytv\n\n\n········································­········································­····\n\n♬  FREQUENTLY USED MUSIC FROM EPIDEMICSOUND\nhttps://www.epidemicsound.com\n\n········································­···········",
    "url": "https://www.youtube.com/watch?v=4CswK7P6aQs",
    "at": "2026-12-14T20:00:27+00:00",
-   "views": 44229,
+   "views": 120494,
    "relevance": 6,
    "tags": [
     "money",
@@ -213,7 +434,7 @@
    "text": "Get our PoE inspired MERCH! https://ghazzytv.com/\n\n\n\nFOLLOW GHAZZY!\n💗 Subscribe: https://bit.ly/Subscribe2GhazzyTV\n💗 Twitch: http://twitch.tv/GhazzyTV\n💗 Discord: https://www.discord.gg/GhazzyTV\n💗 Twitter: https://twitter.com/GhazzyTV\n💗 Patreon: https://www.patreon.com/ghazzytv\n\n\n········································­········································­····\n\n♬  FREQUENTLY USED MUSIC FROM EPIDEMICSOUND\nhttps://www.epidemicsound.com\n\n········································­···········",
    "url": "https://www.youtube.com/watch?v=PE9ubqKeqow",
    "at": "2026-12-13T22:50:26+00:00",
-   "views": 230618,
+   "views": 265394,
    "relevance": 3,
    "tags": [
     "craft"
@@ -265,7 +486,7 @@
    "text": "Stream: https://www.twitch.tv/empyriangaming\nTwitter: https://twitter.com/empyriangaming\nMerch: https://teespring.com/stores/empyriangaming\nMy Discord: https://discord.gg/CrWw3MW\n\nClick Join to become a member and support my channel:\nhttps://www.youtube.com/channel/UCx6GR83AbXiSX2gesCxSPPw/join\n\nOutro:\nKolosu - Echoes In The Wind\nhttps://kolosudnb.bandcamp.com/album/realm-of-dreams\n\n#pathofexile2  #poe2 #pathofexile #poe",
    "url": "https://www.youtube.com/watch?v=6xis2uLO4Sc",
    "at": "2026-12-13T17:50:42+00:00",
-   "views": 119370,
+   "views": 129757,
    "relevance": 4,
    "tags": [
     "craft",
@@ -282,7 +503,7 @@
    "text": "Streaming daily:\nhttps://www.twitch.tv/fubgun \n\n*Timestamps:*\n00:00 map showcase\n00:21 hey guys\n00:27 Early-game Grand Expedition Strategy\n00:53 How to run the Maps (currency chests & remnants)\n01:23 Map setup & Atlas Masters\n01:52 Atlas tree & Biome nodes\n03:04 Map Tier\n03:17 How to unlock Grand Expedition & Atlas points\n03:47 Expedition Atlas points setup\n04:23 Final thoughts\n\n*Socials:*\nDiscord: https://discord.gg/XQneBuqJc5\nTwitter: https://x.com/fubgun\nTwitch: https://www.twitch.tv/fubgun \n",
    "url": "https://www.youtube.com/watch?v=HwzXFKAIh_g",
    "at": "2026-12-13T00:51:36+00:00",
-   "views": 89997,
+   "views": 111659,
    "relevance": 3,
    "tags": [
     "money",
@@ -299,7 +520,7 @@
    "text": "Check out Starforge Systems - The best PCs in the universe: https://starforgepc.com/ZizaranSF\nCheck out Displate at https://displate.com/@Zizaran\n\nLivestreams ►  https://www.twitch.tv/zizaran\nSocials\n► https://twitter.com/Zizaran\n► https://discord.gg/Zizaran\nMerch Store ► https://shop.zizaran.com/\n\nVODs channel ► https://www.youtube.com/@zizvods",
    "url": "https://www.youtube.com/watch?v=hWy00EiIIK0",
    "at": "2026-12-12T23:30:16+00:00",
-   "views": 113434,
+   "views": 126035,
    "relevance": 3,
    "tags": [
     "craft"
@@ -585,11 +806,12 @@
    "text": "I'm Raxxanterax and I make Build Guides, Leveling Guides, Tier Lists and More for Diablo 4, Last Epoch, Path of Exile and Path of Exile 2.\n--------------------------------\nPOE2 Beginner's Guide ► https://youtu.be/qTfJ8jgkcMs\nPOE2 Campaign Guide ► https://youtu.be/fB9wlyjrabI\nPOE2 Trading Guide ► https://youtu.be/f_kKWmzQ66Q\n--------------------------------\n00:00 Introduction\n01:23 Item Types, Rarities & Tiers\n06:10 Base Items & Implicits\n11:17 Crafting Basics and Examples\n19:59 Explaining More C",
    "url": "https://www.youtube.com/watch?v=klx06RTceM8",
    "at": "2026-12-07T13:00:39+00:00",
-   "views": 131106,
-   "relevance": 4,
+   "views": 154932,
+   "relevance": 6,
    "tags": [
     "money",
-    "craft"
+    "craft",
+    "guide"
    ],
    "game": "poe2",
    "firstSeen": "2026-12-12T22:12:14.648Z",
@@ -619,7 +841,7 @@
    "text": "Chaos Dagger Chayula Moba: https://mobalytics.gg/poe-2/builds/chaos-dagger-chayula-shade-master\n\nPoE 2 Mobalytics profile: https://mobalytics.gg/poe-2/profile/captainlance\n\nPoE  Mobalytics Profile: https://mobalytics.gg/poe/profile/captainlance\n\nhttps://www.twitch.tv/captainlance9 Streaming Sometimes\n\nhttps://discord.com/invite/GAYk7zw Discord server community of exiles who enjoy making fun and unique builds\n\nTimestamps:\n0:00 Intro\n\n\n#PathofExile #PoE #Pathofexile2",
    "url": "https://www.youtube.com/watch?v=tNMUkJcIEI4",
    "at": "2026-12-13T04:18:27+00:00",
-   "views": 40846,
+   "views": 41377,
    "relevance": 3,
    "tags": [
     "farm",

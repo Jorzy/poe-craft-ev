@@ -1,0 +1,66 @@
+# Handoff – for an AI assistant picking up this project
+
+This file lets another AI assistant (on another computer, without access to earlier chats) continue the work without missing anything. It is kept up to date by the assistant working on the project; the README describes *how the site works*, this file describes *how to work with the owner, what was decided and what is open*. Last updated: **2026-12-17**.
+
+## What this is
+
+**PoE Craft EV** – https://jorzy.github.io/poe-craft-ev/ – a static GitHub Pages site that shows which crafts in Path of Exile 1 and 2 make a profit: expected cost, chance, risk, sell price and supply, from live poe.ninja prices and the official trade API. GitHub Actions fetch the prices around the clock; the page computes everything in the browser.
+
+- `site/` – the page (`index.html` + `app.js` crafts, `scout.html` + `scout.js`, `tablets.html`, `multiselect.js`, `style.css`), and `site/data/…` (generated JSON; PoE 2 under `site/data/poe2/`).
+- `data/*.src.mjs` – PoE 1 craft definitions; `data/poe2/crafts.src.mjs`, `essence-scan.src.mjs`, `fracture-scan.json` – PoE 2. `node scripts/build-crafts.mjs` (and `GAME=poe2 …`) turns them into `site/data/[poe2/]crafts.json`.
+- `scripts/update.mjs` – fetches poe.ninja + trade, writes prices/trade/history JSON. `scripts/priority.mjs` – which trade searches to refresh first (hot/warm/cold by rough profit).
+- `scripts/gen-fracture2.mjs` – generates the PoE 2 fracture candidates from RePoE. `scripts/gen-scan.mjs`, `compute-odds.mjs` – PoE 1 fracture scan and odds. `scripts/scout.mjs` – nightly YouTube scout; `scripts/scout-add.mjs` – adds Reddit finds found by the assistant.
+- Workflows: `update.yml` (prices, every 30 min via `ticker.yml`), `vaal.yml`, `odds.yml`, `scout.yml`.
+- Owner's own logs from in-game tests: `data/poe2/bench-reforge-log.json` (Reforging Bench random essence results), `data/poe2/gem-corrupt-log.json` (Vaal on gems).
+
+Read the README for the full mechanics (pricing rules, queue, schedule, fracture scan, etc.).
+
+## Working rules (important)
+
+- **Language:** the owner writes Swedish – answer in Swedish. Everything on the site, code and commit messages is in English.
+- **Git identity:** commit only as `git -c user.name=Jorzy -c user.email=Jorzy@users.noreply.github.com commit …`. Never use any other name or email. End commit messages with a `Co-Authored-By:` line for the assistant.
+- **Never run pathofexile.com trade/trade2 searches or fetches from the owner's computer** – they use the owner's own GGG rate limit. Prices come from the GitHub runs only. To test `update.mjs`, dry-run it in a *copy* of the repo with the offline mock: `MOCK_STATS=<saved trade stats.json> GAME=poe2 PREV_TRADE_URL=https://jorzy.github.io/poe-craft-ev/data/poe2/trade.json node -r ./scripts/dev/mock-trade.cjs scripts/update.mjs` (Node 17 needs `--experimental-fetch`). Check it reaches "Done" for both games before pushing changes to `update.mjs`.
+- **Never** bypass Cloudflare or CAPTCHAs, never accept Google's consent banner, never enter passwords/tokens/secrets (the owner creates keys themselves), don't open reddit.com in a browser (blocked) – the owner pastes thread text when needed.
+- **GGG limits:** PoE 1 (`/api/trade`) and PoE 2 (`/api/trade2`) have separate limits. trade2 answers 429 (retry after 600 s) after 11–12 searches per runner IP although no advertised rule is reached, so PoE 2 runs stop at 11 searches. Don't try to get more searches by running more often from new IPs – that would be working around GGG's limit (the owner agreed).
+- **PoE 1 and PoE 2 pages should look and work as alike as possible** – but **ask before changing the page of the game not currently being worked on**.
+- Fresh prices matter most; decisions are made from them.
+
+## The owner's preferences and routine
+
+- **Focus:** PoE 2, ~95 % of the effort, from 2026-12-13 to about 2027-01-10 (Actions variable `FOCUS`, default `poe2`).
+- **Playing hours:** 19–23 Stockholm time. Schedule (GATHER off, default since 2026-12-17): 19–23 "play" (48 searches, no Vaal scan), 23–19 "gather" (30 searches, full fetches, Vaal scan only starting before 13).
+- **Daily scout:** when the owner writes and `data/scout-reddit-log.json` → `lastDate` isn't today: (0) health check (`health` in live `data/[poe2/]trade.json`), (1) Google → Reddit (`site:reddit.com/r/PathOfExile2 …`, past day/week; stop on CAPTCHA), (2) verify the mechanic (patch notes, poe2db, RePoE, second source), (3) price it with the site's data, (4) add to the site when verified and profitable, ask when the mechanic is new/uncertain, Scout page only when unpriceable, (5) record with `node scripts/scout-add.mjs finds.json`, commit, push.
+- **What the scout should find:** method guides ("how I made X divines", market-gap methods) and lists of cheap strategies with costs and steps – older threads count if still relevant.
+- **Decision rules:** low volume in a league's first week is normal (don't block on it). Mechanics unchanged since PoE 1 / PoE 2 Early Access can be assumed – add them labelled "assumed", don't ask.
+- **Status reports** include Omen of Putrefaction and Preserved Rib prices (17 Dec: 41.8 ex and 12.9 ex).
+- Likes: small, clearly visible UI elements (e.g. page buttons, gold border on an active search), checkbox filters where everything starts ticked and you untick what to hide.
+
+## Owner's in-game situation (17 Dec 2026)
+
+PoE 2, level 74, Str 150 / Dex 101 / Int 42, about 6 div + 38 chaos + 66 ex (~1 700 ex). Mostly farming; cheap crafts on the side. Can only engrave/equip gems up to level ~17 at this level (level 19 gems need character level 84, level 20 need 90 – the gem must be equipped to level it with an uncut gem).
+
+## PoE 2 features built (what and why)
+
+- **Essence crafts** (magic base with one good mod + essence → rare) priced at the **2nd cheapest** listing (`sellLow`): the search matches any base, and six body armours listed at quartile prices didn't sell (16 Dec).
+- **Essence scan** (`essence-scan.src.mjs`): every class × base mod × essence, incl. one/two-handed swords with % phys or +4/+5 melee levels.
+- **Reforging Bench** 3→1 recipes and **random essence reforge** (confirmed in 1.0: free, the 3 must be the same type, result can repeat; odds assumed equal – owner's results logged, 28 Greater so far).
+- **Combine:** 300 Simulacrum Splinters → Simulacrum.
+- **Level 21 skill gems:** cheap uncut gem (level 18) + 20 % quality + Greater Jeweller's Orb (sets 4 sockets) + Vaal until +1 level (~1/8 assumed), then a level 20 uncut (the +1 stays). Confirmed working in 1.0 by the owner. Also **19+1 rows** (sold as corrupted level 20) and a **reshape row** (The Hooded One turns an uncorrupted level 20 gem into a level 20 uncut for gold; level 20 gems list at ~1 alch vs ~530 ex for the uncut – *unverified*, see open items).
+- **Fracture scan** on the **Fractured Bases** tab: owner's method – rare with the mod and exactly 3 mods, desecrate the other side (Preserved bone + Omen of Dextral/Sinistral Necromancy) and leave it unrevealed, Fracturing Orb → 1/3. ~137 candidates from RePoE (every class × mod at T1), searched grouped per class. A grouped search that didn't see all listings shows "≥N".
+- **Tablet rolling guide** (`tablets.html`, PoE 2 only): manual – each mod has a ready trade link; nothing is searched automatically (the owner prefers that).
+- Site: Scout page split into PoE 1 / PoE 2; page buttons (Crafts / Scout / Tablet guide); checkbox-dropdown filters (all ticked = all); craft cost uses the cheaper of buying a fractured base and fracturing it yourself (both games).
+
+## Open items
+
+- **Reshape test** (owner, evening 17 Dec): does The Hooded One turn an uncorrupted level 20 skill gem into an Uncut Skill Gem (Level 20)? What gold cost, which level? Fix the reshape row with the answer.
+- **Gemcutter's Prism**: 1 % or 5 % quality each? The gem rows assume 4 prisms for 20 %. Ask the owner / verify.
+- **3 Concentrated Liquid Suffering → Isolation** on the bench: in poe2db, not confirmed in 1.0.
+- **Vaal on gems**: +1 level assumed ~1/8 without an omen (owner hit 1 in 20 – plausible bad luck). Log more results in `gem-corrupt-log.json`.
+- Bench random reforge: switch from equal odds to logged odds once a tier has ~100 results.
+- Add **Revelatory Wombgift** (300 Breach Splinters) as a Combine row when poe.ninja prices it.
+- First full pass of the new fracture scan (~75 grouped searches at ~5 per run) – the health warning "new searches still waiting" goes away when done.
+- If healthLog runs between 19 and 23 show `mode: gather`, the Actions variable `GATHER=on` is set – ask the owner to clear it.
+
+## Keeping this file current
+
+Update the "Last updated" date and the relevant sections whenever a decision, rule, feature or open item changes – in the same commit as the change when possible.

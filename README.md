@@ -1,5 +1,7 @@
 # PoE Craft EV
 
+> Working on this with an AI assistant? Start with [HANDOFF.md](HANDOFF.md) – rules, decisions and open items.
+
 A static page (GitHub Pages) that lists profit crafts for Path of Exile 1 with **expected cost, sell price and expected profit**, based on the current economy. A **PoE 1 / PoE 2** switch at the top changes game (see [PoE 2](#poe-2)).
 
 - **Costs** (currency, essences, fossils, lifeforce, beasts, bases, cluster bases) come from **poe.ninja**.

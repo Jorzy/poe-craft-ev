@@ -1,6 +1,6 @@
 {
  "source": "RePoE 3.30.0.6",
- "generatedAt": "2026-12-16T06:54:02.183Z",
+ "generatedAt": "2026-12-17T03:00:44.544Z",
  "odds": {
   "{\"annul\":true,\"base\":\"Titanium Spirit Shield\",\"ilvl\":84,\"keep\":{\"type\":\"WeaponSpellDamage\"},\"kind\":\"reforge\",\"open\":{\"suffix\":1},\"tag\":\"physical\",\"targets\":[{\"min\":1,\"stat\":\"physical_spell_skill_gem_level_+\"}]}": {
    "p": 0.04806,
@@ -1440,81 +1440,81 @@
    "p": 0.009333,
    "note": "30,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Velour Gloves\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":115,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
+  "{\"base\":\"Stealth Gloves\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":115,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
    "p": 0.02174,
    "note": "alt+aug: weight share among prefixes"
   },
-  "{\"base\":\"Velour Gloves\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":115,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
-   "p": 0.0094,
-   "note": "30,000 simulated fossil rerolls"
+  "{\"base\":\"Stealth Gloves\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":115,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
+   "p": 0.009187,
+   "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Velour Gloves\",\"fossils\":[\"Fractured Fossil\",\"Pristine Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":115,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
-   "p": 0.02437,
-   "note": "30,000 simulated fossil rerolls"
+  "{\"base\":\"Stealth Gloves\",\"fossils\":[\"Fractured Fossil\",\"Pristine Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":115,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
+   "p": 0.02481,
+   "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Velour Gloves\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":92,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingIncreasePercent\"}}": {
+  "{\"base\":\"Stealth Gloves\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":92,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingIncreasePercent\"}}": {
    "p": 0.02174,
    "note": "alt+aug: weight share among prefixes"
   },
-  "{\"base\":\"Velour Gloves\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":92,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingIncreasePercent\"}}": {
-   "p": 0.0098,
-   "note": "30,000 simulated fossil rerolls"
+  "{\"base\":\"Stealth Gloves\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":92,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingIncreasePercent\"}}": {
+   "p": 0.009775,
+   "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Velour Gloves\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":92,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingIncreasePercent\"}}": {
-   "p": 0.027,
-   "note": "30,000 simulated fossil rerolls"
+  "{\"base\":\"Stealth Gloves\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":92,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingIncreasePercent\"}}": {
+   "p": 0.02647,
+   "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Velour Gloves\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":39,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingAndStunRecoveryIncreasePercent\"}}": {
+  "{\"base\":\"Stealth Gloves\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":39,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingAndStunRecoveryIncreasePercent\"}}": {
    "p": 0.02174,
    "note": "alt+aug: weight share among prefixes"
   },
-  "{\"base\":\"Velour Gloves\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":39,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingAndStunRecoveryIncreasePercent\"}}": {
+  "{\"base\":\"Stealth Gloves\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":39,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingAndStunRecoveryIncreasePercent\"}}": {
    "p": 0.0097,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Velour Gloves\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":39,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingAndStunRecoveryIncreasePercent\"}}": {
+  "{\"base\":\"Stealth Gloves\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":39,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingAndStunRecoveryIncreasePercent\"}}": {
    "p": 0.02952,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Velour Gloves\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_fire_damage_resistance_%\",\"type\":\"FireResistance\"}}": {
-   "p": 0.008467,
-   "note": "30,000 simulated fossil rerolls"
+  "{\"base\":\"Stealth Gloves\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_fire_damage_resistance_%\",\"type\":\"FireResistance\"}}": {
+   "p": 0.008425,
+   "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Velour Gloves\",\"fossils\":[\"Fractured Fossil\",\"Scorched Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_fire_damage_resistance_%\",\"type\":\"FireResistance\"}}": {
-   "p": 0.0266,
-   "note": "30,000 simulated fossil rerolls"
+  "{\"base\":\"Stealth Gloves\",\"fossils\":[\"Fractured Fossil\",\"Scorched Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_fire_damage_resistance_%\",\"type\":\"FireResistance\"}}": {
+   "p": 0.02585,
+   "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Velour Gloves\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_cold_damage_resistance_%\",\"type\":\"ColdResistance\"}}": {
-   "p": 0.0081,
-   "note": "30,000 simulated fossil rerolls"
+  "{\"base\":\"Stealth Gloves\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_cold_damage_resistance_%\",\"type\":\"ColdResistance\"}}": {
+   "p": 0.008263,
+   "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Velour Gloves\",\"fossils\":[\"Fractured Fossil\",\"Frigid Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_cold_damage_resistance_%\",\"type\":\"ColdResistance\"}}": {
-   "p": 0.0266,
-   "note": "30,000 simulated fossil rerolls"
+  "{\"base\":\"Stealth Gloves\",\"fossils\":[\"Fractured Fossil\",\"Frigid Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_cold_damage_resistance_%\",\"type\":\"ColdResistance\"}}": {
+   "p": 0.02585,
+   "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Velour Gloves\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_lightning_damage_resistance_%\",\"type\":\"LightningResistance\"}}": {
-   "p": 0.008367,
-   "note": "30,000 simulated fossil rerolls"
+  "{\"base\":\"Stealth Gloves\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_lightning_damage_resistance_%\",\"type\":\"LightningResistance\"}}": {
+   "p": 0.007813,
+   "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Velour Gloves\",\"fossils\":[\"Fractured Fossil\",\"Metallic Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_lightning_damage_resistance_%\",\"type\":\"LightningResistance\"}}": {
-   "p": 0.0255,
-   "note": "30,000 simulated fossil rerolls"
+  "{\"base\":\"Stealth Gloves\",\"fossils\":[\"Fractured Fossil\",\"Metallic Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_lightning_damage_resistance_%\",\"type\":\"LightningResistance\"}}": {
+   "p": 0.02611,
+   "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Velour Gloves\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":31,\"stat\":\"base_chaos_damage_resistance_%\",\"type\":\"ChaosResistance\"}}": {
-   "p": 0.001867,
-   "note": "30,000 simulated fossil rerolls"
+  "{\"base\":\"Stealth Gloves\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":31,\"stat\":\"base_chaos_damage_resistance_%\",\"type\":\"ChaosResistance\"}}": {
+   "p": 0.00175,
+   "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Velour Gloves\",\"fossils\":[\"Fractured Fossil\",\"Aberrant Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":31,\"stat\":\"base_chaos_damage_resistance_%\",\"type\":\"ChaosResistance\"}}": {
-   "p": 0.01753,
-   "note": "30,000 simulated fossil rerolls"
+  "{\"base\":\"Stealth Gloves\",\"fossils\":[\"Fractured Fossil\",\"Aberrant Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":31,\"stat\":\"base_chaos_damage_resistance_%\",\"type\":\"ChaosResistance\"}}": {
+   "p": 0.01739,
+   "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Velour Gloves\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":13,\"stat\":\"base_spell_suppression_chance_%\",\"type\":\"ChanceToSuppressSpells\"}}": {
+  "{\"base\":\"Stealth Gloves\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":13,\"stat\":\"base_spell_suppression_chance_%\",\"type\":\"ChanceToSuppressSpells\"}}": {
    "p": 0.01449,
    "note": "alt+aug: weight share among suffixes"
   },
-  "{\"base\":\"Velour Gloves\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":13,\"stat\":\"base_spell_suppression_chance_%\",\"type\":\"ChanceToSuppressSpells\"}}": {
-   "p": 0.0084,
-   "note": "30,000 simulated fossil rerolls"
+  "{\"base\":\"Stealth Gloves\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":13,\"stat\":\"base_spell_suppression_chance_%\",\"type\":\"ChanceToSuppressSpells\"}}": {
+   "p": 0.008325,
+   "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Phantom Mitts\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":115,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
    "p": 0.01786,
@@ -2304,79 +2304,79 @@
    "p": 0.01463,
    "note": "30,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Crusader Buckler\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":145,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
+  "{\"base\":\"Imperial Buckler\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":145,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
    "p": 0.01852,
    "note": "alt+aug: weight share among prefixes"
   },
-  "{\"base\":\"Crusader Buckler\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":145,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
+  "{\"base\":\"Imperial Buckler\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":145,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
    "p": 0.0075,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Crusader Buckler\",\"fossils\":[\"Fractured Fossil\",\"Pristine Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":145,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
+  "{\"base\":\"Imperial Buckler\",\"fossils\":[\"Fractured Fossil\",\"Pristine Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":145,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
    "p": 0.02057,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Crusader Buckler\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":101,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingIncreasePercent\"}}": {
+  "{\"base\":\"Imperial Buckler\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":101,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingIncreasePercent\"}}": {
    "p": 0.01852,
    "note": "alt+aug: weight share among prefixes"
   },
-  "{\"base\":\"Crusader Buckler\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":101,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingIncreasePercent\"}}": {
+  "{\"base\":\"Imperial Buckler\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":101,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingIncreasePercent\"}}": {
    "p": 0.007112,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Crusader Buckler\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":101,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingIncreasePercent\"}}": {
+  "{\"base\":\"Imperial Buckler\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":101,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingIncreasePercent\"}}": {
    "p": 0.02295,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Crusader Buckler\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":39,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingAndStunRecoveryIncreasePercent\"}}": {
+  "{\"base\":\"Imperial Buckler\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":39,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingAndStunRecoveryIncreasePercent\"}}": {
    "p": 0.01852,
    "note": "alt+aug: weight share among prefixes"
   },
-  "{\"base\":\"Crusader Buckler\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":39,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingAndStunRecoveryIncreasePercent\"}}": {
+  "{\"base\":\"Imperial Buckler\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":39,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingAndStunRecoveryIncreasePercent\"}}": {
    "p": 0.008537,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Crusader Buckler\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":39,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingAndStunRecoveryIncreasePercent\"}}": {
+  "{\"base\":\"Imperial Buckler\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":39,\"stat\":\"local_evasion_rating_+%\",\"type\":\"LocalEvasionRatingAndStunRecoveryIncreasePercent\"}}": {
    "p": 0.02794,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Crusader Buckler\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_fire_damage_resistance_%\",\"type\":\"FireResistance\"}}": {
+  "{\"base\":\"Imperial Buckler\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_fire_damage_resistance_%\",\"type\":\"FireResistance\"}}": {
    "p": 0.007238,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Crusader Buckler\",\"fossils\":[\"Fractured Fossil\",\"Scorched Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_fire_damage_resistance_%\",\"type\":\"FireResistance\"}}": {
+  "{\"base\":\"Imperial Buckler\",\"fossils\":[\"Fractured Fossil\",\"Scorched Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_fire_damage_resistance_%\",\"type\":\"FireResistance\"}}": {
    "p": 0.02585,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Crusader Buckler\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_cold_damage_resistance_%\",\"type\":\"ColdResistance\"}}": {
+  "{\"base\":\"Imperial Buckler\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_cold_damage_resistance_%\",\"type\":\"ColdResistance\"}}": {
    "p": 0.007375,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Crusader Buckler\",\"fossils\":[\"Fractured Fossil\",\"Frigid Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_cold_damage_resistance_%\",\"type\":\"ColdResistance\"}}": {
+  "{\"base\":\"Imperial Buckler\",\"fossils\":[\"Fractured Fossil\",\"Frigid Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_cold_damage_resistance_%\",\"type\":\"ColdResistance\"}}": {
    "p": 0.02585,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Crusader Buckler\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_lightning_damage_resistance_%\",\"type\":\"LightningResistance\"}}": {
+  "{\"base\":\"Imperial Buckler\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_lightning_damage_resistance_%\",\"type\":\"LightningResistance\"}}": {
    "p": 0.006888,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Crusader Buckler\",\"fossils\":[\"Fractured Fossil\",\"Metallic Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_lightning_damage_resistance_%\",\"type\":\"LightningResistance\"}}": {
+  "{\"base\":\"Imperial Buckler\",\"fossils\":[\"Fractured Fossil\",\"Metallic Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_lightning_damage_resistance_%\",\"type\":\"LightningResistance\"}}": {
    "p": 0.02371,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Crusader Buckler\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":31,\"stat\":\"base_chaos_damage_resistance_%\",\"type\":\"ChaosResistance\"}}": {
+  "{\"base\":\"Imperial Buckler\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":31,\"stat\":\"base_chaos_damage_resistance_%\",\"type\":\"ChaosResistance\"}}": {
    "p": 0.001775,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Crusader Buckler\",\"fossils\":[\"Fractured Fossil\",\"Aberrant Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":31,\"stat\":\"base_chaos_damage_resistance_%\",\"type\":\"ChaosResistance\"}}": {
+  "{\"base\":\"Imperial Buckler\",\"fossils\":[\"Fractured Fossil\",\"Aberrant Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":31,\"stat\":\"base_chaos_damage_resistance_%\",\"type\":\"ChaosResistance\"}}": {
    "p": 0.01644,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Crusader Buckler\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":20,\"stat\":\"base_spell_suppression_chance_%\",\"type\":\"ChanceToSuppressSpells\"}}": {
+  "{\"base\":\"Imperial Buckler\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":20,\"stat\":\"base_spell_suppression_chance_%\",\"type\":\"ChanceToSuppressSpells\"}}": {
    "p": 0.01299,
    "note": "alt+aug: weight share among suffixes"
   },
-  "{\"base\":\"Crusader Buckler\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":20,\"stat\":\"base_spell_suppression_chance_%\",\"type\":\"ChanceToSuppressSpells\"}}": {
+  "{\"base\":\"Imperial Buckler\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":20,\"stat\":\"base_spell_suppression_chance_%\",\"type\":\"ChanceToSuppressSpells\"}}": {
    "p": 0.007938,
    "note": "80,000 simulated fossil rerolls"
   },

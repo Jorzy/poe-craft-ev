@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-17T04:22:18.001Z",
- "candidates": 817,
- "covered": 529,
+ "generatedAt": "2026-12-17T10:24:29.176Z",
+ "candidates": 821,
+ "covered": 556,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -3307,6 +3307,163 @@
    "total": 129,
    "min": 764,
    "hits": []
+  },
+  "Replica Reckless Defence": {
+   "at": "2026-12-17T10:03:42.744Z",
+   "total": 35,
+   "min": 7625,
+   "hits": [
+    "CorruptedBloodImmunity"
+   ]
+  },
+  "Thrillsteel": {
+   "at": "2026-12-17T10:04:56.286Z",
+   "total": 166,
+   "min": 419,
+   "hits": []
+  },
+  "Spinesnatch": {
+   "at": "2026-12-17T10:05:17.278Z",
+   "total": 12,
+   "min": 1025,
+   "hits": []
+  },
+  "Mark of the Elder": {
+   "at": "2026-12-17T10:05:38.280Z",
+   "total": 10,
+   "min": 850,
+   "hits": []
+  },
+  "Tremor Rod": {
+   "at": "2026-12-17T10:06:41.503Z",
+   "total": 124,
+   "min": 182,
+   "hits": []
+  },
+  "Assailum": {
+   "at": "2026-12-17T10:07:44.360Z",
+   "total": 110,
+   "min": 585,
+   "hits": []
+  },
+  "Ondar's Clasp": {
+   "at": "2026-12-17T10:09:05.071Z",
+   "total": 127,
+   "min": 415,
+   "hits": []
+  },
+  "The Selfish Shepherd": {
+   "at": "2026-12-17T10:09:57.554Z",
+   "total": 11,
+   "min": 285,
+   "hits": []
+  },
+  "Willowgift": {
+   "at": "2026-12-17T10:11:11.072Z",
+   "total": 174,
+   "min": 259,
+   "hits": []
+  },
+  "Auxium": {
+   "at": "2026-12-17T10:12:14.111Z",
+   "total": 244,
+   "min": 279,
+   "hits": []
+  },
+  "Kaom's Heart": {
+   "at": "2026-12-17T10:12:24.649Z",
+   "total": 0,
+   "min": 1539,
+   "hits": []
+  },
+  "Yriel's Fostering": {
+   "at": "2026-12-17T10:13:27.747Z",
+   "total": 200,
+   "min": 432,
+   "hits": []
+  },
+  "Lightning Coil": {
+   "at": "2026-12-17T10:14:52.147Z",
+   "total": 369,
+   "min": 555,
+   "hits": []
+  },
+  "Wake of Destruction": {
+   "at": "2026-12-17T10:16:05.760Z",
+   "total": 208,
+   "min": 324,
+   "hits": []
+  },
+  "Voidhome": {
+   "at": "2026-12-17T10:16:58.321Z",
+   "total": 118,
+   "min": 121,
+   "hits": []
+  },
+  "Haunting Memories": {
+   "at": "2026-12-17T10:17:29.761Z",
+   "total": 10,
+   "min": 943,
+   "hits": [
+    "MinimumPowerCharges"
+   ]
+  },
+  "Axiom Perpetuum": {
+   "at": "2026-12-17T10:18:32.846Z",
+   "total": 99,
+   "min": 311,
+   "hits": []
+  },
+  "Ceaseless Feast": {
+   "at": "2026-12-17T10:19:04.320Z",
+   "total": 14,
+   "min": 745,
+   "hits": [
+    "CurseOnHitLevelVulnerability",
+    "MaximumFrenzyCharges"
+   ]
+  },
+  "Energised Armour": {
+   "at": "2026-12-17T10:19:21.171Z",
+   "total": 19,
+   "min": 191,
+   "hits": []
+  },
+  "Xoph's Heart": {
+   "at": "2026-12-17T10:19:27.361Z",
+   "total": 2,
+   "min": 772,
+   "hits": []
+  },
+  "The Whispering Ice": {
+   "at": "2026-12-17T10:20:29.095Z",
+   "total": 149,
+   "min": 182,
+   "hits": []
+  },
+  "Matua Tupuna": {
+   "at": "2026-12-17T10:21:32.158Z",
+   "total": 73,
+   "min": 877,
+   "hits": []
+  },
+  "The Scourge": {
+   "at": "2026-12-17T10:22:35.167Z",
+   "total": 220,
+   "min": 290,
+   "hits": []
+  },
+  "The Blood Dance": {
+   "at": "2026-12-17T10:23:47.160Z",
+   "total": 183,
+   "min": 195,
+   "hits": []
+  },
+  "Refuge in Isolation": {
+   "at": "2026-12-17T10:24:29.176Z",
+   "total": 40,
+   "min": 752,
+   "hits": []
   }
  },
  "pairs": [
@@ -3411,6 +3568,29 @@
    "at": "2026-12-14T22:11:18.222Z"
   },
   {
+   "name": "Haunting Memories",
+   "type": "Turquoise Amulet",
+   "slot": "Amulet",
+   "sockets": false,
+   "basePrice": 5,
+   "baseListings": 478,
+   "mod": "V2MinPowerChargesCorruptedNew",
+   "modType": "MinimumPowerCharges",
+   "text": "+# to Minimum Power Charges",
+   "tradeId": "implicit.stat_1999711879",
+   "weight": 1000,
+   "pool": 28500,
+   "level": 40,
+   "p": 0.00877193,
+   "breakEven": 628.22,
+   "seen": [
+    15643.55,
+    16124.89
+   ],
+   "cheaper": 0,
+   "at": "2026-12-17T10:17:29.761Z"
+  },
+  {
    "name": "Kurgal's Gaze",
    "type": "Hypnotic Eye Jewel",
    "slot": "Jewel",
@@ -3456,6 +3636,30 @@
    ],
    "cheaper": 0,
    "at": "2026-12-16T22:18:10.202Z"
+  },
+  {
+   "name": "Ceaseless Feast",
+   "type": "Spiked Gloves",
+   "slot": "Gloves",
+   "sockets": true,
+   "basePrice": 4,
+   "baseListings": 472,
+   "mod": "V2MaxFrenzyChargesCorrupted",
+   "modType": "MaximumFrenzyCharges",
+   "text": "+# to Maximum Frenzy Charges",
+   "tradeId": "implicit.stat_4078695",
+   "weight": 1000,
+   "pool": 27500,
+   "level": 75,
+   "p": 0.00909091,
+   "breakEven": 496.18,
+   "seen": [
+    5535.41,
+    9626.8,
+    15643.55
+   ],
+   "cheaper": 0,
+   "at": "2026-12-17T10:19:04.320Z"
   },
   {
    "name": "The Devouring Diadem",
@@ -3862,6 +4066,58 @@
    ],
    "cheaper": 1,
    "at": "2026-12-16T04:37:38.054Z"
+  },
+  {
+   "name": "Ceaseless Feast",
+   "type": "Spiked Gloves",
+   "slot": "Gloves",
+   "sockets": true,
+   "basePrice": 4,
+   "baseListings": 472,
+   "mod": "V2CurseOnHitVulnerabilityCorrupted",
+   "modType": "CurseOnHitLevelVulnerability",
+   "text": "Curse Enemies with Vulnerability on Hit",
+   "tradeId": "implicit.stat_3967845372",
+   "weight": 1000,
+   "pool": 27500,
+   "level": 30,
+   "p": 0.00909091,
+   "breakEven": 496.18,
+   "seen": [
+    1444.02,
+    2406.7,
+    2406.7,
+    3610.05,
+    4813.4
+   ],
+   "cheaper": 1,
+   "at": "2026-12-17T10:18:53.873Z"
+  },
+  {
+   "name": "Replica Reckless Defence",
+   "type": "Cobalt Jewel",
+   "slot": "Jewel",
+   "sockets": false,
+   "basePrice": 60,
+   "baseListings": 612,
+   "mod": "V2CorruptedBloodImmunityCorrupted",
+   "modType": "CorruptedBloodImmunity",
+   "text": "Corrupted Blood cannot be inflicted on you",
+   "tradeId": "implicit.stat_1658498488",
+   "weight": 1000,
+   "pool": 21000,
+   "level": 33,
+   "p": 0.01190476,
+   "breakEven": 5082.9,
+   "seen": [
+    21660.3,
+    24067,
+    25992.36,
+    30805.76,
+    30805.76
+   ],
+   "cheaper": 0,
+   "at": "2026-12-17T10:03:21.724Z"
   },
   {
    "name": "Amanamu's Gaze",

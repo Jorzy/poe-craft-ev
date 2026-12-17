@@ -53,11 +53,19 @@ export function roughProfits({ crafts, recipes = {}, fallbackPrices = {}, prices
     if (b.chaos != null) return b.chaos;
     const nk = ninjaKeyOf(b);
     if (nk) return bases[nk]?.c ?? null;
-    if (b.trade) return entries[roleKey(craft.id, `base:${m.id}`)]?.low ?? null;
+    if (b.trade) {
+      const bought = entries[roleKey(craft.id, `base:${m.id}`)]?.low ?? null;
+      // a base you can fracture yourself: the cheaper of the two (same rule as the page)
+      const self = b.fracturedFrom != null ? selfCost[b.fracturedFrom] ?? null : null;
+      return self != null && (bought == null || self < bought) ? self : bought;
+    }
     return 0;
   };
   const out = {};
-  for (const c of crafts) {
+  const selfCost = {};
+  // fractured bases first, so the crafts that start from one can use their cost
+  const order = [...crafts.filter((c) => c.group === "Fractured"), ...crafts.filter((c) => c.group !== "Fractured")];
+  for (const c of order) {
     let best = null;
     for (const m of c.methods || []) {
       let total = basePrice(c, m);
@@ -81,6 +89,7 @@ export function roughProfits({ crafts, recipes = {}, fallbackPrices = {}, prices
     const sell = c.sellNinjaAvg ? avg(c.sellNinjaAvg) : c.sellNinja ? prices[c.sellNinja]?.c ?? null : c.group === "Fractured" || c.sellLow ? t?.low : t?.chaos;
     const profit = sell != null && best != null ? sell - best : null;
     out[c.id] = { profit, margin: profit != null && best > 0 ? profit / best : null };
+    if (c.group === "Fractured" && best != null) selfCost[c.id] = best;
   }
   return out;
 }

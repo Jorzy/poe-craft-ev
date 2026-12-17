@@ -160,8 +160,20 @@ function liveContext() {
 }
 function dayContext(day) {
   const trade = Object.fromEntries(Object.entries(day.trade || {}).map(([k, [sell, low]]) => [k, { sell, low: low ?? sell }]));
-  return { prices: day.prices || {}, bases: day.bases || {}, trade, live: false };
+  return withSelfFrac({ prices: day.prices || {}, bases: day.bases || {}, trade, live: false });
 }
+// Fractured bases' own expected cost in a context, so crafts that start from one can use the cheaper of buying it
+// and fracturing it yourself (basePrice). Evaluated first, before the crafts that need them.
+function withSelfFrac(ctx) {
+  ctx.selfFrac = {};
+  for (const c of DATA.crafts.crafts) {
+    if (c.group !== "Fractured") continue;
+    const r = evalCraft(ctx, c);
+    if (r.best.complete) ctx.selfFrac[c.id] = r.best.total;
+  }
+  return ctx;
+}
+let DAY_CTX = new Map(); // date → context, for the trend lines (rebuilt with the rows)
 
 // ---------- pricing ----------
 
@@ -234,6 +246,13 @@ function basePrice(ctx, craft, m) {
   }
   if (b.trade) {
     const t = tradeOf(ctx, craft.id, `base:${m.id}`);
+    // A base that can be fractured yourself (b.fracturedFrom → its "Fractured" row): when that is cheaper than
+    // buying one – or none is listed – the craft's cost uses it (owner, 17 Dec 2026: the craft showed 116 div with
+    // the bought base while fracturing it yourself was 37 div expected).
+    const self = b.fracturedFrom != null ? ctx.selfFrac?.[b.fracturedFrom] : null;
+    if (self != null && (t?.low == null || self < t.low)) {
+      return { c: self, flags: new Set(), src: "fractured yourself, expected – buying costs more", self: true, bought: t?.low ?? null, listings: t?.entry?.total, url: tradeUrl(tradeBody(craft.id, `base:${m.id}`)) };
+    }
     return t?.low != null
       ? { c: t.low, flags: new Set(), src: "trade, 2nd cheapest", listings: t.entry?.total, url: tradeUrl(tradeBody(craft.id, `base:${m.id}`)) }
       : { c: null, flags: new Set(["base price from trade not fetched yet"]), src: "trade", url: tradeUrl(tradeBody(craft.id, `base:${m.id}`)) };
@@ -350,7 +369,8 @@ function confidence(r) {
 function trend(c) {
   const days = DATA.history.slice(-30);
   if (days.length < 2) return null;
-  const pts = days.map((d) => ({ date: d.date, profit: evalCraft(dayContext(d), c).profit }));
+  const ctxOf = (d) => { if (!DAY_CTX.has(d.date)) DAY_CTX.set(d.date, dayContext(d)); return DAY_CTX.get(d.date); };
+  const pts = days.map((d) => ({ date: d.date, profit: evalCraft(ctxOf(d), c).profit }));
   const valid = pts.filter((p) => p.profit != null);
   if (valid.length < 2) return null;
   const last = valid[valid.length - 1].profit;
@@ -512,7 +532,9 @@ function itemHtml(c) {
 // ---------- rows ----------
 
 function buildRows() {
-  const ctx = liveContext();
+  // fractured bases first: crafts that start from one use the cheaper of buying it and fracturing it yourself
+  const ctx = withSelfFrac(liveContext());
+  DAY_CTX = new Map();
   ROWS = DATA.crafts.crafts.map((c) => {
     const cur = evalCraft(ctx, c);
     const r = {
@@ -661,9 +683,9 @@ function rowHtml(r, group = null, level = 0) {
 
 function methodHtml(r, x) {
   const isBest = x === r.cur.best;
-  const fr = r.c.group !== "Fractured" && x.base.src.startsWith("trade") ? selfFracture(r.c.id) : null;
+  const fr = r.c.group !== "Fractured" && (x.base.src.startsWith("trade") || x.base.self) ? selfFracture(r.c.id) : null;
   const frNote = fr?.cur.best.complete
-    ? `<div class="small">Fracture it yourself: <a href="#" data-goto="${esc(fr.c.id)}">${money(fr.cur.best.total)} expected</a>${x.base.c != null ? (fr.cur.best.total < x.base.c ? ' <span class="pos">– cheaper than buying</span>' : ' <span class="muted">– buying is cheaper</span>') : ""}</div>`
+    ? `<div class="small">Fracture it yourself: <a href="#" data-goto="${esc(fr.c.id)}">${money(fr.cur.best.total)} expected</a>${x.base.c != null ? (x.base.self ? ` <span class="pos">– cheaper than buying${x.base.bought != null ? ` (${money(x.base.bought)})` : ""}, so the cost uses it</span>` : ' <span class="muted">– buying is cheaper</span>') : ""}</div>`
     : "";
   const rows = x.stages.map((s) => `
     <tr>

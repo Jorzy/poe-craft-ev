@@ -35,12 +35,14 @@
      "steps": [
       "Orb of Transmutation + Orb of Augmentation for the two mods you want – or buy that magic base.",
       "Regal Orb → rare.",
-      "Perfect Essence: it works on a rare – removes a mod and adds its own, stronger mod (an omen can pick which side is removed).",
+      "Perfect Essence: it works on a rare – removes a mod and adds its own, stronger mod. To choose what goes: Omen of Sinistral Crystallisation = it removes only a prefix, Omen of Dextral Crystallisation = only a suffix (also for Alloys and Corrupted Essences).",
       "Desecrate and Exalt to fill the rest, as in the route above."
      ],
      "text": "Use this when the normal essence mod isn't good enough and you want the Perfect one.",
      "prices": [
-      "Regal Orb"
+      "Regal Orb",
+      "Omen of Sinistral Crystallisation",
+      "Omen of Dextral Crystallisation"
      ],
      "source": "the owner (Dec 2026)"
     },

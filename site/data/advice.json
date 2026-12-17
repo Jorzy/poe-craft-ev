@@ -51,13 +51,14 @@
      "title": "Fracture a T1 mod at 1 in 4",
      "status": "guide",
      "steps": [
-      "A rare with the T1 mod you want and exactly 3 mods (cheaper than 4-mod ones), none desecrated.",
-      "Exalted Orb: a fourth mod (1 ex). A base with 4 normal mods works too.",
-      "Fracturing Orb: it fractures one of the 4 mods – the target 1 time in 4. A miss: start again with a new base."
+      "Buy any magic or rare item with the T1 mod you want and at most 4 mods – the cheapest usually has just the mod.",
+      "Fill it to exactly 4 mods with Orb of Augmentation / Regal Orb / Exalted Orb (only what it needs). None may be desecrated.",
+      "Fracturing Orb: it fractures one of the 4 mods – the target 1 time in 4. More than 4 mods lowers the odds. A miss: start again with a new base."
      ],
      "text": "1.0 rule: the orb needs a rare with at least 4 FRACTURABLE mods, and desecrated mods can't be fractured. The old trick – 3 mods + an unrevealed desecrated mod for 1 in 3 – no longer works (it was from Early Access). The site's Fractured Bases tab prices this for every class and T1 mod.",
      "prices": [
       "Fracturing Orb",
+      "Regal Orb",
       "Exalted Orb"
      ],
      "source": "poe2db (Fracturing Orb text), 1.0 patch notes via n3bst4r.com; the owner"

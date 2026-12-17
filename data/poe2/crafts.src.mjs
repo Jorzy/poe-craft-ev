@@ -229,39 +229,37 @@ function gems() {
   }))];
 }
 
-// ---------------- Fracture: a 3-mod rare with a T1 mod, Exalt a fourth, fracture at 1 in 4 ----------------
+// ---------------- Fracture: any item with the T1 mod and at most 4 mods, fill to 4, fracture at 1 in 4 ----------------
 // 1.0 rule (patch notes, confirmed by the owner 17 Dec 2026): a Fracturing Orb needs a rare with at least 4
 // FRACTURABLE mods, and desecrated mods can't be fractured – so the earlier trick (3 mods + an unrevealed desecrated
-// mod, 1 in 3) no longer works. Now: a rare with the wanted mod and exactly 3 mods, an Exalted Orb for a fourth
-// (1 ex), then Fracturing Orb: the wanted mod is fractured 1 time in 4. A miss fractures another mod, so the next
-// try needs a new base (restart). The buy search is the same as before (rare, the mod, exactly 3 mods, a free slot
-// on the other side, nothing fractured), so its prices carry over; a base with 4 normal mods works too (skip the
-// exalt). No mod weights needed (RePoE's PoE 2 weights are placeholders). T1 values from RePoE.
+// mod, 1 in 3) no longer works. Now (the owner): buy any magic or rare item with the wanted mod and at most 4 mods,
+// Augmentation / Regal / Exalt up to exactly 4 (only what it needs – the cost counts all three, ~2 ex), then
+// Fracturing Orb: the wanted mod is fractured 1 time in 4. More than 4 mods would lower the odds, hence the max.
+// A miss fractures another mod, so the next try needs a new base (restart). No mod weights needed (RePoE's PoE 2
+// weights are placeholders). T1 values from RePoE.
 function fracture() {
   // candidates: scripts/gen-fracture2.mjs → data/poe2/fracture-scan.json (every class × mod worth fracturing, T1
   // from RePoE PoE 2). Searched by item class (trade category), so one class's searches group into a few.
   const { candidates } = JSON.parse(readFileSync(new URL("./fracture-scan.json", import.meta.url), "utf8"));
   // On the "Fractured Bases" tab like PoE 1's (group "Fractured", named "Base – fractured mod" so the tab groups them by
   // slot and mod); weapons are their own slot there (Bow, Crossbow…), as in PoE 1
-  const C = candidates.map((c) => [c.id, c.label, c.slot === "Weapon" ? c.label : c.slot, { category: c.category }, c.side, { text: c.text, min: c.min, label: c.modLabel }]);
-  return C.map(([id, label, slot, base, side, m]) => {
-    const other = side === "prefix" ? "suffix" : "prefix";
+  const C = candidates.map((c) => [c.id, c.label, c.slot === "Weapon" ? c.label : c.slot, { category: c.category }, { text: c.text, min: c.min, label: c.modLabel }]);
+  return C.map(([id, label, slot, base, m]) => {
     const mod = { text: m.text, min: m.min };
     return {
       id: `p2-frac-${id}`, name: `${label} – fractured ${m.label}`, group: "Fractured", category: slot, tier: "$$$", phases: ["v1", "mid", "late"], scan: true,
-      summary: `Fracture a ${m.label} ${label.toLowerCase()}: buy a rare with the mod and 3 mods, Exalted Orb for a fourth, then Fracturing Orb – the wanted mod is fractured 1 time in 4 (1.0 needs 4 fracturable mods; desecrated mods don't count). A miss needs a new base.`,
+      summary: `Fracture a ${m.label} ${label.toLowerCase()}: buy any magic or rare one with the mod and at most 4 mods, fill it to exactly 4 (Augmentation / Regal / Exalt), then Fracturing Orb – the wanted mod is fractured 1 time in 4 (1.0 needs 4 fracturable mods; desecrated mods don't count). A miss needs a new base.`,
       steps: [
-        `Buy a rare ${label.toLowerCase()} with ${m.label} and exactly 3 mods (the base link) – or one with 4 normal mods and skip the exalt.`,
-        "Exalted Orb: a fourth mod. None of the four may be desecrated – desecrated mods can't be fractured and don't count.",
+        `Buy a magic or rare ${label.toLowerCase()} with ${m.label} and at most 4 mods (the base link) – the cheapest one usually has just the mod.`,
+        "Fill it to exactly 4 mods: Orb of Augmentation (magic with 1 mod), Regal Orb (magic → rare), Exalted Orb – only the ones it needs. None of the four may be desecrated: desecrated mods can't be fractured and don't count.",
         "Fracturing Orb: one of the 4 mods is fractured – the wanted one 1 time in 4.",
         "Hit: sell as a fractured base (or keep crafting). Miss: start again with a new base.",
       ],
       sell: { ...base, rarity: "rare", mods: [{ kind: "fractured", ...mod }] },
       methods: [{
-        // id kept from the 3-mod method: the base search (and its trade entry) is unchanged
-        id: "frac3", name: "Exalt a fourth mod, Fracturing Orb (1/4)",
-        base: { trade: { ...base, rarity: "rare", fractured: false, mods: [mod, { id: "pseudo.pseudo_number_of_affix_mods", min: 3, max: 3 }, { id: `pseudo.pseudo_number_of_empty_${other}_mods`, min: 1 }] }, note: `Rare ${label.toLowerCase()}, ${m.label}, exactly 3 mods (trade, 2nd cheapest)` },
-        stages: [{ label: "Exalted Orb + Fracturing Orb – the wanted mod 1 in 4", cost: [["Exalted Orb", 1], ["Fracturing Orb", 1]], chance: 1 / 4, restart: true }],
+        id: "frac4", name: "Fill to 4 mods, Fracturing Orb (1/4)",
+        base: { trade: { ...base, rarity: "nonunique", fractured: false, mods: [mod, { id: "pseudo.pseudo_number_of_affix_mods", max: 4 }] }, note: `Magic or rare ${label.toLowerCase()}, ${m.label}, at most 4 mods (trade, 2nd cheapest)` },
+        stages: [{ label: "Aug / Regal / Exalt up to 4 mods + Fracturing Orb – the wanted mod 1 in 4", cost: [["Orb of Augmentation", 1], ["Regal Orb", 1], ["Exalted Orb", 1], ["Fracturing Orb", 1]], chance: 1 / 4, restart: true }],
       }],
     };
   });

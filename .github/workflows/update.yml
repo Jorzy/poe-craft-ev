@@ -72,13 +72,15 @@ jobs:
           #   gather (23–10): 30 price searches a run, full listing fetches, the Vaal scan every ~3 h
           #   mixed  (10–20, GATHER only – the owner may play): 40 searches, Vaal every ~6 h, started
           #          before 14 so its searches leave GGG's 6-hour window before 20
-          #   play   (20–23 with GATHER, 10–23 without – the owner's playing hours): 48 searches, no Vaal
+          #   play   (20–23 with GATHER, 19–23 without – the owner's playing hours): 48 searches, no Vaal
+          # Without GATHER (default from 17 Dec 2026) the owner plays 19–23, so 23–19 is gather – the Vaal scan only
+          # starts before 13, so its searches leave GGG's 6-hour window before 19.
           # A push (a code change) only runs searches that never ran.
           h=$(TZ=Europe/Stockholm date +%-H)
           if [ "$GATHER" = on ]; then
             if [ "$h" -ge 20 ] && [ "$h" -lt 23 ]; then mode=play; elif [ "$h" -ge 10 ] && [ "$h" -lt 20 ]; then mode=mixed; else mode=gather; fi
           else
-            if [ "$h" -ge 23 ] || [ "$h" -lt 10 ]; then mode=gather; else mode=play; fi
+            if [ "$h" -ge 19 ] && [ "$h" -lt 23 ]; then mode=play; else mode=gather; fi
           fi
           night=false; [ $mode != play ] && night=true
           if [ -n "$BUDGET_IN" ]; then BUDGET=$BUDGET_IN
@@ -87,7 +89,7 @@ jobs:
           elif [ $mode = mixed ]; then BUDGET=40
           else BUDGET=48; fi
           vaal=false; vaalgap=10500
-          if [ $mode = gather ]; then vaal=true; elif [ $mode = mixed ] && [ "$h" -lt 14 ]; then vaal=true; vaalgap=21000; fi
+          if [ $mode = gather ] && { [ "$GATHER" = on ] || [ "$h" -ge 23 ] || [ "$h" -lt 13 ]; }; then vaal=true; elif [ $mode = mixed ] && [ "$h" -lt 14 ]; then vaal=true; vaalgap=21000; fi
           # the Vaal scan is PoE 1 data: while PoE 2 is the focus it runs every ~6 h at most, so PoE 1's own
           # prices – which go after PoE 2's in each run – still get searches (14 Dec: PoE 1 crafts 35 h old)
           [ "$FOCUS" = poe2 ] && vaalgap=21000

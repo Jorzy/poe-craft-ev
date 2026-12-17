@@ -55,7 +55,9 @@ function setGame(g) {
   const u = new URL(location.href);
   if (g === "poe2") u.searchParams.set("game", "poe2"); else u.searchParams.delete("game");
   history.replaceState(null, "", u.toString());
-  $("home").href = g === "poe2" ? "./?game=poe2" : "./";
+  $("home").href = $("navCrafts").href = g === "poe2" ? "./?game=poe2" : "./";
+  $("navScout").href = g === "poe2" ? "scout.html?game=poe2" : "scout.html";
+  $("navTablets").hidden = g !== "poe2"; // a PoE 2 guide
   document.title = `PoE ${g === "poe2" ? "2 " : ""}Craft EV – Scout`;
 }
 

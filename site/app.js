@@ -1094,8 +1094,9 @@ function initGameSwitch() {
   }
   document.body.classList.toggle("poe2", P2);
   // PoE 2-only links, and the Scout opens on the same game
-  document.getElementById("tabletsLink").hidden = !P2;
-  document.getElementById("scoutLink").href = P2 ? "scout.html?game=poe2" : "scout.html";
+  document.getElementById("navTablets").hidden = !P2;
+  document.getElementById("navScout").href = P2 ? "scout.html?game=poe2" : "scout.html";
+  document.getElementById("navCrafts").href = P2 ? "./?game=poe2" : "./";
   document.title = P2 ? "PoE 2 Craft EV – what is worth crafting right now" : document.title;
   $("unit").querySelector('option[value="c"]').textContent = P2 ? "exalted" : "chaos";
   $("ownPricesHead").textContent = P2 ? "My own prices (exalted)" : "My own prices (chaos)";

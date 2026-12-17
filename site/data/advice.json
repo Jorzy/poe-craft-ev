@@ -1,0 +1,177 @@
+{
+ "note": "General advice page (site/advice.html). Edit by hand: add an item to a section. game: poe1, poe2 or null (both). prices: poe.ninja names shown live. status: tested (owner did it), guide (from a guide, not tried), unverified (not checked in the current patch).",
+ "updated": "2026-12-17",
+ "sections": [
+  {
+   "id": "methods",
+   "title": "Methods that work on many crafts",
+   "items": [
+    {
+     "game": "poe2",
+     "title": "A good rare for almost any slot (the SSF route)",
+     "status": "guide",
+     "steps": [
+      "Find a good base: high item level (82 for top tiers) and high required level.",
+      "Orb of Transmutation, then Orb of Augmentation – keep going until both mods are good.",
+      "An Essence for the third mod (it turns the magic item rare and adds its mod).",
+      "Desecrate (Preserved Jawbone / Rib / Collarbone). Omen of Sinistral Necromancy = a prefix, Dextral = a suffix. Reveal at the Well of Souls and pick the best of three.",
+      "Exalted Orb with Omen of Greater Exaltation: two random mods at once (fills the item to six).",
+      "This league: Forgemark the bad mods and Reforge them at the Reforging Bench – each becomes a new random mod and is fractured at the same time.",
+      "Vaal Orb (optional) – only when the item is already worth selling or using as it is."
+     ],
+     "text": "Desecrating before the double exalt means you choose the side and pick one of three while there is still room; the exalts after it are random. Step 4 and 5 can swap if the side you want is already full.",
+     "prices": ["Omen of Greater Exaltation", "Omen of Sinistral Necromancy", "Omen of Dextral Necromancy", "Preserved Rib"],
+     "source": "Reddit comment updating the poe2wiki SSF guide (Dec 2026); order of step 4/5 from the owner"
+    },
+    {
+     "game": "poe2",
+     "title": "Fracture a T1 mod at 1 in 3",
+     "status": "tested",
+     "steps": [
+      "A rare with the T1 mod you want and exactly three mods.",
+      "Desecrate the OTHER side (target is a prefix → Omen of Dextral Necromancy; a suffix → Sinistral). Leave the desecrated mod unrevealed – a Fracturing Orb cannot hit it.",
+      "Fracturing Orb: it picks one of the three normal mods, so the target is fractured 1 time in 3. A miss: start again (or annul and retry, a calculated risk)."
+     ],
+     "text": "The site's Fractured Bases tab prices this for every class and T1 mod.",
+     "prices": ["Fracturing Orb", "Omen of Dextral Necromancy", "Omen of Sinistral Necromancy"],
+     "source": "the owner"
+    },
+    {
+     "game": "poe2",
+     "title": "Level 21 gems: 19+1 corrupt, then a level 20 uncut",
+     "status": "tested",
+     "steps": [
+      "Buy cheap low-level uncut skill gems of a skill that sells.",
+      "20% quality (Gemcutter's Prism) and at least 4 sockets (Greater Jeweller's Orb) on each.",
+      "Vaal all of them. Keep the ones that got +1 level.",
+      "Equip the +1 gem and use a level 20 Uncut Skill Gem on it → level 21."
+    ],
+     "text": "The gem must be equipped to upgrade it, so the character needs the level and attributes of the finished gem (level 20 needs character level 90). Without an Omen of Corruption the owner hit +1 level 1 time in 20 – about 1 in 8 is expected.",
+     "prices": ["Uncut Skill Gem (Level 20)", "Vaal Orb"],
+     "source": "Reddit guide (0.4/0.5) + the owner's tests (Dec 2026)"
+    },
+    {
+     "game": "poe2",
+     "title": "Good enough beats perfect",
+     "status": "guide",
+     "steps": [
+      "A magic base with one strong mod (e.g. T2 % physical) + a Greater Essence for the second key mod.",
+      "Sell it as it is – mediocre other mods are fine when the two that matter are there."
+     ],
+     "text": "Example from a profit-crafting guide: bows for a popular build at league start – far from perfect, but most players could use them and the margins were good.",
+     "source": "Reddit: Guide to Profit Crafting (0.4)"
+    },
+    {
+     "game": "poe2",
+     "title": "Roll tablets you pick up anyway",
+     "status": "guide",
+     "text": "Transmutation + Augmentation on every tablet, keep the ones with the mods mappers buy. See the Tablet guide (regexes per type).",
+     "link": "tablets.html?game=poe2"
+    },
+    {
+     "game": "poe1",
+     "title": "Alt + Aug, then Regal and a bench craft",
+     "status": "guide",
+     "steps": [
+      "Orb of Alteration on a magic base until the mod you want (an Augmentation fills the other side when it has room).",
+      "Regal Orb → rare with a third mod.",
+      "Bench craft the last mod you need (or Exalt / Harvest if the bench has none)."
+     ],
+     "text": "The cheapest way to two guaranteed mods on most bases; many of the site's PoE 1 rows are built from it.",
+     "prices": ["Orb of Alteration", "Regal Orb"],
+     "source": "WizChamp's League Start Wealth Plan (3.30)"
+    },
+    {
+     "game": "poe1",
+     "title": "Lock a side, then change the other",
+     "status": "guide",
+     "steps": [
+      "Bench: \"Prefixes Cannot Be Changed\" (or Suffixes).",
+      "Orb of Scouring removes only the other side; Chaos / Harvest reforges keep the locked side.",
+      "Harvest also has \"Reforge keeping prefixes / suffixes\" without the bench craft."
+     ],
+     "text": "Before an add/remove step: it needs at least one open prefix and suffixes that are not full – otherwise it becomes yolo annuls.",
+     "source": "poedb metamods table; the add/remove rule from the owner"
+    },
+    {
+     "game": "poe1",
+     "title": "Fractured bases",
+     "status": "guide",
+     "text": "A fractured mod can never be removed, so a base with a fractured T1 mod is a safe start for any spam method. Fracture with a Fracturing Orb or a Fractured Fossil. The site's Fractured Bases tab lists the best ones and uses the cheaper of buying the base or fracturing it yourself.",
+     "prices": ["Fracturing Orb"],
+     "source": "the owner"
+    }
+   ]
+  },
+  {
+   "id": "selling",
+   "title": "Finding a market and selling",
+   "items": [
+    {
+     "game": null,
+     "title": "Pick the market",
+     "status": "guide",
+     "steps": [
+      "Skip the most popular builds: the big crafting groups compete there. Builds at roughly 3–10% play rate have enough buyers and less competition.",
+      "On poe.ninja look at what the top players of that build wear; on trade, which stats push the price up.",
+      "New currencies are the least understood – that is where the biggest edges are early in a league.",
+      "A craft does not have to start from a white base: look for cheap magic/rare starting points with the right mod or item level."
+     ],
+     "source": "Reddit: Guide to Profit Crafting – 2 mirrors in 5 days (PoE 2, 0.4)"
+    },
+    {
+     "game": null,
+     "title": "Test small, then press the edge",
+     "status": "guide",
+     "steps": [
+      "Make one or two items first and wait for the first sale – a craft is not profitable until someone buys it.",
+      "When bases are cheap and common: price clearly under the next-worse item (the guide used 20–30% under) so it sells within hours, and craft again with the money. Volume beats margin.",
+      "When bases are scarce: keep the margin instead.",
+      "Stop when the edge is gone (a video, more crafters, the item losing value) – sell what is left."
+     ],
+     "source": "Reddit: Guide to Profit Crafting (PoE 2, 0.4)"
+    },
+    {
+     "game": null,
+     "title": "Read the price before you trust it",
+     "status": "tested",
+     "text": "Early in a league few items are listed – low volume is normal, not a sign the craft is bad. But thin markets swing hard: one craft's second-cheapest listing went from ~900 to 14 ex in a day. Look at several listings and sales, not only the cheapest.",
+     "source": "the site's own price history (Dec 2026)"
+    }
+   ]
+  },
+  {
+   "id": "lessons",
+   "title": "Lessons from the leagues",
+   "items": [
+    {
+     "game": "poe2",
+     "title": "Omen of Putrefaction – keep bases for when it gets cheap",
+     "status": "unverified",
+     "text": "With the omen active, the next desecration (a Rib on a rare) replaces ALL mods: up to six unrevealed mods, and the item is corrupted. Reveal them one by one at the Well of Souls, best of three each time. Because everything is replaced, only the base matters: run it on popular item level 82 bases, never on random ones. It cost ~0.5 ex in an earlier league once supply was up, but 30–40 ex at the start of 1.0 – put failed item level 82 bases (boots, body armours) in a tab and use them when the price drops.",
+     "prices": ["Omen of Putrefaction", "Preserved Rib"],
+     "source": "game data 1.0 + the owner (Dec 2026)"
+    },
+    {
+     "game": "poe2",
+     "title": "Things that changed in 1.0",
+     "status": "unverified",
+     "steps": [
+      "The recombinator was nerfed hard – old recombinator crafts don't carry over.",
+      "Crimson Copper only works on items of item level 35 or lower.",
+      "Several tablet mods older guides name (three additional Breaches, Breach Splinters) are on unique tablets only.",
+      "Patch notes (summary, not checked): a Fracturing Orb needs a rare with at least 4 fracturable mods, and desecrated mods cannot be fractured."
+     ],
+     "source": "Reddit threads, game data, maxroll patch-note summary (Dec 2026)"
+    },
+    {
+     "game": "poe2",
+     "title": "Bench essence reforge costs gold",
+     "status": "tested",
+     "text": "Reforging 30 Essences of Battle at the bench cost about 14 000 gold. Results are logged (bench-reforge-log.json) so the page can switch to real odds.",
+     "source": "the owner (Dec 2026)"
+    }
+   ]
+  }
+ ]
+}

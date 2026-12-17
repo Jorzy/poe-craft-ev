@@ -1123,6 +1123,8 @@ function initGameSwitch() {
   document.getElementById("navTablets").hidden = !P2;
   document.getElementById("navScout").href = P2 ? "scout.html?game=poe2" : "scout.html";
   document.getElementById("navCrafts").href = P2 ? "./?game=poe2" : "./";
+  const navAdvice = document.getElementById("navAdvice"); // missing in a cached older index.html
+  if (navAdvice) navAdvice.href = P2 ? "advice.html?game=poe2" : "advice.html";
   document.title = P2 ? "PoE 2 Craft EV – what is worth crafting right now" : document.title;
   $("unit").querySelector('option[value="c"]').textContent = P2 ? "exalted" : "chaos";
   $("ownPricesHead").textContent = P2 ? "My own prices (exalted)" : "My own prices (chaos)";

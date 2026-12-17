@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PoE Craft EV – General advice</title>
+  <link rel="stylesheet" href="style.css?v=6">
+  <style>
+    .guide { max-width: 980px; margin: 0 auto; padding: 16px 24px 40px; }
+    .guide h2 { font-size: 17px; margin: 26px 0 8px; }
+    .guide .note { color: var(--muted); font-size: 13px; }
+    .tip { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 8px 0; }
+    .tip h3 { font-size: 15px; margin: 0 0 4px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .tip ol, .tip ul { margin: 6px 0; padding-left: 22px; }
+    .tip li, .tip p { font-size: 14px; line-height: 1.5; margin: 3px 0; }
+    .tip .meta { color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .tip .px { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .tip .px b { color: var(--text); font-weight: 500; }
+    .st { font-size: 11px; padding: 0 6px; border-radius: 3px; border: 1px solid var(--line); background: var(--panel-2); font-weight: 400; }
+    .st.tested { color: var(--pos); border-color: var(--pos); }
+    .st.guide { color: var(--accent); }
+    .st.unverified { color: var(--warn); }
+    .st.both { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="titlerow" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <h1><a id="home" href="./" style="color: inherit">PoE Craft EV</a> · General advice</h1>
+        <div id="game" class="gameswitch" role="group" aria-label="Game">
+          <button type="button" data-game="poe1" aria-pressed="true">PoE 1</button>
+          <button type="button" data-game="poe2" aria-pressed="false">PoE 2</button>
+        </div>
+      </div>
+      <p class="sub">Methods that work on many crafts, how to find a market and sell, and lessons learned during the leagues – filled in over time.</p>
+      <nav class="navlinks" aria-label="Pages">
+        <a id="navCrafts" class="navbtn" href="./" title="Expected cost, risk and profit per craft">📋 Crafts</a>
+        <a id="navScout" class="navbtn" href="scout.html" title="New videos and Reddit posts about money making and crafting, found every night">🔭 Scout: new ideas</a>
+        <a id="navAdvice" class="navbtn" href="advice.html" aria-current="page" title="Methods that work on many crafts, selling, lessons from the leagues">💡 General advice</a>
+        <a id="navTablets" class="navbtn" href="tablets.html?game=poe2" hidden title="PoE 2: roll your tablets and sell the good ones – a guide with trade links">🗺️ Tablet guide</a>
+      </nav>
+    </div>
+  </header>
+  <main class="guide">
+    <p class="note">Labels: <span class="st tested">tested</span> done by the owner · <span class="st guide">guide</span> from a guide, not tried here · <span class="st unverified">unverified</span> not checked in the current patch. Prices are live from poe.ninja.</p>
+    <div id="list"><p class="note">Loading…</p></div>
+    <p class="note" id="upd"></p>
+  </main>
+  <script>
+    // Content: site/data/advice.json (edited by hand). Game switch shared with the other pages.
+    const GAME_KEY = "poe-craft-ev.game";
+    let GAME = (new URLSearchParams(location.search).get("game") || localStorage.getItem(GAME_KEY)) === "poe2" ? "poe2" : "poe1";
+    let DATA = null;
+    const PRICES = {};
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const fmt = (v) => (v >= 100 ? Math.round(v) : v >= 10 ? v.toFixed(1) : v.toFixed(2));
+    function priceLine(names) {
+      const p = PRICES[GAME];
+      if (!names?.length || !p) return "";
+      const unit = GAME === "poe2" ? "ex" : "c";
+      const got = names.map((n) => [n, p.prices?.[n]?.c]).filter(([, c]) => c != null);
+      return got.length ? `<div class="px">Now: ${got.map(([n, c]) => `${esc(n)} <b>${fmt(c)} ${unit}</b>`).join(" · ")}</div>` : "";
+    }
+    function render() {
+      if (!DATA) return;
+      $("list").innerHTML = DATA.sections.map((s) => {
+        const items = s.items.filter((x) => !x.game || x.game === GAME);
+        if (!items.length) return "";
+        return `<h2>${esc(s.title)}</h2>` + items.map((x) => `
+          <div class="tip">
+            <h3>${esc(x.title)} ${x.status ? `<span class="st ${esc(x.status)}">${esc(x.status)}</span>` : ""}${!x.game ? ' <span class="st both">both games</span>' : ""}</h3>
+            ${x.steps?.length ? `<ol>${x.steps.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}
+            ${x.text ? `<p>${esc(x.text)}</p>` : ""}
+            ${x.link ? `<p><a href="${esc(x.link)}">Open ↗</a></p>` : ""}
+            ${priceLine(x.prices)}
+            ${x.source ? `<div class="meta">Source: ${esc(x.source)}</div>` : ""}
+          </div>`).join("");
+      }).join("");
+      $("upd").textContent = `Last added to: ${DATA.updated}.`;
+    }
+    function setGame(g) {
+      GAME = g;
+      localStorage.setItem(GAME_KEY, g);
+      document.querySelectorAll("#game button[data-game]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.game === g)));
+      const u = new URL(location.href);
+      if (g === "poe2") u.searchParams.set("game", "poe2"); else u.searchParams.delete("game");
+      history.replaceState(null, "", u);
+      const q = g === "poe2" ? "?game=poe2" : "";
+      $("home").href = $("navCrafts").href = `./${q}`;
+      $("navScout").href = `scout.html${q}`;
+      $("navAdvice").href = `advice.html${q}`;
+      $("navTablets").hidden = g !== "poe2";
+    }
+    document.querySelectorAll("#game button[data-game]").forEach((b) => b.addEventListener("click", () => { setGame(b.dataset.game); render(); }));
+    setGame(GAME);
+    fetch("data/advice.json").then((r) => r.json()).then((d) => { DATA = d; render(); })
+      .catch(() => { $("list").innerHTML = '<p class="note">Could not load the advice list.</p>'; });
+    for (const [g, f] of [["poe1", "data/prices.json"], ["poe2", "data/poe2/prices.json"]])
+      fetch(f).then((r) => r.json()).then((p) => { PRICES[g] = p; render(); }).catch(() => {});
+  </script>
+</body>
+</html>

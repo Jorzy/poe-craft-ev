@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-17T10:24:29.176Z",
- "candidates": 821,
- "covered": 556,
+ "generatedAt": "2026-12-17T22:59:05.883Z",
+ "candidates": 818,
+ "covered": 576,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -3464,6 +3464,137 @@
    "total": 40,
    "min": 752,
    "hits": []
+  },
+  "Crown of the Inward Eye": {
+   "at": "2026-12-17T22:38:42.387Z",
+   "total": 140,
+   "min": 2615,
+   "hits": [
+    "IncreasedMaximumPowerCharges"
+   ]
+  },
+  "The Fourth Vow": {
+   "at": "2026-12-17T22:39:45.429Z",
+   "total": 68,
+   "min": 1071,
+   "hits": [
+    "IncreasedSocketedAoEGemLevel"
+   ]
+  },
+  "Atziri's Reign": {
+   "at": "2026-12-17T22:40:14.560Z",
+   "total": 21,
+   "min": 215,
+   "hits": []
+  },
+  "Eye of Innocence": {
+   "at": "2026-12-17T22:41:23.938Z",
+   "total": 213,
+   "min": 292,
+   "hits": []
+  },
+  "Agnerod North": {
+   "at": "2026-12-17T22:42:26.975Z",
+   "total": 86,
+   "min": 539,
+   "hits": []
+  },
+  "Foxshade": {
+   "at": "2026-12-17T22:43:30.558Z",
+   "total": 165,
+   "min": 333,
+   "hits": []
+  },
+  "The Queller of Minds": {
+   "at": "2026-12-17T22:44:22.995Z",
+   "total": 11,
+   "min": 322,
+   "hits": [
+    "AllResistancesCorrupted",
+    "BleedingImmunity"
+   ]
+  },
+  "Pledge of Hands": {
+   "at": "2026-12-17T22:44:54.549Z",
+   "total": 9,
+   "min": 445,
+   "hits": [
+    "CriticalStrikeMultiplier"
+   ]
+  },
+  "Deidbell": {
+   "at": "2026-12-17T22:45:57.604Z",
+   "total": 64,
+   "min": 284,
+   "hits": []
+  },
+  "Mistwall": {
+   "at": "2026-12-17T22:47:11.887Z",
+   "total": 171,
+   "min": 430,
+   "hits": []
+  },
+  "Agnerod East": {
+   "at": "2026-12-17T22:48:14.881Z",
+   "total": 68,
+   "min": 539,
+   "hits": []
+  },
+  "Dreamfeather": {
+   "at": "2026-12-17T22:49:29.152Z",
+   "total": 1062,
+   "min": 167,
+   "hits": []
+  },
+  "Springleaf": {
+   "at": "2026-12-17T22:50:32.190Z",
+   "total": 52,
+   "min": 414,
+   "hits": []
+  },
+  "Atziri's Step": {
+   "at": "2026-12-17T22:52:40.610Z",
+   "total": 48,
+   "min": 478,
+   "hits": []
+  },
+  "The Golden Rule": {
+   "at": "2026-12-17T22:53:22.569Z",
+   "total": 37,
+   "min": 341,
+   "hits": [
+    "IncreasedAilmentEffectOnEnemies"
+   ]
+  },
+  "Ngamahu's Flame": {
+   "at": "2026-12-17T22:54:25.596Z",
+   "total": 449,
+   "min": 167,
+   "hits": []
+  },
+  "Galesight": {
+   "at": "2026-12-17T22:55:28.695Z",
+   "total": 49,
+   "min": 784,
+   "hits": []
+  },
+  "Valako's Sign": {
+   "at": "2026-12-17T22:56:42.140Z",
+   "total": 118,
+   "min": 887,
+   "hits": []
+  },
+  "Fairgraves' Tricorne": {
+   "at": "2026-12-17T22:57:45.250Z",
+   "total": 80,
+   "min": 284,
+   "hits": []
+  },
+  "Vixen's Entrapment": {
+   "at": "2026-12-17T22:59:05.882Z",
+   "total": 384,
+   "min": 678,
+   "hits": []
   }
  },
  "pairs": [
@@ -3662,6 +3793,29 @@
    "at": "2026-12-17T10:19:04.320Z"
   },
   {
+   "name": "The Queller of Minds",
+   "type": "Nameless Ring",
+   "slot": "Ring",
+   "sockets": false,
+   "basePrice": 1,
+   "baseListings": 447,
+   "mod": "V2CannotGainBleedingCorrupted_",
+   "modType": "BleedingImmunity",
+   "text": "Bleeding cannot be inflicted on you",
+   "tradeId": "implicit.stat_1901158930",
+   "weight": 1000,
+   "pool": 31400,
+   "level": 60,
+   "p": 0.00796178,
+   "breakEven": 214.02,
+   "seen": [
+    2886.72,
+    3608.4
+   ],
+   "cheaper": 0,
+   "at": "2026-12-17T22:44:22.995Z"
+  },
+  {
    "name": "The Devouring Diadem",
    "type": "Necromancer Circlet",
    "slot": "Helmet",
@@ -3785,6 +3939,80 @@
    "at": "2026-12-13T10:28:28.540Z"
   },
   {
+   "name": "The Golden Rule",
+   "type": "Viridian Jewel",
+   "slot": "Jewel",
+   "sockets": false,
+   "basePrice": 2,
+   "baseListings": 425,
+   "mod": "V2IncreasedAilmentEffectOnEnemiesCorrupted",
+   "modType": "IncreasedAilmentEffectOnEnemies",
+   "text": "#% increased Effect of Non-Damaging Ailments",
+   "tradeId": "implicit.stat_782230869",
+   "weight": 1000,
+   "pool": 21000,
+   "level": 1,
+   "p": 0.01190476,
+   "breakEven": 227.14,
+   "seen": [
+    1202.8,
+    2646.16
+   ],
+   "cheaper": 0,
+   "at": "2026-12-17T22:53:22.569Z"
+  },
+  {
+   "name": "The Fourth Vow",
+   "type": "Devout Chainmail",
+   "slot": "Body Armour",
+   "sockets": true,
+   "basePrice": 8,
+   "baseListings": 458,
+   "mod": "V2SocketedAoEGemCorrupted",
+   "modType": "IncreasedSocketedAoEGemLevel",
+   "text": "+# to Level of Socketed AoE Gems",
+   "tradeId": "implicit.stat_2551600084",
+   "weight": 1000,
+   "pool": 20500,
+   "level": 20,
+   "p": 0.01219512,
+   "breakEven": 713.73,
+   "seen": [
+    3608.4,
+    8179.04,
+    8419.6,
+    9622.4,
+    10825.2
+   ],
+   "cheaper": 0,
+   "at": "2026-12-17T22:39:13.814Z"
+  },
+  {
+   "name": "Pledge of Hands",
+   "type": "Judgement Staff",
+   "slot": "Staff",
+   "sockets": true,
+   "basePrice": 3,
+   "baseListings": 442,
+   "mod": "V2GlobalCriticalStrikeMultiplier2HCorrupted",
+   "modType": "CriticalStrikeMultiplier",
+   "text": "+#% to Global Critical Strike Multiplier",
+   "tradeId": "implicit.stat_3556824919",
+   "weight": 1000,
+   "pool": 20000,
+   "level": 1,
+   "p": 0.0125,
+   "breakEven": 296.32,
+   "seen": [
+    1202.8,
+    2405.6,
+    3608.4,
+    4811.2
+   ],
+   "cheaper": 1,
+   "at": "2026-12-17T22:44:44.126Z"
+  },
+  {
    "name": "Unending Hunger",
    "type": "Cobalt Jewel",
    "slot": "Jewel",
@@ -3833,6 +4061,32 @@
    ],
    "cheaper": 0,
    "at": "2026-12-17T04:02:01.153Z"
+  },
+  {
+   "name": "Crown of the Inward Eye",
+   "type": "Prophet Crown",
+   "slot": "Helmet",
+   "sockets": true,
+   "basePrice": 15,
+   "baseListings": 493,
+   "mod": "V2MaxPowerChargesCorrupted",
+   "modType": "IncreasedMaximumPowerCharges",
+   "text": "+# to Maximum Power Charges",
+   "tradeId": "implicit.stat_227523295",
+   "weight": 1000,
+   "pool": 27750,
+   "level": 75,
+   "p": 0.00900901,
+   "breakEven": 1743.14,
+   "seen": [
+    12028,
+    12028,
+    13230.8,
+    13230.8,
+    16839.2
+   ],
+   "cheaper": 0,
+   "at": "2026-12-17T22:38:10.787Z"
   },
   {
    "name": "Incandescent Heart",
@@ -3962,6 +4216,29 @@
    ],
    "cheaper": 0,
    "at": "2026-12-14T01:51:15.887Z"
+  },
+  {
+   "name": "The Queller of Minds",
+   "type": "Nameless Ring",
+   "slot": "Ring",
+   "sockets": false,
+   "basePrice": 1,
+   "baseListings": 447,
+   "mod": "V2AllResistancesCorrupted",
+   "modType": "AllResistancesCorrupted",
+   "text": "+#% to all Elemental Resistances",
+   "tradeId": "implicit.stat_2901986750",
+   "weight": 1000,
+   "pool": 31400,
+   "level": 1,
+   "p": 0.00796178,
+   "breakEven": 214.02,
+   "seen": [
+    721.68,
+    1202.8
+   ],
+   "cheaper": 0,
+   "at": "2026-12-17T22:44:12.529Z"
   },
   {
    "name": "Arn's Anguish",

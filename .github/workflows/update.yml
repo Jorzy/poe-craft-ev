@@ -116,6 +116,10 @@ jobs:
             b1=$BUDGET
           elif [ $p2 = true ]; then b1=0; b2=$BUDGET
           else b1=$BUDGET; b2=0; fi
+          # trade2 answers 429 (retry after 600 s) after 11–12 searches from a runner's IP although no advertised rule
+          # is reached (healthLog `rate`, 16–17 Dec 2026: state 11:300 against 30:300). Stop at 11 instead of running
+          # into it; at two runs an hour that still keeps PoE 2's craft searches under ~2 h old.
+          [ $b2 -gt 11 ] && b2=11
           echo "Focus: $FOCUS. Games: $GAMES – PoE 1: $p1 ($b1 searches), PoE 2: $p2 ($b2 searches, $n2 crafts, $s2 trade searches)"
           echo "poe1=$p1" >> "$GITHUB_OUTPUT"; echo "poe2=$p2" >> "$GITHUB_OUTPUT"
           echo "b1=$b1" >> "$GITHUB_OUTPUT"; echo "b2=$b2" >> "$GITHUB_OUTPUT"; echo "sb2=$((b2 / 2))" >> "$GITHUB_OUTPUT"

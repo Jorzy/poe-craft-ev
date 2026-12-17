@@ -39,6 +39,8 @@ ul.used li { margin-bottom: 3px; }
 .controls label.check { flex-direction: row; align-items: center; gap: 6px; font-size: 13px; color: var(--text); padding-bottom: 6px; }
 .controls input, .controls select { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font: inherit; }
 .controls input[type=number] { width: 90px; }
+/* a search that filters the list stands out like a filter that is narrowed (an old search is easy to forget) */
+.controls input[type=search]:not(:placeholder-shown) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 /* page buttons in the header (Crafts / Scout / Tablet guide) */
 .navlinks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .navbtn { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel-2); color: var(--text); font-size: 12.5px; text-decoration: none; line-height: 1.6; }

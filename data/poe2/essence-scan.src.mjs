@@ -15,6 +15,9 @@ const T = {
   minion3: { text: "# to Level of all Minion Skills", min: 3, label: "+3 to Level of all Minion Skills" },
   minion2: { text: "# to Level of all Minion Skills", min: 2, label: "+2 to Level of all Minion Skills" },
   melee3: { text: "# to Level of all Melee Skills", min: 3, label: "+3 to Level of all Melee Skills" },
+  // weapon prefix (RePoE 1.0.0.4): one-hand up to +4, two-hand up to +5, both at ilvl 81
+  melee4: { text: "# to Level of all Melee Skills", min: 4, label: "+4 to Level of all Melee Skills" },
+  melee5: { text: "# to Level of all Melee Skills", min: 5, label: "+5 to Level of all Melee Skills" },
   projA3: { text: "# to Level of all Projectile Skills", min: 3, label: "+3 to Level of all Projectile Skills" },
   life200: { text: "# to maximum Life", min: 200, label: "+200 or more maximum Life" },
   life140: { text: "# to maximum Life", min: 140, label: "+140 or more maximum Life" },
@@ -43,7 +46,7 @@ const E = {
   grounding: { essence: "Greater Essence of Grounding", add: { text: "#% to Lightning Resistance", min: 31 }, label: "+(31–35)% to Lightning Resistance", family: "light" },
   enhancement: { essence: "Greater Essence of Enhancement", add: { text: "#% increased Armour, Evasion and Energy Shield", min: 68 }, label: "(68–79)% increased Armour, Evasion and Energy Shield", family: "def" },
 };
-const FAMILY = { phys: "pctphys", proj4: "proj", projA3: "proj", spell3: "spell", spell4: "spell", minion3: "minion", minion2: "minion", melee3: "melee", life200: "life", life140: "life", life120: "life", ms30: "ms", as14: "as", allres15: "allres", fire41: "fire", cold41: "cold", light41: "light" };
+const FAMILY = { phys: "pctphys", proj4: "proj", projA3: "proj", spell3: "spell", spell4: "spell", minion3: "minion", minion2: "minion", melee3: "melee", melee4: "melee", melee5: "melee", life200: "life", life140: "life", life120: "life", ms30: "ms", as14: "as", allres15: "allres", fire41: "fire", cold41: "cold", light41: "light" };
 const RES = ["insulation", "thawing", "grounding"];
 
 // [category, label, slot, [buy, essences[]]...]
@@ -55,6 +58,10 @@ const PLAN = [
   ["weapon.onemace", "One-Handed Mace", "Weapon", [["phys", ["abrasion1", "hasteMelee"]]]],
   ["weapon.twomace", "Two-Handed Mace", "Weapon", [["phys", ["abrasion2", "hasteMelee"]]]],
   ["weapon.flail", "Flail", "Weapon", [["phys", ["abrasion1", "hasteMelee"]]]],
+  // Swords (new in 1.0; Eviscerate/Sandblast are among the most played skills). The +melee base is step 1–3 of a
+  // Reddit endgame sword craft (17 Dec 2026, "One sword done, one to go!"): magic +5 melee sword → flat phys essence.
+  ["weapon.onesword", "One-Handed Sword", "Weapon", [["phys", ["abrasion1", "hasteMelee"]], ["melee4", ["abrasion1", "hasteMelee"]]]],
+  ["weapon.twosword", "Two-Handed Sword", "Weapon", [["phys", ["abrasion2", "hasteMelee"]], ["melee5", ["abrasion2", "hasteMelee"]]]],
   ["weapon.wand", "Wand", "Weapon", [["spell3", ["alacrityWand"]]]],
   ["weapon.staff", "Staff", "Weapon", [["spell4", ["alacrityStaff"]]]],
   ["accessory.amulet", "Amulet", "Amulet", ["spell3", "minion3", "melee3", "projA3"].map((b) => [b, ["body100", ...RES]])],

@@ -31,13 +31,16 @@ const PAGE_SIZES = [25, 50, 100, 0]; // 0 = all
 // ---------- settings (saved in this browser) ----------
 
 const FILTERS = ["q", "group", "source", "defence", "category", "phase", "tier", "maxcost", "minlist", "minsales", "minprofit", "hidenosell", "groupmods", "unit"];
+// Filters that are checkbox dropdowns (site/multiselect.js): any number ticked, none = all
+const MULTI = ["group", "source", "defence", "category", "phase", "tier"];
+const picked = (id) => MultiSelect.values($(id));
 const DEFAULTS = { freeLifeforce: false, sellPct: 100, maxAge: 5, useSold: true, runBudget: 60, runScan: 30, overrides: {}, tiers: {} };
 let SETTINGS = { ...DEFAULTS, ui: {} };
 try { SETTINGS = { ...SETTINGS, ...JSON.parse(localStorage.getItem(STORE) || "{}") }; } catch {}
 const saveSettings = () => localStorage.setItem(STORE, JSON.stringify(SETTINGS));
 
 function saveUi() {
-  SETTINGS.ui = { tab: state.tab, sort: state.sort, asc: state.asc, pageSize: pageSize(), filters: Object.fromEntries(FILTERS.map((f) => [f, $(f).type === "checkbox" ? $(f).checked : $(f).value])) };
+  SETTINGS.ui = { tab: state.tab, sort: state.sort, asc: state.asc, pageSize: pageSize(), filters: Object.fromEntries(FILTERS.map((f) => [f, MULTI.includes(f) ? picked(f) : $(f).type === "checkbox" ? $(f).checked : $(f).value])) };
   saveSettings();
 }
 function restoreUi() {
@@ -47,7 +50,8 @@ function restoreUi() {
   if (ui.sort) { state.sort = ui.sort; state.asc = !!ui.asc; }
   for (const [f, v] of Object.entries(ui.filters || {})) {
     if (!$(f) || f === "category") continue;
-    if ($(f).type === "checkbox") $(f).checked = !!v; else $(f).value = v;
+    if (MULTI.includes(f)) MultiSelect.set($(f), v); // older saves hold one value as a string
+    else if ($(f).type === "checkbox") $(f).checked = !!v; else $(f).value = v;
   }
 }
 
@@ -568,15 +572,17 @@ function renderTabChrome() {
   $("groupmodsWrap").hidden = !fr;
   $("colName").textContent = fr ? "Fractured base" : "Craft";
   const cats = [...new Set(ROWS.filter(inTab).map((r) => r.c.category))].sort();
-  const cur = $("category").value || SETTINGS.ui?.filters?.category || "";
-  $("category").innerHTML = `<option value="">All</option>` + cats.map((c) => `<option${c === cur ? " selected" : ""}>${esc(c)}</option>`).join("");
+  const was = picked("category"), saved = SETTINGS.ui?.filters?.category;
+  const cur = new Set(was.length ? was : Array.isArray(saved) ? saved : saved ? [saved] : []);
+  $("category").innerHTML = cats.map((c) => `<option${cur.has(c) ? " selected" : ""}>${esc(c)}</option>`).join("");
+  MultiSelect.enhance($("category"));
 }
 
 function filterRows() {
   const q = $("q").value.trim().toLowerCase();
-  const g = state.tab === "crafts" ? $("group").value : "";
-  const src = state.tab === "fractured" ? $("source").value : "", def = state.tab === "fractured" ? $("defence").value : "";
-  const cat = $("category").value, ph = $("phase").value, tier = $("tier").value;
+  const g = state.tab === "crafts" ? picked("group") : [];
+  const src = state.tab === "fractured" ? picked("source") : [], def = state.tab === "fractured" ? picked("defence") : [];
+  const cat = picked("category"), ph = picked("phase"), tier = picked("tier");
   const maxc = Number($("maxcost").value) * (DATA.prices.divine || 1);
   const minl = Number($("minlist").value) || 0;
   const mins = Number($("minsales").value) || 0;
@@ -584,12 +590,12 @@ function filterRows() {
   return ROWS.filter((r) =>
     inTab(r) &&
     (!q || r.search.includes(q)) &&
-    (!g || r.c.group === g) &&
-    (!src || (src === "scan") === !!r.c.scan) &&
-    (!def || r.c.defence === def) &&
-    (!cat || r.c.category === cat) &&
-    (!ph || r.c.phases.includes(ph)) &&
-    (!tier || r.c.tier === tier) &&
+    (!g.length || g.includes(r.c.group)) &&
+    (!src.length || src.includes(r.c.scan ? "scan" : "guide")) &&
+    (!def.length || def.includes(r.c.defence)) &&
+    (!cat.length || cat.includes(r.c.category)) &&
+    (!ph.length || ph.some((p) => r.c.phases.includes(p))) &&
+    (!tier.length || tier.includes(r.c.tier)) &&
     (!maxc || (r.risk && r.risk.p90 <= maxc)) &&
     (!minl || (r.listings ?? 0) >= minl) &&
     (!mins || (r.t?.sales?.perDay ?? 0) >= mins) &&
@@ -885,7 +891,7 @@ function setTab(tab) {
   state.tab = tab;
   state.page = 1;
   history.replaceState(null, "", (tab === "fractured" ? "#fractured" : location.pathname + location.search));
-  $("category").value = "";
+  MultiSelect.set($("category"), []);
   renderTabChrome();
   render();
 }
@@ -895,8 +901,8 @@ function goTo(id) {
   if (!r) return;
   const tab = r.c.group === "Fractured" ? "fractured" : "crafts";
   if (tab !== state.tab) setTab(tab);
-  for (const el of ["q", "category", "phase", "tier", "maxcost", "source", "defence"]) $(el).value = "";
-  $("group").value = "";
+  for (const el of ["q", "maxcost"]) $(el).value = "";
+  for (const el of MULTI) MultiSelect.set($(el), []);
   $("minlist").value = 0;
   $("minsales").value = 0;
   $("minprofit").value = "";
@@ -1099,6 +1105,7 @@ function initGameSwitch() {
 function init() {
   SETTINGS.tiers ||= {};
   applyTiers();
+  for (const id of MULTI) MultiSelect.enhance($(id));
   restoreUi();
   buildRows();
   renderStatus();
@@ -1106,7 +1113,7 @@ function init() {
   render();
 
   document.querySelectorAll(".tabs button[data-tab]").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
-  document.querySelectorAll(".controls input, .controls select").forEach((el) => el.addEventListener("input", () => { state.page = 1; render(); }));
+  document.querySelectorAll(".controls input, .controls select").forEach((el) => { if (!el.closest(".ms-pop")) el.addEventListener("input", () => { state.page = 1; render(); }); });
   for (const id of ["pagerTop", "pagerBottom"]) {
     $(id).addEventListener("click", (ev) => {
       const b = ev.target.closest("button[data-page]");

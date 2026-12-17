@@ -32,10 +32,10 @@ function card(x) {
 }
 
 function render() {
-  const ui = { src: $("src").value, tag: $("tag").value, sort: $("sort").value };
+  const ui = { src: MultiSelect.values($("src")), tag: MultiSelect.values($("tag")), sort: $("sort").value };
   localStorage.setItem(UI_KEY, JSON.stringify(ui));
   // items whose game the scout couldn't tell show in both
-  let items = DATA.items.filter((x) => (!x.game || x.game === GAME) && (!ui.src || x.src === ui.src) && (!ui.tag || x.tags.includes(ui.tag)));
+  let items = DATA.items.filter((x) => (!x.game || x.game === GAME) && (!ui.src.length || ui.src.includes(x.src)) && (!ui.tag.length || ui.tag.some((t) => x.tags.includes(t))));
   if (ui.sort === "rel") items = [...items].sort((a, b) => b.relevance - a.relevance || b.at.localeCompare(a.at));
   if (!items.length) { $("list").innerHTML = `<p class="status-line">Nothing matches.</p>`; return; }
   if (ui.sort === "rel") { $("list").innerHTML = items.map(card).join(""); return; }
@@ -68,7 +68,10 @@ async function load() {
   }
   const s = DATA.status || {};
   $("status").innerHTML = `Updated ${ago(DATA.generatedAt)} · ${DATA.items.length} items<br>YouTube: ${esc(s.youtube)} · Reddit: ${esc(s.reddit)} · YouTube search: ${esc(s.youtubeSearch)}`;
-  try { const ui = JSON.parse(localStorage.getItem(UI_KEY) || "{}"); for (const k of ["src", "tag", "sort"]) if (ui[k] != null) $(k).value = ui[k]; } catch { /* defaults */ }
+  try { const ui = JSON.parse(localStorage.getItem(UI_KEY) || "{}"); MultiSelect.enhance($("src")); MultiSelect.enhance($("tag"));
+    for (const k of ["src", "tag"]) if (ui[k] != null) MultiSelect.set($(k), ui[k]); // older saves: one string
+    if (ui.sort) $("sort").value = ui.sort; } catch { /* defaults */ }
+  MultiSelect.enhance($("src")); MultiSelect.enhance($("tag"));
   for (const k of ["src", "tag", "sort"]) $(k).addEventListener("change", render);
   setGame(GAME);
   document.querySelectorAll("#game button[data-game]").forEach((b) => b.addEventListener("click", () => { setGame(b.dataset.game); render(); }));

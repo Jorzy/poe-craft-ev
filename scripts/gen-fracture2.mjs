@@ -3,7 +3,8 @@
 // For every item class below and every mod worth having fractured on it, the top tier (T1) that can roll on
 // at least one released base of the class (RePoE: the first spawn-weight tag a base has decides), its minimum
 // value (two-number mods like "Adds # to # Physical Damage": the average, as trade filters it) and its side
-// (prefix/suffix – the method desecrates the other side). Only single-stat mods and flat damage; hybrids
+// (prefix/suffix – the buy search wants a free slot on the other side). The bone column is from the old
+// desecrate method (1 in 3, broken by 1.0's "4 fracturable mods" rule) and is no longer used. Only single-stat mods and flat damage; hybrids
 // (e.g. % phys + accuracy) are left out.
 //
 // Mods and bases only change with patches:

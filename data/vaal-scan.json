@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-18T11:04:37.796Z",
- "candidates": 821,
- "covered": 623,
+ "generatedAt": "2026-12-18T22:40:07.496Z",
+ "candidates": 818,
+ "covered": 647,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -3878,6 +3878,171 @@
    "total": 44,
    "min": 216,
    "hits": []
+  },
+  "The Untouched Soul": {
+   "at": "2026-12-18T22:19:47.862Z",
+   "total": 286,
+   "min": 460,
+   "hits": []
+  },
+  "Abberath's Hooves": {
+   "at": "2026-12-18T22:20:50.839Z",
+   "total": 33,
+   "min": 1637,
+   "hits": []
+  },
+  "Limbsplit": {
+   "at": "2026-12-18T22:21:53.996Z",
+   "total": 364,
+   "min": 165,
+   "hits": []
+  },
+  "Cospri's Malice": {
+   "at": "2026-12-18T22:22:56.934Z",
+   "total": 162,
+   "min": 524,
+   "hits": []
+  },
+  "Seething Fury": {
+   "at": "2026-12-18T22:23:07.456Z",
+   "total": 7,
+   "min": 679,
+   "hits": []
+  },
+  "The Anticipation": {
+   "at": "2026-12-18T22:23:18.067Z",
+   "total": 0,
+   "min": 1620,
+   "hits": []
+  },
+  "Blood Price": {
+   "at": "2026-12-18T22:24:21.688Z",
+   "total": 38,
+   "min": 948,
+   "hits": []
+  },
+  "The Burden of Truth": {
+   "at": "2026-12-18T22:25:14.234Z",
+   "total": 15,
+   "min": 410,
+   "hits": []
+  },
+  "Atziri's Reflection": {
+   "at": "2026-12-18T22:25:25.142Z",
+   "total": 7,
+   "min": 4721,
+   "hits": []
+  },
+  "Replica Prismweave": {
+   "at": "2026-12-18T22:25:35.330Z",
+   "total": 3,
+   "min": 1187,
+   "hits": []
+  },
+  "Tanu Ahi": {
+   "at": "2026-12-18T22:26:58.030Z",
+   "total": 208,
+   "min": 444,
+   "hits": []
+  },
+  "Trypanon": {
+   "at": "2026-12-18T22:28:01.093Z",
+   "total": 129,
+   "min": 135,
+   "hits": []
+  },
+  "Binds of Bloody Vengeance": {
+   "at": "2026-12-18T22:28:11.641Z",
+   "total": 4,
+   "min": 3340,
+   "hits": []
+  },
+  "Hand of the Lords": {
+   "at": "2026-12-18T22:29:04.117Z",
+   "total": 20,
+   "min": 939,
+   "hits": []
+  },
+  "Howlcrack": {
+   "at": "2026-12-18T22:30:07.238Z",
+   "total": 23,
+   "min": 448,
+   "hits": [
+    "SocketedSkillsManaMultiplier"
+   ]
+  },
+  "Repentance": {
+   "at": "2026-12-18T22:31:21.759Z",
+   "total": 192,
+   "min": 444,
+   "hits": []
+  },
+  "Echoes of Creation": {
+   "at": "2026-12-18T22:32:14.232Z",
+   "total": 21,
+   "min": 8440,
+   "hits": [
+    "SocketedSkillsManaMultiplier"
+   ]
+  },
+  "Usurper's Penance": {
+   "at": "2026-12-18T22:33:28.552Z",
+   "total": 144,
+   "min": 615,
+   "hits": [
+    "SocketedSkillsManaMultiplier"
+   ]
+  },
+  "Blightwell": {
+   "at": "2026-12-18T22:33:39.030Z",
+   "total": 3,
+   "min": 631,
+   "hits": []
+  },
+  "Thundersight": {
+   "at": "2026-12-18T22:34:45.483Z",
+   "total": 42,
+   "min": 448,
+   "hits": []
+  },
+  "Lioneye's Remorse": {
+   "at": "2026-12-18T22:35:48.170Z",
+   "total": 56,
+   "min": 428,
+   "hits": []
+  },
+  "Flamesight": {
+   "at": "2026-12-18T22:36:58.705Z",
+   "total": 38,
+   "min": 948,
+   "hits": []
+  },
+  "Xirgil's Crank": {
+   "at": "2026-12-18T22:37:09.263Z",
+   "total": 1,
+   "min": 1883,
+   "hits": []
+  },
+  "Cerberus Limb": {
+   "at": "2026-12-18T22:38:11.984Z",
+   "total": 25,
+   "min": 150,
+   "hits": [
+    "GlobalIncreaseFireSpellSkillGemLevel",
+    "IncreasedCastSpeed"
+   ]
+  },
+  "The Blue Dream": {
+   "at": "2026-12-18T22:39:04.459Z",
+   "total": 10,
+   "min": 1347,
+   "hits": []
+  },
+  "Doon Cuebiyari": {
+   "at": "2026-12-18T22:40:07.496Z",
+   "total": 268,
+   "min": 238,
+   "hits": []
   }
  },
  "pairs": [
@@ -4450,6 +4615,29 @@
    "at": "2026-12-10T22:21:50.975Z"
   },
   {
+   "name": "Echoes of Creation",
+   "type": "Royal Burgonet",
+   "slot": "Helmet",
+   "sockets": true,
+   "basePrice": 50,
+   "baseListings": 310,
+   "mod": "V2SocketedSkillsManaMultiplierCorrupted__",
+   "modType": "SocketedSkillsManaMultiplier",
+   "text": "Socketed Skill Gems get a #% Cost & Reservation Multiplier",
+   "tradeId": "implicit.stat_2865550257",
+   "weight": 1000,
+   "pool": 27750,
+   "level": 1,
+   "p": 0.00900901,
+   "breakEven": 5626.4,
+   "seen": [
+    30566.9,
+    35269.5
+   ],
+   "cheaper": 0,
+   "at": "2026-12-18T22:32:14.232Z"
+  },
+  {
    "name": "Ancient Skull",
    "type": "Bone Helmet",
    "slot": "Helmet",
@@ -4878,6 +5066,32 @@
    ],
    "cheaper": 1,
    "at": "2026-12-18T04:45:58.356Z"
+  },
+  {
+   "name": "Howlcrack",
+   "type": "Ezomyte Burgonet",
+   "slot": "Helmet",
+   "sockets": true,
+   "basePrice": 2,
+   "baseListings": 312,
+   "mod": "V2SocketedSkillsManaMultiplierCorrupted__",
+   "modType": "SocketedSkillsManaMultiplier",
+   "text": "Socketed Skill Gems get a #% Cost & Reservation Multiplier",
+   "tradeId": "implicit.stat_2865550257",
+   "weight": 1000,
+   "pool": 27750,
+   "level": 1,
+   "p": 0.00900901,
+   "breakEven": 298.4,
+   "seen": [
+    705.39,
+    1175.65,
+    1645.91,
+    1645.91,
+    1645.91
+   ],
+   "cheaper": 1,
+   "at": "2026-12-18T22:29:35.658Z"
   },
   {
    "name": "Ghostwrithe",
@@ -5384,6 +5598,32 @@
    "at": "2026-12-10T13:15:01.184Z"
   },
   {
+   "name": "Usurper's Penance",
+   "type": "Eternal Burgonet",
+   "slot": "Helmet",
+   "sockets": true,
+   "basePrice": 3,
+   "baseListings": 310,
+   "mod": "V2SocketedSkillsManaMultiplierCorrupted__",
+   "modType": "SocketedSkillsManaMultiplier",
+   "text": "Socketed Skill Gems get a #% Cost & Reservation Multiplier",
+   "tradeId": "implicit.stat_2865550257",
+   "weight": 1000,
+   "pool": 27750,
+   "level": 1,
+   "p": 0.00900901,
+   "breakEven": 409.4,
+   "seen": [
+    1175.65,
+    1175.65,
+    2116.17,
+    2116.17,
+    2351.3
+   ],
+   "cheaper": 0,
+   "at": "2026-12-18T22:32:56.231Z"
+  },
+  {
    "name": "Saqawal's Nest",
    "type": "Blood Raiment",
    "slot": "Body Armour",
@@ -5456,6 +5696,53 @@
    ],
    "cheaper": 0,
    "at": "2026-12-14T22:11:07.683Z"
+  },
+  {
+   "name": "Cerberus Limb",
+   "type": "Blood Sceptre",
+   "slot": "One Handed Mace",
+   "sockets": true,
+   "basePrice": 1,
+   "baseListings": 299,
+   "mod": "V2GlobalIncreaseFireSpellSkillGemLevelCorrupted",
+   "modType": "GlobalIncreaseFireSpellSkillGemLevel",
+   "text": "+# to Level of all Fire Spell Skill Gems",
+   "tradeId": "implicit.stat_591105508",
+   "weight": 250,
+   "pool": 14750,
+   "level": 1,
+   "p": 0.00423729,
+   "breakEven": 398.44,
+   "seen": [
+    705.39,
+    940.52,
+    1175.65
+   ],
+   "cheaper": 1,
+   "at": "2026-12-18T22:38:01.606Z"
+  },
+  {
+   "name": "Cerberus Limb",
+   "type": "Blood Sceptre",
+   "slot": "One Handed Mace",
+   "sockets": true,
+   "basePrice": 1,
+   "baseListings": 299,
+   "mod": "V2IncreasedCastSpeedCorrupted__",
+   "modType": "IncreasedCastSpeed",
+   "text": "#% increased Cast Speed",
+   "tradeId": "implicit.stat_2891184298",
+   "weight": 1000,
+   "pool": 14750,
+   "level": 1,
+   "p": 0.016949150000000003,
+   "breakEven": 99.61,
+   "seen": [
+    235.13,
+    235.13
+   ],
+   "cheaper": 1,
+   "at": "2026-12-18T22:38:11.984Z"
   },
   {
    "name": "Aegis Aurora",

@@ -254,8 +254,9 @@ function fracture() {
 // The owner's method (18 Dec 2026): a white base of a popular item at the lowest item level that rolls the wanted
 // tiers, Greater Orb of Transmutation (+ Greater Augmentation when the first mod went to the other side), and the
 // magic item with the wanted mod is sold – buyers finish it with an essence. Targets, tiers, item levels and chances:
-// scripts/gen-transaug2.mjs → data/poe2/transaug-scan.json (equal mod weights assumed; the owner's tool said 3.42 %
-// per % phys tier on a Greatsword, the generator ~3.2 %). Priced at the lowest wanted tier (the sell search takes
+// scripts/gen-transaug2.mjs → data/poe2/transaug-scan.json, with Craft of Exile's mod weights (data/poe2/mod-weights.json).
+// Two Hand Sword has no known weights (weight 1 everywhere, which gave the owner's 3.42 % per tier), so Two Hand Mace's
+// are used: % phys T4/T3/T2 at 200/100/50 against ~1000 for common mods → ~2.3 % for T4–T2. Priced at the lowest wanted tier (the sell search takes
 // any magic item with the mod at or above it), so the better tiers (the owner: T4 ~2 div, T2 4+ div) are a bonus.
 // Hybrid % phys + accuracy isn't counted (the owner sold a T3 for 4 chaos).
 function transAug() {
@@ -263,7 +264,7 @@ function transAug() {
   const G = (o) => (o === "greater" ? "Greater " : "");
   return candidates.map((c) => {
     const low = c.tiers[0], high = c.tiers[c.tiers.length - 1];
-    const tierText = c.tiers.map((t) => `${t.name} ${t.range[0] === t.range[1] ? t.range[0] : t.range.join("–")}`).join(", ");
+    const tierText = c.tiers.map((t) => (t.range ? `${t.name} ${t.range[0] === t.range[1] ? t.range[0] : t.range.join("–")}` : t.name)).join(", ");
     const other = c.side === "prefix" ? "suffix" : "prefix";
     const pct = (c.chance * 100).toFixed(1);
     const range = c.chanceMax && c.chanceMax > c.chance + 0.001 ? `${pct}–${(c.chanceMax * 100).toFixed(1)} % (by base type; the lower is used)` : `${pct} %`;
@@ -273,11 +274,11 @@ function transAug() {
     const want = c.text.startsWith("#%") ? `${c.min}%+ ${c.label}` : c.text.startsWith("# to Level") ? `+${c.min} ${c.label}` : `${c.min}+ ${c.label}`;
     return {
       id: `p2-ta-${c.id}`, name: `${what}: ${G(c.orbs)}Transmute + Augment for ${want} (sell magic)`, group: "Gear", category: c.slot, tier: "$", phases: ["v1", "mid", "late"],
-      summary: `White ${whites}, item level ${c.ilvl}+ (${c.why}): ${G(c.orbs)}Orb of Transmutation, then ${G(c.orbs)}Orb of Augmentation if the first mod is a ${other}. Hits ${want} (${tierText}) about ${range} of the time, equal mod weights assumed. Sell it magic so the buyer can use an essence.${c.tiers.length > 1 ? ` Priced at the lowest tier – ${high.name} sells for more.` : ""}`,
+      summary: `White ${whites}, item level ${c.ilvl}+ (${c.why}): ${G(c.orbs)}Orb of Transmutation, then ${G(c.orbs)}Orb of Augmentation if the first mod is a ${other}. Hits ${want} (${tierText}) about ${range} of the time (mod weights from Craft of Exile${c.weightsFrom ? `; ${c.base}'s class has no known weights yet, so ${c.weightsFrom}'s are used` : ""}). Sell it magic so the buyer can use an essence.${c.tiers.length > 1 ? ` Priced at the lowest tier – ${high.name} sells for more.` : ""}`,
       steps: [
         `Buy white (normal) ${whites} with item level ${c.ilvl} or more${c.tiers.length > 1 || high.level < 82 ? ` – ${c.ilvl}–81 is cheapest and still rolls ${high.name}` : ""}.`,
         `${G(c.orbs)}Orb of Transmutation${c.orbs === "greater" ? " (minimum modifier level 44: the low tiers can't roll)" : ""}. Got the ${c.label} mod: done. Got another ${c.side}: miss – the Augment can only add a ${other}.`,
-        `Got a ${other}: ${G(c.orbs)}Orb of Augmentation – it adds a ${c.side}, ${want} about 1 time in ${Math.round(c.pool[c.side] / c.tiers.length)}.`,
+        `Got a ${other}: ${G(c.orbs)}Orb of Augmentation – it adds a ${c.side}, ${want} about 1 time in ${Math.round(c.pool[c.side] / c.tiers.reduce((a, t) => a + t.weight, 0))}.`,
         `Hit: sell it magic (${tierText}). Miss: the next base.`,
       ],
       sell: { ...where, rarity: "magic", mods: [{ text: c.text, min: c.min }] },
@@ -285,7 +286,7 @@ function transAug() {
       methods: [{
         id: "ta", name: `${G(c.orbs)}Transmute + ${G(c.orbs)}Augment`,
         base: { trade: { ...where, rarity: "normal", ilvl: [c.ilvl] }, note: `White ${whites}, item level ${c.ilvl}+ (trade, 2nd cheapest)` },
-        stages: [{ label: `${G(c.orbs)}Transmute (+ ${G(c.orbs)}Augment about ${Math.round(c.augShare * 100)} % of the time) – ${want} about ${pct} %`, cost: [[`${G(c.orbs)}Orb of Transmutation`, 1], [`${G(c.orbs)}Orb of Augmentation`, 1]], chance: c.chance, restart: true, est: true }],
+        stages: [{ label: `${G(c.orbs)}Transmute (+ ${G(c.orbs)}Augment about ${Math.round(c.augShare * 100)} % of the time) – ${want} about ${pct} % (1 in ${Math.round(1 / c.chance)})`, cost: [[`${G(c.orbs)}Orb of Transmutation`, 1], [`${G(c.orbs)}Orb of Augmentation`, 1]], chance: c.chance, restart: true, est: true }],
       }],
     };
   });

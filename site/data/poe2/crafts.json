@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T10:12:52.044Z",
+ "generatedAt": "2026-12-18T11:11:24.811Z",
  "recipes": {},
  "fallbackPrices": {},
  "crafts": [
@@ -16284,11 +16284,11 @@
     "mid",
     "late"
    ],
-   "summary": "White Greatswords, item level 75+ (the most played two-handed sword base): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 110%+ increased phys (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169) about 9.7 % of the time, equal mod weights assumed. Sell it magic so the buyer can use an essence. Priced at the lowest tier – Tyrannical sells for more.",
+   "summary": "White Greatswords, item level 75+ (the most played two-handed sword base): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 110%+ increased phys (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169) about 2.3 % of the time (mod weights from Craft of Exile; Greatsword's class has no known weights yet, so Two Hand Mace's are used). Sell it magic so the buyer can use an essence. Priced at the lowest tier – Tyrannical sells for more.",
    "steps": [
     "Buy white (normal) Greatswords with item level 75 or more – 75–81 is cheapest and still rolls Tyrannical.",
     "Greater Orb of Transmutation (minimum modifier level 44: the low tiers can't roll). Got the increased phys mod: done. Got another prefix: miss – the Augment can only add a suffix.",
-    "Got a suffix: Greater Orb of Augmentation – it adds a prefix, 110%+ increased phys about 1 time in 10.",
+    "Got a suffix: Greater Orb of Augmentation – it adds a prefix, 110%+ increased phys about 1 time in 44.",
     "Hit: sell it magic (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169). Miss: the next base."
    ],
    "sell": {
@@ -16319,7 +16319,7 @@
      },
      "stages": [
       {
-       "label": "Greater Transmute (+ Greater Augment about 57 % of the time) – 110%+ increased phys about 9.7 %",
+       "label": "Greater Transmute (+ Greater Augment about 60 % of the time) – 110%+ increased phys about 2.3 % (1 in 44)",
        "cost": [
         [
          "Greater Orb of Transmutation",
@@ -16330,7 +16330,7 @@
          1
         ]
        ],
-       "chance": 0.0968,
+       "chance": 0.0227,
        "restart": true,
        "est": true
       }
@@ -16349,11 +16349,11 @@
     "mid",
     "late"
    ],
-   "summary": "White Razor Quarterstaffs, item level 75+ (quarterstaff base the phys essence rows buy): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 110%+ increased phys (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169) about 9.7 % of the time, equal mod weights assumed. Sell it magic so the buyer can use an essence. Priced at the lowest tier – Tyrannical sells for more.",
+   "summary": "White Razor Quarterstaffs, item level 75+ (quarterstaff base the phys essence rows buy): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 110%+ increased phys (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169) about 2.3 % of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence. Priced at the lowest tier – Tyrannical sells for more.",
    "steps": [
     "Buy white (normal) Razor Quarterstaffs with item level 75 or more – 75–81 is cheapest and still rolls Tyrannical.",
     "Greater Orb of Transmutation (minimum modifier level 44: the low tiers can't roll). Got the increased phys mod: done. Got another prefix: miss – the Augment can only add a suffix.",
-    "Got a suffix: Greater Orb of Augmentation – it adds a prefix, 110%+ increased phys about 1 time in 10.",
+    "Got a suffix: Greater Orb of Augmentation – it adds a prefix, 110%+ increased phys about 1 time in 44.",
     "Hit: sell it magic (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169). Miss: the next base."
    ],
    "sell": {
@@ -16384,7 +16384,7 @@
      },
      "stages": [
       {
-       "label": "Greater Transmute (+ Greater Augment about 52 % of the time) – 110%+ increased phys about 9.7 %",
+       "label": "Greater Transmute (+ Greater Augment about 58 % of the time) – 110%+ increased phys about 2.3 % (1 in 44)",
        "cost": [
         [
          "Greater Orb of Transmutation",
@@ -16395,7 +16395,7 @@
          1
         ]
        ],
-       "chance": 0.0968,
+       "chance": 0.0227,
        "restart": true,
        "est": true
       }
@@ -16414,11 +16414,11 @@
     "mid",
     "late"
    ],
-   "summary": "White Gemini Crossbows, item level 75+ (crossbow base the phys essence rows buy): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 110%+ increased phys (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169) about 9.7 % of the time, equal mod weights assumed. Sell it magic so the buyer can use an essence. Priced at the lowest tier – Tyrannical sells for more.",
+   "summary": "White Gemini Crossbows, item level 75+ (crossbow base the phys essence rows buy): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 110%+ increased phys (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169) about 2.3 % of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence. Priced at the lowest tier – Tyrannical sells for more.",
    "steps": [
     "Buy white (normal) Gemini Crossbows with item level 75 or more – 75–81 is cheapest and still rolls Tyrannical.",
     "Greater Orb of Transmutation (minimum modifier level 44: the low tiers can't roll). Got the increased phys mod: done. Got another prefix: miss – the Augment can only add a suffix.",
-    "Got a suffix: Greater Orb of Augmentation – it adds a prefix, 110%+ increased phys about 1 time in 10.",
+    "Got a suffix: Greater Orb of Augmentation – it adds a prefix, 110%+ increased phys about 1 time in 44.",
     "Hit: sell it magic (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169). Miss: the next base."
    ],
    "sell": {
@@ -16449,7 +16449,7 @@
      },
      "stages": [
       {
-       "label": "Greater Transmute (+ Greater Augment about 52 % of the time) – 110%+ increased phys about 9.7 %",
+       "label": "Greater Transmute (+ Greater Augment about 56 % of the time) – 110%+ increased phys about 2.3 % (1 in 44)",
        "cost": [
         [
          "Greater Orb of Transmutation",
@@ -16460,7 +16460,7 @@
          1
         ]
        ],
-       "chance": 0.0968,
+       "chance": 0.0227,
        "restart": true,
        "est": true
       }
@@ -16479,11 +16479,11 @@
     "mid",
     "late"
    ],
-   "summary": "White Warmonger Bows, item level 75+ (bow base the phys essence rows buy): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 110%+ increased phys (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169) about 9.7 % of the time, equal mod weights assumed. Sell it magic so the buyer can use an essence. Priced at the lowest tier – Tyrannical sells for more.",
+   "summary": "White Warmonger Bows, item level 75+ (bow base the phys essence rows buy): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 110%+ increased phys (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169) about 2.3 % of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence. Priced at the lowest tier – Tyrannical sells for more.",
    "steps": [
     "Buy white (normal) Warmonger Bows with item level 75 or more – 75–81 is cheapest and still rolls Tyrannical.",
     "Greater Orb of Transmutation (minimum modifier level 44: the low tiers can't roll). Got the increased phys mod: done. Got another prefix: miss – the Augment can only add a suffix.",
-    "Got a suffix: Greater Orb of Augmentation – it adds a prefix, 110%+ increased phys about 1 time in 10.",
+    "Got a suffix: Greater Orb of Augmentation – it adds a prefix, 110%+ increased phys about 1 time in 44.",
     "Hit: sell it magic (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169). Miss: the next base."
    ],
    "sell": {
@@ -16514,7 +16514,7 @@
      },
      "stages": [
       {
-       "label": "Greater Transmute (+ Greater Augment about 49 % of the time) – 110%+ increased phys about 9.7 %",
+       "label": "Greater Transmute (+ Greater Augment about 56 % of the time) – 110%+ increased phys about 2.3 % (1 in 44)",
        "cost": [
         [
          "Greater Orb of Transmutation",
@@ -16525,7 +16525,7 @@
          1
         ]
        ],
-       "chance": 0.0968,
+       "chance": 0.0227,
        "restart": true,
        "est": true
       }
@@ -16544,11 +16544,11 @@
     "mid",
     "late"
    ],
-   "summary": "White Stalking Spears, item level 75+ (spear base the phys essence rows buy): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 110%+ increased phys (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169) about 9.7 % of the time, equal mod weights assumed. Sell it magic so the buyer can use an essence. Priced at the lowest tier – Tyrannical sells for more.",
+   "summary": "White Stalking Spears, item level 75+ (spear base the phys essence rows buy): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 110%+ increased phys (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169) about 2.3 % of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence. Priced at the lowest tier – Tyrannical sells for more.",
    "steps": [
     "Buy white (normal) Stalking Spears with item level 75 or more – 75–81 is cheapest and still rolls Tyrannical.",
     "Greater Orb of Transmutation (minimum modifier level 44: the low tiers can't roll). Got the increased phys mod: done. Got another prefix: miss – the Augment can only add a suffix.",
-    "Got a suffix: Greater Orb of Augmentation – it adds a prefix, 110%+ increased phys about 1 time in 10.",
+    "Got a suffix: Greater Orb of Augmentation – it adds a prefix, 110%+ increased phys about 1 time in 44.",
     "Hit: sell it magic (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169). Miss: the next base."
    ],
    "sell": {
@@ -16579,7 +16579,7 @@
      },
      "stages": [
       {
-       "label": "Greater Transmute (+ Greater Augment about 54 % of the time) – 110%+ increased phys about 9.7 %",
+       "label": "Greater Transmute (+ Greater Augment about 59 % of the time) – 110%+ increased phys about 2.3 % (1 in 44)",
        "cost": [
         [
          "Greater Orb of Transmutation",
@@ -16590,7 +16590,7 @@
          1
         ]
        ],
-       "chance": 0.0968,
+       "chance": 0.0227,
        "restart": true,
        "est": true
       }
@@ -16609,7 +16609,7 @@
     "mid",
     "late"
    ],
-   "summary": "White boots (any base type), item level 65+ (every build wants it; the boots essence rows buy it): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 30%+ movement speed (Cheetah's 30) about 6.3–6.7 % (by base type; the lower is used) of the time, equal mod weights assumed. Sell it magic so the buyer can use an essence.",
+   "summary": "White boots (any base type), item level 65+ (every build wants it; the boots essence rows buy it): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 30%+ movement speed (Cheetah's 30) about 6.3–6.7 % (by base type; the lower is used) of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence.",
    "steps": [
     "Buy white (normal) boots (any base type) with item level 65 or more – 65–81 is cheapest and still rolls Cheetah's.",
     "Greater Orb of Transmutation (minimum modifier level 44: the low tiers can't roll). Got the movement speed mod: done. Got another prefix: miss – the Augment can only add a suffix.",
@@ -16644,7 +16644,7 @@
      },
      "stages": [
       {
-       "label": "Greater Transmute (+ Greater Augment about 60 % of the time) – 30%+ movement speed about 6.3 %",
+       "label": "Greater Transmute (+ Greater Augment about 53 % of the time) – 30%+ movement speed about 6.3 % (1 in 16)",
        "cost": [
         [
          "Greater Orb of Transmutation",
@@ -16674,11 +16674,11 @@
     "mid",
     "late"
    ],
-   "summary": "White gloves (any base type), item level 60+ (attack builds; the gloves essence row buys it): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a prefix. Hits 14%+ attack speed (of Renown 14–16) about 3.7–4.5 % (by base type; the lower is used) of the time, equal mod weights assumed. Sell it magic so the buyer can use an essence.",
+   "summary": "White gloves (any base type), item level 60+ (attack builds; the gloves essence row buys it): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a prefix. Hits 14%+ attack speed (of Renown 14–16) about 2.5–2.9 % (by base type; the lower is used) of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence.",
    "steps": [
     "Buy white (normal) gloves (any base type) with item level 60 or more – 60–81 is cheapest and still rolls of Renown.",
     "Greater Orb of Transmutation (minimum modifier level 44: the low tiers can't roll). Got the attack speed mod: done. Got another suffix: miss – the Augment can only add a prefix.",
-    "Got a prefix: Greater Orb of Augmentation – it adds a suffix, 14%+ attack speed about 1 time in 27.",
+    "Got a prefix: Greater Orb of Augmentation – it adds a suffix, 14%+ attack speed about 1 time in 41.",
     "Hit: sell it magic (of Renown 14–16). Miss: the next base."
    ],
    "sell": {
@@ -16709,7 +16709,7 @@
      },
      "stages": [
       {
-       "label": "Greater Transmute (+ Greater Augment about 49 % of the time) – 14%+ attack speed about 3.7 %",
+       "label": "Greater Transmute (+ Greater Augment about 51 % of the time) – 14%+ attack speed about 2.5 % (1 in 41)",
        "cost": [
         [
          "Greater Orb of Transmutation",
@@ -16720,7 +16720,7 @@
          1
         ]
        ],
-       "chance": 0.037,
+       "chance": 0.0245,
        "restart": true,
        "est": true
       }
@@ -16739,11 +16739,11 @@
     "mid",
     "late"
    ],
-   "summary": "White body armour (any base type), item level 80+ (the body armour essence rows buy it): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 200+ life (Rapturous 200–224, Prime 225–250) about 3.8–6.5 % (by base type; the lower is used) of the time, equal mod weights assumed. Sell it magic so the buyer can use an essence. Priced at the lowest tier – Prime sells for more.",
+   "summary": "White body armour (any base type), item level 80+ (the body armour essence rows buy it): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 200+ life (Rapturous 200–224, Prime 225–250) about 7.0–7.3 % (by base type; the lower is used) of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence. Priced at the lowest tier – Prime sells for more.",
    "steps": [
     "Buy white (normal) body armour (any base type) with item level 80 or more – 80–81 is cheapest and still rolls Prime.",
     "Greater Orb of Transmutation (minimum modifier level 44: the low tiers can't roll). Got the life mod: done. Got another prefix: miss – the Augment can only add a suffix.",
-    "Got a suffix: Greater Orb of Augmentation – it adds a prefix, 200+ life about 1 time in 27.",
+    "Got a suffix: Greater Orb of Augmentation – it adds a prefix, 200+ life about 1 time in 14.",
     "Hit: sell it magic (Rapturous 200–224, Prime 225–250). Miss: the next base."
    ],
    "sell": {
@@ -16774,7 +16774,7 @@
      },
      "stages": [
       {
-       "label": "Greater Transmute (+ Greater Augment about 48 % of the time) – 200+ life about 3.8 %",
+       "label": "Greater Transmute (+ Greater Augment about 51 % of the time) – 200+ life about 7.0 % (1 in 14)",
        "cost": [
         [
          "Greater Orb of Transmutation",
@@ -16785,7 +16785,7 @@
          1
         ]
        ],
-       "chance": 0.0377,
+       "chance": 0.0702,
        "restart": true,
        "est": true
       }
@@ -16804,11 +16804,11 @@
     "mid",
     "late"
    ],
-   "summary": "White helmet (any base type), item level 41+ (minion builds; the helmet essence row buys it): Orb of Transmutation, then Orb of Augmentation if the first mod is a prefix. Hits +2 minion skill levels (of the Despot 2) about 1.9–2.6 % (by base type; the lower is used) of the time, equal mod weights assumed. Sell it magic so the buyer can use an essence.",
+   "summary": "White helmet (any base type), item level 41+ (minion builds; the helmet essence row buys it): Orb of Transmutation, then Orb of Augmentation if the first mod is a prefix. Hits +2 minion skill levels (of the Despot 2) about 0.6–0.7 % (by base type; the lower is used) of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence.",
    "steps": [
     "Buy white (normal) helmet (any base type) with item level 41 or more – 41–81 is cheapest and still rolls of the Despot.",
     "Orb of Transmutation. Got the minion skill levels mod: done. Got another suffix: miss – the Augment can only add a prefix.",
-    "Got a prefix: Orb of Augmentation – it adds a suffix, +2 minion skill levels about 1 time in 52.",
+    "Got a prefix: Orb of Augmentation – it adds a suffix, +2 minion skill levels about 1 time in 167.",
     "Hit: sell it magic (of the Despot 2). Miss: the next base."
    ],
    "sell": {
@@ -16839,7 +16839,7 @@
      },
      "stages": [
       {
-       "label": "Transmute (+ Augment about 37 % of the time) – +2 minion skill levels about 1.9 %",
+       "label": "Transmute (+ Augment about 43 % of the time) – +2 minion skill levels about 0.6 % (1 in 167)",
        "cost": [
         [
          "Orb of Transmutation",
@@ -16850,7 +16850,7 @@
          1
         ]
        ],
-       "chance": 0.0192,
+       "chance": 0.006,
        "restart": true,
        "est": true
       }
@@ -16869,11 +16869,11 @@
     "mid",
     "late"
    ],
-   "summary": "White belt (any base type), item level 65+ (the belt essence rows buy it): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 140+ life (Athlete's 140–159, Fecund 160–179) about 10.5 % of the time, equal mod weights assumed. Sell it magic so the buyer can use an essence. Priced at the lowest tier – Fecund sells for more.",
+   "summary": "White belt (any base type), item level 65+ (the belt essence rows buy it): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 140+ life (Athlete's 140–159, Fecund 160–179) about 11.4 % of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence. Priced at the lowest tier – Fecund sells for more.",
    "steps": [
     "Buy white (normal) belt (any base type) with item level 65 or more – 65–81 is cheapest and still rolls Fecund.",
     "Greater Orb of Transmutation (minimum modifier level 44: the low tiers can't roll). Got the life mod: done. Got another prefix: miss – the Augment can only add a suffix.",
-    "Got a suffix: Greater Orb of Augmentation – it adds a prefix, 140+ life about 1 time in 10.",
+    "Got a suffix: Greater Orb of Augmentation – it adds a prefix, 140+ life about 1 time in 9.",
     "Hit: sell it magic (Athlete's 140–159, Fecund 160–179). Miss: the next base."
    ],
    "sell": {
@@ -16904,7 +16904,7 @@
      },
      "stages": [
       {
-       "label": "Greater Transmute (+ Greater Augment about 50 % of the time) – 140+ life about 10.5 %",
+       "label": "Greater Transmute (+ Greater Augment about 48 % of the time) – 140+ life about 11.4 % (1 in 9)",
        "cost": [
         [
          "Greater Orb of Transmutation",
@@ -16915,7 +16915,7 @@
          1
         ]
        ],
-       "chance": 0.1053,
+       "chance": 0.1136,
        "restart": true,
        "est": true
       }
@@ -16934,11 +16934,11 @@
     "mid",
     "late"
    ],
-   "summary": "White ring (any base type), item level 68+ (the ring essence row buys it): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a prefix. Hits 15%+ all res (of the Rainbow 15–16) about 3.6 % of the time, equal mod weights assumed. Sell it magic so the buyer can use an essence.",
+   "summary": "White ring (any base type), item level 68+ (the ring essence row buys it): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a prefix. Hits 15%+ all res (of the Rainbow 15–16) about 3.3 % of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence.",
    "steps": [
     "Buy white (normal) ring (any base type) with item level 68 or more – 68–81 is cheapest and still rolls of the Rainbow.",
     "Greater Orb of Transmutation (minimum modifier level 44: the low tiers can't roll). Got the all res mod: done. Got another suffix: miss – the Augment can only add a prefix.",
-    "Got a prefix: Greater Orb of Augmentation – it adds a suffix, 15%+ all res about 1 time in 28.",
+    "Got a prefix: Greater Orb of Augmentation – it adds a suffix, 15%+ all res about 1 time in 30.",
     "Hit: sell it magic (of the Rainbow 15–16). Miss: the next base."
    ],
    "sell": {
@@ -16969,7 +16969,7 @@
      },
      "stages": [
       {
-       "label": "Greater Transmute (+ Greater Augment about 57 % of the time) – 15%+ all res about 3.6 %",
+       "label": "Greater Transmute (+ Greater Augment about 50 % of the time) – 15%+ all res about 3.3 % (1 in 30)",
        "cost": [
         [
          "Greater Orb of Transmutation",
@@ -16980,7 +16980,7 @@
          1
         ]
        ],
-       "chance": 0.0357,
+       "chance": 0.0329,
        "restart": true,
        "est": true
       }
@@ -16999,11 +16999,11 @@
     "mid",
     "late"
    ],
-   "summary": "White amulet (any base type), item level 75+ (casters; the amulet essence rows buy it): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a prefix. Hits +3 spell skill levels (of the Sorcerer 3) about 1.8 % of the time, equal mod weights assumed. Sell it magic so the buyer can use an essence.",
+   "summary": "White amulet (any base type), item level 75+ (casters; the amulet essence rows buy it): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a prefix. Hits +3 spell skill levels (of the Sorcerer 3) about 0.3 % of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence.",
    "steps": [
     "Buy white (normal) amulet (any base type) with item level 75 or more – 75–81 is cheapest and still rolls of the Sorcerer.",
     "Greater Orb of Transmutation (minimum modifier level 44: the low tiers can't roll). Got the spell skill levels mod: done. Got another suffix: miss – the Augment can only add a prefix.",
-    "Got a prefix: Greater Orb of Augmentation – it adds a suffix, +3 spell skill levels about 1 time in 55.",
+    "Got a prefix: Greater Orb of Augmentation – it adds a suffix, +3 spell skill levels about 1 time in 392.",
     "Hit: sell it magic (of the Sorcerer 3). Miss: the next base."
    ],
    "sell": {
@@ -17034,7 +17034,7 @@
      },
      "stages": [
       {
-       "label": "Greater Transmute (+ Greater Augment about 40 % of the time) – +3 spell skill levels about 1.8 %",
+       "label": "Greater Transmute (+ Greater Augment about 45 % of the time) – +3 spell skill levels about 0.3 % (1 in 385)",
        "cost": [
         [
          "Greater Orb of Transmutation",
@@ -17045,7 +17045,7 @@
          1
         ]
        ],
-       "chance": 0.0182,
+       "chance": 0.0026,
        "restart": true,
        "est": true
       }
@@ -17064,11 +17064,11 @@
     "mid",
     "late"
    ],
-   "summary": "White amulet (any base type), item level 75+ (minion builds; the amulet essence rows buy it): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a prefix. Hits +3 minion skill levels (of the Overseer 3) about 1.8 % of the time, equal mod weights assumed. Sell it magic so the buyer can use an essence.",
+   "summary": "White amulet (any base type), item level 75+ (minion builds; the amulet essence rows buy it): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a prefix. Hits +3 minion skill levels (of the Overseer 3) about 0.3 % of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence.",
    "steps": [
     "Buy white (normal) amulet (any base type) with item level 75 or more – 75–81 is cheapest and still rolls of the Overseer.",
     "Greater Orb of Transmutation (minimum modifier level 44: the low tiers can't roll). Got the minion skill levels mod: done. Got another suffix: miss – the Augment can only add a prefix.",
-    "Got a prefix: Greater Orb of Augmentation – it adds a suffix, +3 minion skill levels about 1 time in 55.",
+    "Got a prefix: Greater Orb of Augmentation – it adds a suffix, +3 minion skill levels about 1 time in 392.",
     "Hit: sell it magic (of the Overseer 3). Miss: the next base."
    ],
    "sell": {
@@ -17099,7 +17099,7 @@
      },
      "stages": [
       {
-       "label": "Greater Transmute (+ Greater Augment about 40 % of the time) – +3 minion skill levels about 1.8 %",
+       "label": "Greater Transmute (+ Greater Augment about 45 % of the time) – +3 minion skill levels about 0.3 % (1 in 385)",
        "cost": [
         [
          "Greater Orb of Transmutation",
@@ -17110,7 +17110,7 @@
          1
         ]
        ],
-       "chance": 0.0182,
+       "chance": 0.0026,
        "restart": true,
        "est": true
       }

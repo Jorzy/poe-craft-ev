@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-18T05:01:58.110Z",
- "candidates": 819,
- "covered": 599,
+ "generatedAt": "2026-12-18T11:04:37.796Z",
+ "candidates": 821,
+ "covered": 623,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -3744,6 +3744,140 @@
    "total": 134,
    "min": 440,
    "hits": []
+  },
+  "Silverbranch": {
+   "at": "2026-12-18T10:44:14.235Z",
+   "total": 120,
+   "min": 203,
+   "hits": []
+  },
+  "Replica Abyssus": {
+   "at": "2026-12-18T10:44:35.327Z",
+   "total": 9,
+   "min": 6762,
+   "hits": []
+  },
+  "Rigwald's Hunt": {
+   "at": "2026-12-18T10:45:38.261Z",
+   "total": 52,
+   "min": 1072,
+   "hits": [
+    "LocalIncreaseSocketedMinionGemLevel"
+   ]
+  },
+  "Mutewind Pennant": {
+   "at": "2026-12-18T10:46:09.749Z",
+   "total": 9,
+   "min": 257,
+   "hits": []
+  },
+  "Crystallised Omniscience": {
+   "at": "2026-12-18T10:47:23.256Z",
+   "total": 91,
+   "min": 3371,
+   "hits": []
+  },
+  "Perquil's Toe": {
+   "at": "2026-12-18T10:48:36.778Z",
+   "total": 263,
+   "min": 1302,
+   "hits": []
+  },
+  "The Caged Mammoth": {
+   "at": "2026-12-18T10:49:42.775Z",
+   "total": 31,
+   "min": 596,
+   "hits": []
+  },
+  "Razor of the Seventh Sun": {
+   "at": "2026-12-18T10:50:45.631Z",
+   "total": 147,
+   "min": 223,
+   "hits": []
+  },
+  "Farrul's Bite": {
+   "at": "2026-12-18T10:51:38.068Z",
+   "total": 20,
+   "min": 1101,
+   "hits": []
+  },
+  "Cospri's Will": {
+   "at": "2026-12-18T10:52:43.945Z",
+   "total": 134,
+   "min": 568,
+   "hits": []
+  },
+  "The Vertex": {
+   "at": "2026-12-18T10:53:46.988Z",
+   "total": 60,
+   "min": 435,
+   "hits": []
+  },
+  "Widowhail": {
+   "at": "2026-12-18T10:55:00.474Z",
+   "total": 387,
+   "min": 704,
+   "hits": []
+  },
+  "Sadima's Touch": {
+   "at": "2026-12-18T10:56:03.570Z",
+   "total": 53,
+   "min": 926,
+   "hits": []
+  },
+  "Dusktoe": {
+   "at": "2026-12-18T10:57:17.178Z",
+   "total": 158,
+   "min": 208,
+   "hits": []
+  },
+  "Replica Emberwake": {
+   "at": "2026-12-18T10:57:27.775Z",
+   "total": 3,
+   "min": 2942,
+   "hits": []
+  },
+  "The Screaming Eagle": {
+   "at": "2026-12-18T10:58:31.392Z",
+   "total": 173,
+   "min": 161,
+   "hits": []
+  },
+  "Esh's Mirror": {
+   "at": "2026-12-18T10:59:34.457Z",
+   "total": 30,
+   "min": 416,
+   "hits": []
+  },
+  "Mercenary's Lot": {
+   "at": "2026-12-18T11:00:56.991Z",
+   "total": 212,
+   "min": 266,
+   "hits": []
+  },
+  "Replica Iron Commander": {
+   "at": "2026-12-18T11:01:07.633Z",
+   "total": 4,
+   "min": 718,
+   "hits": []
+  },
+  "Maligaro's Virtuosity": {
+   "at": "2026-12-18T11:02:21.226Z",
+   "total": 401,
+   "min": 596,
+   "hits": []
+  },
+  "Vaal Caress": {
+   "at": "2026-12-18T11:03:34.732Z",
+   "total": 328,
+   "min": 431,
+   "hits": []
+  },
+  "Law of the Wilds": {
+   "at": "2026-12-18T11:04:37.796Z",
+   "total": 44,
+   "min": 216,
+   "hits": []
   }
  },
  "pairs": [
@@ -4996,6 +5130,31 @@
    ],
    "cheaper": 1,
    "at": "2026-12-15T10:25:47.690Z"
+  },
+  {
+   "name": "Rigwald's Hunt",
+   "type": "General's Brigandine",
+   "slot": "Body Armour",
+   "sockets": true,
+   "basePrice": 8.1,
+   "baseListings": 367,
+   "mod": "V2SocketedMinionGemCorrupted",
+   "modType": "LocalIncreaseSocketedMinionGemLevel",
+   "text": "+# to Level of Socketed Minion Gems",
+   "tradeId": "implicit.stat_3604946673",
+   "weight": 1000,
+   "pool": 20500,
+   "level": 20,
+   "p": 0.01219512,
+   "breakEven": 714.29,
+   "seen": [
+    1686.72,
+    2409.6,
+    2409.6,
+    2409.6
+   ],
+   "cheaper": 0,
+   "at": "2026-12-18T10:45:17.208Z"
   },
   {
    "name": "Mokou's Embrace",

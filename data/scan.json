@@ -1,215 +1,215 @@
 {
- "generatedAt": "2026-12-17T23:08:43.409Z",
+ "generatedAt": "2026-12-18T22:18:47.380Z",
  "picks": [
-  {
-   "slot": "Body Armour",
-   "defence": "Energy Shield",
-   "base": "Twilight Regalia",
-   "price": 40,
-   "listings": 1155
-  },
   {
    "slot": "Gloves",
    "defence": "Energy Shield",
    "base": "Warlock Gloves",
-   "price": 30,
-   "listings": 2311
+   "price": 35,
+   "listings": 2298
   },
   {
    "slot": "Shield",
    "defence": "Energy Shield",
    "base": "Titanium Spirit Shield",
-   "price": 25,
-   "listings": 3541
+   "price": 23.8,
+   "listings": 3557
   },
   {
    "slot": "Shield",
    "defence": "Armour",
    "base": "Pinnacle Tower Shield",
-   "price": 25,
-   "listings": 810
+   "price": 20,
+   "listings": 809
+  },
+  {
+   "slot": "Body Armour",
+   "defence": "Energy Shield",
+   "base": "Twilight Regalia",
+   "price": 20,
+   "listings": 1186
   },
   {
    "slot": "Gloves",
    "defence": "Armour",
    "base": "Leviathan Gauntlets",
    "price": 20,
-   "listings": 2380
-  },
-  {
-   "slot": "Boots",
-   "defence": "Energy Shield",
-   "base": "Warlock Boots",
-   "price": 20,
-   "listings": 3217
+   "listings": 2373
   },
   {
    "slot": "Gloves",
    "defence": "Armour/Evasion",
    "base": "Wyvernscale Gauntlets",
    "price": 20,
-   "listings": 2029
+   "listings": 2019
   },
   {
    "slot": "Gloves",
    "defence": "Evasion",
    "base": "Stealth Gloves",
-   "price": 15,
+   "price": 15.5,
    "listings": 232
   },
   {
-   "slot": "Shield",
-   "defence": "Armour/ES",
-   "base": "Champion Kite Shield",
-   "price": 14.1,
-   "listings": 642
+   "slot": "Boots",
+   "defence": "Evasion/ES",
+   "base": "Assassin's Boots",
+   "price": 15,
+   "listings": 258
+  },
+  {
+   "slot": "Boots",
+   "defence": "Energy Shield",
+   "base": "Warlock Boots",
+   "price": 15,
+   "listings": 3231
+  },
+  {
+   "slot": "Boots",
+   "defence": "Armour/Evasion",
+   "base": "Wyvernscale Boots",
+   "price": 15,
+   "listings": 3060
   },
   {
    "slot": "Gloves",
    "defence": "Armour/ES",
    "base": "Paladin Gloves",
-   "price": 13.5,
-   "listings": 2282
+   "price": 15,
+   "listings": 2281
   },
   {
-   "slot": "Helmet",
-   "defence": "Armour",
-   "base": "Royal Burgonet",
-   "price": 10.8,
-   "listings": 243
+   "slot": "Shield",
+   "defence": "Armour/ES",
+   "base": "Champion Kite Shield",
+   "price": 11.8,
+   "listings": 644
   },
   {
    "slot": "Boots",
    "defence": "Armour",
    "base": "Leviathan Greaves",
-   "price": 10.4,
-   "listings": 3589
-  },
-  {
-   "slot": "Shield",
-   "defence": "Evasion",
-   "base": "Imperial Buckler",
-   "price": 10,
-   "listings": 786
-  },
-  {
-   "slot": "Shield",
-   "defence": "Armour/Evasion",
-   "base": "Spiny Round Shield",
-   "price": 10,
-   "listings": 687
-  },
-  {
-   "slot": "Body Armour",
-   "defence": "Armour/Evasion",
-   "base": "Conquest Lamellar",
-   "price": 10,
-   "listings": 1055
+   "price": 10.3,
+   "listings": 3595
   },
   {
    "slot": "Helmet",
-   "defence": "Energy Shield",
-   "base": "Lich's Circlet",
+   "defence": "Armour",
+   "base": "Giantslayer Helmet",
    "price": 10,
-   "listings": 2280
-  },
-  {
-   "slot": "Helmet",
-   "defence": "Armour/Evasion",
-   "base": "Haunted Bascinet",
-   "price": 10,
-   "listings": 1933
+   "listings": 2193
   },
   {
    "slot": "Boots",
    "defence": "Armour/ES",
    "base": "Paladin Boots",
    "price": 10,
-   "listings": 2994
+   "listings": 2979
+  },
+  {
+   "slot": "Shield",
+   "defence": "Evasion",
+   "base": "Imperial Buckler",
+   "price": 10,
+   "listings": 785
+  },
+  {
+   "slot": "Shield",
+   "defence": "Armour/Evasion",
+   "base": "Spiny Round Shield",
+   "price": 10,
+   "listings": 690
+  },
+  {
+   "slot": "Body Armour",
+   "defence": "Armour/Evasion",
+   "base": "Conquest Lamellar",
+   "price": 10,
+   "listings": 1054
+  },
+  {
+   "slot": "Helmet",
+   "defence": "Energy Shield",
+   "base": "Lich's Circlet",
+   "price": 10,
+   "listings": 2264
+  },
+  {
+   "slot": "Helmet",
+   "defence": "Armour/Evasion",
+   "base": "Haunted Bascinet",
+   "price": 10,
+   "listings": 1934
   },
   {
    "slot": "Body Armour",
    "defence": "Evasion/ES",
    "base": "Necrotic Armour",
    "price": 10,
-   "listings": 1182
+   "listings": 1194
   },
   {
-   "slot": "Boots",
-   "defence": "Armour/Evasion",
-   "base": "Wyvernscale Boots",
+   "slot": "Gloves",
+   "defence": "Evasion/ES",
+   "base": "Phantom Mitts",
    "price": 10,
-   "listings": 3076
+   "listings": 1941
   },
   {
    "slot": "Helmet",
    "defence": "Armour/ES",
    "base": "Divine Crown",
    "price": 10,
-   "listings": 2184
-  },
-  {
-   "slot": "Gloves",
-   "defence": "Evasion/ES",
-   "base": "Phantom Mitts",
-   "price": 8,
-   "listings": 1963
-  },
-  {
-   "slot": "Boots",
-   "defence": "Evasion/ES",
-   "base": "Assassin's Boots",
-   "price": 6.5,
-   "listings": 260
+   "listings": 2187
   },
   {
    "slot": "Boots",
    "defence": "Evasion",
-   "base": "Velour Boots",
+   "base": "Stealth Boots",
+   "price": 6.4,
+   "listings": 378
+  },
+  {
+   "slot": "Helmet",
+   "defence": "Evasion/ES",
+   "base": "Ancient Mask",
    "price": 5,
-   "listings": 3212
+   "listings": 1220
   },
   {
    "slot": "Shield",
    "defence": "Evasion/ES",
    "base": "Supreme Spiked Shield",
    "price": 5,
-   "listings": 2342
+   "listings": 2319
   },
   {
    "slot": "Body Armour",
    "defence": "Armour",
    "base": "Royal Plate",
    "price": 5,
-   "listings": 1179
+   "listings": 1184
   },
   {
    "slot": "Body Armour",
    "defence": "Armour/ES",
    "base": "Sacred Chainmail",
    "price": 5,
-   "listings": 1126
+   "listings": 1123
   },
   {
    "slot": "Body Armour",
    "defence": "Evasion",
    "base": "Astral Leather",
    "price": 5,
-   "listings": 724
+   "listings": 723
   },
   {
    "slot": "Helmet",
    "defence": "Evasion",
    "base": "Majestic Pelt",
    "price": 5,
-   "listings": 1963
-  },
-  {
-   "slot": "Helmet",
-   "defence": "Evasion/ES",
-   "base": "Torturer's Mask",
-   "price": 5,
-   "listings": 1885
+   "listings": 1964
   }
  ],
  "candidates": [
@@ -240,7 +240,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 724
+   "baseListings": 723
   },
   {
    "id": "fs-astral-leather-def",
@@ -269,7 +269,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 724
+   "baseListings": 723
   },
   {
    "id": "fs-astral-leather-hybrid",
@@ -304,7 +304,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 724
+   "baseListings": 723
   },
   {
    "id": "fs-astral-leather-fire",
@@ -334,7 +334,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 724
+   "baseListings": 723
   },
   {
    "id": "fs-astral-leather-cold",
@@ -364,7 +364,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 724
+   "baseListings": 723
   },
   {
    "id": "fs-astral-leather-light",
@@ -394,7 +394,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 724
+   "baseListings": 723
   },
   {
    "id": "fs-astral-leather-chaos",
@@ -424,7 +424,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 724
+   "baseListings": 723
   },
   {
    "id": "fs-astral-leather-suppress",
@@ -450,7 +450,7 @@
     []
    ],
    "basePrice": 5,
-   "baseListings": 724
+   "baseListings": 723
   },
   {
    "id": "fs-astral-leather-abyss",
@@ -474,7 +474,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 724
+   "baseListings": 723
   },
   {
    "id": "fs-necrotic-armour-life",
@@ -503,7 +503,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1182
+   "baseListings": 1194
   },
   {
    "id": "fs-necrotic-armour-def",
@@ -532,7 +532,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1182
+   "baseListings": 1194
   },
   {
    "id": "fs-necrotic-armour-hybrid",
@@ -567,7 +567,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1182
+   "baseListings": 1194
   },
   {
    "id": "fs-necrotic-armour-fire",
@@ -597,7 +597,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1182
+   "baseListings": 1194
   },
   {
    "id": "fs-necrotic-armour-cold",
@@ -627,7 +627,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1182
+   "baseListings": 1194
   },
   {
    "id": "fs-necrotic-armour-light",
@@ -657,7 +657,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1182
+   "baseListings": 1194
   },
   {
    "id": "fs-necrotic-armour-chaos",
@@ -687,7 +687,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1182
+   "baseListings": 1194
   },
   {
    "id": "fs-necrotic-armour-suppress",
@@ -713,7 +713,7 @@
     []
    ],
    "basePrice": 10,
-   "baseListings": 1182
+   "baseListings": 1194
   },
   {
    "id": "fs-necrotic-armour-abyss",
@@ -737,7 +737,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1182
+   "baseListings": 1194
   },
   {
    "id": "fs-twilight-regalia-life",
@@ -765,8 +765,8 @@
      "Pristine Fossil"
     ]
    ],
-   "basePrice": 40,
-   "baseListings": 1155
+   "basePrice": 20,
+   "baseListings": 1186
   },
   {
    "id": "fs-twilight-regalia-def",
@@ -794,8 +794,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 40,
-   "baseListings": 1155
+   "basePrice": 20,
+   "baseListings": 1186
   },
   {
    "id": "fs-twilight-regalia-hybrid",
@@ -829,8 +829,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 40,
-   "baseListings": 1155
+   "basePrice": 20,
+   "baseListings": 1186
   },
   {
    "id": "fs-twilight-regalia-fire",
@@ -859,8 +859,8 @@
      "Scorched Fossil"
     ]
    ],
-   "basePrice": 40,
-   "baseListings": 1155
+   "basePrice": 20,
+   "baseListings": 1186
   },
   {
    "id": "fs-twilight-regalia-cold",
@@ -889,8 +889,8 @@
      "Frigid Fossil"
     ]
    ],
-   "basePrice": 40,
-   "baseListings": 1155
+   "basePrice": 20,
+   "baseListings": 1186
   },
   {
    "id": "fs-twilight-regalia-light",
@@ -919,8 +919,8 @@
      "Metallic Fossil"
     ]
    ],
-   "basePrice": 40,
-   "baseListings": 1155
+   "basePrice": 20,
+   "baseListings": 1186
   },
   {
    "id": "fs-twilight-regalia-chaos",
@@ -949,8 +949,8 @@
      "Aberrant Fossil"
     ]
    ],
-   "basePrice": 40,
-   "baseListings": 1155
+   "basePrice": 20,
+   "baseListings": 1186
   },
   {
    "id": "fs-twilight-regalia-abyss",
@@ -973,8 +973,8 @@
      "Hollow Fossil"
     ]
    ],
-   "basePrice": 40,
-   "baseListings": 1155
+   "basePrice": 20,
+   "baseListings": 1186
   },
   {
    "id": "fs-royal-plate-life",
@@ -1003,7 +1003,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1179
+   "baseListings": 1184
   },
   {
    "id": "fs-royal-plate-def",
@@ -1032,7 +1032,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1179
+   "baseListings": 1184
   },
   {
    "id": "fs-royal-plate-hybrid",
@@ -1067,7 +1067,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1179
+   "baseListings": 1184
   },
   {
    "id": "fs-royal-plate-fire",
@@ -1097,7 +1097,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1179
+   "baseListings": 1184
   },
   {
    "id": "fs-royal-plate-cold",
@@ -1127,7 +1127,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1179
+   "baseListings": 1184
   },
   {
    "id": "fs-royal-plate-light",
@@ -1157,7 +1157,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1179
+   "baseListings": 1184
   },
   {
    "id": "fs-royal-plate-chaos",
@@ -1187,7 +1187,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1179
+   "baseListings": 1184
   },
   {
    "id": "fs-royal-plate-abyss",
@@ -1211,7 +1211,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1179
+   "baseListings": 1184
   },
   {
    "id": "fs-conquest-lamellar-life",
@@ -1240,7 +1240,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1055
+   "baseListings": 1054
   },
   {
    "id": "fs-conquest-lamellar-def",
@@ -1269,7 +1269,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1055
+   "baseListings": 1054
   },
   {
    "id": "fs-conquest-lamellar-hybrid",
@@ -1304,7 +1304,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1055
+   "baseListings": 1054
   },
   {
    "id": "fs-conquest-lamellar-fire",
@@ -1334,7 +1334,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1055
+   "baseListings": 1054
   },
   {
    "id": "fs-conquest-lamellar-cold",
@@ -1364,7 +1364,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1055
+   "baseListings": 1054
   },
   {
    "id": "fs-conquest-lamellar-light",
@@ -1394,7 +1394,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1055
+   "baseListings": 1054
   },
   {
    "id": "fs-conquest-lamellar-chaos",
@@ -1424,7 +1424,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1055
+   "baseListings": 1054
   },
   {
    "id": "fs-conquest-lamellar-suppress",
@@ -1450,7 +1450,7 @@
     []
    ],
    "basePrice": 10,
-   "baseListings": 1055
+   "baseListings": 1054
   },
   {
    "id": "fs-conquest-lamellar-abyss",
@@ -1474,7 +1474,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1055
+   "baseListings": 1054
   },
   {
    "id": "fs-sacred-chainmail-life",
@@ -1503,7 +1503,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1126
+   "baseListings": 1123
   },
   {
    "id": "fs-sacred-chainmail-def",
@@ -1532,7 +1532,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1126
+   "baseListings": 1123
   },
   {
    "id": "fs-sacred-chainmail-hybrid",
@@ -1567,7 +1567,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1126
+   "baseListings": 1123
   },
   {
    "id": "fs-sacred-chainmail-fire",
@@ -1597,7 +1597,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1126
+   "baseListings": 1123
   },
   {
    "id": "fs-sacred-chainmail-cold",
@@ -1627,7 +1627,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1126
+   "baseListings": 1123
   },
   {
    "id": "fs-sacred-chainmail-light",
@@ -1657,7 +1657,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1126
+   "baseListings": 1123
   },
   {
    "id": "fs-sacred-chainmail-chaos",
@@ -1687,7 +1687,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1126
+   "baseListings": 1123
   },
   {
    "id": "fs-sacred-chainmail-abyss",
@@ -1711,20 +1711,20 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1126
+   "baseListings": 1123
   },
   {
-   "id": "fs-velour-boots-life",
+   "id": "fs-stealth-boots-life",
    "scan": true,
    "slot": "Boots",
    "defence": "Evasion",
-   "name": "Velour Boots – fractured Life",
-   "base": "Velour Boots",
+   "name": "Stealth Boots – fractured Life",
+   "base": "Stealth Boots",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Velour Boots",
+   "type": "Stealth Boots",
    "mod": "+# to maximum Life",
    "min": 115,
    "short": "Life (115–129)",
@@ -1739,21 +1739,21 @@
      "Pristine Fossil"
     ]
    ],
-   "basePrice": 5,
-   "baseListings": 3212
+   "basePrice": 6.4,
+   "baseListings": 378
   },
   {
-   "id": "fs-velour-boots-def",
+   "id": "fs-stealth-boots-def",
    "scan": true,
    "slot": "Boots",
    "defence": "Evasion",
-   "name": "Velour Boots – fractured %Evasion",
-   "base": "Velour Boots",
+   "name": "Stealth Boots – fractured %Evasion",
+   "base": "Stealth Boots",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Velour Boots",
+   "type": "Stealth Boots",
    "mod": "#% increased Evasion Rating (Local)",
    "min": 92,
    "short": "%Evasion (92–100)",
@@ -1768,21 +1768,21 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 5,
-   "baseListings": 3212
+   "basePrice": 6.4,
+   "baseListings": 378
   },
   {
-   "id": "fs-velour-boots-hybrid",
+   "id": "fs-stealth-boots-hybrid",
    "scan": true,
    "slot": "Boots",
    "defence": "Evasion",
-   "name": "Velour Boots – fractured %Evasion + Stun Recovery",
-   "base": "Velour Boots",
+   "name": "Stealth Boots – fractured %Evasion + Stun Recovery",
+   "base": "Stealth Boots",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Velour Boots",
+   "type": "Stealth Boots",
    "mod": "#% increased Evasion Rating (Local)",
    "min": 39,
    "short": "%Evasion + Stun Recovery (39–42)",
@@ -1803,21 +1803,21 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 5,
-   "baseListings": 3212
+   "basePrice": 6.4,
+   "baseListings": 378
   },
   {
-   "id": "fs-velour-boots-fire",
+   "id": "fs-stealth-boots-fire",
    "scan": true,
    "slot": "Boots",
    "defence": "Evasion",
-   "name": "Velour Boots – fractured Fire Res",
-   "base": "Velour Boots",
+   "name": "Stealth Boots – fractured Fire Res",
+   "base": "Stealth Boots",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Velour Boots",
+   "type": "Stealth Boots",
    "mod": "+#% to Fire Resistance",
    "min": 46,
    "short": "Fire Res (46–48)",
@@ -1833,21 +1833,21 @@
      "Scorched Fossil"
     ]
    ],
-   "basePrice": 5,
-   "baseListings": 3212
+   "basePrice": 6.4,
+   "baseListings": 378
   },
   {
-   "id": "fs-velour-boots-cold",
+   "id": "fs-stealth-boots-cold",
    "scan": true,
    "slot": "Boots",
    "defence": "Evasion",
-   "name": "Velour Boots – fractured Cold Res",
-   "base": "Velour Boots",
+   "name": "Stealth Boots – fractured Cold Res",
+   "base": "Stealth Boots",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Velour Boots",
+   "type": "Stealth Boots",
    "mod": "+#% to Cold Resistance",
    "min": 46,
    "short": "Cold Res (46–48)",
@@ -1863,21 +1863,21 @@
      "Frigid Fossil"
     ]
    ],
-   "basePrice": 5,
-   "baseListings": 3212
+   "basePrice": 6.4,
+   "baseListings": 378
   },
   {
-   "id": "fs-velour-boots-light",
+   "id": "fs-stealth-boots-light",
    "scan": true,
    "slot": "Boots",
    "defence": "Evasion",
-   "name": "Velour Boots – fractured Lightning Res",
-   "base": "Velour Boots",
+   "name": "Stealth Boots – fractured Lightning Res",
+   "base": "Stealth Boots",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Velour Boots",
+   "type": "Stealth Boots",
    "mod": "+#% to Lightning Resistance",
    "min": 46,
    "short": "Lightning Res (46–48)",
@@ -1893,21 +1893,21 @@
      "Metallic Fossil"
     ]
    ],
-   "basePrice": 5,
-   "baseListings": 3212
+   "basePrice": 6.4,
+   "baseListings": 378
   },
   {
-   "id": "fs-velour-boots-chaos",
+   "id": "fs-stealth-boots-chaos",
    "scan": true,
    "slot": "Boots",
    "defence": "Evasion",
-   "name": "Velour Boots – fractured Chaos Res",
-   "base": "Velour Boots",
+   "name": "Stealth Boots – fractured Chaos Res",
+   "base": "Stealth Boots",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Velour Boots",
+   "type": "Stealth Boots",
    "mod": "+#% to Chaos Resistance",
    "min": 31,
    "short": "Chaos Res (31–35)",
@@ -1923,21 +1923,21 @@
      "Aberrant Fossil"
     ]
    ],
-   "basePrice": 5,
-   "baseListings": 3212
+   "basePrice": 6.4,
+   "baseListings": 378
   },
   {
-   "id": "fs-velour-boots-suppress",
+   "id": "fs-stealth-boots-suppress",
    "scan": true,
    "slot": "Boots",
    "defence": "Evasion",
-   "name": "Velour Boots – fractured Suppress",
-   "base": "Velour Boots",
+   "name": "Stealth Boots – fractured Suppress",
+   "base": "Stealth Boots",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Velour Boots",
+   "type": "Stealth Boots",
    "mod": "+#% chance to Suppress Spell Damage",
    "min": 13,
    "short": "Suppress (13–14)",
@@ -1949,21 +1949,21 @@
    "helpers": [
     []
    ],
-   "basePrice": 5,
-   "baseListings": 3212
+   "basePrice": 6.4,
+   "baseListings": 378
   },
   {
-   "id": "fs-velour-boots-ms",
+   "id": "fs-stealth-boots-ms",
    "scan": true,
    "slot": "Boots",
    "defence": "Evasion",
-   "name": "Velour Boots – fractured Movement Speed",
-   "base": "Velour Boots",
+   "name": "Stealth Boots – fractured Movement Speed",
+   "base": "Stealth Boots",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Velour Boots",
+   "type": "Stealth Boots",
    "mod": "#% increased Movement Speed",
    "min": 35,
    "short": "Movement Speed (35–35)",
@@ -1975,21 +1975,21 @@
    "helpers": [
     []
    ],
-   "basePrice": 5,
-   "baseListings": 3212
+   "basePrice": 6.4,
+   "baseListings": 378
   },
   {
-   "id": "fs-velour-boots-abyss",
+   "id": "fs-stealth-boots-abyss",
    "scan": true,
    "slot": "Boots",
    "defence": "Evasion",
-   "name": "Velour Boots – fractured Abyssal Socket",
-   "base": "Velour Boots",
+   "name": "Stealth Boots – fractured Abyssal Socket",
+   "base": "Stealth Boots",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Velour Boots",
+   "type": "Stealth Boots",
    "mod": "Has # Abyssal Sockets",
    "min": 1,
    "short": "the Abyssal Socket",
@@ -1999,8 +1999,8 @@
      "Hollow Fossil"
     ]
    ],
-   "basePrice": 5,
-   "baseListings": 3212
+   "basePrice": 6.4,
+   "baseListings": 378
   },
   {
    "id": "fs-assassin-s-boots-life",
@@ -2028,8 +2028,8 @@
      "Pristine Fossil"
     ]
    ],
-   "basePrice": 6.5,
-   "baseListings": 260
+   "basePrice": 15,
+   "baseListings": 258
   },
   {
    "id": "fs-assassin-s-boots-def",
@@ -2057,8 +2057,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 6.5,
-   "baseListings": 260
+   "basePrice": 15,
+   "baseListings": 258
   },
   {
    "id": "fs-assassin-s-boots-hybrid",
@@ -2092,8 +2092,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 6.5,
-   "baseListings": 260
+   "basePrice": 15,
+   "baseListings": 258
   },
   {
    "id": "fs-assassin-s-boots-fire",
@@ -2122,8 +2122,8 @@
      "Scorched Fossil"
     ]
    ],
-   "basePrice": 6.5,
-   "baseListings": 260
+   "basePrice": 15,
+   "baseListings": 258
   },
   {
    "id": "fs-assassin-s-boots-cold",
@@ -2152,8 +2152,8 @@
      "Frigid Fossil"
     ]
    ],
-   "basePrice": 6.5,
-   "baseListings": 260
+   "basePrice": 15,
+   "baseListings": 258
   },
   {
    "id": "fs-assassin-s-boots-light",
@@ -2182,8 +2182,8 @@
      "Metallic Fossil"
     ]
    ],
-   "basePrice": 6.5,
-   "baseListings": 260
+   "basePrice": 15,
+   "baseListings": 258
   },
   {
    "id": "fs-assassin-s-boots-chaos",
@@ -2212,8 +2212,8 @@
      "Aberrant Fossil"
     ]
    ],
-   "basePrice": 6.5,
-   "baseListings": 260
+   "basePrice": 15,
+   "baseListings": 258
   },
   {
    "id": "fs-assassin-s-boots-suppress",
@@ -2238,8 +2238,8 @@
    "helpers": [
     []
    ],
-   "basePrice": 6.5,
-   "baseListings": 260
+   "basePrice": 15,
+   "baseListings": 258
   },
   {
    "id": "fs-assassin-s-boots-ms",
@@ -2264,8 +2264,8 @@
    "helpers": [
     []
    ],
-   "basePrice": 6.5,
-   "baseListings": 260
+   "basePrice": 15,
+   "baseListings": 258
   },
   {
    "id": "fs-assassin-s-boots-abyss",
@@ -2288,8 +2288,8 @@
      "Hollow Fossil"
     ]
    ],
-   "basePrice": 6.5,
-   "baseListings": 260
+   "basePrice": 15,
+   "baseListings": 258
   },
   {
    "id": "fs-warlock-boots-life",
@@ -2317,8 +2317,8 @@
      "Pristine Fossil"
     ]
    ],
-   "basePrice": 20,
-   "baseListings": 3217
+   "basePrice": 15,
+   "baseListings": 3231
   },
   {
    "id": "fs-warlock-boots-def",
@@ -2346,8 +2346,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 20,
-   "baseListings": 3217
+   "basePrice": 15,
+   "baseListings": 3231
   },
   {
    "id": "fs-warlock-boots-hybrid",
@@ -2381,8 +2381,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 20,
-   "baseListings": 3217
+   "basePrice": 15,
+   "baseListings": 3231
   },
   {
    "id": "fs-warlock-boots-fire",
@@ -2411,8 +2411,8 @@
      "Scorched Fossil"
     ]
    ],
-   "basePrice": 20,
-   "baseListings": 3217
+   "basePrice": 15,
+   "baseListings": 3231
   },
   {
    "id": "fs-warlock-boots-cold",
@@ -2441,8 +2441,8 @@
      "Frigid Fossil"
     ]
    ],
-   "basePrice": 20,
-   "baseListings": 3217
+   "basePrice": 15,
+   "baseListings": 3231
   },
   {
    "id": "fs-warlock-boots-light",
@@ -2471,8 +2471,8 @@
      "Metallic Fossil"
     ]
    ],
-   "basePrice": 20,
-   "baseListings": 3217
+   "basePrice": 15,
+   "baseListings": 3231
   },
   {
    "id": "fs-warlock-boots-chaos",
@@ -2501,8 +2501,8 @@
      "Aberrant Fossil"
     ]
    ],
-   "basePrice": 20,
-   "baseListings": 3217
+   "basePrice": 15,
+   "baseListings": 3231
   },
   {
    "id": "fs-warlock-boots-ms",
@@ -2527,8 +2527,8 @@
    "helpers": [
     []
    ],
-   "basePrice": 20,
-   "baseListings": 3217
+   "basePrice": 15,
+   "baseListings": 3231
   },
   {
    "id": "fs-warlock-boots-abyss",
@@ -2551,8 +2551,8 @@
      "Hollow Fossil"
     ]
    ],
-   "basePrice": 20,
-   "baseListings": 3217
+   "basePrice": 15,
+   "baseListings": 3231
   },
   {
    "id": "fs-leviathan-greaves-life",
@@ -2580,8 +2580,8 @@
      "Pristine Fossil"
     ]
    ],
-   "basePrice": 10.4,
-   "baseListings": 3589
+   "basePrice": 10.3,
+   "baseListings": 3595
   },
   {
    "id": "fs-leviathan-greaves-def",
@@ -2609,8 +2609,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 10.4,
-   "baseListings": 3589
+   "basePrice": 10.3,
+   "baseListings": 3595
   },
   {
    "id": "fs-leviathan-greaves-hybrid",
@@ -2644,8 +2644,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 10.4,
-   "baseListings": 3589
+   "basePrice": 10.3,
+   "baseListings": 3595
   },
   {
    "id": "fs-leviathan-greaves-fire",
@@ -2674,8 +2674,8 @@
      "Scorched Fossil"
     ]
    ],
-   "basePrice": 10.4,
-   "baseListings": 3589
+   "basePrice": 10.3,
+   "baseListings": 3595
   },
   {
    "id": "fs-leviathan-greaves-cold",
@@ -2704,8 +2704,8 @@
      "Frigid Fossil"
     ]
    ],
-   "basePrice": 10.4,
-   "baseListings": 3589
+   "basePrice": 10.3,
+   "baseListings": 3595
   },
   {
    "id": "fs-leviathan-greaves-light",
@@ -2734,8 +2734,8 @@
      "Metallic Fossil"
     ]
    ],
-   "basePrice": 10.4,
-   "baseListings": 3589
+   "basePrice": 10.3,
+   "baseListings": 3595
   },
   {
    "id": "fs-leviathan-greaves-chaos",
@@ -2764,8 +2764,8 @@
      "Aberrant Fossil"
     ]
    ],
-   "basePrice": 10.4,
-   "baseListings": 3589
+   "basePrice": 10.3,
+   "baseListings": 3595
   },
   {
    "id": "fs-leviathan-greaves-ms",
@@ -2790,8 +2790,8 @@
    "helpers": [
     []
    ],
-   "basePrice": 10.4,
-   "baseListings": 3589
+   "basePrice": 10.3,
+   "baseListings": 3595
   },
   {
    "id": "fs-leviathan-greaves-abyss",
@@ -2814,8 +2814,8 @@
      "Hollow Fossil"
     ]
    ],
-   "basePrice": 10.4,
-   "baseListings": 3589
+   "basePrice": 10.3,
+   "baseListings": 3595
   },
   {
    "id": "fs-wyvernscale-boots-life",
@@ -2843,8 +2843,8 @@
      "Pristine Fossil"
     ]
    ],
-   "basePrice": 10,
-   "baseListings": 3076
+   "basePrice": 15,
+   "baseListings": 3060
   },
   {
    "id": "fs-wyvernscale-boots-def",
@@ -2872,8 +2872,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 10,
-   "baseListings": 3076
+   "basePrice": 15,
+   "baseListings": 3060
   },
   {
    "id": "fs-wyvernscale-boots-hybrid",
@@ -2907,8 +2907,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 10,
-   "baseListings": 3076
+   "basePrice": 15,
+   "baseListings": 3060
   },
   {
    "id": "fs-wyvernscale-boots-fire",
@@ -2937,8 +2937,8 @@
      "Scorched Fossil"
     ]
    ],
-   "basePrice": 10,
-   "baseListings": 3076
+   "basePrice": 15,
+   "baseListings": 3060
   },
   {
    "id": "fs-wyvernscale-boots-cold",
@@ -2967,8 +2967,8 @@
      "Frigid Fossil"
     ]
    ],
-   "basePrice": 10,
-   "baseListings": 3076
+   "basePrice": 15,
+   "baseListings": 3060
   },
   {
    "id": "fs-wyvernscale-boots-light",
@@ -2997,8 +2997,8 @@
      "Metallic Fossil"
     ]
    ],
-   "basePrice": 10,
-   "baseListings": 3076
+   "basePrice": 15,
+   "baseListings": 3060
   },
   {
    "id": "fs-wyvernscale-boots-chaos",
@@ -3027,8 +3027,8 @@
      "Aberrant Fossil"
     ]
    ],
-   "basePrice": 10,
-   "baseListings": 3076
+   "basePrice": 15,
+   "baseListings": 3060
   },
   {
    "id": "fs-wyvernscale-boots-suppress",
@@ -3053,8 +3053,8 @@
    "helpers": [
     []
    ],
-   "basePrice": 10,
-   "baseListings": 3076
+   "basePrice": 15,
+   "baseListings": 3060
   },
   {
    "id": "fs-wyvernscale-boots-ms",
@@ -3079,8 +3079,8 @@
    "helpers": [
     []
    ],
-   "basePrice": 10,
-   "baseListings": 3076
+   "basePrice": 15,
+   "baseListings": 3060
   },
   {
    "id": "fs-wyvernscale-boots-abyss",
@@ -3103,8 +3103,8 @@
      "Hollow Fossil"
     ]
    ],
-   "basePrice": 10,
-   "baseListings": 3076
+   "basePrice": 15,
+   "baseListings": 3060
   },
   {
    "id": "fs-paladin-boots-life",
@@ -3133,7 +3133,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2994
+   "baseListings": 2979
   },
   {
    "id": "fs-paladin-boots-def",
@@ -3162,7 +3162,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2994
+   "baseListings": 2979
   },
   {
    "id": "fs-paladin-boots-hybrid",
@@ -3197,7 +3197,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2994
+   "baseListings": 2979
   },
   {
    "id": "fs-paladin-boots-fire",
@@ -3227,7 +3227,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2994
+   "baseListings": 2979
   },
   {
    "id": "fs-paladin-boots-cold",
@@ -3257,7 +3257,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2994
+   "baseListings": 2979
   },
   {
    "id": "fs-paladin-boots-light",
@@ -3287,7 +3287,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2994
+   "baseListings": 2979
   },
   {
    "id": "fs-paladin-boots-chaos",
@@ -3317,7 +3317,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2994
+   "baseListings": 2979
   },
   {
    "id": "fs-paladin-boots-ms",
@@ -3343,7 +3343,7 @@
     []
    ],
    "basePrice": 10,
-   "baseListings": 2994
+   "baseListings": 2979
   },
   {
    "id": "fs-paladin-boots-abyss",
@@ -3367,7 +3367,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2994
+   "baseListings": 2979
   },
   {
    "id": "fs-stealth-gloves-life",
@@ -3395,7 +3395,7 @@
      "Pristine Fossil"
     ]
    ],
-   "basePrice": 15,
+   "basePrice": 15.5,
    "baseListings": 232
   },
   {
@@ -3424,7 +3424,7 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 15,
+   "basePrice": 15.5,
    "baseListings": 232
   },
   {
@@ -3459,7 +3459,7 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 15,
+   "basePrice": 15.5,
    "baseListings": 232
   },
   {
@@ -3489,7 +3489,7 @@
      "Scorched Fossil"
     ]
    ],
-   "basePrice": 15,
+   "basePrice": 15.5,
    "baseListings": 232
   },
   {
@@ -3519,7 +3519,7 @@
      "Frigid Fossil"
     ]
    ],
-   "basePrice": 15,
+   "basePrice": 15.5,
    "baseListings": 232
   },
   {
@@ -3549,7 +3549,7 @@
      "Metallic Fossil"
     ]
    ],
-   "basePrice": 15,
+   "basePrice": 15.5,
    "baseListings": 232
   },
   {
@@ -3579,7 +3579,7 @@
      "Aberrant Fossil"
     ]
    ],
-   "basePrice": 15,
+   "basePrice": 15.5,
    "baseListings": 232
   },
   {
@@ -3605,7 +3605,7 @@
    "helpers": [
     []
    ],
-   "basePrice": 15,
+   "basePrice": 15.5,
    "baseListings": 232
   },
   {
@@ -3629,7 +3629,7 @@
      "Hollow Fossil"
     ]
    ],
-   "basePrice": 15,
+   "basePrice": 15.5,
    "baseListings": 232
   },
   {
@@ -3658,8 +3658,8 @@
      "Pristine Fossil"
     ]
    ],
-   "basePrice": 8,
-   "baseListings": 1963
+   "basePrice": 10,
+   "baseListings": 1941
   },
   {
    "id": "fs-phantom-mitts-def",
@@ -3687,8 +3687,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 8,
-   "baseListings": 1963
+   "basePrice": 10,
+   "baseListings": 1941
   },
   {
    "id": "fs-phantom-mitts-hybrid",
@@ -3722,8 +3722,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 8,
-   "baseListings": 1963
+   "basePrice": 10,
+   "baseListings": 1941
   },
   {
    "id": "fs-phantom-mitts-fire",
@@ -3752,8 +3752,8 @@
      "Scorched Fossil"
     ]
    ],
-   "basePrice": 8,
-   "baseListings": 1963
+   "basePrice": 10,
+   "baseListings": 1941
   },
   {
    "id": "fs-phantom-mitts-cold",
@@ -3782,8 +3782,8 @@
      "Frigid Fossil"
     ]
    ],
-   "basePrice": 8,
-   "baseListings": 1963
+   "basePrice": 10,
+   "baseListings": 1941
   },
   {
    "id": "fs-phantom-mitts-light",
@@ -3812,8 +3812,8 @@
      "Metallic Fossil"
     ]
    ],
-   "basePrice": 8,
-   "baseListings": 1963
+   "basePrice": 10,
+   "baseListings": 1941
   },
   {
    "id": "fs-phantom-mitts-chaos",
@@ -3842,8 +3842,8 @@
      "Aberrant Fossil"
     ]
    ],
-   "basePrice": 8,
-   "baseListings": 1963
+   "basePrice": 10,
+   "baseListings": 1941
   },
   {
    "id": "fs-phantom-mitts-suppress",
@@ -3868,8 +3868,8 @@
    "helpers": [
     []
    ],
-   "basePrice": 8,
-   "baseListings": 1963
+   "basePrice": 10,
+   "baseListings": 1941
   },
   {
    "id": "fs-phantom-mitts-abyss",
@@ -3892,8 +3892,8 @@
      "Hollow Fossil"
     ]
    ],
-   "basePrice": 8,
-   "baseListings": 1963
+   "basePrice": 10,
+   "baseListings": 1941
   },
   {
    "id": "fs-warlock-gloves-life",
@@ -3921,8 +3921,8 @@
      "Pristine Fossil"
     ]
    ],
-   "basePrice": 30,
-   "baseListings": 2311
+   "basePrice": 35,
+   "baseListings": 2298
   },
   {
    "id": "fs-warlock-gloves-def",
@@ -3950,8 +3950,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 30,
-   "baseListings": 2311
+   "basePrice": 35,
+   "baseListings": 2298
   },
   {
    "id": "fs-warlock-gloves-hybrid",
@@ -3985,8 +3985,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 30,
-   "baseListings": 2311
+   "basePrice": 35,
+   "baseListings": 2298
   },
   {
    "id": "fs-warlock-gloves-fire",
@@ -4015,8 +4015,8 @@
      "Scorched Fossil"
     ]
    ],
-   "basePrice": 30,
-   "baseListings": 2311
+   "basePrice": 35,
+   "baseListings": 2298
   },
   {
    "id": "fs-warlock-gloves-cold",
@@ -4045,8 +4045,8 @@
      "Frigid Fossil"
     ]
    ],
-   "basePrice": 30,
-   "baseListings": 2311
+   "basePrice": 35,
+   "baseListings": 2298
   },
   {
    "id": "fs-warlock-gloves-light",
@@ -4075,8 +4075,8 @@
      "Metallic Fossil"
     ]
    ],
-   "basePrice": 30,
-   "baseListings": 2311
+   "basePrice": 35,
+   "baseListings": 2298
   },
   {
    "id": "fs-warlock-gloves-chaos",
@@ -4105,8 +4105,8 @@
      "Aberrant Fossil"
     ]
    ],
-   "basePrice": 30,
-   "baseListings": 2311
+   "basePrice": 35,
+   "baseListings": 2298
   },
   {
    "id": "fs-warlock-gloves-abyss",
@@ -4129,8 +4129,8 @@
      "Hollow Fossil"
     ]
    ],
-   "basePrice": 30,
-   "baseListings": 2311
+   "basePrice": 35,
+   "baseListings": 2298
   },
   {
    "id": "fs-leviathan-gauntlets-life",
@@ -4159,7 +4159,7 @@
     ]
    ],
    "basePrice": 20,
-   "baseListings": 2380
+   "baseListings": 2373
   },
   {
    "id": "fs-leviathan-gauntlets-def",
@@ -4188,7 +4188,7 @@
     ]
    ],
    "basePrice": 20,
-   "baseListings": 2380
+   "baseListings": 2373
   },
   {
    "id": "fs-leviathan-gauntlets-hybrid",
@@ -4223,7 +4223,7 @@
     ]
    ],
    "basePrice": 20,
-   "baseListings": 2380
+   "baseListings": 2373
   },
   {
    "id": "fs-leviathan-gauntlets-fire",
@@ -4253,7 +4253,7 @@
     ]
    ],
    "basePrice": 20,
-   "baseListings": 2380
+   "baseListings": 2373
   },
   {
    "id": "fs-leviathan-gauntlets-cold",
@@ -4283,7 +4283,7 @@
     ]
    ],
    "basePrice": 20,
-   "baseListings": 2380
+   "baseListings": 2373
   },
   {
    "id": "fs-leviathan-gauntlets-light",
@@ -4313,7 +4313,7 @@
     ]
    ],
    "basePrice": 20,
-   "baseListings": 2380
+   "baseListings": 2373
   },
   {
    "id": "fs-leviathan-gauntlets-chaos",
@@ -4343,7 +4343,7 @@
     ]
    ],
    "basePrice": 20,
-   "baseListings": 2380
+   "baseListings": 2373
   },
   {
    "id": "fs-leviathan-gauntlets-abyss",
@@ -4367,7 +4367,7 @@
     ]
    ],
    "basePrice": 20,
-   "baseListings": 2380
+   "baseListings": 2373
   },
   {
    "id": "fs-wyvernscale-gauntlets-life",
@@ -4396,7 +4396,7 @@
     ]
    ],
    "basePrice": 20,
-   "baseListings": 2029
+   "baseListings": 2019
   },
   {
    "id": "fs-wyvernscale-gauntlets-def",
@@ -4425,7 +4425,7 @@
     ]
    ],
    "basePrice": 20,
-   "baseListings": 2029
+   "baseListings": 2019
   },
   {
    "id": "fs-wyvernscale-gauntlets-hybrid",
@@ -4460,7 +4460,7 @@
     ]
    ],
    "basePrice": 20,
-   "baseListings": 2029
+   "baseListings": 2019
   },
   {
    "id": "fs-wyvernscale-gauntlets-fire",
@@ -4490,7 +4490,7 @@
     ]
    ],
    "basePrice": 20,
-   "baseListings": 2029
+   "baseListings": 2019
   },
   {
    "id": "fs-wyvernscale-gauntlets-cold",
@@ -4520,7 +4520,7 @@
     ]
    ],
    "basePrice": 20,
-   "baseListings": 2029
+   "baseListings": 2019
   },
   {
    "id": "fs-wyvernscale-gauntlets-light",
@@ -4550,7 +4550,7 @@
     ]
    ],
    "basePrice": 20,
-   "baseListings": 2029
+   "baseListings": 2019
   },
   {
    "id": "fs-wyvernscale-gauntlets-chaos",
@@ -4580,7 +4580,7 @@
     ]
    ],
    "basePrice": 20,
-   "baseListings": 2029
+   "baseListings": 2019
   },
   {
    "id": "fs-wyvernscale-gauntlets-suppress",
@@ -4606,7 +4606,7 @@
     []
    ],
    "basePrice": 20,
-   "baseListings": 2029
+   "baseListings": 2019
   },
   {
    "id": "fs-wyvernscale-gauntlets-abyss",
@@ -4630,7 +4630,7 @@
     ]
    ],
    "basePrice": 20,
-   "baseListings": 2029
+   "baseListings": 2019
   },
   {
    "id": "fs-paladin-gloves-life",
@@ -4658,8 +4658,8 @@
      "Pristine Fossil"
     ]
    ],
-   "basePrice": 13.5,
-   "baseListings": 2282
+   "basePrice": 15,
+   "baseListings": 2281
   },
   {
    "id": "fs-paladin-gloves-def",
@@ -4687,8 +4687,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 13.5,
-   "baseListings": 2282
+   "basePrice": 15,
+   "baseListings": 2281
   },
   {
    "id": "fs-paladin-gloves-hybrid",
@@ -4722,8 +4722,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 13.5,
-   "baseListings": 2282
+   "basePrice": 15,
+   "baseListings": 2281
   },
   {
    "id": "fs-paladin-gloves-fire",
@@ -4752,8 +4752,8 @@
      "Scorched Fossil"
     ]
    ],
-   "basePrice": 13.5,
-   "baseListings": 2282
+   "basePrice": 15,
+   "baseListings": 2281
   },
   {
    "id": "fs-paladin-gloves-cold",
@@ -4782,8 +4782,8 @@
      "Frigid Fossil"
     ]
    ],
-   "basePrice": 13.5,
-   "baseListings": 2282
+   "basePrice": 15,
+   "baseListings": 2281
   },
   {
    "id": "fs-paladin-gloves-light",
@@ -4812,8 +4812,8 @@
      "Metallic Fossil"
     ]
    ],
-   "basePrice": 13.5,
-   "baseListings": 2282
+   "basePrice": 15,
+   "baseListings": 2281
   },
   {
    "id": "fs-paladin-gloves-chaos",
@@ -4842,8 +4842,8 @@
      "Aberrant Fossil"
     ]
    ],
-   "basePrice": 13.5,
-   "baseListings": 2282
+   "basePrice": 15,
+   "baseListings": 2281
   },
   {
    "id": "fs-paladin-gloves-abyss",
@@ -4866,8 +4866,8 @@
      "Hollow Fossil"
     ]
    ],
-   "basePrice": 13.5,
-   "baseListings": 2282
+   "basePrice": 15,
+   "baseListings": 2281
   },
   {
    "id": "fs-majestic-pelt-life",
@@ -4896,7 +4896,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1963
+   "baseListings": 1964
   },
   {
    "id": "fs-majestic-pelt-def",
@@ -4925,7 +4925,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1963
+   "baseListings": 1964
   },
   {
    "id": "fs-majestic-pelt-hybrid",
@@ -4960,7 +4960,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1963
+   "baseListings": 1964
   },
   {
    "id": "fs-majestic-pelt-fire",
@@ -4990,7 +4990,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1963
+   "baseListings": 1964
   },
   {
    "id": "fs-majestic-pelt-cold",
@@ -5020,7 +5020,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1963
+   "baseListings": 1964
   },
   {
    "id": "fs-majestic-pelt-light",
@@ -5050,7 +5050,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1963
+   "baseListings": 1964
   },
   {
    "id": "fs-majestic-pelt-chaos",
@@ -5080,7 +5080,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1963
+   "baseListings": 1964
   },
   {
    "id": "fs-majestic-pelt-suppress",
@@ -5106,7 +5106,7 @@
     []
    ],
    "basePrice": 5,
-   "baseListings": 1963
+   "baseListings": 1964
   },
   {
    "id": "fs-majestic-pelt-abyss",
@@ -5130,20 +5130,20 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1963
+   "baseListings": 1964
   },
   {
-   "id": "fs-torturer-s-mask-life",
+   "id": "fs-ancient-mask-life",
    "scan": true,
    "slot": "Helmet",
    "defence": "Evasion/ES",
-   "name": "Torturer's Mask – fractured Life",
-   "base": "Torturer's Mask",
+   "name": "Ancient Mask – fractured Life",
+   "base": "Ancient Mask",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Torturer's Mask",
+   "type": "Ancient Mask",
    "mod": "+# to maximum Life",
    "min": 130,
    "short": "Life (130–144)",
@@ -5159,20 +5159,20 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1885
+   "baseListings": 1220
   },
   {
-   "id": "fs-torturer-s-mask-def",
+   "id": "fs-ancient-mask-def",
    "scan": true,
    "slot": "Helmet",
    "defence": "Evasion/ES",
-   "name": "Torturer's Mask – fractured %Evasion/ES",
-   "base": "Torturer's Mask",
+   "name": "Ancient Mask – fractured %Evasion/ES",
+   "base": "Ancient Mask",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Torturer's Mask",
+   "type": "Ancient Mask",
    "mod": "#% increased Evasion and Energy Shield (Local)",
    "min": 92,
    "short": "%Evasion/ES (92–100)",
@@ -5188,20 +5188,20 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1885
+   "baseListings": 1220
   },
   {
-   "id": "fs-torturer-s-mask-hybrid",
+   "id": "fs-ancient-mask-hybrid",
    "scan": true,
    "slot": "Helmet",
    "defence": "Evasion/ES",
-   "name": "Torturer's Mask – fractured %Evasion/ES + Stun Recovery",
-   "base": "Torturer's Mask",
+   "name": "Ancient Mask – fractured %Evasion/ES + Stun Recovery",
+   "base": "Ancient Mask",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Torturer's Mask",
+   "type": "Ancient Mask",
    "mod": "#% increased Evasion and Energy Shield (Local)",
    "min": 39,
    "short": "%Evasion/ES + Stun Recovery (39–42)",
@@ -5223,20 +5223,20 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1885
+   "baseListings": 1220
   },
   {
-   "id": "fs-torturer-s-mask-fire",
+   "id": "fs-ancient-mask-fire",
    "scan": true,
    "slot": "Helmet",
    "defence": "Evasion/ES",
-   "name": "Torturer's Mask – fractured Fire Res",
-   "base": "Torturer's Mask",
+   "name": "Ancient Mask – fractured Fire Res",
+   "base": "Ancient Mask",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Torturer's Mask",
+   "type": "Ancient Mask",
    "mod": "+#% to Fire Resistance",
    "min": 46,
    "short": "Fire Res (46–48)",
@@ -5253,20 +5253,20 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1885
+   "baseListings": 1220
   },
   {
-   "id": "fs-torturer-s-mask-cold",
+   "id": "fs-ancient-mask-cold",
    "scan": true,
    "slot": "Helmet",
    "defence": "Evasion/ES",
-   "name": "Torturer's Mask – fractured Cold Res",
-   "base": "Torturer's Mask",
+   "name": "Ancient Mask – fractured Cold Res",
+   "base": "Ancient Mask",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Torturer's Mask",
+   "type": "Ancient Mask",
    "mod": "+#% to Cold Resistance",
    "min": 46,
    "short": "Cold Res (46–48)",
@@ -5283,20 +5283,20 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1885
+   "baseListings": 1220
   },
   {
-   "id": "fs-torturer-s-mask-light",
+   "id": "fs-ancient-mask-light",
    "scan": true,
    "slot": "Helmet",
    "defence": "Evasion/ES",
-   "name": "Torturer's Mask – fractured Lightning Res",
-   "base": "Torturer's Mask",
+   "name": "Ancient Mask – fractured Lightning Res",
+   "base": "Ancient Mask",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Torturer's Mask",
+   "type": "Ancient Mask",
    "mod": "+#% to Lightning Resistance",
    "min": 46,
    "short": "Lightning Res (46–48)",
@@ -5313,20 +5313,20 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1885
+   "baseListings": 1220
   },
   {
-   "id": "fs-torturer-s-mask-chaos",
+   "id": "fs-ancient-mask-chaos",
    "scan": true,
    "slot": "Helmet",
    "defence": "Evasion/ES",
-   "name": "Torturer's Mask – fractured Chaos Res",
-   "base": "Torturer's Mask",
+   "name": "Ancient Mask – fractured Chaos Res",
+   "base": "Ancient Mask",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Torturer's Mask",
+   "type": "Ancient Mask",
    "mod": "+#% to Chaos Resistance",
    "min": 31,
    "short": "Chaos Res (31–35)",
@@ -5343,20 +5343,20 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1885
+   "baseListings": 1220
   },
   {
-   "id": "fs-torturer-s-mask-suppress",
+   "id": "fs-ancient-mask-suppress",
    "scan": true,
    "slot": "Helmet",
    "defence": "Evasion/ES",
-   "name": "Torturer's Mask – fractured Suppress",
-   "base": "Torturer's Mask",
+   "name": "Ancient Mask – fractured Suppress",
+   "base": "Ancient Mask",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Torturer's Mask",
+   "type": "Ancient Mask",
    "mod": "+#% chance to Suppress Spell Damage",
    "min": 13,
    "short": "Suppress (13–14)",
@@ -5369,20 +5369,20 @@
     []
    ],
    "basePrice": 5,
-   "baseListings": 1885
+   "baseListings": 1220
   },
   {
-   "id": "fs-torturer-s-mask-abyss",
+   "id": "fs-ancient-mask-abyss",
    "scan": true,
    "slot": "Helmet",
    "defence": "Evasion/ES",
-   "name": "Torturer's Mask – fractured Abyssal Socket",
-   "base": "Torturer's Mask",
+   "name": "Ancient Mask – fractured Abyssal Socket",
+   "base": "Ancient Mask",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Torturer's Mask",
+   "type": "Ancient Mask",
    "mod": "Has # Abyssal Sockets",
    "min": 1,
    "short": "the Abyssal Socket",
@@ -5393,7 +5393,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 1885
+   "baseListings": 1220
   },
   {
    "id": "fs-lich-s-circlet-life",
@@ -5422,7 +5422,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2280
+   "baseListings": 2264
   },
   {
    "id": "fs-lich-s-circlet-def",
@@ -5451,7 +5451,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2280
+   "baseListings": 2264
   },
   {
    "id": "fs-lich-s-circlet-hybrid",
@@ -5486,7 +5486,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2280
+   "baseListings": 2264
   },
   {
    "id": "fs-lich-s-circlet-fire",
@@ -5516,7 +5516,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2280
+   "baseListings": 2264
   },
   {
    "id": "fs-lich-s-circlet-cold",
@@ -5546,7 +5546,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2280
+   "baseListings": 2264
   },
   {
    "id": "fs-lich-s-circlet-light",
@@ -5576,7 +5576,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2280
+   "baseListings": 2264
   },
   {
    "id": "fs-lich-s-circlet-chaos",
@@ -5606,7 +5606,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2280
+   "baseListings": 2264
   },
   {
    "id": "fs-lich-s-circlet-abyss",
@@ -5630,20 +5630,20 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2280
+   "baseListings": 2264
   },
   {
-   "id": "fs-royal-burgonet-life",
+   "id": "fs-giantslayer-helmet-life",
    "scan": true,
    "slot": "Helmet",
    "defence": "Armour",
-   "name": "Royal Burgonet – fractured Life",
-   "base": "Royal Burgonet",
+   "name": "Giantslayer Helmet – fractured Life",
+   "base": "Giantslayer Helmet",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Royal Burgonet",
+   "type": "Giantslayer Helmet",
    "mod": "+# to maximum Life",
    "min": 130,
    "short": "Life (130–144)",
@@ -5658,21 +5658,21 @@
      "Pristine Fossil"
     ]
    ],
-   "basePrice": 10.8,
-   "baseListings": 243
+   "basePrice": 10,
+   "baseListings": 2193
   },
   {
-   "id": "fs-royal-burgonet-def",
+   "id": "fs-giantslayer-helmet-def",
    "scan": true,
    "slot": "Helmet",
    "defence": "Armour",
-   "name": "Royal Burgonet – fractured %Armour",
-   "base": "Royal Burgonet",
+   "name": "Giantslayer Helmet – fractured %Armour",
+   "base": "Giantslayer Helmet",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Royal Burgonet",
+   "type": "Giantslayer Helmet",
    "mod": "#% increased Armour (Local)",
    "min": 92,
    "short": "%Armour (92–100)",
@@ -5687,21 +5687,21 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 10.8,
-   "baseListings": 243
+   "basePrice": 10,
+   "baseListings": 2193
   },
   {
-   "id": "fs-royal-burgonet-hybrid",
+   "id": "fs-giantslayer-helmet-hybrid",
    "scan": true,
    "slot": "Helmet",
    "defence": "Armour",
-   "name": "Royal Burgonet – fractured %Armour + Stun Recovery",
-   "base": "Royal Burgonet",
+   "name": "Giantslayer Helmet – fractured %Armour + Stun Recovery",
+   "base": "Giantslayer Helmet",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Royal Burgonet",
+   "type": "Giantslayer Helmet",
    "mod": "#% increased Armour (Local)",
    "min": 39,
    "short": "%Armour + Stun Recovery (39–42)",
@@ -5722,21 +5722,21 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 10.8,
-   "baseListings": 243
+   "basePrice": 10,
+   "baseListings": 2193
   },
   {
-   "id": "fs-royal-burgonet-fire",
+   "id": "fs-giantslayer-helmet-fire",
    "scan": true,
    "slot": "Helmet",
    "defence": "Armour",
-   "name": "Royal Burgonet – fractured Fire Res",
-   "base": "Royal Burgonet",
+   "name": "Giantslayer Helmet – fractured Fire Res",
+   "base": "Giantslayer Helmet",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Royal Burgonet",
+   "type": "Giantslayer Helmet",
    "mod": "+#% to Fire Resistance",
    "min": 46,
    "short": "Fire Res (46–48)",
@@ -5752,21 +5752,21 @@
      "Scorched Fossil"
     ]
    ],
-   "basePrice": 10.8,
-   "baseListings": 243
+   "basePrice": 10,
+   "baseListings": 2193
   },
   {
-   "id": "fs-royal-burgonet-cold",
+   "id": "fs-giantslayer-helmet-cold",
    "scan": true,
    "slot": "Helmet",
    "defence": "Armour",
-   "name": "Royal Burgonet – fractured Cold Res",
-   "base": "Royal Burgonet",
+   "name": "Giantslayer Helmet – fractured Cold Res",
+   "base": "Giantslayer Helmet",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Royal Burgonet",
+   "type": "Giantslayer Helmet",
    "mod": "+#% to Cold Resistance",
    "min": 46,
    "short": "Cold Res (46–48)",
@@ -5782,21 +5782,21 @@
      "Frigid Fossil"
     ]
    ],
-   "basePrice": 10.8,
-   "baseListings": 243
+   "basePrice": 10,
+   "baseListings": 2193
   },
   {
-   "id": "fs-royal-burgonet-light",
+   "id": "fs-giantslayer-helmet-light",
    "scan": true,
    "slot": "Helmet",
    "defence": "Armour",
-   "name": "Royal Burgonet – fractured Lightning Res",
-   "base": "Royal Burgonet",
+   "name": "Giantslayer Helmet – fractured Lightning Res",
+   "base": "Giantslayer Helmet",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Royal Burgonet",
+   "type": "Giantslayer Helmet",
    "mod": "+#% to Lightning Resistance",
    "min": 46,
    "short": "Lightning Res (46–48)",
@@ -5812,21 +5812,21 @@
      "Metallic Fossil"
     ]
    ],
-   "basePrice": 10.8,
-   "baseListings": 243
+   "basePrice": 10,
+   "baseListings": 2193
   },
   {
-   "id": "fs-royal-burgonet-chaos",
+   "id": "fs-giantslayer-helmet-chaos",
    "scan": true,
    "slot": "Helmet",
    "defence": "Armour",
-   "name": "Royal Burgonet – fractured Chaos Res",
-   "base": "Royal Burgonet",
+   "name": "Giantslayer Helmet – fractured Chaos Res",
+   "base": "Giantslayer Helmet",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Royal Burgonet",
+   "type": "Giantslayer Helmet",
    "mod": "+#% to Chaos Resistance",
    "min": 31,
    "short": "Chaos Res (31–35)",
@@ -5842,21 +5842,21 @@
      "Aberrant Fossil"
     ]
    ],
-   "basePrice": 10.8,
-   "baseListings": 243
+   "basePrice": 10,
+   "baseListings": 2193
   },
   {
-   "id": "fs-royal-burgonet-abyss",
+   "id": "fs-giantslayer-helmet-abyss",
    "scan": true,
    "slot": "Helmet",
    "defence": "Armour",
-   "name": "Royal Burgonet – fractured Abyssal Socket",
-   "base": "Royal Burgonet",
+   "name": "Giantslayer Helmet – fractured Abyssal Socket",
+   "base": "Giantslayer Helmet",
    "baseIlvl": [
     86,
     86
    ],
-   "type": "Royal Burgonet",
+   "type": "Giantslayer Helmet",
    "mod": "Has # Abyssal Sockets",
    "min": 1,
    "short": "the Abyssal Socket",
@@ -5866,8 +5866,8 @@
      "Hollow Fossil"
     ]
    ],
-   "basePrice": 10.8,
-   "baseListings": 243
+   "basePrice": 10,
+   "baseListings": 2193
   },
   {
    "id": "fs-haunted-bascinet-life",
@@ -5896,7 +5896,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1933
+   "baseListings": 1934
   },
   {
    "id": "fs-haunted-bascinet-def",
@@ -5925,7 +5925,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1933
+   "baseListings": 1934
   },
   {
    "id": "fs-haunted-bascinet-hybrid",
@@ -5960,7 +5960,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1933
+   "baseListings": 1934
   },
   {
    "id": "fs-haunted-bascinet-fire",
@@ -5990,7 +5990,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1933
+   "baseListings": 1934
   },
   {
    "id": "fs-haunted-bascinet-cold",
@@ -6020,7 +6020,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1933
+   "baseListings": 1934
   },
   {
    "id": "fs-haunted-bascinet-light",
@@ -6050,7 +6050,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1933
+   "baseListings": 1934
   },
   {
    "id": "fs-haunted-bascinet-chaos",
@@ -6080,7 +6080,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1933
+   "baseListings": 1934
   },
   {
    "id": "fs-haunted-bascinet-suppress",
@@ -6106,7 +6106,7 @@
     []
    ],
    "basePrice": 10,
-   "baseListings": 1933
+   "baseListings": 1934
   },
   {
    "id": "fs-haunted-bascinet-abyss",
@@ -6130,7 +6130,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 1933
+   "baseListings": 1934
   },
   {
    "id": "fs-divine-crown-life",
@@ -6159,7 +6159,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2184
+   "baseListings": 2187
   },
   {
    "id": "fs-divine-crown-def",
@@ -6188,7 +6188,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2184
+   "baseListings": 2187
   },
   {
    "id": "fs-divine-crown-hybrid",
@@ -6223,7 +6223,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2184
+   "baseListings": 2187
   },
   {
    "id": "fs-divine-crown-fire",
@@ -6253,7 +6253,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2184
+   "baseListings": 2187
   },
   {
    "id": "fs-divine-crown-cold",
@@ -6283,7 +6283,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2184
+   "baseListings": 2187
   },
   {
    "id": "fs-divine-crown-light",
@@ -6313,7 +6313,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2184
+   "baseListings": 2187
   },
   {
    "id": "fs-divine-crown-chaos",
@@ -6343,7 +6343,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2184
+   "baseListings": 2187
   },
   {
    "id": "fs-divine-crown-abyss",
@@ -6367,7 +6367,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 2184
+   "baseListings": 2187
   },
   {
    "id": "fs-imperial-buckler-life",
@@ -6396,7 +6396,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 786
+   "baseListings": 785
   },
   {
    "id": "fs-imperial-buckler-def",
@@ -6425,7 +6425,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 786
+   "baseListings": 785
   },
   {
    "id": "fs-imperial-buckler-hybrid",
@@ -6460,7 +6460,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 786
+   "baseListings": 785
   },
   {
    "id": "fs-imperial-buckler-fire",
@@ -6490,7 +6490,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 786
+   "baseListings": 785
   },
   {
    "id": "fs-imperial-buckler-cold",
@@ -6520,7 +6520,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 786
+   "baseListings": 785
   },
   {
    "id": "fs-imperial-buckler-light",
@@ -6550,7 +6550,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 786
+   "baseListings": 785
   },
   {
    "id": "fs-imperial-buckler-chaos",
@@ -6580,7 +6580,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 786
+   "baseListings": 785
   },
   {
    "id": "fs-imperial-buckler-suppress",
@@ -6606,7 +6606,7 @@
     []
    ],
    "basePrice": 10,
-   "baseListings": 786
+   "baseListings": 785
   },
   {
    "id": "fs-supreme-spiked-shield-life",
@@ -6635,7 +6635,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 2342
+   "baseListings": 2319
   },
   {
    "id": "fs-supreme-spiked-shield-def",
@@ -6664,7 +6664,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 2342
+   "baseListings": 2319
   },
   {
    "id": "fs-supreme-spiked-shield-hybrid",
@@ -6699,7 +6699,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 2342
+   "baseListings": 2319
   },
   {
    "id": "fs-supreme-spiked-shield-fire",
@@ -6729,7 +6729,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 2342
+   "baseListings": 2319
   },
   {
    "id": "fs-supreme-spiked-shield-cold",
@@ -6759,7 +6759,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 2342
+   "baseListings": 2319
   },
   {
    "id": "fs-supreme-spiked-shield-light",
@@ -6789,7 +6789,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 2342
+   "baseListings": 2319
   },
   {
    "id": "fs-supreme-spiked-shield-chaos",
@@ -6819,7 +6819,7 @@
     ]
    ],
    "basePrice": 5,
-   "baseListings": 2342
+   "baseListings": 2319
   },
   {
    "id": "fs-supreme-spiked-shield-suppress",
@@ -6845,7 +6845,7 @@
     []
    ],
    "basePrice": 5,
-   "baseListings": 2342
+   "baseListings": 2319
   },
   {
    "id": "fs-titanium-spirit-shield-life",
@@ -6873,8 +6873,8 @@
      "Pristine Fossil"
     ]
    ],
-   "basePrice": 25,
-   "baseListings": 3541
+   "basePrice": 23.8,
+   "baseListings": 3557
   },
   {
    "id": "fs-titanium-spirit-shield-def",
@@ -6902,8 +6902,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 25,
-   "baseListings": 3541
+   "basePrice": 23.8,
+   "baseListings": 3557
   },
   {
    "id": "fs-titanium-spirit-shield-hybrid",
@@ -6937,8 +6937,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 25,
-   "baseListings": 3541
+   "basePrice": 23.8,
+   "baseListings": 3557
   },
   {
    "id": "fs-titanium-spirit-shield-fire",
@@ -6967,8 +6967,8 @@
      "Scorched Fossil"
     ]
    ],
-   "basePrice": 25,
-   "baseListings": 3541
+   "basePrice": 23.8,
+   "baseListings": 3557
   },
   {
    "id": "fs-titanium-spirit-shield-cold",
@@ -6997,8 +6997,8 @@
      "Frigid Fossil"
     ]
    ],
-   "basePrice": 25,
-   "baseListings": 3541
+   "basePrice": 23.8,
+   "baseListings": 3557
   },
   {
    "id": "fs-titanium-spirit-shield-light",
@@ -7027,8 +7027,8 @@
      "Metallic Fossil"
     ]
    ],
-   "basePrice": 25,
-   "baseListings": 3541
+   "basePrice": 23.8,
+   "baseListings": 3557
   },
   {
    "id": "fs-titanium-spirit-shield-chaos",
@@ -7057,8 +7057,8 @@
      "Aberrant Fossil"
     ]
    ],
-   "basePrice": 25,
-   "baseListings": 3541
+   "basePrice": 23.8,
+   "baseListings": 3557
   },
   {
    "id": "fs-pinnacle-tower-shield-life",
@@ -7086,8 +7086,8 @@
      "Pristine Fossil"
     ]
    ],
-   "basePrice": 25,
-   "baseListings": 810
+   "basePrice": 20,
+   "baseListings": 809
   },
   {
    "id": "fs-pinnacle-tower-shield-def",
@@ -7115,8 +7115,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 25,
-   "baseListings": 810
+   "basePrice": 20,
+   "baseListings": 809
   },
   {
    "id": "fs-pinnacle-tower-shield-hybrid",
@@ -7150,8 +7150,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 25,
-   "baseListings": 810
+   "basePrice": 20,
+   "baseListings": 809
   },
   {
    "id": "fs-pinnacle-tower-shield-fire",
@@ -7180,8 +7180,8 @@
      "Scorched Fossil"
     ]
    ],
-   "basePrice": 25,
-   "baseListings": 810
+   "basePrice": 20,
+   "baseListings": 809
   },
   {
    "id": "fs-pinnacle-tower-shield-cold",
@@ -7210,8 +7210,8 @@
      "Frigid Fossil"
     ]
    ],
-   "basePrice": 25,
-   "baseListings": 810
+   "basePrice": 20,
+   "baseListings": 809
   },
   {
    "id": "fs-pinnacle-tower-shield-light",
@@ -7240,8 +7240,8 @@
      "Metallic Fossil"
     ]
    ],
-   "basePrice": 25,
-   "baseListings": 810
+   "basePrice": 20,
+   "baseListings": 809
   },
   {
    "id": "fs-pinnacle-tower-shield-chaos",
@@ -7270,8 +7270,8 @@
      "Aberrant Fossil"
     ]
    ],
-   "basePrice": 25,
-   "baseListings": 810
+   "basePrice": 20,
+   "baseListings": 809
   },
   {
    "id": "fs-spiny-round-shield-life",
@@ -7300,7 +7300,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 687
+   "baseListings": 690
   },
   {
    "id": "fs-spiny-round-shield-def",
@@ -7329,7 +7329,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 687
+   "baseListings": 690
   },
   {
    "id": "fs-spiny-round-shield-hybrid",
@@ -7364,7 +7364,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 687
+   "baseListings": 690
   },
   {
    "id": "fs-spiny-round-shield-fire",
@@ -7394,7 +7394,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 687
+   "baseListings": 690
   },
   {
    "id": "fs-spiny-round-shield-cold",
@@ -7424,7 +7424,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 687
+   "baseListings": 690
   },
   {
    "id": "fs-spiny-round-shield-light",
@@ -7454,7 +7454,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 687
+   "baseListings": 690
   },
   {
    "id": "fs-spiny-round-shield-chaos",
@@ -7484,7 +7484,7 @@
     ]
    ],
    "basePrice": 10,
-   "baseListings": 687
+   "baseListings": 690
   },
   {
    "id": "fs-spiny-round-shield-suppress",
@@ -7510,7 +7510,7 @@
     []
    ],
    "basePrice": 10,
-   "baseListings": 687
+   "baseListings": 690
   },
   {
    "id": "fs-champion-kite-shield-life",
@@ -7538,8 +7538,8 @@
      "Pristine Fossil"
     ]
    ],
-   "basePrice": 14.1,
-   "baseListings": 642
+   "basePrice": 11.8,
+   "baseListings": 644
   },
   {
    "id": "fs-champion-kite-shield-def",
@@ -7567,8 +7567,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 14.1,
-   "baseListings": 642
+   "basePrice": 11.8,
+   "baseListings": 644
   },
   {
    "id": "fs-champion-kite-shield-hybrid",
@@ -7602,8 +7602,8 @@
      "Dense Fossil"
     ]
    ],
-   "basePrice": 14.1,
-   "baseListings": 642
+   "basePrice": 11.8,
+   "baseListings": 644
   },
   {
    "id": "fs-champion-kite-shield-fire",
@@ -7632,8 +7632,8 @@
      "Scorched Fossil"
     ]
    ],
-   "basePrice": 14.1,
-   "baseListings": 642
+   "basePrice": 11.8,
+   "baseListings": 644
   },
   {
    "id": "fs-champion-kite-shield-cold",
@@ -7662,8 +7662,8 @@
      "Frigid Fossil"
     ]
    ],
-   "basePrice": 14.1,
-   "baseListings": 642
+   "basePrice": 11.8,
+   "baseListings": 644
   },
   {
    "id": "fs-champion-kite-shield-light",
@@ -7692,8 +7692,8 @@
      "Metallic Fossil"
     ]
    ],
-   "basePrice": 14.1,
-   "baseListings": 642
+   "basePrice": 11.8,
+   "baseListings": 644
   },
   {
    "id": "fs-champion-kite-shield-chaos",
@@ -7722,8 +7722,8 @@
      "Aberrant Fossil"
     ]
    ],
-   "basePrice": 14.1,
-   "baseListings": 642
+   "basePrice": 11.8,
+   "baseListings": 644
   }
  ]
 }

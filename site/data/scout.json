@@ -2,10 +2,48 @@
  "generatedAt": "2026-12-17T23:08:48.404Z",
  "status": {
   "youtube": "14/14 channels",
-  "reddit": "off – add REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET secrets",
+  "reddit": "Claude's Google scan 2026-12-18 (2 new)",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "MSPaint guide for an underrated abyss crafting item (how Essence of the Abyss & Mark of the Abyss work)",
+   "text": "Essence of the Abyss (~6 ex) removes a random mod from a rare and adds 'Mark of the Abyssal Lord'. The next desecration (bone) always replaces the Mark with an unrevealed desecrated mod of a higher tier – so a full rare can still be desecrated. Checked on poe2db and the official forum (unchanged since Early Access). Desecrate the Mark before any Fracturing Orb. Added as a method on the General advice page; not a priceable craft on its own.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22MSPaint%20guide%20for%20an%20underrated%20abyss%20crafting%20item%20(how%20Essence%20of%20the%20Abyss%20%26%20Mark%20of%20the%20Abyss%20work)%22&restrict_sr=1",
+   "at": "2026-12-17T22:11:14.924Z",
+   "votes": null,
+   "comments": 10,
+   "relevance": 7,
+   "tags": [
+    "craft",
+    "farm",
+    "guide"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-18T07:11:14.924Z",
+   "via": "claude",
+   "hidden": true
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Mid-tier crafting is sorely lacking",
+   "text": "Discussion. Commenters sum up the low-tier route as magic base with the wanted mod → essence → desecrate + exalt → Forgemark – the same as the SSF route already on the advice page.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Mid-tier%20crafting%20is%20sorely%20lacking%22&restrict_sr=1",
+   "at": "2026-12-17T07:11:14.924Z",
+   "votes": null,
+   "comments": 70,
+   "relevance": 3,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-18T07:11:14.924Z",
+   "via": "claude",
+   "hidden": false
+  },
   {
    "src": "youtube",
    "who": "Fubgun",

@@ -1,6 +1,6 @@
 {
   "note": "General advice page (site/advice.html). Edit by hand: add an item to a section. game: poe1, poe2 or null (both). prices: poe.ninja names shown live. status: tested (owner did it), guide (from a guide, not tried), unverified (not checked in the current patch).",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "sections": [
     {
       "id": "methods",
@@ -45,6 +45,19 @@
             "Omen of Dextral Crystallisation"
           ],
           "source": "the owner (Dec 2026)"
+        },
+        {
+          "game": "poe2",
+          "title": "Desecrate a full rare: Essence of the Abyss",
+          "status": "guide",
+          "text": "Essence of the Abyss removes a random mod from a rare and adds \"Mark of the Abyssal Lord\". The next desecration (a bone of the right kind) always replaces the Mark with an unrevealed desecrated mod of a higher tier, so an item with six mods can still be desecrated. Use it to replace the weakest mod on an otherwise finished item. The removed mod is random – it is an essence of the corrupted kind, so an Omen of Sinistral or Dextral Crystallisation should limit it to a prefix or a suffix (not tested). Desecrate the Mark before any Fracturing Orb: a fractured Mark ruins the item.",
+          "prices": [
+            "Essence of the Abyss",
+            "Preserved Rib",
+            "Omen of Sinistral Crystallisation",
+            "Omen of Dextral Crystallisation"
+          ],
+          "source": "poe2db + official forum, Reddit guide (18 Dec 2026)"
         },
         {
           "game": "poe2",

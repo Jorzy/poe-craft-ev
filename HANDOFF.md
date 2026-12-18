@@ -8,7 +8,7 @@ This file lets another AI assistant (on another computer, without access to earl
 
 - `site/` – the page (`index.html` + `app.js` crafts, `scout.html` + `scout.js`, `tablets.html`, `advice.html`, `multiselect.js`, `style.css`), and `site/data/…` (generated JSON; PoE 2 under `site/data/poe2/`).
 - `data/*.src.mjs` – PoE 1 craft definitions; `data/poe2/crafts.src.mjs`, `essence-scan.src.mjs`, `fracture-scan.json` – PoE 2. `node scripts/build-crafts.mjs` (and `GAME=poe2 …`) turns them into `site/data/[poe2/]crafts.json`.
-- `scripts/update.mjs` – fetches poe.ninja + trade, writes prices/trade/history JSON. `scripts/priority.mjs` – which trade searches to refresh first (hot/warm/cold by rough profit).
+- `scripts/update.mjs` – fetches poe.ninja + trade, writes prices/trade/history JSON. `scripts/priority.mjs` – which trade searches to refresh first (hot/warm/cold by rough profit). Never-run searches go first (fill mode); a search never priced because of a 429 is queued right after them, before the merely overdue ones.
 - `scripts/gen-fracture2.mjs` – generates the PoE 2 fracture candidates from RePoE. `scripts/gen-scan.mjs`, `compute-odds.mjs` – PoE 1 fracture scan and odds. `scripts/scout.mjs` – nightly YouTube scout; `scripts/scout-add.mjs` – adds Reddit finds found by the assistant.
 - Workflows: `update.yml` (prices, every 30 min via `ticker.yml`), `vaal.yml`, `odds.yml`, `scout.yml`.
 - Owner's own logs from in-game tests: `data/poe2/bench-reforge-log.json` (Reforging Bench random essence results), `data/poe2/gem-corrupt-log.json` (Vaal on gems).

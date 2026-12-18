@@ -809,7 +809,11 @@ async function main() {
     const profits = profitsAll = roughProfits({ crafts, recipes: craftsJson.recipes, fallbackPrices: craftsJson.fallbackPrices, prices, bases, entries, roleKey: (id, role) => roleKeys[`${id}|${role}`], ninjaKeyOf });
     const tNow = Date.now();
     const kind = new Map(Object.values(entries).map((e) => [e, heat(e, profits)]));
-    const due = new Map(Object.values(entries).map((e) => [e, overdue(e, kind.get(e), tNow)]));
+    // A search that has never been priced because GGG answered 429 is as good as new: it goes before the merely
+    // overdue ones (18 Dec 2026: 90 new fracture searches hit a 429 in fill mode, fill mode then counted them as
+    // run, and as "unknown" heat they waited behind the hot scan for 16 h). Only 429s, so a broken query can't loop.
+    const starved = (e) => !e.updatedAt && e.attemptedAt && /^429/.test(e.error || "");
+    const due = new Map(Object.values(entries).map((e) => [e, starved(e) ? Math.max(100, overdue(e, kind.get(e), tNow)) : overdue(e, kind.get(e), tNow)]));
     const byDue = ([, a], [, b]) => due.get(b) - due.get(a);
     const all = Object.entries(entries);
     const count = (scan, k) => all.filter(([, e]) => !!e.scan === scan && kind.get(e) === k).length;

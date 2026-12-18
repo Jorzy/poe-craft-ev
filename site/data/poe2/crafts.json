@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T20:17:14.168Z",
+ "generatedAt": "2026-12-18T10:06:52.449Z",
  "recipes": {},
  "fallbackPrices": {},
  "crafts": [
@@ -16268,6 +16268,331 @@
        ],
        "chance": 0.25,
        "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-ta-greatsword-pct-phys",
+   "name": "Greatsword: Greater Transmute + Augment for 110+ % phys (sell magic)",
+   "group": "Gear",
+   "category": "Weapon",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "White Greatsword (item level 75+, the most played two-handed sword base): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits % phys 110+ (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169) about 9.7 % of the time (1 in 10, equal mod weights assumed). Sell it magic so the buyer can use an essence. Priced at the cheapest tier – Tyrannical sells for more.",
+   "steps": [
+    "Buy white (normal) Greatswords with item level 75 or more – 75–81 is cheapest and still rolls Tyrannical (155–169).",
+    "Greater Orb of Transmutation (minimum modifier level 44: the low tiers can't roll). Got the % phys mod: done. Got another prefix: miss – the Augment can only add a suffix.",
+    "Got a suffix: Greater Orb of Augmentation – it adds the prefix, % phys 110+ about 1 time in 10.",
+    "Hit: sell it magic (tiers: Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169). Miss: the next base."
+   ],
+   "sell": {
+    "type": "Greatsword",
+    "rarity": "magic",
+    "mods": [
+     {
+      "text": "#% increased Physical Damage",
+      "min": 110
+     }
+    ],
+    "anyKind": []
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "ta",
+     "name": "Greater Transmute + Greater Augment",
+     "base": {
+      "trade": {
+       "type": "Greatsword",
+       "rarity": "normal",
+       "ilvl": [
+        75
+       ]
+      },
+      "note": "White Greatsword, item level 75+ (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Greater Transmute (+ Greater Augment about 57 % of the time) – % phys 110+ about 9.7 %",
+       "cost": [
+        [
+         "Greater Orb of Transmutation",
+         1
+        ],
+        [
+         "Greater Orb of Augmentation",
+         1
+        ]
+       ],
+       "chance": 0.0968,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-ta-razor-qs-pct-phys",
+   "name": "Razor Quarterstaff: Greater Transmute + Augment for 110+ % phys (sell magic)",
+   "group": "Gear",
+   "category": "Weapon",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "White Razor Quarterstaff (item level 75+, quarterstaff base the phys essence rows buy): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits % phys 110+ (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169) about 9.7 % of the time (1 in 10, equal mod weights assumed). Sell it magic so the buyer can use an essence. Priced at the cheapest tier – Tyrannical sells for more.",
+   "steps": [
+    "Buy white (normal) Razor Quarterstaffs with item level 75 or more – 75–81 is cheapest and still rolls Tyrannical (155–169).",
+    "Greater Orb of Transmutation (minimum modifier level 44: the low tiers can't roll). Got the % phys mod: done. Got another prefix: miss – the Augment can only add a suffix.",
+    "Got a suffix: Greater Orb of Augmentation – it adds the prefix, % phys 110+ about 1 time in 10.",
+    "Hit: sell it magic (tiers: Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169). Miss: the next base."
+   ],
+   "sell": {
+    "type": "Razor Quarterstaff",
+    "rarity": "magic",
+    "mods": [
+     {
+      "text": "#% increased Physical Damage",
+      "min": 110
+     }
+    ],
+    "anyKind": []
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "ta",
+     "name": "Greater Transmute + Greater Augment",
+     "base": {
+      "trade": {
+       "type": "Razor Quarterstaff",
+       "rarity": "normal",
+       "ilvl": [
+        75
+       ]
+      },
+      "note": "White Razor Quarterstaff, item level 75+ (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Greater Transmute (+ Greater Augment about 52 % of the time) – % phys 110+ about 9.7 %",
+       "cost": [
+        [
+         "Greater Orb of Transmutation",
+         1
+        ],
+        [
+         "Greater Orb of Augmentation",
+         1
+        ]
+       ],
+       "chance": 0.0968,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-ta-gemini-xbow-pct-phys",
+   "name": "Gemini Crossbow: Greater Transmute + Augment for 110+ % phys (sell magic)",
+   "group": "Gear",
+   "category": "Weapon",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "White Gemini Crossbow (item level 75+, crossbow base the phys essence rows buy): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits % phys 110+ (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169) about 9.7 % of the time (1 in 10, equal mod weights assumed). Sell it magic so the buyer can use an essence. Priced at the cheapest tier – Tyrannical sells for more.",
+   "steps": [
+    "Buy white (normal) Gemini Crossbows with item level 75 or more – 75–81 is cheapest and still rolls Tyrannical (155–169).",
+    "Greater Orb of Transmutation (minimum modifier level 44: the low tiers can't roll). Got the % phys mod: done. Got another prefix: miss – the Augment can only add a suffix.",
+    "Got a suffix: Greater Orb of Augmentation – it adds the prefix, % phys 110+ about 1 time in 10.",
+    "Hit: sell it magic (tiers: Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169). Miss: the next base."
+   ],
+   "sell": {
+    "type": "Gemini Crossbow",
+    "rarity": "magic",
+    "mods": [
+     {
+      "text": "#% increased Physical Damage",
+      "min": 110
+     }
+    ],
+    "anyKind": []
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "ta",
+     "name": "Greater Transmute + Greater Augment",
+     "base": {
+      "trade": {
+       "type": "Gemini Crossbow",
+       "rarity": "normal",
+       "ilvl": [
+        75
+       ]
+      },
+      "note": "White Gemini Crossbow, item level 75+ (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Greater Transmute (+ Greater Augment about 52 % of the time) – % phys 110+ about 9.7 %",
+       "cost": [
+        [
+         "Greater Orb of Transmutation",
+         1
+        ],
+        [
+         "Greater Orb of Augmentation",
+         1
+        ]
+       ],
+       "chance": 0.0968,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-ta-warmonger-bow-pct-phys",
+   "name": "Warmonger Bow: Greater Transmute + Augment for 110+ % phys (sell magic)",
+   "group": "Gear",
+   "category": "Weapon",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "White Warmonger Bow (item level 75+, bow base the phys essence rows buy): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits % phys 110+ (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169) about 9.7 % of the time (1 in 10, equal mod weights assumed). Sell it magic so the buyer can use an essence. Priced at the cheapest tier – Tyrannical sells for more.",
+   "steps": [
+    "Buy white (normal) Warmonger Bows with item level 75 or more – 75–81 is cheapest and still rolls Tyrannical (155–169).",
+    "Greater Orb of Transmutation (minimum modifier level 44: the low tiers can't roll). Got the % phys mod: done. Got another prefix: miss – the Augment can only add a suffix.",
+    "Got a suffix: Greater Orb of Augmentation – it adds the prefix, % phys 110+ about 1 time in 10.",
+    "Hit: sell it magic (tiers: Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169). Miss: the next base."
+   ],
+   "sell": {
+    "type": "Warmonger Bow",
+    "rarity": "magic",
+    "mods": [
+     {
+      "text": "#% increased Physical Damage",
+      "min": 110
+     }
+    ],
+    "anyKind": []
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "ta",
+     "name": "Greater Transmute + Greater Augment",
+     "base": {
+      "trade": {
+       "type": "Warmonger Bow",
+       "rarity": "normal",
+       "ilvl": [
+        75
+       ]
+      },
+      "note": "White Warmonger Bow, item level 75+ (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Greater Transmute (+ Greater Augment about 49 % of the time) – % phys 110+ about 9.7 %",
+       "cost": [
+        [
+         "Greater Orb of Transmutation",
+         1
+        ],
+        [
+         "Greater Orb of Augmentation",
+         1
+        ]
+       ],
+       "chance": 0.0968,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-ta-stalking-spear-pct-phys",
+   "name": "Stalking Spear: Greater Transmute + Augment for 110+ % phys (sell magic)",
+   "group": "Gear",
+   "category": "Weapon",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "summary": "White Stalking Spear (item level 75+, spear base the phys essence rows buy): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits % phys 110+ (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169) about 9.7 % of the time (1 in 10, equal mod weights assumed). Sell it magic so the buyer can use an essence. Priced at the cheapest tier – Tyrannical sells for more.",
+   "steps": [
+    "Buy white (normal) Stalking Spears with item level 75 or more – 75–81 is cheapest and still rolls Tyrannical (155–169).",
+    "Greater Orb of Transmutation (minimum modifier level 44: the low tiers can't roll). Got the % phys mod: done. Got another prefix: miss – the Augment can only add a suffix.",
+    "Got a suffix: Greater Orb of Augmentation – it adds the prefix, % phys 110+ about 1 time in 10.",
+    "Hit: sell it magic (tiers: Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169). Miss: the next base."
+   ],
+   "sell": {
+    "type": "Stalking Spear",
+    "rarity": "magic",
+    "mods": [
+     {
+      "text": "#% increased Physical Damage",
+      "min": 110
+     }
+    ],
+    "anyKind": []
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "ta",
+     "name": "Greater Transmute + Greater Augment",
+     "base": {
+      "trade": {
+       "type": "Stalking Spear",
+       "rarity": "normal",
+       "ilvl": [
+        75
+       ]
+      },
+      "note": "White Stalking Spear, item level 75+ (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Greater Transmute (+ Greater Augment about 54 % of the time) – % phys 110+ about 9.7 %",
+       "cost": [
+        [
+         "Greater Orb of Transmutation",
+         1
+        ],
+        [
+         "Greater Orb of Augmentation",
+         1
+        ]
+       ],
+       "chance": 0.0968,
+       "restart": true,
+       "est": true
       }
      ]
     }

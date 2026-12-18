@@ -1,0 +1,226 @@
+{
+ "generatedAt": "2026-12-18T10:06:33.902Z",
+ "note": "node scripts/gen-transaug2.mjs – see its header",
+ "candidates": [
+  {
+   "id": "greatsword-pct-phys",
+   "base": "Greatsword",
+   "category": "weapon.twosword",
+   "text": "#% increased Physical Damage",
+   "label": "% phys",
+   "min": 110,
+   "why": "the most played two-handed sword base",
+   "side": "prefix",
+   "ilvl": 75,
+   "orbs": "greater",
+   "tiers": [
+    {
+     "name": "Bloodthirsty",
+     "level": 46,
+     "range": [
+      110,
+      134
+     ]
+    },
+    {
+     "name": "Cruel",
+     "level": 60,
+     "range": [
+      135,
+      154
+     ]
+    },
+    {
+     "name": "Tyrannical",
+     "level": 75,
+     "range": [
+      155,
+      169
+     ]
+    }
+   ],
+   "pool": {
+    "prefix": 31,
+    "suffix": 41
+   },
+   "augShare": 0.5694,
+   "chance": 0.0968
+  },
+  {
+   "id": "razor-qs-pct-phys",
+   "base": "Razor Quarterstaff",
+   "category": "weapon.warstaff",
+   "text": "#% increased Physical Damage",
+   "label": "% phys",
+   "min": 110,
+   "why": "quarterstaff base the phys essence rows buy",
+   "side": "prefix",
+   "ilvl": 75,
+   "orbs": "greater",
+   "tiers": [
+    {
+     "name": "Bloodthirsty",
+     "level": 46,
+     "range": [
+      110,
+      134
+     ]
+    },
+    {
+     "name": "Cruel",
+     "level": 60,
+     "range": [
+      135,
+      154
+     ]
+    },
+    {
+     "name": "Tyrannical",
+     "level": 75,
+     "range": [
+      155,
+      169
+     ]
+    }
+   ],
+   "pool": {
+    "prefix": 31,
+    "suffix": 33
+   },
+   "augShare": 0.5156,
+   "chance": 0.0968
+  },
+  {
+   "id": "gemini-xbow-pct-phys",
+   "base": "Gemini Crossbow",
+   "category": "weapon.crossbow",
+   "text": "#% increased Physical Damage",
+   "label": "% phys",
+   "min": 110,
+   "why": "crossbow base the phys essence rows buy",
+   "side": "prefix",
+   "ilvl": 75,
+   "orbs": "greater",
+   "tiers": [
+    {
+     "name": "Bloodthirsty",
+     "level": 46,
+     "range": [
+      110,
+      134
+     ]
+    },
+    {
+     "name": "Cruel",
+     "level": 60,
+     "range": [
+      135,
+      154
+     ]
+    },
+    {
+     "name": "Tyrannical",
+     "level": 75,
+     "range": [
+      155,
+      169
+     ]
+    }
+   ],
+   "pool": {
+    "prefix": 31,
+    "suffix": 33
+   },
+   "augShare": 0.5156,
+   "chance": 0.0968
+  },
+  {
+   "id": "warmonger-bow-pct-phys",
+   "base": "Warmonger Bow",
+   "category": "weapon.bow",
+   "text": "#% increased Physical Damage",
+   "label": "% phys",
+   "min": 110,
+   "why": "bow base the phys essence rows buy",
+   "side": "prefix",
+   "ilvl": 75,
+   "orbs": "greater",
+   "tiers": [
+    {
+     "name": "Bloodthirsty",
+     "level": 46,
+     "range": [
+      110,
+      134
+     ]
+    },
+    {
+     "name": "Cruel",
+     "level": 60,
+     "range": [
+      135,
+      154
+     ]
+    },
+    {
+     "name": "Tyrannical",
+     "level": 75,
+     "range": [
+      155,
+      169
+     ]
+    }
+   ],
+   "pool": {
+    "prefix": 31,
+    "suffix": 30
+   },
+   "augShare": 0.4918,
+   "chance": 0.0968
+  },
+  {
+   "id": "stalking-spear-pct-phys",
+   "base": "Stalking Spear",
+   "category": "weapon.spear",
+   "text": "#% increased Physical Damage",
+   "label": "% phys",
+   "min": 110,
+   "why": "spear base the phys essence rows buy",
+   "side": "prefix",
+   "ilvl": 75,
+   "orbs": "greater",
+   "tiers": [
+    {
+     "name": "Bloodthirsty",
+     "level": 46,
+     "range": [
+      110,
+      134
+     ]
+    },
+    {
+     "name": "Cruel",
+     "level": 60,
+     "range": [
+      135,
+      154
+     ]
+    },
+    {
+     "name": "Tyrannical",
+     "level": 75,
+     "range": [
+      155,
+      169
+     ]
+    }
+   ],
+   "pool": {
+    "prefix": 31,
+    "suffix": 37
+   },
+   "augShare": 0.5441,
+   "chance": 0.0968
+  }
+ ]
+}

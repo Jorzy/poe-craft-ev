@@ -135,6 +135,7 @@ export const crafts = [
   ...combine(),
   ...gems(),
   ...fracture(),
+  ...transAug(),
   // the essence scan, minus the pairs hand-picked above (same item class, mod and essence)
   ...essenceScan(new Set([
     "armour.boots|ms30|body100", "accessory.amulet|spell3|body100", "accessory.amulet|minion3|body100", "accessory.belt|life140|insulation",
@@ -244,6 +245,42 @@ function fracture() {
         id: "frac4", name: "Fill to 4 mods, Fracturing Orb (1/4)",
         base: { trade: { ...base, rarity: "nonunique", fractured: false, mods: [mod, { id: "pseudo.pseudo_number_of_affix_mods", max: 4 }] }, note: `Magic or rare ${label.toLowerCase()}, ${m.label}, at most 4 mods (trade, 2nd cheapest)` },
         stages: [{ label: "Aug / Regal / Exalt up to 4 mods + Fracturing Orb – the wanted mod 1 in 4", cost: [["Orb of Augmentation", 1], ["Regal Orb", 1], ["Exalted Orb", 1], ["Fracturing Orb", 1]], chance: 1 / 4, restart: true }],
+      }],
+    };
+  });
+}
+
+// ---------------- Transmute + Augment: sell the magic base ----------------
+// The owner's method (18 Dec 2026): a white base of a popular item at the lowest item level that rolls the wanted
+// tiers, Greater Orb of Transmutation (+ Greater Augmentation when the first mod went to the other side), and the
+// magic item with the wanted mod is sold – buyers finish it with an essence. Targets, tiers, item levels and chances:
+// scripts/gen-transaug2.mjs → data/poe2/transaug-scan.json (equal mod weights assumed; the owner's tool said 3.42 %
+// per % phys tier on a Greatsword, the generator ~3.2 %). Priced at the lowest wanted tier (the sell search takes
+// any magic item with the mod at or above it), so the better tiers (the owner: T4 ~2 div, T2 4+ div) are a bonus.
+// Hybrid % phys + accuracy isn't counted (the owner sold a T3 for 4 chaos).
+function transAug() {
+  const { candidates } = JSON.parse(readFileSync(new URL("./transaug-scan.json", import.meta.url), "utf8"));
+  const G = (o) => (o === "greater" ? "Greater " : "");
+  return candidates.map((c) => {
+    const low = c.tiers[0], high = c.tiers[c.tiers.length - 1];
+    const tierText = c.tiers.map((t) => `${t.name} ${t.range.join("–")}`).join(", ");
+    const other = c.side === "prefix" ? "suffix" : "prefix";
+    const pct = (c.chance * 100).toFixed(1);
+    return {
+      id: `p2-ta-${c.id}`, name: `${c.base}: ${G(c.orbs)}Transmute + Augment for ${low.range[0]}+ ${c.label} (sell magic)`, group: "Gear", category: "Weapon", tier: "$", phases: ["v1", "mid", "late"],
+      summary: `White ${c.base} (item level ${c.ilvl}+, ${c.why}): ${G(c.orbs)}Orb of Transmutation, then ${G(c.orbs)}Orb of Augmentation if the first mod is a ${other}. Hits ${c.label} ${low.range[0]}+ (${tierText}) about ${pct} % of the time (1 in ${Math.round(1 / c.chance)}, equal mod weights assumed). Sell it magic so the buyer can use an essence. Priced at the cheapest tier – ${high.name} sells for more.`,
+      steps: [
+        `Buy white (normal) ${c.base}s with item level ${c.ilvl} or more – ${c.ilvl}–81 is cheapest and still rolls ${high.name} (${high.range.join("–")}).`,
+        `${G(c.orbs)}Orb of Transmutation${c.orbs === "greater" ? " (minimum modifier level 44: the low tiers can't roll)" : ""}. Got the ${c.label} mod: done. Got another ${c.side}: miss – the Augment can only add a ${other}.`,
+        `Got a ${other}: ${G(c.orbs)}Orb of Augmentation – it adds the ${c.side}, ${c.label} ${low.range[0]}+ about 1 time in ${Math.round(c.pool[c.side] / c.tiers.length)}.`,
+        `Hit: sell it magic (tiers: ${tierText}). Miss: the next base.`,
+      ],
+      sell: { type: c.base, rarity: "magic", mods: [{ text: c.text, min: c.min }] },
+      sellLow: true,
+      methods: [{
+        id: "ta", name: `${G(c.orbs)}Transmute + ${G(c.orbs)}Augment`,
+        base: { trade: { type: c.base, rarity: "normal", ilvl: [c.ilvl] }, note: `White ${c.base}, item level ${c.ilvl}+ (trade, 2nd cheapest)` },
+        stages: [{ label: `${G(c.orbs)}Transmute (+ ${G(c.orbs)}Augment about ${Math.round(c.augShare * 100)} % of the time) – ${c.label} ${low.range[0]}+ about ${pct} %`, cost: [[`${G(c.orbs)}Orb of Transmutation`, 1], [`${G(c.orbs)}Orb of Augmentation`, 1]], chance: c.chance, restart: true, est: true }],
       }],
     };
   });

@@ -1,13 +1,14 @@
 {
- "generatedAt": "2026-12-18T10:06:33.902Z",
+ "generatedAt": "2026-12-18T10:12:51.611Z",
  "note": "node scripts/gen-transaug2.mjs – see its header",
  "candidates": [
   {
    "id": "greatsword-pct-phys",
    "base": "Greatsword",
    "category": "weapon.twosword",
+   "slot": "Weapon",
    "text": "#% increased Physical Damage",
-   "label": "% phys",
+   "label": "increased phys",
    "min": 110,
    "why": "the most played two-handed sword base",
    "side": "prefix",
@@ -50,8 +51,9 @@
    "id": "razor-qs-pct-phys",
    "base": "Razor Quarterstaff",
    "category": "weapon.warstaff",
+   "slot": "Weapon",
    "text": "#% increased Physical Damage",
-   "label": "% phys",
+   "label": "increased phys",
    "min": 110,
    "why": "quarterstaff base the phys essence rows buy",
    "side": "prefix",
@@ -94,8 +96,9 @@
    "id": "gemini-xbow-pct-phys",
    "base": "Gemini Crossbow",
    "category": "weapon.crossbow",
+   "slot": "Weapon",
    "text": "#% increased Physical Damage",
-   "label": "% phys",
+   "label": "increased phys",
    "min": 110,
    "why": "crossbow base the phys essence rows buy",
    "side": "prefix",
@@ -138,8 +141,9 @@
    "id": "warmonger-bow-pct-phys",
    "base": "Warmonger Bow",
    "category": "weapon.bow",
+   "slot": "Weapon",
    "text": "#% increased Physical Damage",
-   "label": "% phys",
+   "label": "increased phys",
    "min": 110,
    "why": "bow base the phys essence rows buy",
    "side": "prefix",
@@ -182,8 +186,9 @@
    "id": "stalking-spear-pct-phys",
    "base": "Stalking Spear",
    "category": "weapon.spear",
+   "slot": "Weapon",
    "text": "#% increased Physical Damage",
-   "label": "% phys",
+   "label": "increased phys",
    "min": 110,
    "why": "spear base the phys essence rows buy",
    "side": "prefix",
@@ -221,6 +226,307 @@
    },
    "augShare": 0.5441,
    "chance": 0.0968
+  },
+  {
+   "id": "boots-ms30",
+   "base": null,
+   "category": "armour.boots",
+   "slot": "Boots",
+   "text": "#% increased Movement Speed",
+   "label": "movement speed",
+   "min": 30,
+   "why": "every build wants it; the boots essence rows buy it",
+   "side": "prefix",
+   "ilvl": 65,
+   "orbs": "greater",
+   "tiers": [
+    {
+     "name": "Cheetah's",
+     "level": 65,
+     "range": [
+      30,
+      30
+     ]
+    }
+   ],
+   "pool": {
+    "prefix": 16,
+    "suffix": 24
+   },
+   "augShare": 0.6,
+   "chance": 0.0625,
+   "chanceMax": 0.0667,
+   "groups": [
+    "str_armour",
+    "dex_armour",
+    "int_armour",
+    "str_dex_armour",
+    "str_int_armour",
+    "dex_int_armour"
+   ]
+  },
+  {
+   "id": "gloves-as14",
+   "base": null,
+   "category": "armour.gloves",
+   "slot": "Gloves",
+   "text": "#% increased Attack Speed",
+   "label": "attack speed",
+   "min": 14,
+   "why": "attack builds; the gloves essence row buys it",
+   "side": "suffix",
+   "ilvl": 60,
+   "orbs": "greater",
+   "tiers": [
+    {
+     "name": "of Renown",
+     "level": 60,
+     "range": [
+      14,
+      16
+     ]
+    }
+   ],
+   "pool": {
+    "prefix": 26,
+    "suffix": 27
+   },
+   "augShare": 0.4906,
+   "chance": 0.037,
+   "chanceMax": 0.0455,
+   "groups": [
+    "str_armour",
+    "dex_armour",
+    "int_armour",
+    "str_dex_armour",
+    "str_int_armour",
+    "dex_int_armour"
+   ]
+  },
+  {
+   "id": "body-life200",
+   "base": null,
+   "category": "armour.chest",
+   "slot": "Body Armour",
+   "text": "# to maximum Life",
+   "label": "life",
+   "min": 200,
+   "why": "the body armour essence rows buy it",
+   "side": "prefix",
+   "ilvl": 80,
+   "orbs": "greater",
+   "tiers": [
+    {
+     "name": "Rapturous",
+     "level": 75,
+     "range": [
+      200,
+      224
+     ]
+    },
+    {
+     "name": "Prime",
+     "level": 80,
+     "range": [
+      225,
+      250
+     ]
+    }
+   ],
+   "pool": {
+    "prefix": 53,
+    "suffix": 49
+   },
+   "augShare": 0.4804,
+   "chance": 0.0377,
+   "chanceMax": 0.0645,
+   "groups": [
+    "str_armour",
+    "dex_armour",
+    "int_armour",
+    "str_dex_armour",
+    "str_int_armour",
+    "dex_int_armour",
+    "str_dex_int_armour"
+   ]
+  },
+  {
+   "id": "helmet-minion2",
+   "base": null,
+   "category": "armour.helmet",
+   "slot": "Helmet",
+   "text": "# to Level of all Minion Skills",
+   "label": "minion skill levels",
+   "min": 2,
+   "why": "minion builds; the helmet essence row buys it",
+   "side": "suffix",
+   "ilvl": 41,
+   "orbs": "normal",
+   "tiers": [
+    {
+     "name": "of the Despot",
+     "level": 41,
+     "range": [
+      2,
+      2
+     ]
+    }
+   ],
+   "pool": {
+    "prefix": 31,
+    "suffix": 52
+   },
+   "augShare": 0.3735,
+   "chance": 0.0192,
+   "chanceMax": 0.0263,
+   "groups": [
+    "str_armour",
+    "dex_armour",
+    "int_armour",
+    "str_dex_armour",
+    "str_int_armour",
+    "dex_int_armour"
+   ]
+  },
+  {
+   "id": "belt-life140",
+   "base": null,
+   "category": "accessory.belt",
+   "slot": "Belt",
+   "text": "# to maximum Life",
+   "label": "life",
+   "min": 140,
+   "why": "the belt essence rows buy it",
+   "side": "prefix",
+   "ilvl": 65,
+   "orbs": "greater",
+   "tiers": [
+    {
+     "name": "Athlete's",
+     "level": 60,
+     "range": [
+      140,
+      159
+     ]
+    },
+    {
+     "name": "Fecund",
+     "level": 65,
+     "range": [
+      160,
+      179
+     ]
+    }
+   ],
+   "pool": {
+    "prefix": 19,
+    "suffix": 19
+   },
+   "augShare": 0.5,
+   "chance": 0.1053,
+   "chanceMax": 0.1053,
+   "groups": [
+    "any"
+   ]
+  },
+  {
+   "id": "ring-allres15",
+   "base": null,
+   "category": "accessory.ring",
+   "slot": "Ring",
+   "text": "#% to all Elemental Resistances",
+   "label": "all res",
+   "min": 15,
+   "why": "the ring essence row buys it",
+   "side": "suffix",
+   "ilvl": 68,
+   "orbs": "greater",
+   "tiers": [
+    {
+     "name": "of the Rainbow",
+     "level": 68,
+     "range": [
+      15,
+      16
+     ]
+    }
+   ],
+   "pool": {
+    "prefix": 37,
+    "suffix": 28
+   },
+   "augShare": 0.5692,
+   "chance": 0.0357,
+   "chanceMax": 0.0357,
+   "groups": [
+    "any"
+   ]
+  },
+  {
+   "id": "amulet-spell3",
+   "base": null,
+   "category": "accessory.amulet",
+   "slot": "Amulet",
+   "text": "# to Level of all Spell Skills",
+   "label": "spell skill levels",
+   "min": 3,
+   "why": "casters; the amulet essence rows buy it",
+   "side": "suffix",
+   "ilvl": 75,
+   "orbs": "greater",
+   "tiers": [
+    {
+     "name": "of the Sorcerer",
+     "level": 75,
+     "range": [
+      3,
+      3
+     ]
+    }
+   ],
+   "pool": {
+    "prefix": 37,
+    "suffix": 55
+   },
+   "augShare": 0.4022,
+   "chance": 0.0182,
+   "chanceMax": 0.0182,
+   "groups": [
+    "any"
+   ]
+  },
+  {
+   "id": "amulet-minion3",
+   "base": null,
+   "category": "accessory.amulet",
+   "slot": "Amulet",
+   "text": "# to Level of all Minion Skills",
+   "label": "minion skill levels",
+   "min": 3,
+   "why": "minion builds; the amulet essence rows buy it",
+   "side": "suffix",
+   "ilvl": 75,
+   "orbs": "greater",
+   "tiers": [
+    {
+     "name": "of the Overseer",
+     "level": 75,
+     "range": [
+      3,
+      3
+     ]
+    }
+   ],
+   "pool": {
+    "prefix": 37,
+    "suffix": 55
+   },
+   "augShare": 0.4022,
+   "chance": 0.0182,
+   "chanceMax": 0.0182,
+   "groups": [
+    "any"
+   ]
   }
  ]
 }

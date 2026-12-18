@@ -263,24 +263,29 @@ function transAug() {
   const G = (o) => (o === "greater" ? "Greater " : "");
   return candidates.map((c) => {
     const low = c.tiers[0], high = c.tiers[c.tiers.length - 1];
-    const tierText = c.tiers.map((t) => `${t.name} ${t.range.join("–")}`).join(", ");
+    const tierText = c.tiers.map((t) => `${t.name} ${t.range[0] === t.range[1] ? t.range[0] : t.range.join("–")}`).join(", ");
     const other = c.side === "prefix" ? "suffix" : "prefix";
     const pct = (c.chance * 100).toFixed(1);
+    const range = c.chanceMax && c.chanceMax > c.chance + 0.001 ? `${pct}–${(c.chanceMax * 100).toFixed(1)} % (by base type; the lower is used)` : `${pct} %`;
+    const where = c.base ? { type: c.base } : { category: c.category };
+    const what = c.base || c.slot;
+    const whites = c.base ? `${c.base}s` : `${c.slot.toLowerCase()} (any base type)`;
+    const want = c.text.startsWith("#%") ? `${c.min}%+ ${c.label}` : c.text.startsWith("# to Level") ? `+${c.min} ${c.label}` : `${c.min}+ ${c.label}`;
     return {
-      id: `p2-ta-${c.id}`, name: `${c.base}: ${G(c.orbs)}Transmute + Augment for ${low.range[0]}+ ${c.label} (sell magic)`, group: "Gear", category: "Weapon", tier: "$", phases: ["v1", "mid", "late"],
-      summary: `White ${c.base} (item level ${c.ilvl}+, ${c.why}): ${G(c.orbs)}Orb of Transmutation, then ${G(c.orbs)}Orb of Augmentation if the first mod is a ${other}. Hits ${c.label} ${low.range[0]}+ (${tierText}) about ${pct} % of the time (1 in ${Math.round(1 / c.chance)}, equal mod weights assumed). Sell it magic so the buyer can use an essence. Priced at the cheapest tier – ${high.name} sells for more.`,
+      id: `p2-ta-${c.id}`, name: `${what}: ${G(c.orbs)}Transmute + Augment for ${want} (sell magic)`, group: "Gear", category: c.slot, tier: "$", phases: ["v1", "mid", "late"],
+      summary: `White ${whites}, item level ${c.ilvl}+ (${c.why}): ${G(c.orbs)}Orb of Transmutation, then ${G(c.orbs)}Orb of Augmentation if the first mod is a ${other}. Hits ${want} (${tierText}) about ${range} of the time, equal mod weights assumed. Sell it magic so the buyer can use an essence.${c.tiers.length > 1 ? ` Priced at the lowest tier – ${high.name} sells for more.` : ""}`,
       steps: [
-        `Buy white (normal) ${c.base}s with item level ${c.ilvl} or more – ${c.ilvl}–81 is cheapest and still rolls ${high.name} (${high.range.join("–")}).`,
+        `Buy white (normal) ${whites} with item level ${c.ilvl} or more${c.tiers.length > 1 || high.level < 82 ? ` – ${c.ilvl}–81 is cheapest and still rolls ${high.name}` : ""}.`,
         `${G(c.orbs)}Orb of Transmutation${c.orbs === "greater" ? " (minimum modifier level 44: the low tiers can't roll)" : ""}. Got the ${c.label} mod: done. Got another ${c.side}: miss – the Augment can only add a ${other}.`,
-        `Got a ${other}: ${G(c.orbs)}Orb of Augmentation – it adds the ${c.side}, ${c.label} ${low.range[0]}+ about 1 time in ${Math.round(c.pool[c.side] / c.tiers.length)}.`,
-        `Hit: sell it magic (tiers: ${tierText}). Miss: the next base.`,
+        `Got a ${other}: ${G(c.orbs)}Orb of Augmentation – it adds a ${c.side}, ${want} about 1 time in ${Math.round(c.pool[c.side] / c.tiers.length)}.`,
+        `Hit: sell it magic (${tierText}). Miss: the next base.`,
       ],
-      sell: { type: c.base, rarity: "magic", mods: [{ text: c.text, min: c.min }] },
+      sell: { ...where, rarity: "magic", mods: [{ text: c.text, min: c.min }] },
       sellLow: true,
       methods: [{
         id: "ta", name: `${G(c.orbs)}Transmute + ${G(c.orbs)}Augment`,
-        base: { trade: { type: c.base, rarity: "normal", ilvl: [c.ilvl] }, note: `White ${c.base}, item level ${c.ilvl}+ (trade, 2nd cheapest)` },
-        stages: [{ label: `${G(c.orbs)}Transmute (+ ${G(c.orbs)}Augment about ${Math.round(c.augShare * 100)} % of the time) – ${c.label} ${low.range[0]}+ about ${pct} %`, cost: [[`${G(c.orbs)}Orb of Transmutation`, 1], [`${G(c.orbs)}Orb of Augmentation`, 1]], chance: c.chance, restart: true, est: true }],
+        base: { trade: { ...where, rarity: "normal", ilvl: [c.ilvl] }, note: `White ${whites}, item level ${c.ilvl}+ (trade, 2nd cheapest)` },
+        stages: [{ label: `${G(c.orbs)}Transmute (+ ${G(c.orbs)}Augment about ${Math.round(c.augShare * 100)} % of the time) – ${want} about ${pct} %`, cost: [[`${G(c.orbs)}Orb of Transmutation`, 1], [`${G(c.orbs)}Orb of Augmentation`, 1]], chance: c.chance, restart: true, est: true }],
       }],
     };
   });

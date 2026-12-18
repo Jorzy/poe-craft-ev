@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-17T22:59:05.883Z",
- "candidates": 818,
- "covered": 576,
+ "generatedAt": "2026-12-18T05:01:58.110Z",
+ "candidates": 819,
+ "covered": 599,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -3595,6 +3595,155 @@
    "total": 384,
    "min": 678,
    "hits": []
+  },
+  "Utula's Hunger": {
+   "at": "2026-12-18T04:41:21.548Z",
+   "total": 100,
+   "min": 686,
+   "hits": []
+  },
+  "Indigon": {
+   "at": "2026-12-18T04:42:03.546Z",
+   "total": 17,
+   "min": 6756,
+   "hits": [
+    "SocketedSkillsManaMultiplier"
+   ]
+  },
+  "Rigwald's Crest": {
+   "at": "2026-12-18T04:43:06.620Z",
+   "total": 76,
+   "min": 297,
+   "hits": []
+  },
+  "Blasphemer's Grasp": {
+   "at": "2026-12-18T04:43:48.640Z",
+   "total": 19,
+   "min": 590,
+   "hits": []
+  },
+  "Healthy Mind": {
+   "at": "2026-12-18T04:44:17.840Z",
+   "total": 42,
+   "min": 703,
+   "hits": []
+  },
+  "The Bringer of Rain": {
+   "at": "2026-12-18T04:45:26.745Z",
+   "total": 137,
+   "min": 429,
+   "hits": []
+  },
+  "Plume of Pursuit": {
+   "at": "2026-12-18T04:46:30.559Z",
+   "total": 33,
+   "min": 263,
+   "hits": [
+    "SocketedSkillsManaMultiplier",
+    "LightningDamageLifeLeechPermyriad"
+   ]
+  },
+  "Wraithlord": {
+   "at": "2026-12-18T04:47:23.129Z",
+   "total": 22,
+   "min": 2594,
+   "hits": []
+  },
+  "The Crimson Storm": {
+   "at": "2026-12-18T04:47:33.678Z",
+   "total": 2,
+   "min": 449,
+   "hits": []
+  },
+  "Legacy of the Rose": {
+   "at": "2026-12-18T04:47:44.083Z",
+   "total": 0,
+   "min": 4869,
+   "hits": []
+  },
+  "Slivertongue": {
+   "at": "2026-12-18T04:48:36.647Z",
+   "total": 143,
+   "min": 188,
+   "hits": []
+  },
+  "Rainbowstride": {
+   "at": "2026-12-18T04:49:50.137Z",
+   "total": 287,
+   "min": 333,
+   "hits": []
+  },
+  "The Black Cane": {
+   "at": "2026-12-18T04:51:03.658Z",
+   "total": 254,
+   "min": 140,
+   "hits": []
+  },
+  "Kaom's Spirit": {
+   "at": "2026-12-18T04:52:18.059Z",
+   "total": 200,
+   "min": 425,
+   "hits": []
+  },
+  "Natural Hierarchy": {
+   "at": "2026-12-18T04:52:28.699Z",
+   "total": 9,
+   "min": 6768,
+   "hits": []
+  },
+  "Warrior's Legacy": {
+   "at": "2026-12-18T04:53:21.765Z",
+   "total": 20,
+   "min": 2369,
+   "hits": []
+  },
+  "Shavronne's Revelation": {
+   "at": "2026-12-18T04:54:35.255Z",
+   "total": 229,
+   "min": 5669,
+   "hits": []
+  },
+  "Fleshrender": {
+   "at": "2026-12-18T04:55:07.438Z",
+   "total": 16,
+   "min": 274,
+   "hits": []
+  },
+  "Scold's Bridle": {
+   "at": "2026-12-18T04:56:11.166Z",
+   "total": 98,
+   "min": 429,
+   "hits": []
+  },
+  "Allelopathy": {
+   "at": "2026-12-18T04:57:14.184Z",
+   "total": 138,
+   "min": 425,
+   "hits": []
+  },
+  "Wyrmsign": {
+   "at": "2026-12-18T04:58:27.790Z",
+   "total": 349,
+   "min": 260,
+   "hits": []
+  },
+  "Call of the Void": {
+   "at": "2026-12-18T04:59:52.056Z",
+   "total": 73,
+   "min": 1051,
+   "hits": []
+  },
+  "Tinkerskin": {
+   "at": "2026-12-18T05:00:55.084Z",
+   "total": 219,
+   "min": 317,
+   "hits": []
+  },
+  "Perfidy": {
+   "at": "2026-12-18T05:01:58.109Z",
+   "total": 134,
+   "min": 440,
+   "hits": []
   }
  },
  "pairs": [
@@ -4319,6 +4468,31 @@
    "at": "2026-12-16T04:34:42.188Z"
   },
   {
+   "name": "Indigon",
+   "type": "Hubris Circlet",
+   "slot": "Helmet",
+   "sockets": true,
+   "basePrice": 40,
+   "baseListings": 407,
+   "mod": "V2SocketedSkillsManaMultiplierCorrupted__",
+   "modType": "SocketedSkillsManaMultiplier",
+   "text": "Socketed Skill Gems get a #% Cost & Reservation Multiplier",
+   "tradeId": "implicit.stat_2865550257",
+   "weight": 1000,
+   "pool": 27750,
+   "level": 1,
+   "p": 0.00900901,
+   "breakEven": 4503.73,
+   "seen": [
+    14051.4,
+    22248.05,
+    32786.6,
+    46838
+   ],
+   "cheaper": 0,
+   "at": "2026-12-18T04:41:42.517Z"
+  },
+  {
    "name": "Kahuturoa's Certainty",
    "type": "Ancient Greaves",
    "slot": "Boots",
@@ -4544,6 +4718,32 @@
    ],
    "cheaper": 1,
    "at": "2026-12-15T04:12:24.120Z"
+  },
+  {
+   "name": "Plume of Pursuit",
+   "type": "Bone Circlet",
+   "slot": "Helmet",
+   "sockets": true,
+   "basePrice": 1,
+   "baseListings": 395,
+   "mod": "V2SocketedSkillsManaMultiplierCorrupted__",
+   "modType": "SocketedSkillsManaMultiplier",
+   "text": "Socketed Skill Gems get a #% Cost & Reservation Multiplier",
+   "tradeId": "implicit.stat_2865550257",
+   "weight": 1000,
+   "pool": 27750,
+   "level": 1,
+   "p": 0.00900901,
+   "breakEven": 174.73,
+   "seen": [
+    468.38,
+    702.57,
+    702.57,
+    936.76,
+    936.76
+   ],
+   "cheaper": 1,
+   "at": "2026-12-18T04:45:58.356Z"
   },
   {
    "name": "Ghostwrithe",
@@ -5047,6 +5247,30 @@
    ],
    "cheaper": 0,
    "at": "2026-12-15T10:35:24.600Z"
+  },
+  {
+   "name": "Plume of Pursuit",
+   "type": "Bone Circlet",
+   "slot": "Helmet",
+   "sockets": true,
+   "basePrice": 1,
+   "baseListings": 395,
+   "mod": "V2LightningDamageLifeLeechPermyriadCorrupted",
+   "modType": "LightningDamageLifeLeechPermyriad",
+   "text": "#% of Lightning Damage Leeched as Life",
+   "tradeId": "implicit.stat_80079005",
+   "weight": 1000,
+   "pool": 27750,
+   "level": 50,
+   "p": 0.00900901,
+   "breakEven": 174.73,
+   "seen": [
+    468.38,
+    468.38,
+    702.57
+   ],
+   "cheaper": 1,
+   "at": "2026-12-18T04:46:09.505Z"
   },
   {
    "name": "Olesya's Delight",

@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-19T04:43:42.610Z",
- "candidates": 818,
- "covered": 673,
+ "generatedAt": "2026-12-19T10:45:57.825Z",
+ "candidates": 820,
+ "covered": 703,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -4210,6 +4210,213 @@
    "total": 31,
    "min": 948,
    "hits": []
+  },
+  "Inya's Epiphany": {
+   "at": "2026-12-19T10:25:44.514Z",
+   "total": 172,
+   "min": 340,
+   "hits": []
+  },
+  "Death's Harp": {
+   "at": "2026-12-19T10:26:47.460Z",
+   "total": 123,
+   "min": 196,
+   "hits": []
+  },
+  "The Green Dream": {
+   "at": "2026-12-19T10:27:39.948Z",
+   "total": 26,
+   "min": 332,
+   "hits": []
+  },
+  "Fevered Mind": {
+   "at": "2026-12-19T10:27:50.576Z",
+   "total": 6,
+   "min": 206,
+   "hits": []
+  },
+  "Blackflame": {
+   "at": "2026-12-19T10:28:32.473Z",
+   "total": 13,
+   "min": 1379,
+   "hits": [
+    "CannotBePoisoned",
+    "DeterminationReservationEfficiency",
+    "MalevolenceReservationEfficiency"
+   ]
+  },
+  "The Hungry Loop": {
+   "at": "2026-12-19T10:29:35.509Z",
+   "total": 85,
+   "min": 685,
+   "hits": []
+  },
+  "Tidebreaker": {
+   "at": "2026-12-19T10:29:56.565Z",
+   "total": 8,
+   "min": 4026,
+   "hits": []
+  },
+  "Alpha's Howl": {
+   "at": "2026-12-19T10:31:00.367Z",
+   "total": 91,
+   "min": 2437,
+   "hits": []
+  },
+  "Chill of Corruption": {
+   "at": "2026-12-19T10:31:17.118Z",
+   "total": 12,
+   "min": 206,
+   "hits": []
+  },
+  "Venarius' Astrolabe": {
+   "at": "2026-12-19T10:31:23.271Z",
+   "total": 2,
+   "min": 8659,
+   "hits": []
+  },
+  "Xoph's Blood": {
+   "at": "2026-12-19T10:31:52.769Z",
+   "total": 5,
+   "min": 3597,
+   "hits": [
+    "MinimumFrenzyCharges"
+   ]
+  },
+  "The Retch": {
+   "at": "2026-12-19T10:32:03.430Z",
+   "total": 2,
+   "min": 293,
+   "hits": []
+  },
+  "Mantle of Dreams": {
+   "at": "2026-12-19T10:32:55.870Z",
+   "total": 13,
+   "min": 3768,
+   "hits": [
+    "LocalIncreaseSocketedGemLevel"
+   ]
+  },
+  "Rigwald's Savagery": {
+   "at": "2026-12-19T10:33:59.674Z",
+   "total": 247,
+   "min": 138,
+   "hits": []
+  },
+  "Rigwald's Command": {
+   "at": "2026-12-19T10:35:03.448Z",
+   "total": 234,
+   "min": 162,
+   "hits": []
+  },
+  "Bitterdream": {
+   "at": "2026-12-19T10:36:07.139Z",
+   "total": 118,
+   "min": 322,
+   "hits": []
+  },
+  "Fenumus' Weave": {
+   "at": "2026-12-19T10:36:59.658Z",
+   "total": 17,
+   "min": 585,
+   "hits": [
+    "CurseOnHitDespair",
+    "CurseOnHitLevelTemporalChains",
+    "MaximumFrenzyCharges"
+   ]
+  },
+  "Shade of Solaris": {
+   "at": "2026-12-19T10:37:11.018Z",
+   "total": 5,
+   "min": 2136,
+   "hits": []
+  },
+  "Corpsewalker": {
+   "at": "2026-12-19T10:38:14.000Z",
+   "total": 76,
+   "min": 985,
+   "hits": [
+    "LocalIncreaseSocketedMinionGemLevel",
+    "LocalIncreaseSocketedGemLevel"
+   ]
+  },
+  "Mask of the Spirit Drinker": {
+   "at": "2026-12-19T10:38:45.480Z",
+   "total": 9,
+   "min": 439,
+   "hits": [
+    "LifeRegenerationRatePercentage"
+   ]
+  },
+  "Brain Rattler": {
+   "at": "2026-12-19T10:39:37.959Z",
+   "total": 114,
+   "min": 281,
+   "hits": []
+  },
+  "Shroud of the Lightless": {
+   "at": "2026-12-19T10:40:10.312Z",
+   "total": 12,
+   "min": 1308,
+   "hits": []
+  },
+  "Machina Mitts": {
+   "at": "2026-12-19T10:41:13.424Z",
+   "total": 52,
+   "min": 1425,
+   "hits": []
+  },
+  "Starcaller": {
+   "at": "2026-12-19T10:41:23.781Z",
+   "total": 0,
+   "min": 4450,
+   "hits": []
+  },
+  "Yaomac's Accord": {
+   "at": "2026-12-19T10:41:34.445Z",
+   "total": 5,
+   "min": 765,
+   "hits": []
+  },
+  "Meginord's Vise": {
+   "at": "2026-12-19T10:42:37.461Z",
+   "total": 122,
+   "min": 270,
+   "hits": []
+  },
+  "Martyr of Innocence": {
+   "at": "2026-12-19T10:43:09.610Z",
+   "total": 14,
+   "min": 4458,
+   "hits": []
+  },
+  "Grelwood Shank": {
+   "at": "2026-12-19T10:44:12.640Z",
+   "total": 141,
+   "min": 224,
+   "hits": []
+  },
+  "Farrul's Chase": {
+   "at": "2026-12-19T10:44:33.673Z",
+   "total": 8,
+   "min": 1243,
+   "hits": []
+  },
+  "Replica Doedre's Damning": {
+   "at": "2026-12-19T10:44:54.664Z",
+   "total": 4,
+   "min": 497,
+   "hits": [
+    "AllResistancesCorrupted"
+   ]
+  },
+  "Abhorrent Interrogation": {
+   "at": "2026-12-19T10:45:57.824Z",
+   "total": 31,
+   "min": 600,
+   "hits": [
+    "MaximumFrenzyCharges"
+   ]
   }
  },
  "pairs": [
@@ -4288,6 +4495,29 @@
    "at": "2026-12-15T10:25:37.157Z"
   },
   {
+   "name": "Replica Doedre's Damning",
+   "type": "Paua Ring",
+   "slot": "Ring",
+   "sockets": false,
+   "basePrice": 2,
+   "baseListings": 216,
+   "mod": "V2AllResistancesCorrupted",
+   "modType": "AllResistancesCorrupted",
+   "text": "+#% to all Elemental Resistances",
+   "tradeId": "implicit.stat_2901986750",
+   "weight": 1000,
+   "pool": 31400,
+   "level": 1,
+   "p": 0.00796178,
+   "breakEven": 330.77,
+   "seen": [
+    721.32,
+    12022
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T10:44:54.664Z"
+  },
+  {
    "name": "Olesya's Delight",
    "type": "Cloth Belt",
    "slot": "Belt",
@@ -4312,6 +4542,30 @@
    ],
    "cheaper": 0,
    "at": "2026-12-14T22:11:18.222Z"
+  },
+  {
+   "name": "Blackflame",
+   "type": "Amethyst Ring",
+   "slot": "Ring",
+   "sockets": false,
+   "basePrice": 6.8,
+   "baseListings": 255,
+   "mod": "V2CannotBePoisonedCorrupted",
+   "modType": "CannotBePoisoned",
+   "text": "Cannot be Poisoned",
+   "tradeId": "implicit.stat_3835551335",
+   "weight": 1000,
+   "pool": 30900,
+   "level": 40,
+   "p": 0.00809061,
+   "breakEven": 918.78,
+   "seen": [
+    2404.4,
+    24044,
+    24044
+   ],
+   "cheaper": 1,
+   "at": "2026-12-19T10:28:11.430Z"
   },
   {
    "name": "Haunting Memories",
@@ -4408,6 +4662,32 @@
    "at": "2026-12-17T10:19:04.320Z"
   },
   {
+   "name": "Corpsewalker",
+   "type": "Carnal Boots",
+   "slot": "Boots",
+   "sockets": true,
+   "basePrice": 7,
+   "baseListings": 229,
+   "mod": "V2SocketedMinionGemCorrupted",
+   "modType": "LocalIncreaseSocketedMinionGemLevel",
+   "text": "+# to Level of Socketed Minion Gems",
+   "tradeId": "implicit.stat_3604946673",
+   "weight": 1000,
+   "pool": 21500,
+   "level": 20,
+   "p": 0.01162791,
+   "breakEven": 656.48,
+   "seen": [
+    12022,
+    12022,
+    12022,
+    12022,
+    12022
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T10:37:42.330Z"
+  },
+  {
    "name": "The Queller of Minds",
    "type": "Nameless Ring",
    "slot": "Ring",
@@ -4429,6 +4709,30 @@
    ],
    "cheaper": 0,
    "at": "2026-12-17T22:44:22.995Z"
+  },
+  {
+   "name": "Mask of the Spirit Drinker",
+   "type": "Magistrate Crown",
+   "slot": "Helmet",
+   "sockets": true,
+   "basePrice": 2,
+   "baseListings": 229,
+   "mod": "V2IncreasedLifeRegenerationPerSecondCorrupted",
+   "modType": "LifeRegenerationRatePercentage",
+   "text": "Regenerate #% of Life per second",
+   "tradeId": "implicit.stat_836936635",
+   "weight": 1000,
+   "pool": 27750,
+   "level": 1,
+   "p": 0.00900901,
+   "breakEven": 292.32,
+   "seen": [
+    721.32,
+    4808.8,
+    9858.04
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T10:38:34.929Z"
   },
   {
    "name": "The Ghastly Theatre",
@@ -4649,6 +4953,30 @@
    "at": "2026-12-19T04:33:26.122Z"
   },
   {
+   "name": "Abhorrent Interrogation",
+   "type": "Ambush Mitts",
+   "slot": "Gloves",
+   "sockets": true,
+   "basePrice": 3,
+   "baseListings": 215,
+   "mod": "V2MaxFrenzyChargesCorrupted",
+   "modType": "MaximumFrenzyCharges",
+   "text": "+# to Maximum Frenzy Charges",
+   "tradeId": "implicit.stat_4078695",
+   "weight": 1000,
+   "pool": 27500,
+   "level": 75,
+   "p": 0.00909091,
+   "breakEven": 399.69,
+   "seen": [
+    2885.28,
+    3606.6,
+    4808.8
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T10:45:47.277Z"
+  },
+  {
    "name": "Pledge of Hands",
    "type": "Judgement Staff",
    "slot": "Staff",
@@ -4695,6 +5023,52 @@
    ],
    "cheaper": 1,
    "at": "2026-12-19T04:33:36.640Z"
+  },
+  {
+   "name": "Blackflame",
+   "type": "Amethyst Ring",
+   "slot": "Ring",
+   "sockets": false,
+   "basePrice": 6.8,
+   "baseListings": 255,
+   "mod": "V2ManaReservationEfficiencyDeterminationCorrupted",
+   "modType": "DeterminationReservationEfficiency",
+   "text": "Determination has #% increased Mana Reservation Efficiency",
+   "tradeId": "implicit.stat_325889252",
+   "weight": 1000,
+   "pool": 30900,
+   "level": 45,
+   "p": 0.00809061,
+   "breakEven": 918.78,
+   "seen": [
+    3606.6,
+    7213.2
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T10:28:21.969Z"
+  },
+  {
+   "name": "Blackflame",
+   "type": "Amethyst Ring",
+   "slot": "Ring",
+   "sockets": false,
+   "basePrice": 6.8,
+   "baseListings": 255,
+   "mod": "V2ManaReservationEfficiencyMalevolenceCorrupted",
+   "modType": "MalevolenceReservationEfficiency",
+   "text": "Malevolence has #% increased Mana Reservation Efficiency",
+   "tradeId": "implicit.stat_3383226338",
+   "weight": 1000,
+   "pool": 30900,
+   "level": 45,
+   "p": 0.00809061,
+   "breakEven": 918.78,
+   "seen": [
+    6732.32,
+    7213.2
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T10:28:32.473Z"
   },
   {
    "name": "Unending Hunger",
@@ -4897,6 +5271,52 @@
    "at": "2026-12-18T22:32:14.232Z"
   },
   {
+   "name": "Fenumus' Weave",
+   "type": "Carnal Mitts",
+   "slot": "Gloves",
+   "sockets": true,
+   "basePrice": 2.91,
+   "baseListings": 230,
+   "mod": "V2CurseOnHitTemporalChainsCurrupted",
+   "modType": "CurseOnHitLevelTemporalChains",
+   "text": "Curse Enemies with Temporal Chains on Hit",
+   "tradeId": "implicit.stat_3433724931",
+   "weight": 1000,
+   "pool": 27500,
+   "level": 30,
+   "p": 0.00909091,
+   "breakEven": 389.79,
+   "seen": [
+    1202.2,
+    2404.4
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T10:36:38.708Z"
+  },
+  {
+   "name": "Fenumus' Weave",
+   "type": "Carnal Mitts",
+   "slot": "Gloves",
+   "sockets": true,
+   "basePrice": 2.91,
+   "baseListings": 230,
+   "mod": "V2MaxFrenzyChargesCorrupted",
+   "modType": "MaximumFrenzyCharges",
+   "text": "+# to Maximum Frenzy Charges",
+   "tradeId": "implicit.stat_4078695",
+   "weight": 1000,
+   "pool": 27500,
+   "level": 75,
+   "p": 0.00909091,
+   "breakEven": 389.79,
+   "seen": [
+    1202.2,
+    2404.4
+   ],
+   "cheaper": 1,
+   "at": "2026-12-19T10:36:49.255Z"
+  },
+  {
    "name": "Ancient Skull",
    "type": "Bone Helmet",
    "slot": "Helmet",
@@ -5021,6 +5441,29 @@
    ],
    "cheaper": 0,
    "at": "2026-12-13T10:44:01.133Z"
+  },
+  {
+   "name": "Xoph's Blood",
+   "type": "Amber Amulet",
+   "slot": "Amulet",
+   "sockets": false,
+   "basePrice": 20.4,
+   "baseListings": 248,
+   "mod": "V2MinFrenzyChargesCorrupted",
+   "modType": "MinimumFrenzyCharges",
+   "text": "+# to Minimum Frenzy Charges",
+   "tradeId": "implicit.stat_658456881",
+   "weight": 1000,
+   "pool": 28500,
+   "level": 40,
+   "p": 0.00877193,
+   "breakEven": 2397.82,
+   "seen": [
+    7213.2,
+    12022
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T10:31:52.769Z"
   },
   {
    "name": "Tecrod's Gaze",
@@ -5276,6 +5719,30 @@
    "at": "2026-12-13T22:38:45.008Z"
   },
   {
+   "name": "Mantle of Dreams",
+   "type": "Twilight Regalia",
+   "slot": "Body Armour",
+   "sockets": true,
+   "basePrice": 30,
+   "baseListings": 245,
+   "mod": "V2GemLevelCorrupted",
+   "modType": "LocalIncreaseSocketedGemLevel",
+   "text": "+# to Level of Socketed Gems",
+   "tradeId": "implicit.stat_2843100721",
+   "weight": 1000,
+   "pool": 20500,
+   "level": 1,
+   "p": 0.01219512,
+   "breakEven": 2511.95,
+   "seen": [
+    9617.6,
+    10819.8,
+    13224.2
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T10:32:34.842Z"
+  },
+  {
    "name": "Squirming Terror",
    "type": "Unset Ring",
    "slot": "Ring",
@@ -5524,6 +5991,32 @@
    ],
    "cheaper": 1,
    "at": "2026-12-17T04:01:50.633Z"
+  },
+  {
+   "name": "Corpsewalker",
+   "type": "Carnal Boots",
+   "slot": "Boots",
+   "sockets": true,
+   "basePrice": 7,
+   "baseListings": 229,
+   "mod": "V2GemLevelCorrupted",
+   "modType": "LocalIncreaseSocketedGemLevel",
+   "text": "+# to Level of Socketed Gems",
+   "tradeId": "implicit.stat_2843100721",
+   "weight": 1000,
+   "pool": 21500,
+   "level": 1,
+   "p": 0.01162791,
+   "breakEven": 656.48,
+   "seen": [
+    1923.52,
+    2404.4,
+    2404.4,
+    2404.4,
+    2404.4
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T10:37:52.887Z"
   },
   {
    "name": "Legacy of Fury",
@@ -5905,6 +6398,30 @@
    ],
    "cheaper": 0,
    "at": "2026-12-16T22:15:10.966Z"
+  },
+  {
+   "name": "Fenumus' Weave",
+   "type": "Carnal Mitts",
+   "slot": "Gloves",
+   "sockets": true,
+   "basePrice": 2.91,
+   "baseListings": 230,
+   "mod": "V2CurseOnHitDespair",
+   "modType": "CurseOnHitDespair",
+   "text": "Curse Enemies with Despair on Hit",
+   "tradeId": "implicit.stat_2764915899",
+   "weight": 1000,
+   "pool": 27500,
+   "level": 30,
+   "p": 0.00909091,
+   "breakEven": 389.79,
+   "seen": [
+    1202.2,
+    1202.2,
+    2885.28
+   ],
+   "cheaper": 1,
+   "at": "2026-12-19T10:36:28.103Z"
   },
   {
    "name": "Immutable Force",

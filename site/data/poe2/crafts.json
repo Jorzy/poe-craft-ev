@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T11:11:24.811Z",
+ "generatedAt": "2026-12-19T09:22:45.989Z",
  "recipes": {},
  "fallbackPrices": {},
  "crafts": [
@@ -16284,6 +16284,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "summary": "White Greatswords, item level 75+ (the most played two-handed sword base): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 110%+ increased phys (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169) about 2.3 % of the time (mod weights from Craft of Exile; Greatsword's class has no known weights yet, so Two Hand Mace's are used). Sell it magic so the buyer can use an essence. Priced at the lowest tier – Tyrannical sells for more.",
    "steps": [
     "Buy white (normal) Greatswords with item level 75 or more – 75–81 is cheapest and still rolls Tyrannical.",
@@ -16349,6 +16350,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "summary": "White Razor Quarterstaffs, item level 75+ (quarterstaff base the phys essence rows buy): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 110%+ increased phys (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169) about 2.3 % of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence. Priced at the lowest tier – Tyrannical sells for more.",
    "steps": [
     "Buy white (normal) Razor Quarterstaffs with item level 75 or more – 75–81 is cheapest and still rolls Tyrannical.",
@@ -16414,6 +16416,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "summary": "White Gemini Crossbows, item level 75+ (crossbow base the phys essence rows buy): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 110%+ increased phys (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169) about 2.3 % of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence. Priced at the lowest tier – Tyrannical sells for more.",
    "steps": [
     "Buy white (normal) Gemini Crossbows with item level 75 or more – 75–81 is cheapest and still rolls Tyrannical.",
@@ -16479,6 +16482,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "summary": "White Warmonger Bows, item level 75+ (bow base the phys essence rows buy): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 110%+ increased phys (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169) about 2.3 % of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence. Priced at the lowest tier – Tyrannical sells for more.",
    "steps": [
     "Buy white (normal) Warmonger Bows with item level 75 or more – 75–81 is cheapest and still rolls Tyrannical.",
@@ -16544,6 +16548,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "summary": "White Stalking Spears, item level 75+ (spear base the phys essence rows buy): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 110%+ increased phys (Bloodthirsty 110–134, Cruel 135–154, Tyrannical 155–169) about 2.3 % of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence. Priced at the lowest tier – Tyrannical sells for more.",
    "steps": [
     "Buy white (normal) Stalking Spears with item level 75 or more – 75–81 is cheapest and still rolls Tyrannical.",
@@ -16609,6 +16614,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "summary": "White boots (any base type), item level 65+ (every build wants it; the boots essence rows buy it): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 30%+ movement speed (Cheetah's 30) about 6.3–6.7 % (by base type; the lower is used) of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence.",
    "steps": [
     "Buy white (normal) boots (any base type) with item level 65 or more – 65–81 is cheapest and still rolls Cheetah's.",
@@ -16674,6 +16680,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "summary": "White gloves (any base type), item level 60+ (attack builds; the gloves essence row buys it): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a prefix. Hits 14%+ attack speed (of Renown 14–16) about 2.5–2.9 % (by base type; the lower is used) of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence.",
    "steps": [
     "Buy white (normal) gloves (any base type) with item level 60 or more – 60–81 is cheapest and still rolls of Renown.",
@@ -16739,6 +16746,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "summary": "White body armour (any base type), item level 80+ (the body armour essence rows buy it): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 200+ life (Rapturous 200–224, Prime 225–250) about 7.0–7.3 % (by base type; the lower is used) of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence. Priced at the lowest tier – Prime sells for more.",
    "steps": [
     "Buy white (normal) body armour (any base type) with item level 80 or more – 80–81 is cheapest and still rolls Prime.",
@@ -16804,6 +16812,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "summary": "White helmet (any base type), item level 41+ (minion builds; the helmet essence row buys it): Orb of Transmutation, then Orb of Augmentation if the first mod is a prefix. Hits +2 minion skill levels (of the Despot 2) about 0.6–0.7 % (by base type; the lower is used) of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence.",
    "steps": [
     "Buy white (normal) helmet (any base type) with item level 41 or more – 41–81 is cheapest and still rolls of the Despot.",
@@ -16869,6 +16878,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "summary": "White belt (any base type), item level 65+ (the belt essence rows buy it): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a suffix. Hits 140+ life (Athlete's 140–159, Fecund 160–179) about 11.4 % of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence. Priced at the lowest tier – Fecund sells for more.",
    "steps": [
     "Buy white (normal) belt (any base type) with item level 65 or more – 65–81 is cheapest and still rolls Fecund.",
@@ -16934,6 +16944,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "summary": "White ring (any base type), item level 68+ (the ring essence row buys it): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a prefix. Hits 15%+ all res (of the Rainbow 15–16) about 3.3 % of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence.",
    "steps": [
     "Buy white (normal) ring (any base type) with item level 68 or more – 68–81 is cheapest and still rolls of the Rainbow.",
@@ -16999,6 +17010,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "summary": "White amulet (any base type), item level 75+ (casters; the amulet essence rows buy it): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a prefix. Hits +3 spell skill levels (of the Sorcerer 3) about 0.3 % of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence.",
    "steps": [
     "Buy white (normal) amulet (any base type) with item level 75 or more – 75–81 is cheapest and still rolls of the Sorcerer.",
@@ -17064,6 +17076,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "summary": "White amulet (any base type), item level 75+ (minion builds; the amulet essence rows buy it): Greater Orb of Transmutation, then Greater Orb of Augmentation if the first mod is a prefix. Hits +3 minion skill levels (of the Overseer 3) about 0.3 % of the time (mod weights from Craft of Exile). Sell it magic so the buyer can use an essence.",
    "steps": [
     "Buy white (normal) amulet (any base type) with item level 75 or more – 75–81 is cheapest and still rolls of the Overseer.",

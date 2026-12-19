@@ -274,6 +274,9 @@ function transAug() {
     const want = c.text.startsWith("#%") ? `${c.min}%+ ${c.label}` : c.text.startsWith("# to Level") ? `+${c.min} ${c.label}` : `${c.min}+ ${c.label}`;
     return {
       id: `p2-ta-${c.id}`, name: `${what}: ${G(c.orbs)}Transmute + Augment for ${want} (sell magic)`, group: "Gear", category: c.slot, tier: "$", phases: ["v1", "mid", "late"],
+      // scan quota, not the guide one: losing rows then refresh about daily (19 Dec 2026: as guide searches the 13 rows
+      // pushed the PoE 2 scan from ~12 h to ~38 h old)
+      scan: true,
       summary: `White ${whites}, item level ${c.ilvl}+ (${c.why}): ${G(c.orbs)}Orb of Transmutation, then ${G(c.orbs)}Orb of Augmentation if the first mod is a ${other}. Hits ${want} (${tierText}) about ${range} of the time (mod weights from Craft of Exile${c.weightsFrom ? `; ${c.base}'s class has no known weights yet, so ${c.weightsFrom}'s are used` : ""}). Sell it magic so the buyer can use an essence.${c.tiers.length > 1 ? ` Priced at the lowest tier – ${high.name} sells for more.` : ""}`,
       steps: [
         `Buy white (normal) ${whites} with item level ${c.ilvl} or more${c.tiers.length > 1 || high.level < 82 ? ` – ${c.ilvl}–81 is cheapest and still rolls ${high.name}` : ""}.`,

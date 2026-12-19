@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-19T10:45:57.825Z",
- "candidates": 820,
- "covered": 703,
+ "generatedAt": "2026-12-19T22:51:20.481Z",
+ "candidates": 823,
+ "covered": 732,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -4417,6 +4417,201 @@
    "hits": [
     "MaximumFrenzyCharges"
    ]
+  },
+  "Malachai's Mark": {
+   "at": "2026-12-19T22:30:01.806Z",
+   "total": 8,
+   "min": 7990,
+   "hits": []
+  },
+  "The Formless Flame": {
+   "at": "2026-12-19T22:30:43.179Z",
+   "total": 17,
+   "min": 6763,
+   "hits": []
+  },
+  "Voice of the Storm": {
+   "at": "2026-12-19T22:31:25.523Z",
+   "total": 17,
+   "min": 2671,
+   "hits": [
+    "IncreasedAuraEffectDisciplineCorrupted"
+   ]
+  },
+  "Replica Stampede": {
+   "at": "2026-12-19T22:31:43.364Z",
+   "total": 18,
+   "min": 7820,
+   "hits": []
+  },
+  "Mon'tregul's Grasp": {
+   "at": "2026-12-19T22:32:39.983Z",
+   "total": 90,
+   "min": 232,
+   "hits": []
+  },
+  "Story of the Vaal": {
+   "at": "2026-12-19T22:32:50.604Z",
+   "total": 2,
+   "min": 223,
+   "hits": []
+  },
+  "Prism Guardian": {
+   "at": "2026-12-19T22:33:53.652Z",
+   "total": 72,
+   "min": 1319,
+   "hits": []
+  },
+  "Skyforth": {
+   "at": "2026-12-19T22:34:45.896Z",
+   "total": 14,
+   "min": 2402,
+   "hits": []
+  },
+  "Architect's Hand": {
+   "at": "2026-12-19T22:35:24.597Z",
+   "total": 14,
+   "min": 1753,
+   "hits": [
+    "IncreasedSocketedAoEGemLevel",
+    "IncreaseSocketedDurationGemLevel"
+   ]
+  },
+  "Replica Gifts from Above": {
+   "at": "2026-12-19T22:36:06.570Z",
+   "total": 9,
+   "min": 494,
+   "hits": [
+    "DeterminationReservationEfficiency",
+    "CannotBePoisoned",
+    "CannotBeIgnited"
+   ]
+  },
+  "Craghead": {
+   "at": "2026-12-19T22:37:09.544Z",
+   "total": 68,
+   "min": 193,
+   "hits": []
+  },
+  "Tukohama's Fortress": {
+   "at": "2026-12-19T22:37:20.483Z",
+   "total": 1,
+   "min": 6936,
+   "hits": []
+  },
+  "Reverberation Rod": {
+   "at": "2026-12-19T22:38:23.200Z",
+   "total": 164,
+   "min": 272,
+   "hits": []
+  },
+  "Hale Negator": {
+   "at": "2026-12-19T22:38:54.633Z",
+   "total": 6,
+   "min": 769,
+   "hits": []
+  },
+  "Brinerot Whalers": {
+   "at": "2026-12-19T22:39:57.722Z",
+   "total": 31,
+   "min": 209,
+   "hits": []
+  },
+  "Wreath of Phrecia": {
+   "at": "2026-12-19T22:41:11.495Z",
+   "total": 273,
+   "min": 270,
+   "hits": []
+  },
+  "Shimmeron": {
+   "at": "2026-12-19T22:42:04.146Z",
+   "total": 32,
+   "min": 2652,
+   "hits": [
+    "GlobalIncreaseFireSpellSkillGemLevel",
+    "GlobalIncreaseLightningSpellSkillGemLevel"
+   ]
+  },
+  "Hand of Heresy": {
+   "at": "2026-12-19T22:42:35.539Z",
+   "total": 10,
+   "min": 5878,
+   "hits": [
+    "CurseOnHitLevelVulnerability",
+    "CurseOnHitLevelElementalWeakness"
+   ]
+  },
+  "Thunderfist": {
+   "at": "2026-12-19T22:43:41.523Z",
+   "total": 58,
+   "min": 1423,
+   "hits": []
+  },
+  "Replica Victario's Charity": {
+   "at": "2026-12-19T22:44:02.437Z",
+   "total": 5,
+   "min": 1365,
+   "hits": [
+    "LocalIncreasedBlockPercentage"
+   ]
+  },
+  "Nebuloch": {
+   "at": "2026-12-19T22:44:44.492Z",
+   "total": 22,
+   "min": 257,
+   "hits": []
+  },
+  "Coward's Chains": {
+   "at": "2026-12-19T22:45:47.560Z",
+   "total": 22,
+   "min": 402,
+   "hits": [
+    "BleedingImmunity",
+    "CannotBePoisoned",
+    "AdditionalCriticalStrikeMultiplierUnderFlaskEffect"
+   ]
+  },
+  "Crown of the Pale King": {
+   "at": "2026-12-19T22:47:08.309Z",
+   "total": 118,
+   "min": 270,
+   "hits": []
+  },
+  "Ahkeli's Mountain": {
+   "at": "2026-12-19T22:47:19.258Z",
+   "total": 1,
+   "min": 2943,
+   "hits": []
+  },
+  "Hezmana's Bloodlust": {
+   "at": "2026-12-19T22:48:21.966Z",
+   "total": 141,
+   "min": 256,
+   "hits": []
+  },
+  "The Bandit Lord's Band": {
+   "at": "2026-12-19T22:48:53.326Z",
+   "total": 39,
+   "min": 8218,
+   "hits": []
+  },
+  "Entropic Devastation": {
+   "at": "2026-12-19T22:49:24.936Z",
+   "total": 9,
+   "min": 10003,
+   "hits": []
+  },
+  "Last Resort": {
+   "at": "2026-12-19T22:50:27.984Z",
+   "total": 52,
+   "min": 217,
+   "hits": []
+  },
+  "The Devourer of Minds": {
+   "at": "2026-12-19T22:51:20.480Z",
+   "total": 17,
+   "min": 2101,
+   "hits": []
   }
  },
  "pairs": [
@@ -4446,6 +4641,30 @@
    "at": "2026-12-16T04:34:52.736Z"
   },
   {
+   "name": "Shimmeron",
+   "type": "Tornado Wand",
+   "slot": "Wand",
+   "sockets": true,
+   "basePrice": 25,
+   "baseListings": 201,
+   "mod": "V2GlobalIncreaseLightningSpellSkillGemLevelCorrupted",
+   "modType": "GlobalIncreaseLightningSpellSkillGemLevel",
+   "text": "+# to Level of all Lightning Spell Skill Gems",
+   "tradeId": "implicit.stat_1545858329",
+   "weight": 250,
+   "pool": 17250,
+   "level": 1,
+   "p": 0.00362319,
+   "breakEven": 7070.71,
+   "seen": [
+    120165,
+    318189,
+    318189
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T22:41:53.471Z"
+  },
+  {
    "name": "Hyperboreus",
    "type": "Leather Belt",
    "slot": "Belt",
@@ -4467,6 +4686,29 @@
    ],
    "cheaper": 1,
    "at": "2026-12-13T22:49:48.124Z"
+  },
+  {
+   "name": "Replica Gifts from Above",
+   "type": "Diamond Ring",
+   "slot": "Ring",
+   "sockets": false,
+   "basePrice": 2,
+   "baseListings": 208,
+   "mod": "V2AvoidIgniteCorrupted",
+   "modType": "CannotBeIgnited",
+   "text": "Cannot be Ignited",
+   "tradeId": "implicit.stat_331731406",
+   "weight": 1000,
+   "pool": 31400,
+   "level": 40,
+   "p": 0.00796178,
+   "breakEven": 328.88,
+   "seen": [
+    9613.2,
+    14419.8
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T22:36:06.570Z"
   },
   {
    "name": "Bitterbind Point",
@@ -4688,6 +4930,30 @@
    "at": "2026-12-19T10:37:42.330Z"
   },
   {
+   "name": "Coward's Chains",
+   "type": "Chain Belt",
+   "slot": "Belt",
+   "sockets": false,
+   "basePrice": 3,
+   "baseListings": 194,
+   "mod": "V2CannotGainBleedingCorrupted_",
+   "modType": "BleedingImmunity",
+   "text": "Bleeding cannot be inflicted on you",
+   "tradeId": "implicit.stat_1901158930",
+   "weight": 1000,
+   "pool": 18500,
+   "level": 60,
+   "p": 0.01351351,
+   "breakEven": 267.77,
+   "seen": [
+    2403.3,
+    4806.6,
+    4806.6
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T22:45:15.952Z"
+  },
+  {
    "name": "The Queller of Minds",
    "type": "Nameless Ring",
    "slot": "Ring",
@@ -4881,6 +5147,30 @@
    "at": "2026-12-13T10:28:28.540Z"
   },
   {
+   "name": "Hand of Heresy",
+   "type": "Martyr Gloves",
+   "slot": "Gloves",
+   "sockets": true,
+   "basePrice": 35,
+   "baseListings": 200,
+   "mod": "V2CurseOnHitVulnerabilityCorrupted",
+   "modType": "CurseOnHitLevelVulnerability",
+   "text": "Curse Enemies with Vulnerability on Hit",
+   "tradeId": "implicit.stat_3967845372",
+   "weight": 1000,
+   "pool": 27500,
+   "level": 30,
+   "p": 0.00909091,
+   "breakEven": 3918.04,
+   "seen": [
+    48066,
+    48066,
+    91325.4
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T22:42:24.943Z"
+  },
+  {
    "name": "The Golden Rule",
    "type": "Viridian Jewel",
    "slot": "Jewel",
@@ -4928,6 +5218,30 @@
    ],
    "cheaper": 0,
    "at": "2026-12-17T22:39:13.814Z"
+  },
+  {
+   "name": "Coward's Chains",
+   "type": "Chain Belt",
+   "slot": "Belt",
+   "sockets": false,
+   "basePrice": 3,
+   "baseListings": 194,
+   "mod": "V2CannotBePoisonedCorrupted",
+   "modType": "CannotBePoisoned",
+   "text": "Cannot be Poisoned",
+   "tradeId": "implicit.stat_3835551335",
+   "weight": 1000,
+   "pool": 18500,
+   "level": 40,
+   "p": 0.01351351,
+   "breakEven": 267.77,
+   "seen": [
+    2643.63,
+    2883.96,
+    6008.25
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T22:45:26.461Z"
   },
   {
    "name": "Farrul's Pounce",
@@ -5119,6 +5433,29 @@
    "at": "2026-12-19T04:31:30.580Z"
   },
   {
+   "name": "Coward's Chains",
+   "type": "Chain Belt",
+   "slot": "Belt",
+   "sockets": false,
+   "basePrice": 3,
+   "baseListings": 194,
+   "mod": "V2AdditionalCriticalStrikeMultiplierUnderFlaskEffectCorrupted",
+   "modType": "AdditionalCriticalStrikeMultiplierUnderFlaskEffect",
+   "text": "+#% to Critical Strike Multiplier during any Flask Effect",
+   "tradeId": "implicit.stat_240289863",
+   "weight": 1000,
+   "pool": 18500,
+   "level": 60,
+   "p": 0.01351351,
+   "breakEven": 267.77,
+   "seen": [
+    961.32,
+    1922.64
+   ],
+   "cheaper": 1,
+   "at": "2026-12-19T22:45:47.560Z"
+  },
+  {
    "name": "Rigwald's Curse",
    "type": "Wolf Alpha Talisman",
    "slot": "Amulet",
@@ -5168,6 +5505,29 @@
    ],
    "cheaper": 0,
    "at": "2026-12-17T22:38:10.787Z"
+  },
+  {
+   "name": "Voice of the Storm",
+   "type": "Lapis Amulet",
+   "slot": "Amulet",
+   "sockets": false,
+   "basePrice": 15,
+   "baseListings": 217,
+   "mod": "V2IncreasedAuraEffectDisciplineCorrupted",
+   "modType": "IncreasedAuraEffectDisciplineCorrupted",
+   "text": "Discipline has #% increased Aura Effect",
+   "tradeId": "implicit.stat_788317702",
+   "weight": 1000,
+   "pool": 28500,
+   "level": 45,
+   "p": 0.00877193,
+   "breakEven": 1780.51,
+   "seen": [
+    8411.55,
+    12016.5
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T22:31:25.523Z"
   },
   {
    "name": "Incandescent Heart",
@@ -5417,6 +5777,30 @@
    "at": "2026-12-13T13:46:55.399Z"
   },
   {
+   "name": "Architect's Hand",
+   "type": "Ambush Mitts",
+   "slot": "Gloves",
+   "sockets": true,
+   "basePrice": 10,
+   "baseListings": 208,
+   "mod": "V2SocketedDurationGemCorrupted",
+   "modType": "IncreaseSocketedDurationGemLevel",
+   "text": "+# to Level of Socketed Duration Gems",
+   "tradeId": "implicit.stat_2115168758",
+   "weight": 1000,
+   "pool": 27500,
+   "level": 20,
+   "p": 0.00909091,
+   "breakEven": 1168.04,
+   "seen": [
+    6008.25,
+    6008.25,
+    7930.89
+   ],
+   "cheaper": 1,
+   "at": "2026-12-19T22:35:24.597Z"
+  },
+  {
    "name": "Oskarm",
    "type": "Nubuck Gloves",
    "slot": "Gloves",
@@ -5621,6 +6005,53 @@
    "at": "2026-12-14T22:09:22.668Z"
   },
   {
+   "name": "Hand of Heresy",
+   "type": "Martyr Gloves",
+   "slot": "Gloves",
+   "sockets": true,
+   "basePrice": 35,
+   "baseListings": 200,
+   "mod": "V2CurseOnHitElementalWeaknessCorrupted",
+   "modType": "CurseOnHitLevelElementalWeakness",
+   "text": "Curse Enemies with Elemental Weakness on Hit",
+   "tradeId": "implicit.stat_2028847114",
+   "weight": 1000,
+   "pool": 27500,
+   "level": 30,
+   "p": 0.00909091,
+   "breakEven": 3918.04,
+   "seen": [
+    17784.42,
+    18024.75
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T22:42:35.539Z"
+  },
+  {
+   "name": "Architect's Hand",
+   "type": "Ambush Mitts",
+   "slot": "Gloves",
+   "sockets": true,
+   "basePrice": 10,
+   "baseListings": 208,
+   "mod": "V2SocketedAoEGemCorrupted",
+   "modType": "IncreasedSocketedAoEGemLevel",
+   "text": "+# to Level of Socketed AoE Gems",
+   "tradeId": "implicit.stat_2551600084",
+   "weight": 1000,
+   "pool": 27500,
+   "level": 20,
+   "p": 0.00909091,
+   "breakEven": 1168.04,
+   "seen": [
+    4325.94,
+    5287.26,
+    6008.25
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T22:35:14.071Z"
+  },
+  {
    "name": "Saqawal's Nest",
    "type": "Blood Raiment",
    "slot": "Body Armour",
@@ -5769,6 +6200,30 @@
    "at": "2026-12-17T04:12:39.792Z"
   },
   {
+   "name": "Shimmeron",
+   "type": "Tornado Wand",
+   "slot": "Wand",
+   "sockets": true,
+   "basePrice": 25,
+   "baseListings": 201,
+   "mod": "V2GlobalIncreaseFireSpellSkillGemLevelCorrupted",
+   "modType": "GlobalIncreaseFireSpellSkillGemLevel",
+   "text": "+# to Level of all Fire Spell Skill Gems",
+   "tradeId": "implicit.stat_591105508",
+   "weight": 250,
+   "pool": 17250,
+   "level": 1,
+   "p": 0.00362319,
+   "breakEven": 7070.71,
+   "seen": [
+    24033,
+    28839.6,
+    31963.89
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T22:41:42.989Z"
+  },
+  {
    "name": "Skysunder",
    "type": "Exquisite Blade",
    "slot": "Two Handed Sword",
@@ -5817,6 +6272,29 @@
    ],
    "cheaper": 1,
    "at": "2026-12-18T04:45:58.356Z"
+  },
+  {
+   "name": "Replica Victario's Charity",
+   "type": "Laminated Kite Shield",
+   "slot": "Shield",
+   "sockets": true,
+   "basePrice": 8.3,
+   "baseListings": 197,
+   "mod": "V2LocalInreasedBlockChanceCorrupted",
+   "modType": "LocalIncreasedBlockPercentage",
+   "text": "#% increased Chance to Block",
+   "tradeId": "implicit.stat_2481353198",
+   "weight": 1000,
+   "pool": 25500,
+   "level": 1,
+   "p": 0.00980392,
+   "breakEven": 909.69,
+   "seen": [
+    2403.3,
+    3604.95
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T22:44:02.437Z"
   },
   {
    "name": "Howlcrack",
@@ -6017,6 +6495,53 @@
    ],
    "cheaper": 0,
    "at": "2026-12-19T10:37:52.887Z"
+  },
+  {
+   "name": "Replica Gifts from Above",
+   "type": "Diamond Ring",
+   "slot": "Ring",
+   "sockets": false,
+   "basePrice": 2,
+   "baseListings": 208,
+   "mod": "V2ManaReservationEfficiencyDeterminationCorrupted",
+   "modType": "DeterminationReservationEfficiency",
+   "text": "Determination has #% increased Mana Reservation Efficiency",
+   "tradeId": "implicit.stat_325889252",
+   "weight": 1000,
+   "pool": 31400,
+   "level": 45,
+   "p": 0.00796178,
+   "breakEven": 328.88,
+   "seen": [
+    720.99,
+    1201.65,
+    15861.78
+   ],
+   "cheaper": 1,
+   "at": "2026-12-19T22:35:45.510Z"
+  },
+  {
+   "name": "Replica Gifts from Above",
+   "type": "Diamond Ring",
+   "slot": "Ring",
+   "sockets": false,
+   "basePrice": 2,
+   "baseListings": 208,
+   "mod": "V2CannotBePoisonedCorrupted",
+   "modType": "CannotBePoisoned",
+   "text": "Cannot be Poisoned",
+   "tradeId": "implicit.stat_3835551335",
+   "weight": 1000,
+   "pool": 31400,
+   "level": 40,
+   "p": 0.00796178,
+   "breakEven": 328.88,
+   "seen": [
+    1201.65,
+    1201.65
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T22:35:56.186Z"
   },
   {
    "name": "Legacy of Fury",

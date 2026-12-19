@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-18T22:40:07.496Z",
+ "generatedAt": "2026-12-19T04:43:42.610Z",
  "candidates": 818,
- "covered": 647,
+ "covered": 673,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -4043,6 +4043,173 @@
    "total": 268,
    "min": 238,
    "hits": []
+  },
+  "Hands of the High Templar": {
+   "at": "2026-12-19T04:22:48.811Z",
+   "total": 382,
+   "min": 5064,
+   "hits": []
+  },
+  "The Ghastly Theatre": {
+   "at": "2026-12-19T04:23:09.681Z",
+   "total": 4,
+   "min": 905,
+   "hits": [
+    "LocalIncreaseSocketedAuraLevelCorrupted"
+   ]
+  },
+  "Profane Proxy": {
+   "at": "2026-12-19T04:24:12.702Z",
+   "total": 84,
+   "min": 507,
+   "hits": []
+  },
+  "The Annihilating Light": {
+   "at": "2026-12-19T04:25:26.249Z",
+   "total": 169,
+   "min": 828,
+   "hits": []
+  },
+  "Malachai's Simula": {
+   "at": "2026-12-19T04:26:29.325Z",
+   "total": 72,
+   "min": 1614,
+   "hits": []
+  },
+  "Leash of Oblation": {
+   "at": "2026-12-19T04:27:32.266Z",
+   "total": 248,
+   "min": 388,
+   "hits": [
+    "SkillEffectDuration"
+   ]
+  },
+  "The Searing Touch": {
+   "at": "2026-12-19T04:28:35.367Z",
+   "total": 171,
+   "min": 246,
+   "hits": []
+  },
+  "Gorgon's Gaze": {
+   "at": "2026-12-19T04:28:45.962Z",
+   "total": 2,
+   "min": 282,
+   "hits": []
+  },
+  "Pragmatism": {
+   "at": "2026-12-19T04:29:56.041Z",
+   "total": 95,
+   "min": 700,
+   "hits": [
+    "IncreaseSocketedDurationGemLevel"
+   ]
+  },
+  "Cold Iron Point": {
+   "at": "2026-12-19T04:30:59.040Z",
+   "total": 362,
+   "min": 449,
+   "hits": [
+    "GlobalIncreasePhysicalSpellSkillGemLevel"
+   ]
+  },
+  "Scornflux": {
+   "at": "2026-12-19T04:31:30.580Z",
+   "total": 11,
+   "min": 476,
+   "hits": [
+    "MaximumEnduranceCharges",
+    "UnwaveringStance"
+   ]
+  },
+  "Blood of Corruption": {
+   "at": "2026-12-19T04:31:47.441Z",
+   "total": 16,
+   "min": 289,
+   "hits": []
+  },
+  "Windripper": {
+   "at": "2026-12-19T04:32:44.108Z",
+   "total": 34,
+   "min": 1341,
+   "hits": []
+  },
+  "Farrul's Pounce": {
+   "at": "2026-12-19T04:33:36.640Z",
+   "total": 13,
+   "min": 1104,
+   "hits": [
+    "ConductivityOnHitLevel",
+    "CurseOnHitLevelElementalWeakness"
+   ]
+  },
+  "Grip of the Council": {
+   "at": "2026-12-19T04:34:39.664Z",
+   "total": 110,
+   "min": 444,
+   "hits": []
+  },
+  "Maata's Teaching": {
+   "at": "2026-12-19T04:35:42.668Z",
+   "total": 56,
+   "min": 769,
+   "hits": []
+  },
+  "Command of the Pit": {
+   "at": "2026-12-19T04:36:45.723Z",
+   "total": 35,
+   "min": 1764,
+   "hits": [
+    "AllResistancesCorrupted",
+    "CurseOnHitLevelTemporalChains"
+   ]
+  },
+  "Doomfletch": {
+   "at": "2026-12-19T04:37:56.030Z",
+   "total": 186,
+   "min": 212,
+   "hits": []
+  },
+  "The Poet's Pen": {
+   "at": "2026-12-19T04:38:59.090Z",
+   "total": 93,
+   "min": 1210,
+   "hits": []
+  },
+  "Rain of Splinters": {
+   "at": "2026-12-19T04:39:15.903Z",
+   "total": 27,
+   "min": 1725,
+   "hits": []
+  },
+  "Sunblast": {
+   "at": "2026-12-19T04:40:12.503Z",
+   "total": 44,
+   "min": 299,
+   "hits": []
+  },
+  "Daresso's Courage": {
+   "at": "2026-12-19T04:41:26.028Z",
+   "total": 162,
+   "min": 428,
+   "hits": []
+  },
+  "Reach of the Council": {
+   "at": "2026-12-19T04:42:29.097Z",
+   "total": 174,
+   "min": 338,
+   "hits": []
+  },
+  "Saresh's Darkness": {
+   "at": "2026-12-19T04:42:39.713Z",
+   "total": 4,
+   "min": 188,
+   "hits": []
+  },
+  "Asenath's Mark": {
+   "at": "2026-12-19T04:43:42.609Z",
+   "total": 31,
+   "min": 948,
+   "hits": []
   }
  },
  "pairs": [
@@ -4264,6 +4431,29 @@
    "at": "2026-12-17T22:44:22.995Z"
   },
   {
+   "name": "The Ghastly Theatre",
+   "type": "Teak Round Shield",
+   "slot": "Shield",
+   "sockets": true,
+   "basePrice": 5,
+   "baseListings": 295,
+   "mod": "V2SocketedAuraGemCorrupted",
+   "modType": "LocalIncreaseSocketedAuraLevelCorrupted",
+   "text": "+# to Level of Socketed Aura Gems",
+   "tradeId": "implicit.stat_2452998583",
+   "weight": 1000,
+   "pool": 26500,
+   "level": 20,
+   "p": 0.00943396,
+   "breakEven": 603.04,
+   "seen": [
+    2365.2,
+    9460.8
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T04:23:09.681Z"
+  },
+  {
    "name": "The Devouring Diadem",
    "type": "Necromancer Circlet",
    "slot": "Helmet",
@@ -4436,6 +4626,29 @@
    "at": "2026-12-17T22:39:13.814Z"
   },
   {
+   "name": "Farrul's Pounce",
+   "type": "Hydrascale Gauntlets",
+   "slot": "Gloves",
+   "sockets": true,
+   "basePrice": 6,
+   "baseListings": 278,
+   "mod": "V2CurseOnHitConductivity",
+   "modType": "ConductivityOnHitLevel",
+   "text": "Curse Enemies with Conductivity on Hit",
+   "tradeId": "implicit.stat_710372469",
+   "weight": 1000,
+   "pool": 27500,
+   "level": 30,
+   "p": 0.00909091,
+   "breakEven": 735.8,
+   "seen": [
+    3547.8,
+    7095.6
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T04:33:26.122Z"
+  },
+  {
    "name": "Pledge of Hands",
    "type": "Judgement Staff",
    "slot": "Staff",
@@ -4461,6 +4674,29 @@
    "at": "2026-12-17T22:44:44.126Z"
   },
   {
+   "name": "Farrul's Pounce",
+   "type": "Hydrascale Gauntlets",
+   "slot": "Gloves",
+   "sockets": true,
+   "basePrice": 6,
+   "baseListings": 278,
+   "mod": "V2CurseOnHitElementalWeaknessCorrupted",
+   "modType": "CurseOnHitLevelElementalWeakness",
+   "text": "Curse Enemies with Elemental Weakness on Hit",
+   "tradeId": "implicit.stat_2028847114",
+   "weight": 1000,
+   "pool": 27500,
+   "level": 30,
+   "p": 0.00909091,
+   "breakEven": 735.8,
+   "seen": [
+    5676.48,
+    5913
+   ],
+   "cheaper": 1,
+   "at": "2026-12-19T04:33:36.640Z"
+  },
+  {
    "name": "Unending Hunger",
    "type": "Cobalt Jewel",
    "slot": "Jewel",
@@ -4484,6 +4720,29 @@
    ],
    "cheaper": 0,
    "at": "2026-12-14T01:50:22.757Z"
+  },
+  {
+   "name": "Scornflux",
+   "type": "Satin Slippers",
+   "slot": "Boots",
+   "sockets": true,
+   "basePrice": 3,
+   "baseListings": 282,
+   "mod": "V2UnwaveringStanceCorrupted",
+   "modType": "UnwaveringStance",
+   "text": "Unwavering Stance",
+   "tradeId": "implicit.stat_1683578560",
+   "weight": 1000,
+   "pool": 21500,
+   "level": 40,
+   "p": 0.01162791,
+   "breakEven": 317.26,
+   "seen": [
+    1182.6,
+    2365.2
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T04:31:30.580Z"
   },
   {
    "name": "Rigwald's Curse",
@@ -4968,6 +5227,31 @@
    "at": "2026-12-13T22:43:18.718Z"
   },
   {
+   "name": "Command of the Pit",
+   "type": "Riveted Gloves",
+   "slot": "Gloves",
+   "sockets": true,
+   "basePrice": 10,
+   "baseListings": 274,
+   "mod": "V2CurseOnHitTemporalChainsCurrupted",
+   "modType": "CurseOnHitLevelTemporalChains",
+   "text": "Curse Enemies with Temporal Chains on Hit",
+   "tradeId": "implicit.stat_3433724931",
+   "weight": 1000,
+   "pool": 27500,
+   "level": 30,
+   "p": 0.00909091,
+   "breakEven": 1175.8,
+   "seen": [
+    4730.4,
+    5203.44,
+    5203.44,
+    7095.6
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T04:36:24.686Z"
+  },
+  {
    "name": "Intuitive Leap",
    "type": "Viridian Jewel",
    "slot": "Jewel",
@@ -5192,6 +5476,31 @@
    "at": "2026-12-10T22:32:09.020Z"
   },
   {
+   "name": "Scornflux",
+   "type": "Satin Slippers",
+   "slot": "Boots",
+   "sockets": true,
+   "basePrice": 3,
+   "baseListings": 282,
+   "mod": "V2MaximumEnduranceChargesCorruption",
+   "modType": "MaximumEnduranceCharges",
+   "text": "+# to Maximum Endurance Charges",
+   "tradeId": "implicit.stat_1515657623",
+   "weight": 1000,
+   "pool": 21500,
+   "level": 75,
+   "p": 0.01162791,
+   "breakEven": 317.26,
+   "seen": [
+    946.08,
+    1182.6,
+    1419.12,
+    1655.64
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T04:31:20.004Z"
+  },
+  {
    "name": "Rigwald's Curse",
    "type": "Wolf Alpha Talisman",
    "slot": "Amulet",
@@ -5267,6 +5576,31 @@
    ],
    "cheaper": 1,
    "at": "2026-12-13T13:47:05.980Z"
+  },
+  {
+   "name": "Pragmatism",
+   "type": "Colosseum Plate",
+   "slot": "Body Armour",
+   "sockets": true,
+   "basePrice": 5,
+   "baseListings": 286,
+   "mod": "V2SocketedDurationGemCorrupted",
+   "modType": "IncreaseSocketedDurationGemLevel",
+   "text": "+# to Level of Socketed Duration Gems",
+   "tradeId": "implicit.stat_2115168758",
+   "weight": 1000,
+   "pool": 20500,
+   "level": 20,
+   "p": 0.01219512,
+   "breakEven": 466.51,
+   "seen": [
+    1182.6,
+    1655.64,
+    1892.16,
+    1892.16
+   ],
+   "cheaper": 1,
+   "at": "2026-12-19T04:29:45.553Z"
   },
   {
    "name": "Call of the Brotherhood",
@@ -5521,6 +5855,32 @@
    "at": "2026-12-12T05:27:56.328Z"
   },
   {
+   "name": "Command of the Pit",
+   "type": "Riveted Gloves",
+   "slot": "Gloves",
+   "sockets": true,
+   "basePrice": 10,
+   "baseListings": 274,
+   "mod": "V2AllResistancesCorrupted",
+   "modType": "AllResistancesCorrupted",
+   "text": "+#% to all Elemental Resistances",
+   "tradeId": "implicit.stat_2901986750",
+   "weight": 1000,
+   "pool": 27500,
+   "level": 1,
+   "p": 0.00909091,
+   "breakEven": 1175.8,
+   "seen": [
+    3547.8,
+    3784.32,
+    4020.84,
+    4966.92,
+    7095.6
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T04:36:14.170Z"
+  },
+  {
    "name": "Ulaman's Gaze",
    "type": "Searching Eye Jewel",
    "slot": "Jewel",
@@ -5648,6 +6008,31 @@
    "at": "2026-12-15T10:35:24.600Z"
   },
   {
+   "name": "Leash of Oblation",
+   "type": "Leather Belt",
+   "slot": "Belt",
+   "sockets": false,
+   "basePrice": 2.8,
+   "baseListings": 291,
+   "mod": "V2IncreasedDurationCorrupted",
+   "modType": "SkillEffectDuration",
+   "text": "#% increased Skill Effect Duration",
+   "tradeId": "implicit.stat_3377888098",
+   "weight": 1000,
+   "pool": 18500,
+   "level": 1,
+   "p": 0.01351351,
+   "breakEven": 258.19,
+   "seen": [
+    709.56,
+    709.56,
+    709.56,
+    709.56
+   ],
+   "cheaper": 1,
+   "at": "2026-12-19T04:27:32.266Z"
+  },
+  {
    "name": "Plume of Pursuit",
    "type": "Bone Circlet",
    "slot": "Helmet",
@@ -5696,6 +6081,32 @@
    ],
    "cheaper": 0,
    "at": "2026-12-14T22:11:07.683Z"
+  },
+  {
+   "name": "Cold Iron Point",
+   "type": "Ezomyte Dagger",
+   "slot": "Dagger",
+   "sockets": true,
+   "basePrice": 3,
+   "baseListings": 284,
+   "mod": "V2GlobalIncreasePhysicalSpellSkillGemLevelCorrupted",
+   "modType": "GlobalIncreasePhysicalSpellSkillGemLevel",
+   "text": "+# to Level of all Physical Spell Skill Gems",
+   "tradeId": "implicit.stat_1600707273",
+   "weight": 250,
+   "pool": 20250,
+   "level": 1,
+   "p": 0.00308642,
+   "breakEven": 1195.27,
+   "seen": [
+    3074.76,
+    3074.76,
+    3547.8,
+    5913,
+    20104.2
+   ],
+   "cheaper": 0,
+   "at": "2026-12-19T04:30:59.040Z"
   },
   {
    "name": "Cerberus Limb",

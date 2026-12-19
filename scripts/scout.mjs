@@ -158,7 +158,7 @@ async function main() {
     if (r.relevance < MIN_RELEVANCE) continue;
     const old = byUrl.get(it.url);
     if (!old) fresh++;
-    byUrl.set(it.url, { ...it, ...r, firstSeen: old?.firstSeen || now, hidden: it.src === "reddit" && (it.votes ?? 0) < 25 && r.relevance >= 4 });
+    byUrl.set(it.url, { ...it, ...r, ...(old?.checked ? { checked: old.checked } : {}), firstSeen: old?.firstSeen || now, hidden: it.src === "reddit" && (it.votes ?? 0) < 25 && r.relevance >= 4 });
   }
   const items = [...byUrl.values()].filter((x) => Date.parse(x.at) >= keepAfter)
     .sort((a, b) => b.firstSeen.localeCompare(a.firstSeen) || b.relevance - a.relevance || b.at.localeCompare(a.at));

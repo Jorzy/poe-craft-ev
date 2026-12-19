@@ -2,10 +2,83 @@
  "generatedAt": "2026-12-18T22:19:12.242Z",
  "status": {
   "youtube": "14/14 channels",
-  "reddit": "off – add REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET secrets",
+  "reddit": "Claude's Google scan 2026-12-19 (3 new)",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Most Budget Way to craft 35% MS any boots with Resist",
+   "text": "Budget guide (from r/Poe2BudgetCraftGuide): starts with a level 33 character in act 3 buying vendor boots with one mod. Only the first step is in the snippet – needs reading in full; likely Forgemark on low item level boots.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Most%20Budget%20Way%20to%20craft%2035%25%20MS%20any%20boots%20with%20Resist%22&restrict_sr=1",
+   "at": "2026-12-18T11:26:23.912Z",
+   "votes": null,
+   "comments": 3,
+   "relevance": 6,
+   "tags": [
+    "craft",
+    "guide"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-19T09:26:23.912Z",
+   "via": "claude",
+   "hidden": true
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Me using cheap forgemarks on cheap trade items",
+   "text": "Meme thread about Forgemarking cheap trade items. A comment hints that low item level magic items (35 or below) are good Forgemark targets – e.g. +2 minion. Unverified: does Forgemark ignore item level? Worth an in-game test.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Me%20using%20cheap%20forgemarks%20on%20cheap%20trade%20items%22&restrict_sr=1",
+   "at": "2026-12-18T15:26:23.912Z",
+   "votes": null,
+   "comments": 70,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-19T09:26:23.912Z",
+   "via": "claude",
+   "hidden": false
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "New crafting methods the new currency enables",
+   "text": "Discussion: fracturing amulets with 5–6 mods, and a Jawbone + Chaos Orb loop to fish for one stat.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22New%20crafting%20methods%20the%20new%20currency%20enables%22&restrict_sr=1",
+   "at": "2026-12-18T10:26:23.912Z",
+   "votes": null,
+   "comments": 6,
+   "relevance": 3,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-19T09:26:23.912Z",
+   "via": "claude",
+   "hidden": false
+  },
+  {
+   "src": "youtube",
+   "who": "anime princess",
+   "title": "This +4 Spell Amulet Is Easier to Craft Than You Think! | PoE 2",
+   "text": "",
+   "url": "https://www.youtube.com/watch?v=xjriCSlfDe0",
+   "at": "2026-12-18T11:53:04+00:00",
+   "views": 25372,
+   "relevance": 5,
+   "tags": [
+    "craft",
+    "guide"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-19T09:26:23.456Z",
+   "hidden": false,
+   "checked": "+4 spell amulet (~20–30 div, aspirational): amulet with +3 spell levels and exactly 4 mods → Fracturing Orb (a failed fracture still sells ~1 div) → Essence of the Breach → chaos spam for Spirit (~200 Chaos Orbs, ~14 ex each) → Skittering Catalysts to 40% + Omen of Catalysing Exaltation + Greater + Dextral Exaltation for cast speed → Preserved Collarbone (+ Omen of Abyssal Echoes) for the last prefix. 40% caster quality lifts +3 spell to +4. Too costly to price as one row; the fractured +spell amulet row on the Fractured Bases tab covers step 1."
+  },
   {
    "src": "youtube",
    "who": "Fubgun",
@@ -109,7 +182,8 @@
    ],
    "game": "poe2",
    "firstSeen": "2026-12-17T23:08:48.404Z",
-   "hidden": false
+   "hidden": false,
+   "checked": "Forgemark for a double fracture: buy junk ilvl 82 boots (a few chaos), fill the slots so the unwanted heavy mods (life/mana/hybrid on an ES base; stun threshold, ailment duration) sit there as blocks – reveal a Rib as one if needed – then Forgemark one prefix and one suffix with Incurable Hide (cheap, level 35+ mod) and reforge. The new fractured mods can't repeat a blocked mod group, so most rolls land on good ones. 8 boots / 16 hides → 2 usable + 1 great (35% MS + rarity). Then annul to one mod, chaos/exalt for suffixes, Omen of Sinistral Crystallisation + Essence of Hysteria for 30% MS. Added to the advice page."
   },
   {
    "src": "reddit",
@@ -144,7 +218,8 @@
    ],
    "game": "poe2",
    "firstSeen": "2026-12-17T03:00:18.670Z",
-   "hidden": false
+   "hidden": false,
+   "checked": "Breach Genesis tree: spend Hiveblood on wombgifts with nodes that push minion mods (min. modifier level 20, always/two minion mods). The target is a belt with minion melee splash + 2 charm slots (his example ~4 div). Belts can rarely roll +1/+2 minion skill levels, worth a lot. Before Breach: Preserved Collarbone + Omen of Sinistral Necromancy (prefix) + Omen of the Sovereign (Amanamu mod, ~0.6 ex) on a ring nearly guarantees the 'minions deal increased damage if you hit recently' prefix. Needs Hiveblood from Breach maps – not priceable on the site."
   },
   {
    "src": "youtube",

@@ -1,6 +1,6 @@
 {
   "note": "General advice page (site/advice.html). Edit by hand: add an item to a section. game: poe1, poe2 or null (both). prices: poe.ninja names shown live. status: tested (owner did it), guide (from a guide, not tried), unverified (not checked in the current patch).",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "sections": [
     {
       "id": "methods",
@@ -98,6 +98,19 @@
           ],
           "text": "Plan it: an item that already has a fractured mod can't be Forgemarked, so do all the mods in one go. The new mods are random – it builds a locked foundation, not a chosen one. Bloodvials (Komaki, Eldra, Rithva, Sevira) give exclusive Bloodforged mods.",
           "source": "poe2wiki Solo Self Found Guide (16 Dec 2026), maxroll 1.0 overview"
+        },
+        {
+          "game": "poe2",
+          "title": "Forgemark for a double fracture: block the heavy mods first",
+          "status": "guide",
+          "text": "Forgemark turns a marked mod into a new random fractured mod, and the new one can't repeat a mod group already on the item. So fill the slots you don't mark with heavy mods you don't want (on ES boots: life, mana, hybrid; suffixes: stun threshold, an ailment duration) and mark one prefix and one suffix. Most rerolls then land on the mods you want. Buy cheap junk bases of item level 82 (higher tiers), reveal a Rib to add a block where needed, and use the cheap Incurable Hide (level 35+ mods). One guide: 8 boots → 2 usable double fractures and 1 great one (35% movement speed + rarity). Same idea as bench-blocking before an Eldritch slam in PoE 1.",
+          "prices": [
+            "Preserved Rib",
+            "Chaos Orb",
+            "Essence of Hysteria",
+            "Omen of Sinistral Crystallisation"
+          ],
+          "source": "CaptainLance9 video (Dec 2026)"
         },
         {
           "game": "poe2",
@@ -253,6 +266,18 @@
             "Preserved Rib"
           ],
           "source": "game data 1.0 + the owner (Dec 2026)"
+        },
+        {
+          "game": "poe2",
+          "title": "Catalyst quality lifts jewellery mods of its type",
+          "status": "guide",
+          "text": "Quality from catalysts raises the mods of that type on rings and amulets: 40% caster quality turns +3 to Level of all Spell Skills into +4. Omen of Catalysing Exaltation spends the quality to bias the next Exalted Orb (both with Greater Exaltation) towards that type – Skittering (speed) for cast speed. Seen in a +4 spell amulet guide that also fractures the +3 first.",
+          "prices": [
+            "Skittering Catalyst",
+            "Omen of Catalysing Exaltation",
+            "Essence of the Breach"
+          ],
+          "source": "anime princess video (Dec 2026)"
         },
         {
           "game": "poe2",

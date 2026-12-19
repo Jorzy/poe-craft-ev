@@ -27,7 +27,8 @@ function card(x) {
       ${eng ? `<span>${eng}</span>` : ""}
     </div>
     <div class="title"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></div>
-    ${x.text ? `<div class="text">${esc(x.text)}</div>` : ""}
+    ${x.checked ? `<div class="text"><strong>Checked:</strong> ${esc(x.checked)}</div>` : ""}
+    ${x.text && !x.checked ? `<div class="text">${esc(x.text)}</div>` : ""}
   </div>`;
 }
 

@@ -93,6 +93,8 @@ jobs:
           # the Vaal scan is PoE 1 data: while PoE 2 is the focus it runs every ~6 h at most, so PoE 1's own
           # prices – which go after PoE 2's in each run – still get searches (14 Dec: PoE 1 crafts 35 h old)
           [ "$FOCUS" = poe2 ] && vaalgap=21000
+          # 20 Dec 2026, the owner: "PoE 1 doesn't need to run at all right now, only PoE 2" – with FOCUS=poe2 no Vaal scan
+          [ "$FOCUS" = poe2 ] && vaal=false
           echo "Stockholm hour $h, gather: $GATHER, mode: $mode, budget $BUDGET, Vaal: $vaal"
           echo "night=$night" >> "$GITHUB_OUTPUT"; echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "vaal=$vaal" >> "$GITHUB_OUTPUT"; echo "vaalgap=$vaalgap" >> "$GITHUB_OUTPUT"
@@ -101,8 +103,9 @@ jobs:
           # At night timed runs update both games whatever AUTO_GAMES says: nobody is waiting for the
           # searches, and PoE 2 gets a quarter of them (its prices are fresh by the morning)
           if [ $night = true ] && [ -z "$GAMES_IN" ] && [ "$EVENT" != push ] && [ "$n2" -gt 0 ]; then GAMES=both; fi
-          # Focus on PoE 2: timed runs update it by day too
-          if [ "$FOCUS" = poe2 ] && [ -z "$GAMES_IN" ] && [ "$EVENT" != push ] && [ "$n2" -gt 0 ] && [ "$GAMES" = poe1 ]; then GAMES=both; fi
+          # Focus on PoE 2: timed runs and pushes update PoE 2 only (the owner, 20 Dec 2026: no PoE 1 at all for now);
+          # the page's buttons can still update PoE 1 by hand
+          if [ "$FOCUS" = poe2 ] && [ -z "$GAMES_IN" ] && [ "$n2" -gt 0 ]; then GAMES=poe2; fi
           # PoE 2's trade searches (sell + base searches of its crafts)
           s2=$(node -p "require('./site/data/poe2/crafts.json').crafts.reduce((a, c) => a + (c.sell ? 1 : 0) + c.methods.filter((m) => m.base && m.base.trade).length, 0)")
           p1=false; p2=false

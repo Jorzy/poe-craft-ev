@@ -125,9 +125,12 @@ jobs:
           # is reached (healthLog `rate`, 16–17 Dec 2026: state 11:300 against 30:300). Stop at 11 instead of running
           # into it; at two runs an hour that still keeps PoE 2's craft searches under ~2 h old.
           [ $b2 -gt 11 ] && b2=11
+          # …but spaced ~28 s apart (SEARCH_SPACING_MS below) a PoE 2-only run stays under that and does ~50 in 25 min
+          # (20 Dec 2026, the owner: "100% focus on getting the fracture data up")
+          if [ $p2 = true ] && [ $p1 = false ] && [ -z "$BUDGET_IN" ] && [ "$EVENT" != push ]; then b2=50; fi
           echo "Focus: $FOCUS. Games: $GAMES – PoE 1: $p1 ($b1 searches), PoE 2: $p2 ($b2 searches, $n2 crafts, $s2 trade searches)"
           echo "poe1=$p1" >> "$GITHUB_OUTPUT"; echo "poe2=$p2" >> "$GITHUB_OUTPUT"
-          echo "b1=$b1" >> "$GITHUB_OUTPUT"; echo "b2=$b2" >> "$GITHUB_OUTPUT"; echo "sb2=$((b2 / 2))" >> "$GITHUB_OUTPUT"
+          echo "b1=$b1" >> "$GITHUB_OUTPUT"; echo "b2=$b2" >> "$GITHUB_OUTPUT"; echo "sb2=$((b2 * 3 / 4))" >> "$GITHUB_OUTPUT"
 
       # PoE 2 first (the focus game gets GGG's limit before PoE 1 does): its own files under
       # site/data/poe2/. A failure here never stops the PoE 1 page.
@@ -140,8 +143,11 @@ jobs:
           GAME: poe2
           LEAGUE: ${{ vars.LEAGUE2 }}
           TRADE_BUDGET: ${{ steps.plan.outputs.b2 }}
-          SCAN_BUDGET: ${{ steps.plan.outputs.sb2 }} # the essence scan: up to half of PoE 2's searches
-          FILL_MAX_MINUTES: ${{ steps.plan.outputs.poe1 == 'true' && '20' || '65' }} # stay inside the job's 90 min
+          SCAN_BUDGET: ${{ steps.plan.outputs.sb2 }} # the scan (fractures, essences): up to three quarters of PoE 2's searches
+          FILL_MAX_MINUTES: ${{ steps.plan.outputs.poe1 == 'true' && '20' || '25' }} # PoE 2 only: keep the 30-minute rhythm
+          TRADE_MAX_MINUTES: ${{ steps.plan.outputs.poe1 == 'true' && '15' || '25' }}
+          SEARCH_SPACING_MS: ${{ steps.plan.outputs.poe1 == 'true' && '10500' || '28000' }} # ~10 per 5 min, under trade2's hidden ~11
+          FOCUS_CRAFTS: p2-frac- # fracture data first (owner, 20 Dec 2026)
           PREV_TRADE_URL: ${{ steps.pages.outputs.base_url }}/data/poe2/trade.json
           PREV_HISTORY_URL: ${{ steps.pages.outputs.base_url }}/data/poe2/history.json
         run: node scripts/update.mjs

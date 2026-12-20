@@ -44,7 +44,10 @@ const SEARCH = P2 ? "search/poe2" : "search"; // PoE 2: /api/trade2/search/poe2/
 const UNIT = P2 ? { name: "Exalted Orb", id: "exalted" } : { name: "Chaos Orb", id: "chaos" };
 const TRADE_BUDGET = Number(process.env.TRADE_BUDGET || 48);
 const TRADE_MAX_MINUTES = Number(process.env.TRADE_MAX_MINUTES || 15); // stop early so the page always gets published
-const SEARCH_SPACING_MS = 10_500; // GGG: 5/10 s, 15/60 s, 30/300 s, 600/6 h per IP => one per 10 s, from search start
+// GGG: 5/10 s, 15/60 s, 30/300 s, 600/6 h per IP => one per 10 s, from search start. PoE 2's trade2 answers 429 after
+// ~11 searches in 5 min although it advertises 30 (16–20 Dec 2026), so its runs space searches ~28 s apart
+// (SEARCH_SPACING_MS from the workflow): under ~11 per 5 min they never trip it and a 25-minute run does ~50.
+const SEARCH_SPACING_MS = Number(process.env.SEARCH_SPACING_MS || 10_500);
 const FILL_BUDGET = Number(process.env.FILL_BUDGET || 300);
 const FILL_MAX_MINUTES = Number(process.env.FILL_MAX_MINUTES || 65);
 // Only instant-buyout listings count: "securable" on the trade API (the old "available" also matched
@@ -835,7 +838,11 @@ async function main() {
     // fracture groups hit the 429 again every run and took the whole scan quota for two days (5 scan prices a day,
     // scan median 63 h). Only 429s, so a broken query can't loop.
     const starved = (e) => !e.updatedAt && e.attemptedAt && /^429/.test(e.error || "");
-    const due = new Map(Object.values(entries).map((e) => [e, starved(e) ? Math.max(1.5, overdue(e, kind.get(e), tNow)) : overdue(e, kind.get(e), tNow)]));
+    // FOCUS_CRAFTS (a craft id prefix, e.g. "p2-frac-"): those crafts' searches count 10× as overdue, so they come
+    // first in the scan and are refreshed more often (the owner, 20 Dec 2026: "100% focus on the fracture data")
+    const focusPrefix = process.env.FOCUS_CRAFTS || "";
+    const boost = (e) => (focusPrefix && e.uses.some((u) => u.craft.startsWith(focusPrefix)) ? 10 : 1);
+    const due = new Map(Object.values(entries).map((e) => [e, boost(e) * (starved(e) ? Math.max(1.5, overdue(e, kind.get(e), tNow)) : overdue(e, kind.get(e), tNow))]));
     const byDue = ([, a], [, b]) => due.get(b) - due.get(a);
     const all = Object.entries(entries);
     const count = (scan, k) => all.filter(([, e]) => !!e.scan === scan && kind.get(e) === k).length;
@@ -869,7 +876,8 @@ async function main() {
     // Otherwise at most half the run is kept for the scan, so due craft searches always get the other half
     // (13–15 Dec 2026: PoE 1 had 8 searches a run and a scan quota of 20, so its crafts got none for two days);
     // what the crafts leave still goes to the scan below.
-    const scanCap = fill && neverScan ? Math.max(SCAN_BUDGET, Math.floor(left / 2)) : Math.min(SCAN_BUDGET, Math.ceil(left / 2));
+    // with FOCUS_CRAFTS the scan may take its whole SCAN_BUDGET (3/4 of a PoE 2 run), not just half
+    const scanCap = fill && neverScan ? Math.max(SCAN_BUDGET, Math.floor(left / 2)) : Math.min(SCAN_BUDGET, focusPrefix ? left : Math.ceil(left / 2));
     const scanReserve = Math.max(0, Math.min(left, 2 * dueGroups.length, scanCap));
     // Guide searches that are due (age ≥ target) go before the scan; ones not yet due only fill what the
     // scan leaves (15 Dec 2026: PoE 2's 28 guide searches were refreshed every run at a quarter of their

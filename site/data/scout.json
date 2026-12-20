@@ -2,10 +2,66 @@
  "generatedAt": "2026-12-19T22:30:11.691Z",
  "status": {
   "youtube": "15/15 channels",
-  "reddit": "off – add REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET secrets",
+  "reddit": "Claude's Google scan 2026-12-20 (2 new)",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "youtube",
+   "who": "Daviddav",
+   "title": "PoE 2 Crafting for Profit: Budget & Mid-Tier Crafts (Buy, Craft, Sell)",
+   "text": "",
+   "url": "https://www.youtube.com/watch?v=qcHPlPUTYik",
+   "at": "2026-12-18T02:58:10+00:00",
+   "views": 2380,
+   "relevance": 5,
+   "tags": [
+    "craft",
+    "money",
+    "guide"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-20T10:25:26.201Z",
+   "hidden": true,
+   "checked": "Two repeatable budget methods. 1) 'Sweatshop' boots: buy magic boots with movement speed + elemental resistance, and instead of the popular Greater Essence of Opulence (~47 ex) use a cheap resistance essence (Greater Insulation ~2.7 ex) – then exalt the open slots, add a resistance or Iron rune, sell at ~1 div (good ones 4–9 div). Armour bases can roll 'armour applies to elemental damage', a big seller. Same for 120+ life belts (Collarbone for the suffix). 2) 'Filling up': buy nearly finished armour pieces with one open slot (5–15 ex), Preserved Rib + Omen of Dextral/Sinistral Necromancy to aim the side, reveal at the Well. He skips rings and amulets ('too volatile'). The essence scan prices boots MS + Greater Insulation already."
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Most Budget Way to craft +2 Skill Amulets with 30 Spirit or more [SSF friendly]",
+   "text": "Same budget-guide series (r/Poe2BudgetCraftGuide) as the 35% MS boots one: start from any amulet of item level 25–35 that already has the +1 skill you want (gamble for them in act 2). The rest isn't in the snippet – the low item level suggests the Forgemark trick. Needs reading in full / an in-game test.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Most%20Budget%20Way%20to%20craft%20%2B2%20Skill%20Amulets%20with%2030%20Spirit%20or%20more%20%5BSSF%20friendly%5D%22&restrict_sr=1",
+   "at": "2026-12-20T03:25:25.856Z",
+   "votes": null,
+   "comments": 1,
+   "relevance": 6,
+   "tags": [
+    "craft",
+    "guide"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-20T10:25:25.856Z",
+   "via": "claude",
+   "hidden": true
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Is anyone making a profit with crafting in HC Trade?",
+   "text": "Hardcore trade: essence-crafted items sell low and slow – the market is small. Not relevant for softcore.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Is%20anyone%20making%20a%20profit%20with%20crafting%20in%20HC%20Trade%3F%22&restrict_sr=1",
+   "at": "2026-12-20T09:25:25.856Z",
+   "votes": null,
+   "comments": 4,
+   "relevance": 3,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-20T10:25:25.856Z",
+   "via": "claude",
+   "hidden": false
+  },
   {
    "src": "youtube",
    "who": "anime princess",

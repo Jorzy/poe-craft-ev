@@ -1,6 +1,6 @@
 {
   "note": "General advice page (site/advice.html). Edit by hand: add an item to a section. game: poe1, poe2 or null (both). prices: poe.ninja names shown live. status: tested (owner did it), guide (from a guide, not tried), unverified (not checked in the current patch).",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "sections": [
     {
       "id": "methods",
@@ -69,6 +69,20 @@
             "Greater Orb of Augmentation"
           ],
           "source": "the owner (Dec 2026)"
+        },
+        {
+          "game": "poe2",
+          "title": "Use the cheap essence, not the popular one",
+          "status": "guide",
+          "text": "Everyone finishes magic movement speed + resistance boots with Greater Essence of Opulence (rarity), so it costs ~47 ex. A resistance essence (Greater Insulation, Thawing or Grounding, ~3 ex) gives a sellable rare too – then exalt the open slots and socket a resistance or Iron rune. Armour bases can roll 'armour applies to elemental damage', the big win. Same idea for 'filling up': buy nearly finished armour with one open slot and aim a Preserved Rib with an Omen of Dextral or Sinistral Necromancy. One guide skips rings and amulets as too volatile.",
+          "prices": [
+            "Greater Essence of Opulence",
+            "Greater Essence of Insulation",
+            "Preserved Rib",
+            "Omen of Dextral Necromancy",
+            "Greater Iron Rune"
+          ],
+          "source": "Daviddav video (Dec 2026)"
         },
         {
           "game": "poe2",

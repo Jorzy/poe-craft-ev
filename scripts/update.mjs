@@ -611,7 +611,7 @@ export function checkHealth({ entries, profits, tradeUp, tradeError, run, prevLo
   // a 429 only means the run hit GGG's limit before that search – it is retried, not broken
   // nor is a 5xx (GGG's servers had 502s on 19–20 Dec 2026): both are retried on the next run
   const errors = es.filter((e) => e.error && !/^429|limit for 6 h|^(search )?5\d\d/.test(e.error)).length;
-  const log = [...(prevLog || []), { at: new Date(now).toISOString(), mode: run.mode, budget: run.budget, done: run.done, stoppedBy: run.stoppedBy, ...(run.rate ? { rate: run.rate } : {}) }].slice(-48);
+  const log = [...(prevLog || []), { at: new Date(now).toISOString(), mode: run.mode, budget: run.budget, done: run.done, stoppedBy: run.stoppedBy, ...(run.rate ? { rate: run.rate } : {}), ...(run.waits ? { waits: run.waits, rateLog: run.rateLog } : {}) }].slice(-48);
   const recent = log.slice(-8);
   // a run that used (nearly) its whole budget before the 429 is sized right – PoE 2's budget is set at the limit,
   // so it ends on a 429 most runs; only stops well short of the budget mean more is asked than the limit allows
@@ -892,8 +892,17 @@ async function main() {
     const deadline = Date.now() + maxMinutes * 60_000;
     let done = 0, stop = false;
     runInfo.budget = budget; runInfo.fill = fill;
+    // WAIT_ON_429=1 (PoE 2): a 429 doesn't end the run – it waits GGG's retry-after and goes on while the run's time
+    // allows (20 Dec 2026: trade2 stops each runner after ~12 searches whatever the spacing – 28 s apart still got the
+    // 429 after 12 in 6 min). At most 3 waits, and a 429 within 3 searches of a wait ends the run: the window is longer.
+    let resumeAt = 0, waits = 0, doneAtWait = -Infinity;
     const canSearch = async () => {
       if (stop) return false;
+      if (resumeAt) {
+        const ms = resumeAt - Date.now();
+        if (ms > 0) { log(`Waiting ${Math.round(ms / 1000)} s for GGG's retry-after, then going on (${done} searches so far)`); await sleep(ms); }
+        resumeAt = 0;
+      }
       if (Date.now() > deadline) { log(`Time limit of ${maxMinutes} min reached after ${done} searches – the rest is refreshed next run`); stop = true; runInfo.stoppedBy = "time"; return false; }
       const w = rateWait("search");
       if (w === Infinity) { log(`GGG's 6-hour search limit is nearly used up (${RATE.search.state}) – stopping after ${done} searches`); stop = true; runInfo.stoppedBy = "6h limit"; return false; }
@@ -903,7 +912,14 @@ async function main() {
     const onError = (e, err) => {
       e.error = err.message;
       e.attemptedAt = new Date().toISOString();
-      if (err.status === 429) { log(`Rate limited – stopping trade for this run (retry-after ${err.retryAfter}s)`); stop = true; runInfo.stoppedBy = "429";
+      const waitMs = ((err.retryAfter || 60) + 5) * 1000;
+      // one 429 on a grouped search reaches here once per entry of the group: a wait already set covers them all
+      if (err.status === 429 && resumeAt) return;
+      if (err.status === 429 && process.env.WAIT_ON_429 === "1" && waits < 3 && done - doneAtWait > 3 && deadline - Date.now() > waitMs + 90_000) {
+        waits++; doneAtWait = done; resumeAt = Date.now() + waitMs; runInfo.waits = waits;
+        log(`Rate limited after ${done} searches – waiting out the retry-after (${err.retryAfter}s), wait ${waits} of 3`);
+        (runInfo.rateLog ||= []).push({ after: done, retryAfter: err.retryAfter, state: RATE.search.state });
+      } else if (err.status === 429) { log(`Rate limited – stopping trade for this run (retry-after ${err.retryAfter}s)`); stop = true; runInfo.stoppedBy = "429";
         // GGG's headers on the 429, kept in the health log: the Actions logs need a sign-in to read (16 Dec 2026:
         // PoE 2 runs still stop after ~11 searches although our waits keep inside the advertised windows)
         runInfo.rate = { after: done, retryAfter: err.retryAfter, rules: RATE.search.rules || null, limits: RATE.search.limits, state: RATE.search.state }; }

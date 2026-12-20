@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-19T22:51:20.481Z",
- "candidates": 823,
- "covered": 732,
+ "generatedAt": "2026-12-20T04:54:06.611Z",
+ "candidates": 817,
+ "covered": 770,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -4612,6 +4612,264 @@
    "total": 17,
    "min": 2101,
    "hits": []
+  },
+  "Putembo's Meadow": {
+   "at": "2026-12-20T04:32:55.240Z",
+   "total": 0,
+   "min": 9532,
+   "hits": []
+  },
+  "Replica Tasalio's Sign": {
+   "at": "2026-12-20T04:33:26.747Z",
+   "total": 5,
+   "min": 1996,
+   "hits": [
+    "CannotBePoisoned"
+   ]
+  },
+  "Replica Heartbreaker": {
+   "at": "2026-12-20T04:33:37.443Z",
+   "total": 2,
+   "min": 400,
+   "hits": []
+  },
+  "Invictus Solaris": {
+   "at": "2026-12-20T04:34:08.788Z",
+   "total": 13,
+   "min": 550,
+   "hits": [
+    "LocalIncreaseSocketedMinionGemLevel"
+   ]
+  },
+  "Beltimber Blade": {
+   "at": "2026-12-20T04:35:11.801Z",
+   "total": 138,
+   "min": 221,
+   "hits": []
+  },
+  "Redbeak": {
+   "at": "2026-12-20T04:36:14.897Z",
+   "total": 64,
+   "min": 221,
+   "hits": []
+  },
+  "Fleshcrafter": {
+   "at": "2026-12-20T04:37:17.907Z",
+   "total": 43,
+   "min": 971,
+   "hits": []
+  },
+  "Brinerot Mark": {
+   "at": "2026-12-20T04:38:11.047Z",
+   "total": 9,
+   "min": 489,
+   "hits": [
+    "ChaosResistance"
+   ]
+  },
+  "Vix Lunaris": {
+   "at": "2026-12-20T04:38:32.057Z",
+   "total": 7,
+   "min": 571,
+   "hits": [
+    "LocalIncreaseSocketedGemLevel"
+   ]
+  },
+  "Replica Wings of Entropy": {
+   "at": "2026-12-20T04:38:42.692Z",
+   "total": 1,
+   "min": 721,
+   "hits": []
+  },
+  "The Snowblind Grace": {
+   "at": "2026-12-20T04:39:03.599Z",
+   "total": 11,
+   "min": 319,
+   "hits": [
+    "ChaosResistance"
+   ]
+  },
+  "Replica Volkuur's Guidance": {
+   "at": "2026-12-20T04:39:24.664Z",
+   "total": 5,
+   "min": 1748,
+   "hits": [
+    "MaximumFrenzyCharges"
+   ]
+  },
+  "Astral Projector": {
+   "at": "2026-12-20T04:40:28.253Z",
+   "total": 26,
+   "min": 2938,
+   "hits": []
+  },
+  "The Burden of Shadows": {
+   "at": "2026-12-20T04:41:10.984Z",
+   "total": 14,
+   "min": 828,
+   "hits": [
+    "PowerChargeOnCriticalStrikeChance",
+    "LocalIncreaseSocketedPhysicalGemLevelCorrupted"
+   ]
+  },
+  "Replica Voidwalker": {
+   "at": "2026-12-20T04:42:24.544Z",
+   "total": 63,
+   "min": 722,
+   "hits": [
+    "AllResistancesCorrupted",
+    "ActionSpeedImplicit"
+   ]
+  },
+  "Darkscorn": {
+   "at": "2026-12-20T04:43:16.992Z",
+   "total": 47,
+   "min": 827,
+   "hits": []
+  },
+  "Witchhunter's Judgment": {
+   "at": "2026-12-20T04:43:59.096Z",
+   "total": 18,
+   "min": 232,
+   "hits": [
+    "LocalColdDamage"
+   ]
+  },
+  "Replica Mistwall": {
+   "at": "2026-12-20T04:44:10.479Z",
+   "total": 3,
+   "min": 1430,
+   "hits": []
+  },
+  "Voll's Devotion": {
+   "at": "2026-12-20T04:45:13.291Z",
+   "total": 24,
+   "min": 2153,
+   "hits": []
+  },
+  "Replica Hinekora's Sight": {
+   "at": "2026-12-20T04:45:23.891Z",
+   "total": 1,
+   "min": 956,
+   "hits": []
+  },
+  "The Eternity Shroud": {
+   "at": "2026-12-20T04:46:05.832Z",
+   "total": 11,
+   "min": 2459,
+   "hits": []
+  },
+  "Redblade Banner": {
+   "at": "2026-12-20T04:46:37.491Z",
+   "total": 10,
+   "min": 1525,
+   "hits": []
+  },
+  "Replica Quill Rain": {
+   "at": "2026-12-20T04:46:48.012Z",
+   "total": 2,
+   "min": 325,
+   "hits": []
+  },
+  "Null's Inclination": {
+   "at": "2026-12-20T04:47:58.042Z",
+   "total": 125,
+   "min": 200,
+   "hits": []
+  },
+  "Kaom's Primacy": {
+   "at": "2026-12-20T04:48:50.556Z",
+   "total": 35,
+   "min": 663,
+   "hits": []
+  },
+  "Kitava's Feast": {
+   "at": "2026-12-20T04:49:01.341Z",
+   "total": 6,
+   "min": 5177,
+   "hits": []
+  },
+  "Kaom's Command": {
+   "at": "2026-12-20T04:49:11.634Z",
+   "total": 0,
+   "min": 1764,
+   "hits": []
+  },
+  "Doomsower": {
+   "at": "2026-12-20T04:50:14.647Z",
+   "total": 67,
+   "min": 199,
+   "hits": []
+  },
+  "Winds of Change": {
+   "at": "2026-12-20T04:50:25.185Z",
+   "total": 2,
+   "min": 923,
+   "hits": []
+  },
+  "Khatal's Weeping": {
+   "at": "2026-12-20T04:50:35.680Z",
+   "total": 5,
+   "min": 272,
+   "hits": []
+  },
+  "Coward's Legacy": {
+   "at": "2026-12-20T04:50:46.188Z",
+   "total": 3,
+   "min": 2741,
+   "hits": []
+  },
+  "Replica Three-step Assault": {
+   "at": "2026-12-20T04:50:56.858Z",
+   "total": 1,
+   "min": 360,
+   "hits": []
+  },
+  "Fate of the Vaal": {
+   "at": "2026-12-20T04:51:17.614Z",
+   "total": 4,
+   "min": 344,
+   "hits": [
+    "ResoluteTechnique"
+   ]
+  },
+  "Rotblood Promise": {
+   "at": "2026-12-20T04:51:28.222Z",
+   "total": 4,
+   "min": 300,
+   "hits": []
+  },
+  "Heretic's Veil": {
+   "at": "2026-12-20T04:52:31.148Z",
+   "total": 34,
+   "min": 1431,
+   "hits": []
+  },
+  "Arakaali's Fang": {
+   "at": "2026-12-20T04:53:23.686Z",
+   "total": 18,
+   "min": 4616,
+   "hits": []
+  },
+  "The Bane of Hope": {
+   "at": "2026-12-20T04:53:34.357Z",
+   "total": 1,
+   "min": 576,
+   "hits": []
+  },
+  "Survivor's Guilt": {
+   "at": "2026-12-20T04:53:44.770Z",
+   "total": 3,
+   "min": 177,
+   "hits": []
+  },
+  "Replica Twyzel": {
+   "at": "2026-12-20T04:54:06.611Z",
+   "total": 5,
+   "min": 414,
+   "hits": [
+    "UnholyMightOnKillPercentChance"
+   ]
   }
  },
  "pairs": [
@@ -4760,6 +5018,52 @@
    "at": "2026-12-19T10:44:54.664Z"
   },
   {
+   "name": "Vix Lunaris",
+   "type": "Cardinal Round Shield",
+   "slot": "Shield",
+   "sockets": true,
+   "basePrice": 3,
+   "baseListings": 173,
+   "mod": "V2GemLevelCorrupted",
+   "modType": "LocalIncreaseSocketedGemLevel",
+   "text": "+# to Level of Socketed Gems",
+   "tradeId": "implicit.stat_2843100721",
+   "weight": 1000,
+   "pool": 26500,
+   "level": 1,
+   "p": 0.00943396,
+   "breakEven": 380.59,
+   "seen": [
+    7100.7,
+    11834.5
+   ],
+   "cheaper": 0,
+   "at": "2026-12-20T04:38:32.057Z"
+  },
+  {
+   "name": "Replica Volkuur's Guidance",
+   "type": "Zealot Gloves",
+   "slot": "Gloves",
+   "sockets": true,
+   "basePrice": 10,
+   "baseListings": 168,
+   "mod": "V2MaxFrenzyChargesCorrupted",
+   "modType": "MaximumFrenzyCharges",
+   "text": "+# to Maximum Frenzy Charges",
+   "tradeId": "implicit.stat_4078695",
+   "weight": 1000,
+   "pool": 27500,
+   "level": 75,
+   "p": 0.00909091,
+   "breakEven": 1164.96,
+   "seen": [
+    7100.7,
+    35503.5
+   ],
+   "cheaper": 0,
+   "at": "2026-12-20T04:39:24.664Z"
+  },
+  {
    "name": "Olesya's Delight",
    "type": "Cloth Belt",
    "slot": "Belt",
@@ -4855,6 +5159,29 @@
    ],
    "cheaper": 0,
    "at": "2026-12-14T01:53:45.629Z"
+  },
+  {
+   "name": "Replica Twyzel",
+   "type": "Blasting Wand",
+   "slot": "Wand",
+   "sockets": true,
+   "basePrice": 3.4,
+   "baseListings": 141,
+   "mod": "V2UnholyMightOnKillPercentChanceCorrupted",
+   "modType": "UnholyMightOnKillPercentChance",
+   "text": "#% chance to gain Unholy Might for 3 seconds on Kill",
+   "tradeId": "implicit.stat_3562211447",
+   "weight": 1000,
+   "pool": 17250,
+   "level": 1,
+   "p": 0.01449275,
+   "breakEven": 275.34,
+   "seen": [
+    2366.9,
+    5917.25
+   ],
+   "cheaper": 0,
+   "at": "2026-12-20T04:54:06.610Z"
   },
   {
    "name": "The Felbog Fang",
@@ -4954,6 +5281,29 @@
    "at": "2026-12-19T22:45:15.952Z"
   },
   {
+   "name": "The Burden of Shadows",
+   "type": "Primordial Staff",
+   "slot": "Staff",
+   "sockets": true,
+   "basePrice": 5.1,
+   "baseListings": 168,
+   "mod": "V2ChanceToGainPowerChargeOnCritCorrupted",
+   "modType": "PowerChargeOnCriticalStrikeChance",
+   "text": "#% chance to gain a Power Charge on Critical Strike",
+   "tradeId": "implicit.stat_3814876985",
+   "weight": 1000,
+   "pool": 24250,
+   "level": 1,
+   "p": 0.01030928,
+   "breakEven": 551.98,
+   "seen": [
+    1893.52,
+    9467.6
+   ],
+   "cheaper": 0,
+   "at": "2026-12-20T04:40:59.781Z"
+  },
+  {
    "name": "The Queller of Minds",
    "type": "Nameless Ring",
    "slot": "Ring",
@@ -5022,6 +5372,29 @@
    ],
    "cheaper": 0,
    "at": "2026-12-19T04:23:09.681Z"
+  },
+  {
+   "name": "Witchhunter's Judgment",
+   "type": "Highborn Staff",
+   "slot": "Staff",
+   "sockets": true,
+   "basePrice": 1,
+   "baseListings": 166,
+   "mod": "V2LocalAddedColdDamage2hCorrupted1",
+   "modType": "LocalColdDamage",
+   "text": "Adds # to # Cold Damage",
+   "tradeId": "implicit.stat_1037193709",
+   "weight": 1000,
+   "pool": 24250,
+   "level": 1,
+   "p": 0.01030928,
+   "breakEven": 154.28,
+   "seen": [
+    1183.45,
+    2366.9
+   ],
+   "cheaper": 0,
+   "at": "2026-12-20T04:43:59.096Z"
   },
   {
    "name": "The Devouring Diadem",
@@ -5169,6 +5542,29 @@
    ],
    "cheaper": 0,
    "at": "2026-12-19T22:42:24.943Z"
+  },
+  {
+   "name": "Brinerot Mark",
+   "type": "Unset Ring",
+   "slot": "Ring",
+   "sockets": false,
+   "basePrice": 2,
+   "baseListings": 174,
+   "mod": "V2ChaosResistanceCorrupted",
+   "modType": "ChaosResistance",
+   "text": "+#% to Chaos Resistance",
+   "tradeId": "implicit.stat_2923486259",
+   "weight": 500,
+   "pool": 31400,
+   "level": 1,
+   "p": 0.00398089,
+   "breakEven": 650.73,
+   "seen": [
+    4733.8,
+    7810.77
+   ],
+   "cheaper": 0,
+   "at": "2026-12-20T04:38:11.047Z"
   },
   {
    "name": "The Golden Rule",
@@ -5582,6 +5978,29 @@
    "at": "2026-12-14T01:53:24.697Z"
   },
   {
+   "name": "The Burden of Shadows",
+   "type": "Primordial Staff",
+   "slot": "Staff",
+   "sockets": true,
+   "basePrice": 5.1,
+   "baseListings": 168,
+   "mod": "V2LevelOfSocketedPhysicalGemsCorrupted",
+   "modType": "LocalIncreaseSocketedPhysicalGemLevelCorrupted",
+   "text": "+# to Level of Socketed Physical Gems",
+   "tradeId": "implicit.stat_516565950",
+   "weight": 750,
+   "pool": 24250,
+   "level": 1,
+   "p": 0.00773196,
+   "breakEven": 735.97,
+   "seen": [
+    3550.35,
+    4733.8
+   ],
+   "cheaper": 1,
+   "at": "2026-12-20T04:41:10.984Z"
+  },
+  {
    "name": "Grace of the Goddess",
    "type": "Prophecy Wand",
    "slot": "Wand",
@@ -5677,6 +6096,32 @@
    "at": "2026-12-19T10:36:49.255Z"
   },
   {
+   "name": "Replica Voidwalker",
+   "type": "Murder Boots",
+   "slot": "Boots",
+   "sockets": true,
+   "basePrice": 5,
+   "baseListings": 166,
+   "mod": "V2ActionSpeedCorrupted",
+   "modType": "ActionSpeedImplicit",
+   "text": "#% increased Action Speed",
+   "tradeId": "implicit.stat_2878959938",
+   "weight": 250,
+   "pool": 21500,
+   "level": 75,
+   "p": 0.00290698,
+   "breakEven": 1923.13,
+   "seen": [
+    11834.5,
+    11834.5,
+    23669,
+    23669,
+    33136.6
+   ],
+   "cheaper": 0,
+   "at": "2026-12-20T04:42:03.577Z"
+  },
+  {
    "name": "Ancient Skull",
    "type": "Bone Helmet",
    "slot": "Helmet",
@@ -5751,6 +6196,29 @@
    "at": "2026-12-17T22:44:12.529Z"
   },
   {
+   "name": "Replica Tasalio's Sign",
+   "type": "Sapphire Ring",
+   "slot": "Ring",
+   "sockets": false,
+   "basePrice": 10,
+   "baseListings": 179,
+   "mod": "V2CannotBePoisonedCorrupted",
+   "modType": "CannotBePoisoned",
+   "text": "Cannot be Poisoned",
+   "tradeId": "implicit.stat_3835551335",
+   "weight": 1000,
+   "pool": 31400,
+   "level": 40,
+   "p": 0.00796178,
+   "breakEven": 1330.17,
+   "seen": [
+    5917.25,
+    7100.7
+   ],
+   "cheaper": 1,
+   "at": "2026-12-20T04:33:16.240Z"
+  },
+  {
    "name": "Arn's Anguish",
    "type": "Cloth Belt",
    "slot": "Belt",
@@ -5775,6 +6243,29 @@
    ],
    "cheaper": 0,
    "at": "2026-12-13T13:46:55.399Z"
+  },
+  {
+   "name": "Fate of the Vaal",
+   "type": "Gemstone Sword",
+   "slot": "One Handed Sword",
+   "sockets": true,
+   "basePrice": 5,
+   "baseListings": 145,
+   "mod": "V2ResoluteTechniqueCorrupted",
+   "modType": "ResoluteTechnique",
+   "text": "Resolute Technique",
+   "tradeId": "implicit.stat_3943945975",
+   "weight": 1000,
+   "pool": 10250,
+   "level": 40,
+   "p": 0.02439024,
+   "breakEven": 229.21,
+   "seen": [
+    946.76,
+    1183.45
+   ],
+   "cheaper": 1,
+   "at": "2026-12-20T04:51:17.614Z"
   },
   {
    "name": "Architect's Hand",
@@ -5899,6 +6390,32 @@
    ],
    "cheaper": 0,
    "at": "2026-12-18T04:41:42.517Z"
+  },
+  {
+   "name": "Replica Voidwalker",
+   "type": "Murder Boots",
+   "slot": "Boots",
+   "sockets": true,
+   "basePrice": 5,
+   "baseListings": 166,
+   "mod": "V2AllResistancesCorrupted",
+   "modType": "AllResistancesCorrupted",
+   "text": "+#% to all Elemental Resistances",
+   "tradeId": "implicit.stat_2901986750",
+   "weight": 1000,
+   "pool": 21500,
+   "level": 1,
+   "p": 0.01162791,
+   "breakEven": 480.78,
+   "seen": [
+    2130.21,
+    2366.9,
+    2366.9,
+    3313.66,
+    3550.35
+   ],
+   "cheaper": 0,
+   "at": "2026-12-20T04:41:53.012Z"
   },
   {
    "name": "Kahuturoa's Certainty",
@@ -6050,6 +6567,31 @@
    ],
    "cheaper": 0,
    "at": "2026-12-19T22:35:14.071Z"
+  },
+  {
+   "name": "Invictus Solaris",
+   "type": "Archon Kite Shield",
+   "slot": "Shield",
+   "sockets": true,
+   "basePrice": 3,
+   "baseListings": 178,
+   "mod": "V2SocketedMinionGemCorrupted",
+   "modType": "LocalIncreaseSocketedMinionGemLevel",
+   "text": "+# to Level of Socketed Minion Gems",
+   "tradeId": "implicit.stat_3604946673",
+   "weight": 1000,
+   "pool": 25500,
+   "level": 20,
+   "p": 0.00980392,
+   "breakEven": 366.23,
+   "seen": [
+    946.76,
+    1656.83,
+    3550.35,
+    4733.8
+   ],
+   "cheaper": 0,
+   "at": "2026-12-20T04:33:58.323Z"
   },
   {
    "name": "Saqawal's Nest",
@@ -7024,6 +7566,29 @@
    ],
    "cheaper": 0,
    "at": "2026-12-18T22:32:56.231Z"
+  },
+  {
+   "name": "The Snowblind Grace",
+   "type": "Zodiac Leather",
+   "slot": "Body Armour",
+   "sockets": true,
+   "basePrice": 2,
+   "baseListings": 170,
+   "mod": "V2ChaosResistanceCorrupted",
+   "modType": "ChaosResistance",
+   "text": "+#% to Chaos Resistance",
+   "tradeId": "implicit.stat_2923486259",
+   "weight": 500,
+   "pool": 20500,
+   "level": 1,
+   "p": 0.00609756,
+   "breakEven": 424.84,
+   "seen": [
+    473.38,
+    1183.45
+   ],
+   "cheaper": 1,
+   "at": "2026-12-20T04:39:03.599Z"
   },
   {
    "name": "Saqawal's Nest",

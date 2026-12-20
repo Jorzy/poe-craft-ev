@@ -288,10 +288,10 @@ function evalMethod(ctx, craft, m) {
   return { m, base, stages, total, est, computed, minChance, flags, complete: base.c != null && !missingInput };
 }
 
-// PoE 2 fractured bases: priced at the cheapest instant-buyout listing – what a new base has to undercut.
+// Fractured bases (both games, instant-buyout searches): priced at the cheapest instant-buyout listing – what a new base has to undercut.
 // Not the sold median: the search also matches finished items, and the dear ones that vanish (sold or
 // delisted) made a 9 div base look like 124.
-const fracMin = (c) => P2 && c.group === "Fractured";
+const fracMin = (c) => c.group === "Fractured";
 
 function evalCraft(ctx, c) {
   const methods = c.methods.map((m) => evalMethod(ctx, c, m));

@@ -67,7 +67,7 @@ export const crafts = [
     id: "p2-stalking-spear-as", name: "Stalking Spear: T2+ % phys + Greater Haste", category: "Weapon", type: "Stalking Spear",
     summary: "Spear for Huntress: magic Stalking Spear with 155%+ increased Physical Damage, Greater Essence of Haste for 23–25% attack speed.",
     baseLabel: "Stalking Spear", buyLabel: "155%+ increased Physical Damage", buy: PHYS,
-    essence: "Greater Essence of Haste", addLabel: "(23–25)% increased Attack Speed", add: { text: "#% increased Attack Speed", min: 23 },
+    essence: "Greater Essence of Haste", addLabel: "(23–25)% increased Attack Speed", add: { text: "#% increased Attack Speed (Local)", min: 23 }, // weapon attack speed is local
   }),
   essence({
     id: "p2-boots-ms-life", name: "Boots: 30%+ movement speed + Greater Body", category: "Boots", tradeCategory: "armour.boots", tier: "$",

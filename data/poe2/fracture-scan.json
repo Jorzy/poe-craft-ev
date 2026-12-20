@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T09:19:08.712Z",
+ "generatedAt": "2026-12-20T10:36:06.305Z",
  "source": "RePoE PoE 2 (repoe-fork.github.io/poe2)",
  "candidates": [
   {
@@ -31,7 +31,7 @@
    "category": "weapon.bow",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Attack Speed",
+   "text": "#% increased Attack Speed (Local)",
    "min": 17,
    "modLabel": "T1 attack speed (17–19, ilvl 37)"
   },
@@ -97,7 +97,7 @@
    "category": "weapon.crossbow",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Attack Speed",
+   "text": "#% increased Attack Speed (Local)",
    "min": 17,
    "modLabel": "T1 attack speed (17–19, ilvl 37)"
   },
@@ -163,7 +163,7 @@
    "category": "weapon.warstaff",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Attack Speed",
+   "text": "#% increased Attack Speed (Local)",
    "min": 26,
    "modLabel": "T1 attack speed (26–28, ilvl 77)"
   },
@@ -229,7 +229,7 @@
    "category": "weapon.spear",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Attack Speed",
+   "text": "#% increased Attack Speed (Local)",
    "min": 26,
    "modLabel": "T1 attack speed (26–28, ilvl 77)"
   },
@@ -306,7 +306,7 @@
    "category": "weapon.onemace",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Attack Speed",
+   "text": "#% increased Attack Speed (Local)",
    "min": 26,
    "modLabel": "T1 attack speed (26–28, ilvl 77)"
   },
@@ -372,7 +372,7 @@
    "category": "weapon.twomace",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Attack Speed",
+   "text": "#% increased Attack Speed (Local)",
    "min": 26,
    "modLabel": "T1 attack speed (26–28, ilvl 77)"
   },
@@ -438,7 +438,7 @@
    "category": "weapon.onesword",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Attack Speed",
+   "text": "#% increased Attack Speed (Local)",
    "min": 26,
    "modLabel": "T1 attack speed (26–28, ilvl 77)"
   },
@@ -504,7 +504,7 @@
    "category": "weapon.twosword",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Attack Speed",
+   "text": "#% increased Attack Speed (Local)",
    "min": 26,
    "modLabel": "T1 attack speed (26–28, ilvl 77)"
   },
@@ -570,7 +570,7 @@
    "category": "weapon.oneaxe",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Attack Speed",
+   "text": "#% increased Attack Speed (Local)",
    "min": 26,
    "modLabel": "T1 attack speed (26–28, ilvl 77)"
   },
@@ -636,7 +636,7 @@
    "category": "weapon.twoaxe",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Attack Speed",
+   "text": "#% increased Attack Speed (Local)",
    "min": 26,
    "modLabel": "T1 attack speed (26–28, ilvl 77)"
   },
@@ -702,7 +702,7 @@
    "category": "weapon.flail",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Attack Speed",
+   "text": "#% increased Attack Speed (Local)",
    "min": 26,
    "modLabel": "T1 attack speed (26–28, ilvl 77)"
   },
@@ -768,7 +768,7 @@
    "category": "weapon.talisman",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Attack Speed",
+   "text": "#% increased Attack Speed (Local)",
    "min": 26,
    "modLabel": "T1 attack speed (26–28, ilvl 77)"
   },
@@ -834,7 +834,7 @@
    "category": "weapon.dagger",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Attack Speed",
+   "text": "#% increased Attack Speed (Local)",
    "min": 26,
    "modLabel": "T1 attack speed (26–28, ilvl 77)"
   },
@@ -1153,7 +1153,7 @@
    "category": "armour.chest",
    "bone": "Preserved Rib",
    "side": "prefix",
-   "text": "#% increased Evasion Rating",
+   "text": "#% increased Evasion Rating (Local)",
    "min": 101,
    "modLabel": "T1 % evasion (101–110, ilvl 75)"
   },
@@ -1164,7 +1164,7 @@
    "category": "armour.chest",
    "bone": "Preserved Rib",
    "side": "prefix",
-   "text": "#% increased Armour",
+   "text": "#% increased Armour (Local)",
    "min": 101,
    "modLabel": "T1 % armour (101–110, ilvl 75)"
   },
@@ -1208,7 +1208,7 @@
    "category": "armour.helmet",
    "bone": "Preserved Rib",
    "side": "prefix",
-   "text": "#% increased Evasion Rating",
+   "text": "#% increased Evasion Rating (Local)",
    "min": 92,
    "modLabel": "T1 % evasion (92–100, ilvl 65)"
   },
@@ -1219,7 +1219,7 @@
    "category": "armour.helmet",
    "bone": "Preserved Rib",
    "side": "prefix",
-   "text": "#% increased Armour",
+   "text": "#% increased Armour (Local)",
    "min": 92,
    "modLabel": "T1 % armour (92–100, ilvl 65)"
   },
@@ -1263,7 +1263,7 @@
    "category": "armour.gloves",
    "bone": "Preserved Rib",
    "side": "prefix",
-   "text": "#% increased Evasion Rating",
+   "text": "#% increased Evasion Rating (Local)",
    "min": 92,
    "modLabel": "T1 % evasion (92–100, ilvl 65)"
   },
@@ -1274,7 +1274,7 @@
    "category": "armour.gloves",
    "bone": "Preserved Rib",
    "side": "prefix",
-   "text": "#% increased Armour",
+   "text": "#% increased Armour (Local)",
    "min": 92,
    "modLabel": "T1 % armour (92–100, ilvl 65)"
   },
@@ -1329,7 +1329,7 @@
    "category": "armour.boots",
    "bone": "Preserved Rib",
    "side": "prefix",
-   "text": "#% increased Evasion Rating",
+   "text": "#% increased Evasion Rating (Local)",
    "min": 92,
    "modLabel": "T1 % evasion (92–100, ilvl 65)"
   },
@@ -1340,7 +1340,7 @@
    "category": "armour.boots",
    "bone": "Preserved Rib",
    "side": "prefix",
-   "text": "#% increased Armour",
+   "text": "#% increased Armour (Local)",
    "min": 92,
    "modLabel": "T1 % armour (92–100, ilvl 65)"
   },

@@ -22,7 +22,9 @@ const REPOE = "https://repoe-fork.github.io/poe2";
 const MODS = {
   "local_physical_damage_+%": ["#% increased Physical Damage", "% phys"],
   "local_minimum_added_physical_damage+local_maximum_added_physical_damage": ["Adds # to # Physical Damage", "flat phys"],
-  "local_attack_speed_+%": ["#% increased Attack Speed", "attack speed"],
+  // weapon attack speed and armour % evasion / % armour are local: trade lists them as "… (Local)", and the plain
+  // text is the global stat – those searches found 0 items until 20 Dec 2026 (armour) or the wrong ones (weapons)
+  "local_attack_speed_+%": ["#% increased Attack Speed (Local)", "attack speed"],
   "local_critical_strike_chance_+%": ["#% increased Critical Hit Chance", "crit chance"],
   "local_critical_strike_multiplier_+": ["#% to Critical Damage Bonus", "crit damage"],
   "projectile_skill_gem_level_+": ["# to Level of all Projectile Skills", "+proj levels"],
@@ -44,8 +46,8 @@ const MODS = {
   "base_maximum_life": ["# to maximum Life", "life"],
   "maximum_life_+%": ["#% increased maximum Life", "% life"],
   "local_energy_shield_+%": ["#% increased Energy Shield", "% ES"],
-  "local_evasion_rating_+%": ["#% increased Evasion Rating", "% evasion"],
-  "local_physical_damage_reduction_rating_+%": ["#% increased Armour", "% armour"],
+  "local_evasion_rating_+%": ["#% increased Evasion Rating (Local)", "% evasion"],
+  "local_physical_damage_reduction_rating_+%": ["#% increased Armour (Local)", "% armour"],
   "base_movement_velocity_+%": ["#% increased Movement Speed", "movement speed"],
   "attack_speed_+%": ["#% increased Attack Speed", "attack speed"],
   "base_spirit_from_equipment": ["# to Spirit", "spirit"],

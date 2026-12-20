@@ -34,8 +34,9 @@ const T = {
 const E = {
   abrasion1: { essence: "Greater Essence of Abrasion", add: { text: "Adds # to # Physical Damage", min: 22 }, label: "Adds (16–24) to (28–42) Physical Damage", family: "flatphys" },
   abrasion2: { essence: "Greater Essence of Abrasion", add: { text: "Adds # to # Physical Damage", min: 28 }, label: "Adds (21–32) to (36–54) Physical Damage", family: "flatphys" },
-  hasteMelee: { essence: "Greater Essence of Haste", add: { text: "#% increased Attack Speed", min: 23 }, label: "(23–25)% increased Attack Speed", family: "as" },
-  hasteRanged: { essence: "Greater Essence of Haste", add: { text: "#% increased Attack Speed", min: 14 }, label: "(14–16)% increased Attack Speed", family: "as" },
+  // on weapons attack speed is local – trade's "(Local)" stat; the plain text is the global one (gloves)
+  hasteMelee: { essence: "Greater Essence of Haste", add: { text: "#% increased Attack Speed (Local)", min: 23 }, label: "(23–25)% increased Attack Speed", family: "as" },
+  hasteRanged: { essence: "Greater Essence of Haste", add: { text: "#% increased Attack Speed (Local)", min: 14 }, label: "(14–16)% increased Attack Speed", family: "as" },
   alacrityWand: { essence: "Greater Essence of Alacrity", add: { text: "#% increased Cast Speed", min: 22 }, label: "(22–24)% increased Cast Speed", family: "cast" },
   alacrityStaff: { essence: "Greater Essence of Alacrity", add: { text: "#% increased Cast Speed", min: 34 }, label: "(34–37)% increased Cast Speed", family: "cast" },
   body100: { essence: "Greater Essence of the Body", add: { text: "# to maximum Life", min: 100 }, label: "+(100–119) to maximum Life", family: "life" },

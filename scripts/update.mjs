@@ -29,7 +29,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { roughProfits, heat, overdue } from "./priority.mjs";
+import { roughProfits, heat, overdue, TARGET_HOURS, setTargetScale, targetScale } from "./priority.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GAME = process.env.GAME === "poe2" ? "poe2" : "poe1";
@@ -606,10 +606,13 @@ export function checkHealth({ entries, profits, tradeUp, tradeError, run, prevLo
   const guide = stat(es.filter((e) => !e.scan)), scan = stat(es.filter((e) => e.scan));
   const never = es.filter((e) => !e.updatedAt && !e.attemptedAt).length;
   // a 429 only means the run hit GGG's limit before that search – it is retried, not broken
-  const errors = es.filter((e) => e.error && !/^429|limit for 6 h/.test(e.error)).length;
+  // nor is a 5xx (GGG's servers had 502s on 19–20 Dec 2026): both are retried on the next run
+  const errors = es.filter((e) => e.error && !/^429|limit for 6 h|^(search )?5\d\d/.test(e.error)).length;
   const log = [...(prevLog || []), { at: new Date(now).toISOString(), mode: run.mode, budget: run.budget, done: run.done, stoppedBy: run.stoppedBy, ...(run.rate ? { rate: run.rate } : {}) }].slice(-48);
   const recent = log.slice(-8);
-  const stopped = recent.filter((r) => r.stoppedBy === "6h limit" || r.stoppedBy === "429").length;
+  // a run that used (nearly) its whole budget before the 429 is sized right – PoE 2's budget is set at the limit,
+  // so it ends on a 429 most runs; only stops well short of the budget mean more is asked than the limit allows
+  const stopped = recent.filter((r) => (r.stoppedBy === "6h limit" || r.stoppedBy === "429") && (r.done ?? 0) < 0.7 * (r.budget || Infinity)).length;
   const messages = [];
   let level = "ok";
   const raise = (l, m) => { messages.push(m); if (l === "bad" || level === "ok") level = l; };
@@ -622,7 +625,7 @@ export function checkHealth({ entries, profits, tradeUp, tradeError, run, prevLo
   else if (never > Math.max(5, es.length * 0.1) && recent.filter((r) => r.done > 0).length >= 4) raise("warn", `${never} new searches still waiting after several runs`);
   if (errors > Math.max(3, es.length * 0.05)) raise("warn", `${errors} searches failed on their last try`);
   if (stopped >= 6) raise("warn", `${stopped} of the last ${recent.length} runs stopped at GGG's search limit – more is asked than the limit allows`);
-  return { summary: { level, messages, at: new Date(now).toISOString(), guide, scan, never, errors, stoppedRecently: stopped, run }, log };
+  return { summary: { level, messages, at: new Date(now).toISOString(), guide, scan, never, errors, stoppedRecently: stopped, targetScale: targetScale(), run }, log };
 }
 
 // Stores a search result on its entry, with the sales estimated since the last look.
@@ -790,6 +793,7 @@ async function main() {
 
   let curMap = null;
   let profitsAll = null;
+  let guideScale = 1; // craft-target stretch for the health check (set with the queue)
   const runInfo = { mode: process.env.RUN_MODE || null, budget: 0, done: 0, stoppedBy: null, fill: false };
   if (tradeUp) {
     try {
@@ -809,6 +813,23 @@ async function main() {
     const profits = profitsAll = roughProfits({ crafts, recipes: craftsJson.recipes, fallbackPrices: craftsJson.fallbackPrices, prices, bases, entries, roleKey: (id, role) => roleKeys[`${id}|${role}`], ninjaKeyOf });
     const tNow = Date.now();
     const kind = new Map(Object.values(entries).map((e) => [e, heat(e, profits)]));
+    // Stretch the target ages to what GGG's limit allows (see priority.mjs): searches a day the targets ask for
+    // – craft searches one each, scan groups ~1.5 each (one search prices a group, sometimes a round more) –
+    // against the run budget × runs a day, half for each side (the queue splits a run about that way).
+    {
+      const runsPerDay = Number(process.env.RUNS_PER_DAY || 48);
+      const half = (TRADE_BUDGET * runsPerDay * 0.85) / 2;
+      const tgt = (e) => TARGET_HOURS[e.scan ? "scan" : "guide"][kind.get(e)];
+      const guideDemand = Object.values(entries).filter((e) => !e.scan).reduce((a, e) => a + 24 / tgt(e), 0);
+      const scanGroups = new Map();
+      for (const [k, e] of Object.entries(entries)) if (e.scan) { const g = groupKey(e.body) ?? `single:${k}`; scanGroups.set(g, Math.min(scanGroups.get(g) ?? Infinity, tgt(e))); }
+      const scanDemand = [...scanGroups.values()].reduce((a, t) => a + (1.5 * 24) / t, 0);
+      // The scan's stretch applies to the queue too; the craft searches keep their own targets in the queue (they go
+      // first – fresh craft prices matter most) and only the health check judges them by the stretched ones.
+      guideScale = +Math.max(1, guideDemand / half).toFixed(2);
+      setTargetScale({ guide: 1, scan: +Math.max(1, scanDemand / half).toFixed(2) });
+      log(`Targets: craft searches ask ${Math.round(guideDemand)}/day, scan ${Math.round(scanDemand)}/day, GGG's limit gives ~${Math.round(half * 2)} – scan targets × ${targetScale().scan}, craft targets × ${guideScale} for the health check`);
+    }
     // A search that has never been priced because GGG answered 429 counts as due (overdue ≥ 1.5), but no more: on
     // 18 Dec 2026 it was put first (overdue 100) so 90 new fracture searches wouldn't wait 16 h – then the same two
     // fracture groups hit the 429 again every run and took the whole scan quota for two days (5 scan prices a day,
@@ -933,6 +954,7 @@ async function main() {
     log(`Scan: ${groupsDone} groups, ${scanDone} searches`);
     runInfo.done = done;
   }
+  setTargetScale({ guide: guideScale });
   const health = checkHealth({ entries, profits: profitsAll, tradeUp: tradeUp && !!curMap, tradeError, run: runInfo, prevLog: prev?.healthLog || [] });
   log(`Health: ${health.summary.level}${health.summary.messages.length ? ` – ${health.summary.messages.join("; ")}` : ""}`);
 

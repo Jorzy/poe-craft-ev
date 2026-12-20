@@ -561,7 +561,7 @@ function selfFracture(craftId) {
 // The update's own health check (scripts/update.mjs, checkHealth): a warning when prices fall behind
 function healthHtml(h) {
   if (!h || h.level === "ok") return "";
-  const tip = `Craft searches: median age ${h.guide?.ageP50} h (${h.guide?.overdueP50}× target). Scan: oldest ${h.scan?.ageMax} h. Never run: ${h.never}. Failed: ${h.errors}. Runs stopped at GGG's limit lately: ${h.stoppedRecently}. Checked ${ago(h.at)}.`;
+  const tip = `Craft searches: median age ${h.guide?.ageP50} h (${h.guide?.overdueP50}× target). Scan: oldest ${h.scan?.ageMax} h. Never run: ${h.never}. Failed: ${h.errors}. Runs stopped at GGG's limit lately: ${h.stoppedRecently}.${h.targetScale && (h.targetScale.guide > 1 || h.targetScale.scan > 1) ? ` Target ages stretched to fit GGG's limit: craft ×${h.targetScale.guide}, scan ×${h.targetScale.scan}.` : ""} Checked ${ago(h.at)}.`;
   return `<div class="${h.level === "bad" ? "bad" : "warnline"}" title="${esc(tip)}">⚠ ${esc(h.messages.join("; "))}</div>`;
 }
 

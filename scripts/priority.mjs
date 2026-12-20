@@ -20,6 +20,15 @@ export const TARGET_HOURS = {
   scan: { hot: 3, warm: 8, unknown: 6, cold: 22 },
 };
 
+// The targets above assume ~576 searches per 6 h (PoE 1). PoE 2's trade2 allows ~11 per run (~530 a day) for
+// ~420 searches, so the targets couldn't all be met and every night some health check failed (the owner, 20 Dec
+// 2026: "something went wrong with the scans every single night"). update.mjs works out each run how many
+// searches a day the targets ask for against what GGG's limit gives and stretches the targets by that factor
+// (never below 1), separately for craft and scan searches: the scan's queue and health use it, the craft searches only in the health check.
+const SCALE = { guide: 1, scan: 1 };
+export function setTargetScale(s) { Object.assign(SCALE, s); }
+export function targetScale() { return { ...SCALE }; }
+
 const chanceNum = (c) => {
   if (typeof c === "number") return c;
   const m = String(c).match(/^\s*([\d.]+)\s*\/\s*([\d.]+)\s*$/);
@@ -110,5 +119,6 @@ export function heat(entry, profits) {
 export function overdue(entry, kind, now = Date.now()) {
   const seen = entry.updatedAt || entry.attemptedAt;
   if (!seen) return Infinity;
-  return (now - Date.parse(seen)) / 36e5 / TARGET_HOURS[entry.scan ? "scan" : "guide"][kind];
+  const k = entry.scan ? "scan" : "guide";
+  return (now - Date.parse(seen)) / 36e5 / (TARGET_HOURS[k][kind] * SCALE[k]);
 }

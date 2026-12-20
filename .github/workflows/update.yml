@@ -212,7 +212,7 @@ jobs:
           # never fail the run over this: a disabled ticker (the documented way to stop it) is fine
           state=$(gh api "repos/${{ github.repository }}/actions/workflows/ticker.yml" --jq .state || echo unknown)
           if [ "$state" != "active" ]; then echo "Ticker is $state – leaving it alone"; exit 0; fi
-          active=$(gh run list --repo "${{ github.repository }}" --workflow ticker.yml --limit 10 --json status --jq '[.[] | select(.status != "completed")] | length' || echo 1)
+          active=$(gh run list --repo "${{ github.repository }}" --workflow ticker.yml --limit 10 --json status,event --jq '[.[] | select(.status != "completed" and .event != "schedule")] | length' || echo 1)
           if [ "$active" = "0" ]; then
             echo "No ticker running – starting one"
             gh workflow run ticker.yml --repo "${{ github.repository }}" --ref main || echo "Could not start the ticker"

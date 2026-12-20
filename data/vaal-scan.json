@@ -1,9 +1,9 @@
 {
  "source": "RePoE 3.30.0.6",
  "league": "Covens",
- "generatedAt": "2026-12-20T04:54:06.611Z",
- "candidates": 817,
- "covered": 770,
+ "generatedAt": "2026-12-20T10:46:23.765Z",
+ "candidates": 820,
+ "covered": 816,
  "screened": {
   "Shavronne's Wrappings": {
    "at": "2026-12-10T13:13:05.529Z",
@@ -4870,9 +4870,362 @@
    "hits": [
     "UnholyMightOnKillPercentChance"
    ]
+  },
+  "The Yielding Mortality": {
+   "at": "2026-12-20T10:25:21.908Z",
+   "total": 32,
+   "min": 8859,
+   "hits": []
+  },
+  "Craiceann's Carapace": {
+   "at": "2026-12-20T10:25:42.964Z",
+   "total": 4,
+   "min": 2200,
+   "hits": [
+    "LocalIncreaseSocketedGemLevel"
+   ]
+  },
+  "Craiceann's Pincers": {
+   "at": "2026-12-20T10:25:53.569Z",
+   "total": 1,
+   "min": 476,
+   "hits": []
+  },
+  "The Formless Inferno": {
+   "at": "2026-12-20T10:26:03.927Z",
+   "total": 1,
+   "min": 3478,
+   "hits": []
+  },
+  "Kintsugi": {
+   "at": "2026-12-20T10:27:06.883Z",
+   "total": 29,
+   "min": 970,
+   "hits": []
+  },
+  "The Rat Cage": {
+   "at": "2026-12-20T10:28:10.028Z",
+   "total": 96,
+   "min": 232,
+   "hits": []
+  },
+  "Hand of Thought and Motion": {
+   "at": "2026-12-20T10:29:12.919Z",
+   "total": 27,
+   "min": 271,
+   "hits": [
+    "PowerChargeOnCriticalStrikeChance"
+   ]
+  },
+  "Infernal Mantle": {
+   "at": "2026-12-20T10:30:16.744Z",
+   "total": 113,
+   "min": 355,
+   "hits": []
+  },
+  "Replica Primordial Might": {
+   "at": "2026-12-20T10:30:48.340Z",
+   "total": 4,
+   "min": 490,
+   "hits": [
+    "IncreasedDamage",
+    "CorruptedBloodImmunity"
+   ]
+  },
+  "Saqawal's Flock": {
+   "at": "2026-12-20T10:30:59.036Z",
+   "total": 4,
+   "min": 647,
+   "hits": []
+  },
+  "Replica Grip of the Council": {
+   "at": "2026-12-20T10:31:10.479Z",
+   "total": 3,
+   "min": 641,
+   "hits": []
+  },
+  "Replica Lioneye's Paws": {
+   "at": "2026-12-20T10:31:21.014Z",
+   "total": 1,
+   "min": 372,
+   "hits": []
+  },
+  "Sudden Dawn": {
+   "at": "2026-12-20T10:31:31.417Z",
+   "total": 5,
+   "min": 481,
+   "hits": []
+  },
+  "Khatal's Geyser": {
+   "at": "2026-12-20T10:31:41.847Z",
+   "total": 1,
+   "min": 3828,
+   "hits": []
+  },
+  "Redblade Band": {
+   "at": "2026-12-20T10:31:52.364Z",
+   "total": 4,
+   "min": 487,
+   "hits": []
+  },
+  "Replica Hyrri's Ire": {
+   "at": "2026-12-20T10:32:03.450Z",
+   "total": 1,
+   "min": 2569,
+   "hits": []
+  },
+  "Replica Malachai's Artifice": {
+   "at": "2026-12-20T10:32:34.324Z",
+   "total": 3,
+   "min": 355,
+   "hits": [
+    "IncreasedStrengthIntelligenceCorrupted",
+    "IncreasedDexterityStrengthCorrupted"
+   ]
+  },
+  "Garukhan's Flight": {
+   "at": "2026-12-20T10:33:27.046Z",
+   "total": 14,
+   "min": 5584,
+   "hits": []
+  },
+  "Replica Leer Cast": {
+   "at": "2026-12-20T10:33:37.868Z",
+   "total": 2,
+   "min": 614,
+   "hits": []
+  },
+  "Steelworm": {
+   "at": "2026-12-20T10:33:48.120Z",
+   "total": 1,
+   "min": 368,
+   "hits": []
+  },
+  "Replica Tempestuous Steel": {
+   "at": "2026-12-20T10:33:58.560Z",
+   "total": 1,
+   "min": 178,
+   "hits": []
+  },
+  "Replica Bloodplay": {
+   "at": "2026-12-20T10:34:09.900Z",
+   "total": 2,
+   "min": 295,
+   "hits": []
+  },
+  "Cowl of the Ceraunophile": {
+   "at": "2026-12-20T10:34:20.354Z",
+   "total": 0,
+   "min": 8806,
+   "hits": []
+  },
+  "Putembo's Valley": {
+   "at": "2026-12-20T10:34:30.754Z",
+   "total": 0,
+   "min": 10152,
+   "hits": []
+  },
+  "Doryani's Catalyst": {
+   "at": "2026-12-20T10:35:02.478Z",
+   "total": 8,
+   "min": 220,
+   "hits": [
+    "GlobalIncreaseColdSpellSkillGemLevel"
+   ]
+  },
+  "Apep's Slumber": {
+   "at": "2026-12-20T10:35:23.357Z",
+   "total": 4,
+   "min": 300,
+   "hits": [
+    "LocalIncreaseSocketedCurseLevelCorrupted"
+   ]
+  },
+  "Replica Winterheart": {
+   "at": "2026-12-20T10:35:34.104Z",
+   "total": 3,
+   "min": 494,
+   "hits": []
+  },
+  "Akoya's Gaze": {
+   "at": "2026-12-20T10:36:36.983Z",
+   "total": 21,
+   "min": 481,
+   "hits": []
+  },
+  "Replica Hyrri's Truth": {
+   "at": "2026-12-20T10:36:47.570Z",
+   "total": 5,
+   "min": 494,
+   "hits": []
+  },
+  "Mjölner": {
+   "at": "2026-12-20T10:37:57.615Z",
+   "total": 45,
+   "min": 854,
+   "hits": []
+  },
+  "The Trickster's Smile": {
+   "at": "2026-12-20T10:38:29.163Z",
+   "total": 7,
+   "min": 481,
+   "hits": [
+    "LocalIncreaseSocketedMinionGemLevel",
+    "LocalIncreaseSocketedCurseLevelCorrupted"
+   ]
+  },
+  "Slavedriver's Hand": {
+   "at": "2026-12-20T10:38:50.196Z",
+   "total": 2,
+   "min": 2621,
+   "hits": [
+    "MaximumFrenzyCharges"
+   ]
+  },
+  "Brinerot Flag": {
+   "at": "2026-12-20T10:39:53.212Z",
+   "total": 22,
+   "min": 300,
+   "hits": []
+  },
+  "Voll's Protector": {
+   "at": "2026-12-20T10:40:56.271Z",
+   "total": 100,
+   "min": 232,
+   "hits": []
+  },
+  "Qotra's Regulator": {
+   "at": "2026-12-20T10:41:07.003Z",
+   "total": 1,
+   "min": 1254,
+   "hits": []
+  },
+  "Craiceann's Chitin": {
+   "at": "2026-12-20T10:41:17.397Z",
+   "total": 2,
+   "min": 481,
+   "hits": []
+  },
+  "Tawhoa's Felling": {
+   "at": "2026-12-20T10:41:27.864Z",
+   "total": 3,
+   "min": 349,
+   "hits": []
+  },
+  "Redblade Tramplers": {
+   "at": "2026-12-20T10:42:30.686Z",
+   "total": 24,
+   "min": 243,
+   "hits": []
+  },
+  "Uul-Netol's Kiss": {
+   "at": "2026-12-20T10:42:41.615Z",
+   "total": 5,
+   "min": 274,
+   "hits": []
+  },
+  "Doedre's Skin": {
+   "at": "2026-12-20T10:43:44.424Z",
+   "total": 47,
+   "min": 970,
+   "hits": []
+  },
+  "The Pandemonius": {
+   "at": "2026-12-20T10:43:54.829Z",
+   "total": 3,
+   "min": 1007,
+   "hits": []
+  },
+  "Replica Bitterdream": {
+   "at": "2026-12-20T10:44:16.632Z",
+   "total": 6,
+   "min": 1273,
+   "hits": [
+    "GainEnduranceChargeOnStunChance"
+   ]
+  },
+  "Replica Advancing Fortress": {
+   "at": "2026-12-20T10:44:37.652Z",
+   "total": 3,
+   "min": 395,
+   "hits": [
+    "FrenzyChargeOnKillChance"
+   ]
+  },
+  "The Desecrated Chalice": {
+   "at": "2026-12-20T10:44:48.346Z",
+   "total": 4,
+   "min": 139,
+   "hits": []
+  },
+  "Night's Hold": {
+   "at": "2026-12-20T10:45:10.382Z",
+   "total": 7,
+   "min": 323,
+   "hits": [
+    "IncreasedAuraEffectDeterminationCorrupted"
+   ]
+  },
+  "The Brine Crown": {
+   "at": "2026-12-20T10:45:21.072Z",
+   "total": 5,
+   "min": 7640,
+   "hits": []
+  },
+  "Rigwald's Quills": {
+   "at": "2026-12-20T10:46:23.765Z",
+   "total": 38,
+   "min": 1440,
+   "hits": []
   }
  },
  "pairs": [
+  {
+   "name": "Apep's Slumber",
+   "type": "Vaal Spirit Shield",
+   "slot": "Shield",
+   "sockets": true,
+   "basePrice": 1,
+   "baseListings": 120,
+   "mod": "V2SocketedCurseGemCorrupted",
+   "modType": "LocalIncreaseSocketedCurseLevelCorrupted",
+   "text": "+# to Level of Socketed Curse Gems",
+   "tradeId": "implicit.stat_3691695237",
+   "weight": 1000,
+   "pool": 26500,
+   "level": 20,
+   "p": 0.00943396,
+   "breakEven": 199.62,
+   "seen": [
+    23568,
+    25689.12
+   ],
+   "cheaper": 0,
+   "at": "2026-12-20T10:35:23.357Z"
+  },
+  {
+   "name": "The Trickster's Smile",
+   "type": "Visored Sallet",
+   "slot": "Helmet",
+   "sockets": true,
+   "basePrice": 2,
+   "baseListings": 115,
+   "mod": "V2SocketedCurseGemCorrupted",
+   "modType": "LocalIncreaseSocketedCurseLevelCorrupted",
+   "text": "+# to Level of Socketed Curse Gems",
+   "tradeId": "implicit.stat_3691695237",
+   "weight": 1000,
+   "pool": 27750,
+   "level": 20,
+   "p": 0.00900901,
+   "breakEven": 320.04,
+   "seen": [
+    2121.12,
+    35352
+   ],
+   "cheaper": 0,
+   "at": "2026-12-20T10:38:29.163Z"
+  },
   {
    "name": "Tecrod's Gaze",
    "type": "Murderous Eye Jewel",
@@ -5207,6 +5560,75 @@
    "at": "2026-12-16T22:18:10.202Z"
   },
   {
+   "name": "Doryani's Catalyst",
+   "type": "Vaal Sceptre",
+   "slot": "One Handed Mace",
+   "sockets": true,
+   "basePrice": 1.6,
+   "baseListings": 121,
+   "mod": "V2GlobalIncreaseColdSpellSkillGemLevelCorrupted",
+   "modType": "GlobalIncreaseColdSpellSkillGemLevel",
+   "text": "+# to Level of all Cold Spell Skill Gems",
+   "tradeId": "implicit.stat_2254480358",
+   "weight": 250,
+   "pool": 14750,
+   "level": 1,
+   "p": 0.00423729,
+   "breakEven": 586.04,
+   "seen": [
+    471.36,
+    11784
+   ],
+   "cheaper": 1,
+   "at": "2026-12-20T10:35:02.478Z"
+  },
+  {
+   "name": "Replica Malachai's Artifice",
+   "type": "Unset Ring",
+   "slot": "Ring",
+   "sockets": false,
+   "basePrice": 1,
+   "baseListings": 128,
+   "mod": "V2IncreasedStrengthIntelligenceCorrupted_",
+   "modType": "IncreasedStrengthIntelligenceCorrupted",
+   "text": "#% increased Strength",
+   "tradeId": "implicit.stat_734614379",
+   "weight": 1000,
+   "pool": 31400,
+   "level": 1,
+   "p": 0.00796178,
+   "breakEven": 236.53,
+   "seen": [
+    2828.16,
+    4713.6
+   ],
+   "cheaper": 0,
+   "at": "2026-12-20T10:32:23.831Z"
+  },
+  {
+   "name": "Replica Malachai's Artifice",
+   "type": "Unset Ring",
+   "slot": "Ring",
+   "sockets": false,
+   "basePrice": 1,
+   "baseListings": 128,
+   "mod": "V2IncreasedDexterityStrengthCorrupted",
+   "modType": "IncreasedDexterityStrengthCorrupted",
+   "text": "#% increased Dexterity",
+   "tradeId": "implicit.stat_4139681126",
+   "weight": 1000,
+   "pool": 31400,
+   "level": 1,
+   "p": 0.00796178,
+   "breakEven": 236.53,
+   "seen": [
+    2828.16,
+    4713.6
+   ],
+   "cheaper": 0,
+   "at": "2026-12-20T10:32:34.324Z"
+  },
+  {
    "name": "Ceaseless Feast",
    "type": "Spiked Gloves",
    "slot": "Gloves",
@@ -5520,6 +5942,30 @@
    "at": "2026-12-13T10:28:28.540Z"
   },
   {
+   "name": "Craiceann's Carapace",
+   "type": "Golden Plate",
+   "slot": "Body Armour",
+   "sockets": true,
+   "basePrice": 17,
+   "baseListings": 141,
+   "mod": "V2GemLevelCorrupted",
+   "modType": "LocalIncreaseSocketedGemLevel",
+   "text": "+# to Level of Socketed Gems",
+   "tradeId": "implicit.stat_2843100721",
+   "weight": 1000,
+   "pool": 20500,
+   "level": 1,
+   "p": 0.01219512,
+   "breakEven": 1466.42,
+   "seen": [
+    18383.04,
+    18854.4,
+    23568
+   ],
+   "cheaper": 1,
+   "at": "2026-12-20T10:25:42.964Z"
+  },
+  {
    "name": "Hand of Heresy",
    "type": "Martyr Gloves",
    "slot": "Gloves",
@@ -5616,6 +6062,29 @@
    "at": "2026-12-17T22:39:13.814Z"
   },
   {
+   "name": "Night's Hold",
+   "type": "Black Maw Talisman",
+   "slot": "Amulet",
+   "sockets": false,
+   "basePrice": 1,
+   "baseListings": 105,
+   "mod": "V2IncreasedAuraEffectDeterminationCorrupted",
+   "modType": "IncreasedAuraEffectDeterminationCorrupted",
+   "text": "Determination has #% increased Aura Effect",
+   "tradeId": "implicit.stat_3653400807",
+   "weight": 1000,
+   "pool": 28500,
+   "level": 45,
+   "p": 0.00877193,
+   "breakEven": 214.68,
+   "seen": [
+    707.04,
+    2356.8
+   ],
+   "cheaper": 0,
+   "at": "2026-12-20T10:45:10.382Z"
+  },
+  {
    "name": "Coward's Chains",
    "type": "Chain Belt",
    "slot": "Belt",
@@ -5663,6 +6132,31 @@
    "at": "2026-12-19T04:33:26.122Z"
   },
   {
+   "name": "Hand of Thought and Motion",
+   "type": "Imperial Claw",
+   "slot": "Claw",
+   "sockets": true,
+   "basePrice": 2.4,
+   "baseListings": 136,
+   "mod": "V2ChanceToGainPowerChargeOnCritCorrupted",
+   "modType": "PowerChargeOnCriticalStrikeChance",
+   "text": "#% chance to gain a Power Charge on Critical Strike",
+   "tradeId": "implicit.stat_3814876985",
+   "weight": 1000,
+   "pool": 13750,
+   "level": 1,
+   "p": 0.01818182,
+   "breakEven": 180.58,
+   "seen": [
+    471.36,
+    1649.76,
+    1649.76,
+    1885.44
+   ],
+   "cheaper": 0,
+   "at": "2026-12-20T10:28:51.932Z"
+  },
+  {
    "name": "Abhorrent Interrogation",
    "type": "Ambush Mitts",
    "slot": "Gloves",
@@ -5685,6 +6179,29 @@
    ],
    "cheaper": 0,
    "at": "2026-12-19T10:45:47.277Z"
+  },
+  {
+   "name": "Replica Primordial Might",
+   "type": "Crimson Jewel",
+   "slot": "Jewel",
+   "sockets": false,
+   "basePrice": 3,
+   "baseListings": 135,
+   "mod": "V2CorruptedBloodImmunityCorrupted",
+   "modType": "CorruptedBloodImmunity",
+   "text": "Corrupted Blood cannot be inflicted on you",
+   "tradeId": "implicit.stat_1658498488",
+   "weight": 1000,
+   "pool": 21000,
+   "level": 33,
+   "p": 0.01190476,
+   "breakEven": 326.19,
+   "seen": [
+    2356.8,
+    2828.16
+   ],
+   "cheaper": 0,
+   "at": "2026-12-20T10:30:48.340Z"
   },
   {
    "name": "Pledge of Hands",
@@ -5710,6 +6227,29 @@
    ],
    "cheaper": 1,
    "at": "2026-12-17T22:44:44.126Z"
+  },
+  {
+   "name": "The Trickster's Smile",
+   "type": "Visored Sallet",
+   "slot": "Helmet",
+   "sockets": true,
+   "basePrice": 2,
+   "baseListings": 115,
+   "mod": "V2SocketedMinionGemCorrupted",
+   "modType": "LocalIncreaseSocketedMinionGemLevel",
+   "text": "+# to Level of Socketed Minion Gems",
+   "tradeId": "implicit.stat_3604946673",
+   "weight": 1000,
+   "pool": 27750,
+   "level": 20,
+   "p": 0.00900901,
+   "breakEven": 320.04,
+   "seen": [
+    1414.08,
+    2592.48
+   ],
+   "cheaper": 0,
+   "at": "2026-12-20T10:38:18.621Z"
   },
   {
    "name": "Farrul's Pounce",
@@ -5924,6 +6464,29 @@
    ],
    "cheaper": 0,
    "at": "2026-12-19T22:31:25.523Z"
+  },
+  {
+   "name": "Slavedriver's Hand",
+   "type": "Ambush Mitts",
+   "slot": "Gloves",
+   "sockets": true,
+   "basePrice": 15,
+   "baseListings": 114,
+   "mod": "V2MaxFrenzyChargesCorrupted",
+   "modType": "MaximumFrenzyCharges",
+   "text": "+# to Maximum Frenzy Charges",
+   "tradeId": "implicit.stat_4078695",
+   "weight": 1000,
+   "pool": 27500,
+   "level": 75,
+   "p": 0.00909091,
+   "breakEven": 1747.15,
+   "seen": [
+    5892,
+    11784
+   ],
+   "cheaper": 0,
+   "at": "2026-12-20T10:38:50.196Z"
   },
   {
    "name": "Incandescent Heart",
@@ -6194,6 +6757,29 @@
    ],
    "cheaper": 0,
    "at": "2026-12-17T22:44:12.529Z"
+  },
+  {
+   "name": "Replica Bitterdream",
+   "type": "Shadow Sceptre",
+   "slot": "One Handed Mace",
+   "sockets": true,
+   "basePrice": 13.5,
+   "baseListings": 106,
+   "mod": "V2ChanceToGainEnduranceChargeOnStunCorrupted_",
+   "modType": "GainEnduranceChargeOnStunChance",
+   "text": "#% chance to gain an Endurance Charge when you Stun an Enemy",
+   "tradeId": "implicit.stat_1582887649",
+   "weight": 1000,
+   "pool": 14750,
+   "level": 1,
+   "p": 0.016949150000000003,
+   "breakEven": 848.61,
+   "seen": [
+    2356.8,
+    4713.6
+   ],
+   "cheaper": 1,
+   "at": "2026-12-20T10:44:16.632Z"
   },
   {
    "name": "Replica Tasalio's Sign",
@@ -6592,6 +7178,29 @@
    ],
    "cheaper": 0,
    "at": "2026-12-20T04:33:58.323Z"
+  },
+  {
+   "name": "Replica Advancing Fortress",
+   "type": "Gut Ripper",
+   "slot": "Claw",
+   "sockets": true,
+   "basePrice": 3.9,
+   "baseListings": 106,
+   "mod": "V2ChanceToGainFrenzyChargeOnKillCorrupted",
+   "modType": "FrenzyChargeOnKillChance",
+   "text": "#% chance to gain a Frenzy Charge on Kill",
+   "tradeId": "implicit.stat_1826802197",
+   "weight": 1000,
+   "pool": 13750,
+   "level": 1,
+   "p": 0.01818182,
+   "breakEven": 263.08,
+   "seen": [
+    435,
+    1178.4
+   ],
+   "cheaper": 1,
+   "at": "2026-12-20T10:44:37.652Z"
   },
   {
    "name": "Saqawal's Nest",
@@ -7714,6 +8323,29 @@
    ],
    "cheaper": 0,
    "at": "2026-12-19T04:30:59.040Z"
+  },
+  {
+   "name": "Replica Primordial Might",
+   "type": "Crimson Jewel",
+   "slot": "Jewel",
+   "sockets": false,
+   "basePrice": 3,
+   "baseListings": 135,
+   "mod": "V2IncreasedDamageJewelCorrupted___",
+   "modType": "IncreasedDamage",
+   "text": "#% increased Damage",
+   "tradeId": "implicit.stat_2154246560",
+   "weight": 1000,
+   "pool": 21000,
+   "level": 1,
+   "p": 0.01190476,
+   "breakEven": 326.19,
+   "seen": [
+    500,
+    800
+   ],
+   "cheaper": 1,
+   "at": "2026-12-20T10:30:37.663Z"
   },
   {
    "name": "Cerberus Limb",

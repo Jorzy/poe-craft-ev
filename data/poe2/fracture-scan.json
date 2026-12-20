@@ -42,7 +42,7 @@
    "category": "weapon.bow",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Critical Hit Chance",
+   "text": "#% increased Critical Hit Chance (Local)",
    "min": 57,
    "modLabel": "T1 crit chance (57–66, ilvl 73)"
   },
@@ -108,7 +108,7 @@
    "category": "weapon.crossbow",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Critical Hit Chance",
+   "text": "#% increased Critical Hit Chance (Local)",
    "min": 57,
    "modLabel": "T1 crit chance (57–66, ilvl 73)"
   },
@@ -174,7 +174,7 @@
    "category": "weapon.warstaff",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Critical Hit Chance",
+   "text": "#% increased Critical Hit Chance (Local)",
    "min": 57,
    "modLabel": "T1 crit chance (57–66, ilvl 73)"
   },
@@ -240,7 +240,7 @@
    "category": "weapon.spear",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Critical Hit Chance",
+   "text": "#% increased Critical Hit Chance (Local)",
    "min": 57,
    "modLabel": "T1 crit chance (57–66, ilvl 73)"
   },
@@ -317,7 +317,7 @@
    "category": "weapon.onemace",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Critical Hit Chance",
+   "text": "#% increased Critical Hit Chance (Local)",
    "min": 57,
    "modLabel": "T1 crit chance (57–66, ilvl 73)"
   },
@@ -383,7 +383,7 @@
    "category": "weapon.twomace",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Critical Hit Chance",
+   "text": "#% increased Critical Hit Chance (Local)",
    "min": 57,
    "modLabel": "T1 crit chance (57–66, ilvl 73)"
   },
@@ -449,7 +449,7 @@
    "category": "weapon.onesword",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Critical Hit Chance",
+   "text": "#% increased Critical Hit Chance (Local)",
    "min": 57,
    "modLabel": "T1 crit chance (57–66, ilvl 73)"
   },
@@ -515,7 +515,7 @@
    "category": "weapon.twosword",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Critical Hit Chance",
+   "text": "#% increased Critical Hit Chance (Local)",
    "min": 57,
    "modLabel": "T1 crit chance (57–66, ilvl 73)"
   },
@@ -581,7 +581,7 @@
    "category": "weapon.oneaxe",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Critical Hit Chance",
+   "text": "#% increased Critical Hit Chance (Local)",
    "min": 57,
    "modLabel": "T1 crit chance (57–66, ilvl 73)"
   },
@@ -647,7 +647,7 @@
    "category": "weapon.twoaxe",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Critical Hit Chance",
+   "text": "#% increased Critical Hit Chance (Local)",
    "min": 57,
    "modLabel": "T1 crit chance (57–66, ilvl 73)"
   },
@@ -713,7 +713,7 @@
    "category": "weapon.flail",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Critical Hit Chance",
+   "text": "#% increased Critical Hit Chance (Local)",
    "min": 57,
    "modLabel": "T1 crit chance (57–66, ilvl 73)"
   },
@@ -779,7 +779,7 @@
    "category": "weapon.talisman",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Critical Hit Chance",
+   "text": "#% increased Critical Hit Chance (Local)",
    "min": 57,
    "modLabel": "T1 crit chance (57–66, ilvl 73)"
   },
@@ -845,7 +845,7 @@
    "category": "weapon.dagger",
    "bone": "Preserved Jawbone",
    "side": "suffix",
-   "text": "#% increased Critical Hit Chance",
+   "text": "#% increased Critical Hit Chance (Local)",
    "min": 57,
    "modLabel": "T1 crit chance (57–66, ilvl 73)"
   },

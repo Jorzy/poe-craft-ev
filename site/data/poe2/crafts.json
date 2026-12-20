@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T10:36:06.815Z",
+ "generatedAt": "2026-12-20T21:29:24.679Z",
  "recipes": {},
  "fallbackPrices": {},
  "crafts": [
@@ -5578,7 +5578,7 @@
     "mods": [
      {
       "kind": "fractured",
-      "text": "#% increased Critical Hit Chance",
+      "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
     ]
@@ -5594,7 +5594,7 @@
        "fractured": false,
        "mods": [
         {
-         "text": "#% increased Critical Hit Chance",
+         "text": "#% increased Critical Hit Chance (Local)",
          "min": 57
         },
         {
@@ -6058,7 +6058,7 @@
     "mods": [
      {
       "kind": "fractured",
-      "text": "#% increased Critical Hit Chance",
+      "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
     ]
@@ -6074,7 +6074,7 @@
        "fractured": false,
        "mods": [
         {
-         "text": "#% increased Critical Hit Chance",
+         "text": "#% increased Critical Hit Chance (Local)",
          "min": 57
         },
         {
@@ -6538,7 +6538,7 @@
     "mods": [
      {
       "kind": "fractured",
-      "text": "#% increased Critical Hit Chance",
+      "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
     ]
@@ -6554,7 +6554,7 @@
        "fractured": false,
        "mods": [
         {
-         "text": "#% increased Critical Hit Chance",
+         "text": "#% increased Critical Hit Chance (Local)",
          "min": 57
         },
         {
@@ -7018,7 +7018,7 @@
     "mods": [
      {
       "kind": "fractured",
-      "text": "#% increased Critical Hit Chance",
+      "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
     ]
@@ -7034,7 +7034,7 @@
        "fractured": false,
        "mods": [
         {
-         "text": "#% increased Critical Hit Chance",
+         "text": "#% increased Critical Hit Chance (Local)",
          "min": 57
         },
         {
@@ -7578,7 +7578,7 @@
     "mods": [
      {
       "kind": "fractured",
-      "text": "#% increased Critical Hit Chance",
+      "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
     ]
@@ -7594,7 +7594,7 @@
        "fractured": false,
        "mods": [
         {
-         "text": "#% increased Critical Hit Chance",
+         "text": "#% increased Critical Hit Chance (Local)",
          "min": 57
         },
         {
@@ -8058,7 +8058,7 @@
     "mods": [
      {
       "kind": "fractured",
-      "text": "#% increased Critical Hit Chance",
+      "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
     ]
@@ -8074,7 +8074,7 @@
        "fractured": false,
        "mods": [
         {
-         "text": "#% increased Critical Hit Chance",
+         "text": "#% increased Critical Hit Chance (Local)",
          "min": 57
         },
         {
@@ -8538,7 +8538,7 @@
     "mods": [
      {
       "kind": "fractured",
-      "text": "#% increased Critical Hit Chance",
+      "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
     ]
@@ -8554,7 +8554,7 @@
        "fractured": false,
        "mods": [
         {
-         "text": "#% increased Critical Hit Chance",
+         "text": "#% increased Critical Hit Chance (Local)",
          "min": 57
         },
         {
@@ -9018,7 +9018,7 @@
     "mods": [
      {
       "kind": "fractured",
-      "text": "#% increased Critical Hit Chance",
+      "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
     ]
@@ -9034,7 +9034,7 @@
        "fractured": false,
        "mods": [
         {
-         "text": "#% increased Critical Hit Chance",
+         "text": "#% increased Critical Hit Chance (Local)",
          "min": 57
         },
         {
@@ -9498,7 +9498,7 @@
     "mods": [
      {
       "kind": "fractured",
-      "text": "#% increased Critical Hit Chance",
+      "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
     ]
@@ -9514,7 +9514,7 @@
        "fractured": false,
        "mods": [
         {
-         "text": "#% increased Critical Hit Chance",
+         "text": "#% increased Critical Hit Chance (Local)",
          "min": 57
         },
         {
@@ -9978,7 +9978,7 @@
     "mods": [
      {
       "kind": "fractured",
-      "text": "#% increased Critical Hit Chance",
+      "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
     ]
@@ -9994,7 +9994,7 @@
        "fractured": false,
        "mods": [
         {
-         "text": "#% increased Critical Hit Chance",
+         "text": "#% increased Critical Hit Chance (Local)",
          "min": 57
         },
         {
@@ -10458,7 +10458,7 @@
     "mods": [
      {
       "kind": "fractured",
-      "text": "#% increased Critical Hit Chance",
+      "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
     ]
@@ -10474,7 +10474,7 @@
        "fractured": false,
        "mods": [
         {
-         "text": "#% increased Critical Hit Chance",
+         "text": "#% increased Critical Hit Chance (Local)",
          "min": 57
         },
         {
@@ -10938,7 +10938,7 @@
     "mods": [
      {
       "kind": "fractured",
-      "text": "#% increased Critical Hit Chance",
+      "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
     ]
@@ -10954,7 +10954,7 @@
        "fractured": false,
        "mods": [
         {
-         "text": "#% increased Critical Hit Chance",
+         "text": "#% increased Critical Hit Chance (Local)",
          "min": 57
         },
         {
@@ -11418,7 +11418,7 @@
     "mods": [
      {
       "kind": "fractured",
-      "text": "#% increased Critical Hit Chance",
+      "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
     ]
@@ -11434,7 +11434,7 @@
        "fractured": false,
        "mods": [
         {
-         "text": "#% increased Critical Hit Chance",
+         "text": "#% increased Critical Hit Chance (Local)",
          "min": 57
         },
         {

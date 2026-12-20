@@ -25,7 +25,7 @@ const MODS = {
   // weapon attack speed and armour % evasion / % armour are local: trade lists them as "… (Local)", and the plain
   // text is the global stat – those searches found 0 items until 20 Dec 2026 (armour) or the wrong ones (weapons)
   "local_attack_speed_+%": ["#% increased Attack Speed (Local)", "attack speed"],
-  "local_critical_strike_chance_+%": ["#% increased Critical Hit Chance", "crit chance"],
+  "local_critical_strike_chance_+%": ["#% increased Critical Hit Chance (Local)", "crit chance"],
   "local_critical_strike_multiplier_+": ["#% to Critical Damage Bonus", "crit damage"],
   "projectile_skill_gem_level_+": ["# to Level of all Projectile Skills", "+proj levels"],
   "melee_skill_gem_level_+": ["# to Level of all Melee Skills", "+melee levels"],

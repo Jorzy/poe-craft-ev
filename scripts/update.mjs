@@ -223,12 +223,18 @@ export const uniqueKey = (b) => `unique:${b.name}|${b.type}`;
 let STATS = null;
 let STATS_SOURCE = null; // "live" or "saved"
 const USED_STATS = {}; // every "kind::text" → id a spec looked up (build-crafts --check saves them)
+// Local weapon stats whose trade text is the same as the global stat's (trade marks only some as "(Local)"):
+// a spec asks for them with " (Local)" added. PoE 2 weapon crit chance is stat_2375316951 – the first stat with
+// that text is the global one, so the fracture scan searched the wrong mod until 20 Dec 2026 (PoE 1's trade
+// calls them "Global Critical Strike Chance" and "Critical Strike Chance").
+const LOCAL_ALIASES = new Set(["stat_2375316951"]);
 export function setStats(json) {
   STATS = {};
   for (const g of json.result) {
     for (const e of g.entries) {
       const k = `${g.id}::${e.text}`;
       if (!STATS[k]) STATS[k] = e.id;
+      if (LOCAL_ALIASES.has(e.id.split(".").pop()) && !/\(Local\)$/.test(e.text)) STATS[`${k} (Local)`] = e.id;
     }
   }
 }
@@ -615,7 +621,8 @@ export function checkHealth({ entries, profits, tradeUp, tradeError, run, prevLo
   const recent = log.slice(-8);
   // a run that used (nearly) its whole budget before the 429 is sized right – PoE 2's budget is set at the limit,
   // so it ends on a 429 most runs; only stops well short of the budget mean more is asked than the limit allows
-  const stopped = recent.filter((r) => (r.stoppedBy === "6h limit" || r.stoppedBy === "429") && (r.done ?? 0) < 0.7 * (r.budget || Infinity)).length;
+  // a run that waited out a 429 (WAIT_ON_429) and then stopped at the next one used its time as planned: not a stop
+  const stopped = recent.filter((r) => (r.stoppedBy === "6h limit" || r.stoppedBy === "429") && !r.waits && (r.done ?? 0) < 0.7 * (r.budget || Infinity)).length;
   const messages = [];
   let level = "ok";
   const raise = (l, m) => { messages.push(m); if (l === "bad" || level === "ok") level = l; };

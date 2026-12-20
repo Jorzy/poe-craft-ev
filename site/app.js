@@ -131,7 +131,7 @@ function listingStats(vals, indexed, maxAge) {
   const usedFresh = hasAge && freshIdx.length >= MIN_FRESH;
   const v = usedFresh ? freshIdx.map((i) => vals[i]) : vals;
   if (!v.length) return null;
-  return { sell: sellFrom(v), low: v.length >= 3 ? v[1] : v[0], fresh: hasAge ? freshIdx.length : null, usedFresh };
+  return { sell: sellFrom(v), low: v.length >= 3 ? v[1] : v[0], min: v[0], fresh: hasAge ? freshIdx.length : null, usedFresh };
 }
 
 // Estimated sales (see detectSales in scripts/update.mjs): items that vanished from the cheapest
@@ -152,8 +152,8 @@ function liveContext() {
     const vals = entryVals(e);
     const st = e.indexed?.length ? listingStats(vals, e.indexed, SETTINGS.maxAge) : null;
     trade[key] = st
-      ? { sell: st.sell, low: st.low, entry: e, vals, fresh: st.fresh, usedFresh: st.usedFresh, fetched: vals.length }
-      : { sell: e.chaos, low: e.low ?? (vals.length >= 3 ? vals[1] : vals[0] ?? e.chaos), entry: e, vals };
+      ? { sell: st.sell, low: st.low, min: st.min, entry: e, vals, fresh: st.fresh, usedFresh: st.usedFresh, fetched: vals.length }
+      : { sell: e.chaos, low: e.low ?? (vals.length >= 3 ? vals[1] : vals[0] ?? e.chaos), min: vals[0] ?? e.low ?? e.chaos, entry: e, vals };
     trade[key].sales = salesStats(e);
   }
   return { prices: Object.fromEntries(Object.entries(DATA.prices.prices).map(([k, v]) => [k, v.c])), bases: Object.fromEntries(Object.entries(DATA.prices.bases || {}).map(([k, v]) => [k, v?.c ?? null])), trade, live: true };
@@ -288,6 +288,11 @@ function evalMethod(ctx, craft, m) {
   return { m, base, stages, total, est, computed, minChance, flags, complete: base.c != null && !missingInput };
 }
 
+// PoE 2 fractured bases: priced at the cheapest instant-buyout listing – what a new base has to undercut.
+// Not the sold median: the search also matches finished items, and the dear ones that vanish (sold or
+// delisted) made a 9 div base look like 124.
+const fracMin = (c) => P2 && c.group === "Fractured";
+
 function evalCraft(ctx, c) {
   const methods = c.methods.map((m) => evalMethod(ctx, c, m));
   const valid = methods.filter((x) => x.complete);
@@ -296,10 +301,10 @@ function evalCraft(ctx, c) {
   // sellNinja: what the craft makes is priced on poe.ninja (bulk items, e.g. the PoE 2 Reforging Bench)
   // sellNinjaAvg: a random outcome among these, each equally likely – the average poe.ninja price
   const avgOf = (names) => { const v = names.map((n) => ctx.prices[n]).filter((x) => x != null); return v.length >= names.length * 0.8 ? v.reduce((a, x) => a + x, 0) / v.length : null; };
-  const asking = c.sellNinjaAvg ? avgOf(c.sellNinjaAvg) : c.sellNinja ? ctx.prices[c.sellNinja] ?? null : c.group === "Fractured" || c.sellLow ? t?.low : t?.sell;
+  const asking = c.sellNinjaAvg ? avgOf(c.sellNinjaAvg) : c.sellNinja ? ctx.prices[c.sellNinja] ?? null : fracMin(c) ? t?.min ?? t?.low : c.group === "Fractured" || c.sellLow ? t?.low : t?.sell;
   // With enough estimated sales, price from what actually sold instead of what is listed (not for sellLow:
   // what sold from its search includes the better items)
-  const useSold = ctx.live && SETTINGS.useSold && !c.sellLow && t?.sales?.n >= MIN_SALES && t.sales.median != null;
+  const useSold = ctx.live && SETTINGS.useSold && !c.sellLow && !fracMin(c) && t?.sales?.n >= MIN_SALES && t.sales.median != null;
   const raw = useSold ? t.sales.median : asking;
   const sellC = raw != null ? raw * (SETTINGS.sellPct / 100) : null;
   const profit = sellC != null && best.complete ? sellC - best.total : null;
@@ -773,7 +778,7 @@ function detailHtml(r) {
     <p class="small muted">Have the 90% budget before you start; a run that costs more than the sell price is a loss.</p>` : "";
   const recent = r.t?.usedFresh ? ` listed in the last ${SETTINGS.maxAge} days` : "";
   const soldNote = r.sellSrc === "sold" ? `<p class="small">Using the median <strong>sold</strong> price (${r.t.sales.n} estimated sales); listed price ${money(c.group === "Fractured" || c.sellLow ? r.t.low : r.t.sell)}.</p>` : "";
-  const sellNote = c.sellLow ? `2nd cheapest listing${recent} – the search matches any base with these two mods, and the listings above it have better bases or more good mods, so a fresh craft sells at the bottom` : c.group === "Fractured" ? `2nd cheapest listing${recent} (the search also matches finished items on this base)` : `${(r.t?.vals?.length ?? 0) >= 8 ? "lower quartile" : "2nd cheapest"} of the cheapest listings${recent} – a price that sells, not the median ask`;
+  const sellNote = c.sellLow ? `2nd cheapest listing${recent} – the search matches any base with these two mods, and the listings above it have better bases or more good mods, so a fresh craft sells at the bottom` : fracMin(c) ? `cheapest listing${recent} – what a new base has to undercut (not the sold median: the search also matches finished items)` : c.group === "Fractured" ? `2nd cheapest listing${recent} (the search also matches finished items on this base)` : `${(r.t?.vals?.length ?? 0) >= 8 ? "lower quartile" : "2nd cheapest"} of the cheapest listings${recent} – a price that sells, not the median ask`;
   return `
   <tr class="detail"><td colspan="11">
     <div class="detail-grid detail">

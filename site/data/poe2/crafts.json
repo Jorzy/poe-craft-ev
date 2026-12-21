@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T13:11:54.289Z",
+ "generatedAt": "2026-12-21T13:17:19.114Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -1071,10 +1071,10 @@
         ],
         [
          "Incurable Hide",
-         0.55
+         0.841
         ]
        ],
-       "chance": 0.45,
+       "chance": 0.159,
        "est": true
       },
       {
@@ -1256,10 +1256,10 @@
         ],
         [
          "Incurable Hide",
-         0.55
+         0.841
         ]
        ],
-       "chance": 0.45,
+       "chance": 0.159,
        "est": true
       },
       {
@@ -1408,10 +1408,10 @@
         ],
         [
          "Incurable Hide",
-         0.55
+         0.841
         ]
        ],
-       "chance": 0.45,
+       "chance": 0.159,
        "est": true
       },
       {
@@ -1568,10 +1568,10 @@
         ],
         [
          "Incurable Hide",
-         0.55
+         0.841
         ]
        ],
-       "chance": 0.45,
+       "chance": 0.159,
        "est": true
       },
       {

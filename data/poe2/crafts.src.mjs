@@ -355,7 +355,8 @@ function bench() {
 // also removed"), so with two marks and one good prefix it hits a mark 2 times in 3 (the owner's "gamble"). Finish:
 // Greater Exalted Orb + Omen of Greater Exaltation (2 mods), Incurable Hide on the bad mods, Reforging Bench (each
 // mark becomes a random fractured mod – one reforge per item).
-// Estimates (est): 45 % per desecration to reveal armour or life at tier 3+ (the owner, from Craft of Exile); a miss
+// Estimates (est): 15.9 % per desecration to reveal armour or life at tier 3+ (the owner, Craft of Exile – first read
+// as 45 %, corrected the same day); only Incurable Hide is used (Undying Hide isn't worth it, the owner); a miss
 // costs a Hide; ~2 Hides on the last step. The bench itself seems free (no source gives a cost). Not modelled: the
 // slot limit (after two misses the next prefix try is the 2/3 gamble) and how good the reforged mods are.
 // The owner wants the cheaper of two finished outcomes as the sell price – each is its own row (armour + life,
@@ -371,7 +372,7 @@ function forge() {
   const LIFE = (min) => ({ id: "pseudo.pseudo_total_life", text: "+# total maximum Life", min });
   const RES = { id: "pseudo.pseudo_total_elemental_resistance", text: "+#% total Elemental Resistance", min: 28 };
   const stages = [
-    { label: "Desecrate a prefix (Preserved Rib + Omen of Sinistral Necromancy), best of 3, until armour or life tier 3+ – a miss gets an Incurable Hide and another try", cost: [["Preserved Rib", 1], ["Omen of Sinistral Necromancy", 1], ["Incurable Hide", 0.55]], chance: 0.45, est: true },
+    { label: "Desecrate a prefix (Preserved Rib + Omen of Sinistral Necromancy), best of 3, until armour or life tier 3+ – a miss gets an Incurable Hide and another try", cost: [["Preserved Rib", 1], ["Omen of Sinistral Necromancy", 1], ["Incurable Hide", 0.841]], chance: 0.159, est: true },
     { label: "Greater Exalted Orb + Omen of Greater Exaltation (2 more mods)", cost: [["Greater Exalted Orb", 1], ["Omen of Greater Exaltation", 1]], chance: 1 },
     { label: "Incurable Hide on the bad mods (~2) + Reforging Bench – each mark becomes a random fractured mod", cost: [["Incurable Hide", 2]], chance: 1, est: true },
   ];

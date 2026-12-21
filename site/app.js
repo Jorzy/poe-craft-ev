@@ -495,11 +495,12 @@ const CATEGORY_NAMES = {
 // "+# to Level of all Spell Skill Gems", min 1 -> "+1 to Level of all Spell Skill Gems";
 // "#% increased Projectile Speed", min 42 -> "42% increased Projectile Speed" + a "min" tag
 function modLine(m) {
+  if (m.text == null) return String(m.id || "?"); // a mod given only by its trade id
   const text = m.text.replace(/ \(Local\)$/, "");
   if (m.min == null || (m.text.match(/#/g) || []).length > 1) return text;
   return text.replace("#", String(m.min));
 }
-const hasMin = (m) => m.min != null && m.min > 1 && (m.text.match(/#/g) || []).length === 1;
+const hasMin = (m) => m.min != null && m.min > 1 && m.text != null && (m.text.match(/#/g) || []).length === 1;
 
 // Lines for the item tooltip: [text, kind] where kind = searched | fractured | either | notable | expected
 function describeItem(c) {
@@ -515,6 +516,8 @@ function describeItem(c) {
   if (s.es) lines.push([`Energy Shield ${s.es}+`, "searched"]);
   for (const m of s.anyKind || []) lines.push([modLine(m), "either", hasMin(m)]);
   for (const m of s.mods || []) lines.push([modLine(m) + (m.kind === "crafted" ? " (crafted)" : m.kind === "implicit" ? " (corrupted implicit)" : ""), m.kind === "fractured" ? "fractured" : "searched", hasMin(m)]);
+  // counts: at least N of these mods, each normal, fractured or desecrated
+  for (const g of s.counts || []) lines.push([`${g.min > 1 ? `At least ${g.min} of` : g.mods.length > 1 ? "One of" : ""}${g.mods.length > 1 || g.min > 1 ? ": " : ""}${g.mods.map(modLine).join(" / ")}`, "either"]);
   for (const n of s.notables || []) lines.push([`1 Added Passive Skill is ${n}`, "notable"]);
   if (s.anyOf?.length) {
     const names = s.anyOf.map((x) => modLine(x).replace("1 Added Passive Skill is ", ""));

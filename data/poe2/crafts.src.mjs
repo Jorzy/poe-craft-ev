@@ -24,7 +24,8 @@ import { essenceScan } from "./essence-scan.src.mjs";
 
 export const recipes = {};
 
-export const fallbackPrices = {};
+// Incurable Hide until the first run reads poe.ninja's Forgemarks category (0.34 div on 21 Dec 2026)
+export const fallbackPrices = { "Incurable Hide": 100 };
 
 const PHYS = { text: "#% increased Physical Damage", min: 155 }; // T2 Tyrannical 155–169 (ilvl 75), T1 170–179 (ilvl 82)
 
@@ -131,6 +132,7 @@ export const crafts = [
     baseLabel: "helmet", buyLabel: "+2 to Level of all Minion Skills", buy: { text: "# to Level of all Minion Skills", min: 2 },
     essence: "Greater Essence of the Body", addLabel: "+(120–139) to maximum Life", add: { text: "# to maximum Life", min: 120 },
   }),
+  ...forge(),
   ...bench(),
   ...combine(),
   ...gems(),
@@ -342,4 +344,86 @@ function bench() {
     sellNinja: to,
     methods: [{ id: "bench", name: "Reforging Bench 3 → 1", stages: [{ label: `3× ${from}`, cost: [[from, 3]], chance: 1 }] }],
   }))];
+}
+
+// ---------------- Desecrate + Forgemark (the owner's method, 21 Dec 2026) ----------------
+// Buy a rare that already has the slot's key mods and open prefixes. Desecrate a prefix (Preserved Rib + Omen of
+// Sinistral Necromancy, best of 3 at the Well of Souls) hoping for armour or life. A miss gets an Incurable Hide
+// (poe2db: "Applies a Greater Forgemark in place of a modifier of your choice on an Armour or Belt") – an item can
+// only have one desecrated mod, so marking the bad one is also what allows the next desecration. When the prefixes
+// are full, a prefix desecration removes a random prefix (poe2db: "If modifiers are full then a random modifier is
+// also removed"), so with two marks and one good prefix it hits a mark 2 times in 3 (the owner's "gamble"). Finish:
+// Greater Exalted Orb + Omen of Greater Exaltation (2 mods), Incurable Hide on the bad mods, Reforging Bench (each
+// mark becomes a random fractured mod – one reforge per item).
+// Estimates (est): 45 % per desecration to reveal armour or life at tier 3+ (the owner, from Craft of Exile); a miss
+// costs a Hide; ~2 Hides on the last step. The bench itself seems free (no source gives a cost). Not modelled: the
+// slot limit (after two misses the next prefix try is the 2/3 gamble) and how good the reforged mods are.
+// The owner wants the cheaper of two finished outcomes as the sell price – each is its own row (armour + life,
+// armour + armour / boots: + armour) so the cheaper one is the one to trust.
+// Armour mods on armour are the "(Local)" trade stats. Thresholds from data/poe2/mod-weights.json (STR classes): body % armour T2 92+, flat armour T2 249+, life T3 180+,
+// "% of Armour also applies to Elemental Damage" T1 44+ (body) / 38+ (boots), resistance 26–30 tier → 28+ as the
+// owner wrote; boots movement speed T1 35, life T3 100+, % armour T3 68+, flat armour T3 128+.
+function forge() {
+  const ELE = (min) => ({ text: "#% of Armour also applies to Elemental Damage", min });
+  const RES_OR_STR = ["#% to Fire Resistance", "#% to Cold Resistance", "#% to Lightning Resistance", "# to Strength"].map((text) => ({ text, min: 28 }));
+  const BASE_EXTRA = { rarity: "rare", fractured: false, anyOf: RES_OR_STR, notMods: ["pseudo.pseudo_number_of_desecrated_mods"] };
+  const OPEN_PREFIX = { id: "pseudo.pseudo_number_of_empty_prefix_mods", text: "# open prefix", min: 1 };
+  const LIFE = (min) => ({ id: "pseudo.pseudo_total_life", text: "+# total maximum Life", min });
+  const RES = { id: "pseudo.pseudo_total_elemental_resistance", text: "+#% total Elemental Resistance", min: 28 };
+  const stages = [
+    { label: "Desecrate a prefix (Preserved Rib + Omen of Sinistral Necromancy), best of 3, until armour or life tier 3+ – a miss gets an Incurable Hide and another try", cost: [["Preserved Rib", 1], ["Omen of Sinistral Necromancy", 1], ["Incurable Hide", 0.55]], chance: 0.45, est: true },
+    { label: "Greater Exalted Orb + Omen of Greater Exaltation (2 more mods)", cost: [["Greater Exalted Orb", 1], ["Omen of Greater Exaltation", 1]], chance: 1 },
+    { label: "Incurable Hide on the bad mods (~2) + Reforging Bench – each mark becomes a random fractured mod", cost: [["Incurable Hide", 2]], chance: 1, est: true },
+  ];
+  const steps = (buy) => [
+    `Buy ${buy}`,
+    "Desecrate a prefix: Preserved Rib + Omen of Sinistral Necromancy, reveal at the Well of Souls (best of 3). Hoping for armour or life.",
+    "A miss: Incurable Hide on the bad mod (it becomes a Forgemark, and the item can be desecrated again) and desecrate a new prefix. Miss again: another Hide.",
+    "With the prefixes full the next desecration lands in the suffixes (now 6 mods) – Hide a bad suffix the same way.",
+    "Good suffixes but two marked prefixes? Gamble: a prefix desecration removes a random prefix, a mark 2 times in 3, for a new try. The same works the other way round.",
+    "Happy with it: Greater Exalted Orb with Omen of Greater Exaltation (adds 2 mods).",
+    "Incurable Hide on the bad mods, then the Reforging Bench: each mark becomes a random fractured mod. One reforge per item.",
+  ];
+  const row = (o) => ({
+    id: o.id, name: o.name, group: "Gear", category: o.category, tier: "$$", phases: ["mid", "late"],
+    source: "The owner's method (21 Dec 2026)",
+    summary: o.summary,
+    steps: steps(o.buy),
+    sell: o.sell,
+    sellLow: true,
+    methods: [{ id: "forge", name: "Desecrate + Forgemark", base: { trade: o.base, note: `${o.baseNote} (trade, 2nd cheapest)` }, stages }],
+  });
+  const BODY_ARMOUR = { min: 1, mods: [{ text: "#% increased Armour (Local)", min: 92 }, { text: "# to Armour (Local)", min: 249 }] };
+  const bodyBase = { category: "armour.chest", ...BASE_EXTRA, counts: [{ ...BODY_ARMOUR, mods: BODY_ARMOUR.mods.map((m) => ({ ...m, kinds: ["explicit"] })) }], mods: [ELE(44), OPEN_PREFIX] };
+  const bodyBuy = "a rare body armour with T2+ armour (92%+ increased Armour or 249+ flat), T1 \"% of Armour also applies to Elemental Damage\" (44%+), 28%+ fire/cold/lightning resistance or strength, an open prefix and no desecrated mod.";
+  const bodySell = (extra) => ({ category: "armour.chest", rarity: "rare", counts: [BODY_ARMOUR, { min: 1, mods: [ELE(44)] }, ...(extra.counts || [])], mods: [RES, ...(extra.mods || [])] });
+  const bootsBase = { category: "armour.boots", ...BASE_EXTRA, mods: [{ text: "#% increased Movement Speed", min: 35 }, ELE(38), OPEN_PREFIX] };
+  const bootsBuy = "rare boots with 35% movement speed, T1 \"% of Armour also applies to Elemental Damage\" (38%+), 28%+ fire/cold/lightning resistance or strength, an open prefix and no desecrated mod.";
+  const bootsSell = (extra) => ({ category: "armour.boots", rarity: "rare", counts: [{ min: 1, mods: [ELE(38)] }, ...(extra.counts || [])], mods: [{ id: "pseudo.pseudo_increased_movement_speed", text: "#% increased Movement Speed", min: 35 }, RES, ...(extra.mods || [])] });
+  return [
+    row({
+      id: "p2-forge-body-life", name: "Body Armour: desecrate + Forgemark → armour + life", category: "Body Armour",
+      summary: "Armour body with T1 armour-to-elemental: desecrate prefixes for life (Preserved Rib + Sinistral omen), Incurable Hide on the misses, finish with a double Greater Exalt and a bench reforge of the marks. Sold as T2+ armour + 180+ life + T1 elemental + 28%+ res – compare with the double-armour row and trust the cheaper one.",
+      buy: bodyBuy, base: bodyBase, baseNote: "Rare body: T2+ armour, T1 armour-to-elemental, 28%+ res or str, open prefix",
+      sell: bodySell({ mods: [LIFE(180)] }),
+    }),
+    row({
+      id: "p2-forge-body-armour", name: "Body Armour: desecrate + Forgemark → double armour", category: "Body Armour",
+      summary: "Same craft as the life row, sold as two armour prefixes (% and flat, one T2+) + T1 elemental + 28%+ res. The owner prices the craft at the cheaper of the two rows. Hybrid armour prefixes aren't counted by this search.",
+      buy: bodyBuy, base: bodyBase, baseNote: "Rare body: T2+ armour, T1 armour-to-elemental, 28%+ res or str, open prefix",
+      sell: bodySell({ counts: [{ min: 2, mods: [{ text: "#% increased Armour (Local)", min: 80 }, { text: "# to Armour (Local)", min: 222 }] }] }),
+    }),
+    row({
+      id: "p2-forge-boots-life", name: "Boots: desecrate + Forgemark → movement speed + life", category: "Boots",
+      summary: "Boots with 35% movement speed and T1 armour-to-elemental: desecrate prefixes for life, Incurable Hide on the misses, double Greater Exalt, bench reforge. Sold as 35% MS + 100+ life + T1 elemental + 28%+ res – compare with the armour row and trust the cheaper one.",
+      buy: bootsBuy, base: bootsBase, baseNote: "Rare boots: 35% MS, T1 armour-to-elemental, 28%+ res or str, open prefix",
+      sell: bootsSell({ mods: [LIFE(100)] }),
+    }),
+    row({
+      id: "p2-forge-boots-armour", name: "Boots: desecrate + Forgemark → movement speed + armour", category: "Boots",
+      summary: "Same craft as the boots life row, sold as 35% MS + a tier 3+ armour prefix (68%+ or 128+ flat) + T1 elemental + 28%+ res. The owner prices the craft at the cheaper of the two rows.",
+      buy: bootsBuy, base: bootsBase, baseNote: "Rare boots: 35% MS, T1 armour-to-elemental, 28%+ res or str, open prefix",
+      sell: bootsSell({ counts: [{ min: 1, mods: [{ text: "#% increased Armour (Local)", min: 68 }, { text: "# to Armour (Local)", min: 128 }] }] }),
+    }),
+  ];
 }

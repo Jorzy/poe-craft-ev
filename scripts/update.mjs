@@ -61,7 +61,7 @@ const MIN_FRESH = 3; // need this many recent listings to price from recent ones
 const SCAN_BUDGET = Number(process.env.SCAN_BUDGET ?? 20);
 
 const EXCHANGE_TYPES = P2
-  ? ["Currency", "Essences", "Fragments", "Runes", "Ritual", "Abyss", "Breach", "Delirium", "SoulCores", "Idols", "Expedition", "Verisium", "UncutGems"]
+  ? ["Currency", "Essences", "Fragments", "Runes", "Ritual", "Abyss", "Breach", "Delirium", "SoulCores", "Idols", "Expedition", "Verisium", "UncutGems", "Forgemarks"] // Forgemarks: 1.0 league (Incurable Hide etc., owner 21 Dec 2026)
   : ["Currency", "Fragment", "Essence", "Fossil", "Resonator", "Omen", "DeliriumOrb", "Oil", "Scarab", "Tattoo", "Runegraft", "Artifact", "Ducat"];
 const STASH_TYPES = P2 ? [] : ["Beast"];
 
@@ -299,6 +299,17 @@ export function buildQuery(spec) {
     if (m.max != null) value.max = m.max;
     const v = Object.keys(value).length ? { value } : {};
     stats.push({ type: "count", value: { min: 1 }, filters: [{ id: statId("explicit", m.text), ...v }, { id: statId("fractured", m.text), ...v }] });
+  }
+  // counts: [{ min, mods: [{ text, min, kinds? }] }] – at least `min` of the mods, each as any of its kinds
+  // (default explicit, fractured or desecrated: a finished item's mods can be any of the three)
+  for (const g of spec.counts || []) {
+    const filters = g.mods.flatMap((m) => {
+      const kinds = m.kinds || ["explicit", "fractured", "desecrated"];
+      const v = m.min != null || m.max != null ? { value: { ...(m.min != null ? { min: m.min } : {}), ...(m.max != null ? { max: m.max } : {}) } } : {};
+      const ids = kinds.filter((k) => k === "explicit" || STATS[`${k}::${m.text}`]).map((k) => ({ id: statId(k, m.text), ...v }));
+      return ids;
+    });
+    stats.push({ type: "count", value: { min: g.min ?? 1 }, filters });
   }
   if (spec.notMods?.length) stats.push({ type: "not", filters: spec.notMods.map((id) => ({ id })) });
   for (const n of spec.notables || []) and.push({ id: statId("explicit", `1 Added Passive Skill is ${n}`) });

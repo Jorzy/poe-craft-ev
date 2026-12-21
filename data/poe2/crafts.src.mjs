@@ -496,6 +496,7 @@ function bloodvial() {
 // Catalysing omen consumed the first quality); two Annulments down to one removable mod before the essence; the
 // exalt and desecration outcomes are taken as they come (the owner: "hope it hits something fun").
 function amulets() {
+  const BASES = ["Solar Amulet", "Gold Amulet", "Stellar Amulet"]; // spirit / rarity / all attributes implicit
   return [["Spell", "Sibilant Catalyst", "caster"], ["Melee", "Reaver Catalyst", "attack"]].map(([kind, catalyst, tag]) => {
     const LV = `# to Level of all ${kind} Skills`;
     const after = [
@@ -510,7 +511,7 @@ function amulets() {
       source: "The owner's endgame craft (21 Dec 2026); +3 → +4 at 34% quality from the Mobalytics +4 Spells and Spirit guide",
       summary: `Endgame ${kind.toLowerCase()} amulet: fractured +3 to Level of all ${kind} Skills, Essence of the Breach for 40% max quality, Chaos for tier 3+ spirit, a double Greater Exalt on resistance-catalysed suffixes, a desecrated prefix, then ${catalyst}s to 34%+ so the +3 shows as +4. About 20 div of materials (the owner's estimate). Sold as +4 ${kind.toLowerCase()} + 38+ spirit – the other mods add to the price.`,
       steps: [
-        `Buy an item level 75+ amulet with +3 to Level of all ${kind} Skills (the base's implicit to suit the buyer – Solar for spirit, Lunar for ES), fill it to exactly 4 mods and Fracturing Orb it (1 in 4) – or buy one already fractured.`,
+        `Buy a Solar, Gold or Stellar Amulet with +3 to Level of all ${kind} Skills – item level 82 is best, 75+ works – fill it to exactly 4 mods and Fracturing Orb it (1 in 4), or buy one already fractured.`,
         "Annul down to one removable mod, then Essence of the Breach: +20% to Maximum Quality, fractured (the order versus the spirit step hardly matters).",
         "Chaos Orb the removable mod until tier 2–3 spirit (T3+ about 1 in 124, T2+ about 1 in 193).",
         "Resistance catalysts to 40%, then Greater Exalted Orb with Omen of Dextral Exaltation, Omen of Greater Exaltation and Omen of Catalysing Exaltation: two suffixes, resistances favoured.",
@@ -522,18 +523,19 @@ function amulets() {
         { min: 1, mods: [{ text: "# to Spirit", min: 38 }] },
       ] },
       sellLow: true,
-      methods: [
+      // one search per base (the owner: Solar, Gold or Stellar Amulet – item level 82 best, 75+ works); the page takes the cheapest
+      methods: BASES.flatMap((t) => [
         {
-          id: "fracture", name: "Fracture the +3 yourself",
-          base: { trade: { category: "accessory.amulet", rarity: "rare", fractured: false, ilvl: [75], mods: [{ text: LV, min: 3 }], maxMods: 4 }, note: `Rare amulet ilvl 75+ with +3 ${kind}, at most 4 mods (trade, 2nd cheapest)` },
+          id: `fracture-${t.split(" ")[0].toLowerCase()}`, name: `Fracture the +3 yourself (${t})`,
+          base: { trade: { type: t, rarity: "rare", fractured: false, ilvl: [75], mods: [{ text: LV, min: 3 }], maxMods: 4 }, note: `Rare ${t} ilvl 75+ with +3 ${kind}, at most 4 mods (trade, 2nd cheapest)` },
           stages: [{ label: "Exalt to exactly 4 mods + Fracturing Orb – the +3 is fractured 1 in 4 (a miss: new base)", cost: [["Exalted Orb", 1], ["Fracturing Orb", 1]], chance: 0.25, restart: true }, ...after],
         },
         {
-          id: "buy-fractured", name: "Buy a fractured +3",
-          base: { trade: { category: "accessory.amulet", rarity: "rare", counts: [{ min: 1, mods: [{ text: LV, min: 3, kinds: ["fractured"] }] }] }, note: `Rare amulet with a fractured +3 ${kind} (trade, 2nd cheapest)` },
+          id: `buy-fractured-${t.split(" ")[0].toLowerCase()}`, name: `Buy a fractured +3 (${t})`,
+          base: { trade: { type: t, rarity: "rare", ilvl: [75], counts: [{ min: 1, mods: [{ text: LV, min: 3, kinds: ["fractured"] }] }] }, note: `Rare ${t} ilvl 75+ with a fractured +3 ${kind} (trade, 2nd cheapest)` },
           stages: after,
         },
-      ],
+      ]),
     };
   });
 }

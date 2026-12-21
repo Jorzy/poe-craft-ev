@@ -751,6 +751,18 @@ function staleHtml(t) {
 
 const ageTxt = (d) => (d == null ? "" : d < 1 ? `${Math.max(1, Math.round(d * 24))}h` : `${Math.round(d)}d`);
 
+// The last try's error in plain words – the raw text can hold a whole trade fetch URL (owner, 21 Dec 2026).
+// A 429 is GGG's rate limit, not a fault: the search is simply retried in a later run.
+function tradeErrHtml(e) {
+  const raw = String(e.error);
+  const code = raw.match(/^\s*(\d{3})\b/)?.[1];
+  const when = e.attemptedAt ? ` ${ageTxt(ageDays(e.attemptedAt))} ago` : "";
+  const kept = e.updatedAt ? " The prices shown are from the last search that went through." : " No price yet.";
+  if (code === "429") return `<p class="small muted">The last try${when} hit GGG's trade rate limit; it is retried in a later run.${kept}</p>`;
+  const short = raw.replace(/https?:\/\/\S+/g, "").replace(/\s+/g, " ").trim().slice(0, 160);
+  return `<p class="small neg">The last trade search${when} failed${short ? `: ${esc(short)}` : ""}.${kept}</p>`;
+}
+
 function detailHtml(r) {
   const c = r.c;
   const e = r.t?.entry;
@@ -761,7 +773,7 @@ function detailHtml(r) {
         return `<span class="${old ? "stale" : ""}" title="listed ${esc(e.indexed[i] || "?")}">${money(v, false, true)} (${ageTxt(d)})</span>`;
       }).join(", ")}${SETTINGS.maxAge > 0 ? ` <span class="muted">– struck-through listings are ${SETTINGS.maxAge}+ days old${r.t.usedFresh ? " and left out" : ", but too few newer ones to leave them out"}</span>` : ""}</p>`
     : e?.sample?.length ? `<p class="sample">Cheapest listings: ${e.sample.map(esc).join(", ")}</p>` : "";
-  const err = e?.error ? `<p class="small neg">Trade error: ${esc(e.error)}</p>` : "";
+  const err = e?.error ? tradeErrHtml(e) : "";
   const usedBy = (c.usedBy || []).map((id) => BY_ID[id]).filter(Boolean);
   const usedHtml = usedBy.length
     ? `<h3>Used by</h3><ul class="used">${usedBy.map((u) => `<li><a href="#" data-goto="${esc(u.c.id)}">${esc(u.c.name)}</a> <span class="muted small">${u.profit != null ? `exp. profit ${money(u.profit, true)}` : ""}</span></li>`).join("")}</ul>`
@@ -795,6 +807,8 @@ function detailHtml(r) {
           ? `<p>${money(r.sellC)} – average poe.ninja price of the ${c.sellNinjaAvg.length} possible results (each assumed equally likely). Updated ${ago(DATA.prices.updatedAt)}.</p>`
           : c.sellNinja
           ? `<p>${money(r.sellC)} – poe.ninja price of ${esc(c.sellNinja)}${SETTINGS.sellPct !== 100 ? `, at your ${SETTINGS.sellPct}%` : ""} (volume ${r.listings ?? "?"}). Updated ${ago(DATA.prices.updatedAt)}.</p>`
+          : r.sellC == null && !(e?.total > 0)
+          ? `<p class="muted">${e?.updatedAt ? `None listed on trade when last searched (${ago(e.updatedAt)}).` : e?.error ? "No price yet." : "Not searched yet – a later run fills it in."}</p>`
           : `<p>${money(r.sellC)} – ${r.sellSrc === "sold" ? "median estimated sold price" : sellNote}${SETTINGS.sellPct !== 100 ? `, at your ${SETTINGS.sellPct}%` : ""}, ${r.listings ?? "?"} listed. Updated ${ago(e?.updatedAt)}.</p>`}
         ${soldNote}
         ${marketHtml(r)}

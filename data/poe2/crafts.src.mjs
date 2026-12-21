@@ -134,6 +134,7 @@ export const crafts = [
   }),
   ...forge(),
   ...bloodvial(),
+  ...amulets(),
   ...bench(),
   ...combine(),
   ...gems(),
@@ -480,4 +481,59 @@ function bloodvial() {
       },
     ],
   }];
+}
+
+// ---------------- +4 skill amulet with spirit (the owner's endgame craft, 21 Dec 2026) ----------------
+// Fractured +3 to Level of all Spell (or Melee) Skills → Essence of the Breach (poe2db: "Removes a random modifier and
+// augments a Rare item with a new guaranteed Fractured Crafted modifier", jewellery "+20% to Maximum Quality") →
+// Chaos Orb for spirit → resistance catalysts + Greater Exalted Orb with Dextral / Greater / Catalysing Exaltation omens
+// (2 suffixes, resistances favoured) → Preserved Collarbone on the last prefix → Sibilant (spell) or Reaver (melee)
+// Catalysts to 34 %+ quality: quality rounds DOWN, so +3 × 1.34 = 4.02 → +4 (Mobalytics "+4 Spells and Spirit" guide,
+// 18 Dec 2026). +2 can't become +3 (needs 50 %, the cap is 40 %). Projectile has no matching catalyst.
+// Chaos odds from Craft of Exile weights (class Amulet, ilvl 82, without the +levels group already on it): T3+ spirit
+// (38+) 1400 of 173650 = 1 in 124; T2+ would be 1 in 193 (the guide's "~200 Chaos Orbs" agrees).
+// Estimates (est): catalysts give 1–2 % each at this item level, so ~30 to fill 40 % and ~26 for 34 % (after the
+// Catalysing omen consumed the first quality); two Annulments down to one removable mod before the essence; the
+// exalt and desecration outcomes are taken as they come (the owner: "hope it hits something fun").
+function amulets() {
+  return [["Spell", "Sibilant Catalyst", "caster"], ["Melee", "Reaver Catalyst", "attack"]].map(([kind, catalyst, tag]) => {
+    const LV = `# to Level of all ${kind} Skills`;
+    const after = [
+      { label: "Orb of Annulment down to one removable mod (~2), then Essence of the Breach: +20% to Maximum Quality (fractured)", cost: [["Orb of Annulment", 2], ["Essence of the Breach", 1]], chance: 1, est: true },
+      { label: "Chaos Orb until tier 3+ spirit (38+) – 1 in 124 (Craft of Exile weights)", cost: [["Chaos Orb", 1]], chance: 1400 / 173650 },
+      { label: "~30 Tul's Catalysts (resistance quality to 40%), then Greater Exalted Orb with Omens of Dextral, Greater and Catalysing Exaltation – 2 suffixes, resistances favoured", cost: [["Tul's Catalyst", 30], ["Greater Exalted Orb", 1], ["Omen of Dextral Exaltation", 1], ["Omen of Greater Exaltation", 1], ["Omen of Catalysing Exaltation", 1]], chance: 1, est: true },
+      { label: "Preserved Collarbone – the last open slot is a prefix (suffixes are full); reveal at the Well of Souls", cost: [["Preserved Collarbone", 1]], chance: 1 },
+      { label: `~26 ${catalyst}s to 34%+ ${tag} quality: +3 becomes +4 (quality rounds down)`, cost: [[catalyst, 26]], chance: 1, est: true },
+    ];
+    return {
+      id: `p2-amulet-${kind.toLowerCase()}4-spirit`, name: `Amulet: fractured +3 ${kind} → +4 with spirit (Breach + catalysts)`, category: "Amulet", group: "Gear", tier: "$$$", phases: ["late"],
+      source: "The owner's endgame craft (21 Dec 2026); +3 → +4 at 34% quality from the Mobalytics +4 Spells and Spirit guide",
+      summary: `Endgame ${kind.toLowerCase()} amulet: fractured +3 to Level of all ${kind} Skills, Essence of the Breach for 40% max quality, Chaos for tier 3+ spirit, a double Greater Exalt on resistance-catalysed suffixes, a desecrated prefix, then ${catalyst}s to 34%+ so the +3 shows as +4. About 20 div of materials (the owner's estimate). Sold as +4 ${kind.toLowerCase()} + 38+ spirit – the other mods add to the price.`,
+      steps: [
+        `Buy an item level 75+ amulet with +3 to Level of all ${kind} Skills (the base's implicit to suit the buyer – Solar for spirit, Lunar for ES), fill it to exactly 4 mods and Fracturing Orb it (1 in 4) – or buy one already fractured.`,
+        "Annul down to one removable mod, then Essence of the Breach: +20% to Maximum Quality, fractured (the order versus the spirit step hardly matters).",
+        "Chaos Orb the removable mod until tier 2–3 spirit (T3+ about 1 in 124, T2+ about 1 in 193).",
+        "Resistance catalysts to 40%, then Greater Exalted Orb with Omen of Dextral Exaltation, Omen of Greater Exaltation and Omen of Catalysing Exaltation: two suffixes, resistances favoured.",
+        "Desecrate the last open prefix (Preserved Collarbone), reveal at the Well of Souls.",
+        `${catalyst}s until ${tag} quality is 34% or more – the +3 becomes +4. Going to 40% also lifts other ${tag} mods.`,
+      ],
+      sell: { category: "accessory.amulet", rarity: "rare", counts: [
+        { min: 1, mods: [{ text: LV, min: 4, kinds: ["explicit", "fractured"] }] },
+        { min: 1, mods: [{ text: "# to Spirit", min: 38 }] },
+      ] },
+      sellLow: true,
+      methods: [
+        {
+          id: "fracture", name: "Fracture the +3 yourself",
+          base: { trade: { category: "accessory.amulet", rarity: "rare", fractured: false, ilvl: [75], mods: [{ text: LV, min: 3 }], maxMods: 4 }, note: `Rare amulet ilvl 75+ with +3 ${kind}, at most 4 mods (trade, 2nd cheapest)` },
+          stages: [{ label: "Exalt to exactly 4 mods + Fracturing Orb – the +3 is fractured 1 in 4 (a miss: new base)", cost: [["Exalted Orb", 1], ["Fracturing Orb", 1]], chance: 0.25, restart: true }, ...after],
+        },
+        {
+          id: "buy-fractured", name: "Buy a fractured +3",
+          base: { trade: { category: "accessory.amulet", rarity: "rare", counts: [{ min: 1, mods: [{ text: LV, min: 3, kinds: ["fractured"] }] }] }, note: `Rare amulet with a fractured +3 ${kind} (trade, 2nd cheapest)` },
+          stages: after,
+        },
+      ],
+    };
+  });
 }

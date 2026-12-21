@@ -95,7 +95,7 @@ export function roughProfits({ crafts, recipes = {}, fallbackPrices = {}, prices
     }
     const t = entries[roleKey(c.id, "sell")];
     const avg = (names) => { const v = names.map((n) => prices[n]?.c).filter((x) => x != null); return v.length ? v.reduce((a, x) => a + x, 0) / v.length : null; };
-    const sell = c.sellNinjaAvg ? avg(c.sellNinjaAvg) : c.sellNinja ? prices[c.sellNinja]?.c ?? null : c.group === "Fractured" || c.sellLow ? t?.low : t?.chaos;
+    const sell = c.sellNinjaAvg ? avg(c.sellNinjaAvg) : c.sellNinja ? prices[c.sellNinja]?.c ?? null : c.group === "Fractured" ? t?.vals?.[0] ?? t?.low : c.sellLow ? t?.low : t?.chaos; // fractured: cheapest listing, as on the page
     const profit = sell != null && best != null ? sell - best : null;
     out[c.id] = { profit, margin: profit != null && best > 0 ? profit / best : null };
     if (c.group === "Fractured" && best != null) selfCost[c.id] = best;

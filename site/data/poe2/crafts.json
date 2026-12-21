@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T21:29:24.679Z",
+ "generatedAt": "2026-12-21T12:33:18.372Z",
  "recipes": {},
  "fallbackPrices": {},
  "crafts": [
@@ -5341,7 +5341,8 @@
       "text": "#% increased Physical Damage",
       "min": 170
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -5421,7 +5422,8 @@
       "text": "Adds # to # Physical Damage",
       "min": 35
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -5501,7 +5503,8 @@
       "text": "#% increased Attack Speed (Local)",
       "min": 17
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -5581,7 +5584,8 @@
       "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -5661,7 +5665,8 @@
       "text": "#% to Critical Damage Bonus",
       "min": 23
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -5741,7 +5746,8 @@
       "text": "# to Level of all Projectile Skills",
       "min": 4
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -5821,7 +5827,8 @@
       "text": "#% increased Physical Damage",
       "min": 170
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -5901,7 +5908,8 @@
       "text": "Adds # to # Physical Damage",
       "min": 46
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -5981,7 +5989,8 @@
       "text": "#% increased Attack Speed (Local)",
       "min": 17
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -6061,7 +6070,8 @@
       "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -6141,7 +6151,8 @@
       "text": "#% to Critical Damage Bonus",
       "min": 23
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -6221,7 +6232,8 @@
       "text": "# to Level of all Projectile Skills",
       "min": 5
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -6301,7 +6313,8 @@
       "text": "#% increased Physical Damage",
       "min": 170
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -6381,7 +6394,8 @@
       "text": "Adds # to # Physical Damage",
       "min": 46
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -6461,7 +6475,8 @@
       "text": "#% increased Attack Speed (Local)",
       "min": 26
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -6541,7 +6556,8 @@
       "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -6621,7 +6637,8 @@
       "text": "#% to Critical Damage Bonus",
       "min": 23
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -6701,7 +6718,8 @@
       "text": "# to Level of all Melee Skills",
       "min": 5
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -6781,7 +6799,8 @@
       "text": "#% increased Physical Damage",
       "min": 170
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -6861,7 +6880,8 @@
       "text": "Adds # to # Physical Damage",
       "min": 35
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -6941,7 +6961,8 @@
       "text": "#% increased Attack Speed (Local)",
       "min": 26
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -7021,7 +7042,8 @@
       "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -7101,7 +7123,8 @@
       "text": "#% to Critical Damage Bonus",
       "min": 23
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -7181,7 +7204,8 @@
       "text": "# to Level of all Projectile Skills",
       "min": 4
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -7261,7 +7285,8 @@
       "text": "# to Level of all Melee Skills",
       "min": 4
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -7341,7 +7366,8 @@
       "text": "#% increased Physical Damage",
       "min": 170
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -7421,7 +7447,8 @@
       "text": "Adds # to # Physical Damage",
       "min": 35
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -7501,7 +7528,8 @@
       "text": "#% increased Attack Speed (Local)",
       "min": 26
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -7581,7 +7609,8 @@
       "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -7661,7 +7690,8 @@
       "text": "#% to Critical Damage Bonus",
       "min": 23
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -7741,7 +7771,8 @@
       "text": "# to Level of all Melee Skills",
       "min": 4
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -7821,7 +7852,8 @@
       "text": "#% increased Physical Damage",
       "min": 170
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -7901,7 +7933,8 @@
       "text": "Adds # to # Physical Damage",
       "min": 46
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -7981,7 +8014,8 @@
       "text": "#% increased Attack Speed (Local)",
       "min": 26
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -8061,7 +8095,8 @@
       "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -8141,7 +8176,8 @@
       "text": "#% to Critical Damage Bonus",
       "min": 23
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -8221,7 +8257,8 @@
       "text": "# to Level of all Melee Skills",
       "min": 5
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -8301,7 +8338,8 @@
       "text": "#% increased Physical Damage",
       "min": 170
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -8381,7 +8419,8 @@
       "text": "Adds # to # Physical Damage",
       "min": 35
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -8461,7 +8500,8 @@
       "text": "#% increased Attack Speed (Local)",
       "min": 26
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -8541,7 +8581,8 @@
       "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -8621,7 +8662,8 @@
       "text": "#% to Critical Damage Bonus",
       "min": 23
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -8701,7 +8743,8 @@
       "text": "# to Level of all Melee Skills",
       "min": 4
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -8781,7 +8824,8 @@
       "text": "#% increased Physical Damage",
       "min": 170
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -8861,7 +8905,8 @@
       "text": "Adds # to # Physical Damage",
       "min": 46
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -8941,7 +8986,8 @@
       "text": "#% increased Attack Speed (Local)",
       "min": 26
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -9021,7 +9067,8 @@
       "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -9101,7 +9148,8 @@
       "text": "#% to Critical Damage Bonus",
       "min": 23
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -9181,7 +9229,8 @@
       "text": "# to Level of all Melee Skills",
       "min": 5
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -9261,7 +9310,8 @@
       "text": "#% increased Physical Damage",
       "min": 170
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -9341,7 +9391,8 @@
       "text": "Adds # to # Physical Damage",
       "min": 35
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -9421,7 +9472,8 @@
       "text": "#% increased Attack Speed (Local)",
       "min": 26
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -9501,7 +9553,8 @@
       "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -9581,7 +9634,8 @@
       "text": "#% to Critical Damage Bonus",
       "min": 23
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -9661,7 +9715,8 @@
       "text": "# to Level of all Melee Skills",
       "min": 4
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -9741,7 +9796,8 @@
       "text": "#% increased Physical Damage",
       "min": 170
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -9821,7 +9877,8 @@
       "text": "Adds # to # Physical Damage",
       "min": 46
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -9901,7 +9958,8 @@
       "text": "#% increased Attack Speed (Local)",
       "min": 26
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -9981,7 +10039,8 @@
       "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -10061,7 +10120,8 @@
       "text": "#% to Critical Damage Bonus",
       "min": 23
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -10141,7 +10201,8 @@
       "text": "# to Level of all Melee Skills",
       "min": 5
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -10221,7 +10282,8 @@
       "text": "#% increased Physical Damage",
       "min": 170
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -10301,7 +10363,8 @@
       "text": "Adds # to # Physical Damage",
       "min": 35
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -10381,7 +10444,8 @@
       "text": "#% increased Attack Speed (Local)",
       "min": 26
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -10461,7 +10525,8 @@
       "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -10541,7 +10606,8 @@
       "text": "#% to Critical Damage Bonus",
       "min": 23
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -10621,7 +10687,8 @@
       "text": "# to Level of all Melee Skills",
       "min": 4
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -10701,7 +10768,8 @@
       "text": "#% increased Physical Damage",
       "min": 170
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -10781,7 +10849,8 @@
       "text": "Adds # to # Physical Damage",
       "min": 46
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -10861,7 +10930,8 @@
       "text": "#% increased Attack Speed (Local)",
       "min": 26
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -10941,7 +11011,8 @@
       "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -11021,7 +11092,8 @@
       "text": "#% to Critical Damage Bonus",
       "min": 23
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -11101,7 +11173,8 @@
       "text": "# to Level of all Melee Skills",
       "min": 5
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -11181,7 +11254,8 @@
       "text": "#% increased Physical Damage",
       "min": 170
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -11261,7 +11335,8 @@
       "text": "Adds # to # Physical Damage",
       "min": 35
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -11341,7 +11416,8 @@
       "text": "#% increased Attack Speed (Local)",
       "min": 26
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -11421,7 +11497,8 @@
       "text": "#% increased Critical Hit Chance (Local)",
       "min": 57
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -11501,7 +11578,8 @@
       "text": "#% to Critical Damage Bonus",
       "min": 23
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -11581,7 +11659,8 @@
       "text": "# to Level of all Melee Skills",
       "min": 4
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -11661,7 +11740,8 @@
       "text": "# to Level of all Spell Skills",
       "min": 3
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -11741,7 +11821,8 @@
       "text": "# to Level of all Fire Spell Skills",
       "min": 4
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -11821,7 +11902,8 @@
       "text": "# to Level of all Cold Spell Skills",
       "min": 4
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -11901,7 +11983,8 @@
       "text": "# to Level of all Lightning Spell Skills",
       "min": 4
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -11981,7 +12064,8 @@
       "text": "# to Level of all Chaos Spell Skills",
       "min": 4
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -12061,7 +12145,8 @@
       "text": "# to Level of all Physical Spell Skills",
       "min": 4
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -12141,7 +12226,8 @@
       "text": "#% increased Cast Speed",
       "min": 28
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -12221,7 +12307,8 @@
       "text": "#% increased Spell Damage",
       "min": 52
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -12301,7 +12388,8 @@
       "text": "Gain #% of Damage as Extra Fire Damage",
       "min": 28
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -12381,7 +12469,8 @@
       "text": "Gain #% of Damage as Extra Cold Damage",
       "min": 28
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -12461,7 +12550,8 @@
       "text": "Gain #% of Damage as Extra Lightning Damage",
       "min": 28
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -12541,7 +12631,8 @@
       "text": "# to Level of all Spell Skills",
       "min": 4
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -12621,7 +12712,8 @@
       "text": "# to Level of all Fire Spell Skills",
       "min": 5
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -12701,7 +12793,8 @@
       "text": "# to Level of all Cold Spell Skills",
       "min": 5
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -12781,7 +12874,8 @@
       "text": "# to Level of all Lightning Spell Skills",
       "min": 5
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -12861,7 +12955,8 @@
       "text": "# to Level of all Chaos Spell Skills",
       "min": 5
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -12941,7 +13036,8 @@
       "text": "# to Level of all Physical Spell Skills",
       "min": 5
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -13021,7 +13117,8 @@
       "text": "#% increased Cast Speed",
       "min": 43
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -13101,7 +13198,8 @@
       "text": "#% increased Spell Damage",
       "min": 88
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -13181,7 +13279,8 @@
       "text": "Gain #% of Damage as Extra Fire Damage",
       "min": 55
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -13261,7 +13360,8 @@
       "text": "Gain #% of Damage as Extra Cold Damage",
       "min": 55
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -13341,7 +13441,8 @@
       "text": "Gain #% of Damage as Extra Lightning Damage",
       "min": 55
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -13421,7 +13522,8 @@
       "text": "# to Level of all Minion Skills",
       "min": 4
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -13501,7 +13603,8 @@
       "text": "# to maximum Life",
       "min": 225
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -13581,7 +13684,8 @@
       "text": "#% increased Energy Shield",
       "min": 101
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -13661,7 +13765,8 @@
       "text": "#% increased Evasion Rating (Local)",
       "min": 101
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -13741,7 +13846,8 @@
       "text": "#% increased Armour (Local)",
       "min": 101
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -13821,7 +13927,8 @@
       "text": "# to Spirit",
       "min": 57
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -13901,7 +14008,8 @@
       "text": "# to maximum Life",
       "min": 160
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -13981,7 +14089,8 @@
       "text": "#% increased Energy Shield",
       "min": 92
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -14061,7 +14170,8 @@
       "text": "#% increased Evasion Rating (Local)",
       "min": 92
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -14141,7 +14251,8 @@
       "text": "#% increased Armour (Local)",
       "min": 92
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -14221,7 +14332,8 @@
       "text": "# to Level of all Minion Skills",
       "min": 2
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -14301,7 +14413,8 @@
       "text": "# to maximum Life",
       "min": 140
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -14381,7 +14494,8 @@
       "text": "#% increased Energy Shield",
       "min": 92
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -14461,7 +14575,8 @@
       "text": "#% increased Evasion Rating (Local)",
       "min": 92
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -14541,7 +14656,8 @@
       "text": "#% increased Armour (Local)",
       "min": 92
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -14621,7 +14737,8 @@
       "text": "#% increased Attack Speed",
       "min": 14
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -14701,7 +14818,8 @@
       "text": "# to Level of all Melee Skills",
       "min": 2
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -14781,7 +14899,8 @@
       "text": "# to maximum Life",
       "min": 140
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -14861,7 +14980,8 @@
       "text": "#% increased Energy Shield",
       "min": 92
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -14941,7 +15061,8 @@
       "text": "#% increased Evasion Rating (Local)",
       "min": 92
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -15021,7 +15142,8 @@
       "text": "#% increased Armour (Local)",
       "min": 92
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -15101,7 +15223,8 @@
       "text": "#% increased Movement Speed",
       "min": 35
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -15181,7 +15304,8 @@
       "text": "#% increased Energy Shield",
       "min": 92
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -15261,7 +15385,8 @@
       "text": "# to Level of all Spell Skills",
       "min": 1
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -15341,7 +15466,8 @@
       "text": "#% increased Cast Speed",
       "min": 25
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -15421,7 +15547,8 @@
       "text": "# to Level of all Spell Skills",
       "min": 3
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -15501,7 +15628,8 @@
       "text": "# to Level of all Minion Skills",
       "min": 3
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -15581,7 +15709,8 @@
       "text": "# to Level of all Melee Skills",
       "min": 3
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -15661,7 +15790,8 @@
       "text": "# to Level of all Projectile Skills",
       "min": 3
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -15741,7 +15871,8 @@
       "text": "# to Spirit",
       "min": 47
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -15821,7 +15952,8 @@
       "text": "# to maximum Life",
       "min": 140
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -15901,7 +16033,8 @@
       "text": "#% increased maximum Life",
       "min": 7
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -15981,7 +16114,8 @@
       "text": "# to maximum Life",
       "min": 120
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -16061,7 +16195,8 @@
       "text": "#% to all Elemental Resistances",
       "min": 15
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -16141,7 +16276,8 @@
       "text": "#% increased Cast Speed",
       "min": 19
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {
@@ -16221,7 +16357,8 @@
       "text": "# to maximum Life",
       "min": 160
      }
-    ]
+    ],
+    "maxMods": 4
    },
    "methods": [
     {

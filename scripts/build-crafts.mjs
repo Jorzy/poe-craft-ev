@@ -52,6 +52,15 @@ for (const c of crafts) for (const u of c.usedBy || []) if (!ids.has(u)) throw n
   crafts.push(...variants);
 }
 
+// Fractured bases (both games) are made by filling an item to 4 mods and fracturing it, so a base for
+// sale has 4 mods; a finished item has 5–6 (an open affix is a selling point). Without this cap the
+// cheapest listing could be a 40+ div finished item when no cheap bases were up (owner, 21 Dec 2026:
+// max 4, not 5). Bases bought for guide crafts get the same cap, so the two stay one search.
+for (const c of crafts) {
+  if (c.group === "Fractured" && c.sell) c.sell.maxMods = 4;
+  for (const m of c.methods) if (m.base?.fracturedFrom && m.base.trade) m.base.trade.maxMods = 4;
+}
+
 // A gear craft that starts from a fractured base keeps that mod, so the finished-item search
 // requires it too – as a normal or fractured mod (either counts).
 for (const c of crafts) {

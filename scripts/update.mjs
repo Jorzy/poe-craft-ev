@@ -284,6 +284,8 @@ export function buildQuery(spec) {
     if (m.max != null) value.max = m.max;
     and.push(Object.keys(value).length ? { id, value } : { id });
   }
+  // at most this many explicit mods (prefixes + suffixes, fractured included) – fractured bases, not finished items
+  if (spec.maxMods != null) and.push({ id: "pseudo.pseudo_number_of_affix_mods", value: { max: spec.maxMods } });
   if (spec.anyOf?.length) {
     const filters = spec.anyOf.map((m) => {
       const id = m.id || statId(m.kind || "explicit", m.text);

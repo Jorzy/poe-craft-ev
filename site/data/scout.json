@@ -2,10 +2,46 @@
  "generatedAt": "2026-12-20T22:22:54.658Z",
  "status": {
   "youtube": "16/16 channels",
-  "reddit": "off – add REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET secrets",
+  "reddit": "Claude's Google scan 2026-12-21 (2 new)",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Deli Abyss Currency Farm Strat & Lookback at 1.0 from a top player",
+   "text": "Currency farm from a top player: Delirium + Abyss maps, never backtrack. With a big budget, run 3 Delirium tablets with unique-drop chance; the Omniphobia and Kosis bosses drop 15+ shards plus a chance at expensive emotions. Farming, not a craft – the page can't price it.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Deli%20Abyss%20Currency%20Farm%20Strat%20%26%20Lookback%20at%201.0%20from%20a%20top%20player%22&restrict_sr=1",
+   "at": "2026-12-20T19:30:24.870Z",
+   "votes": null,
+   "comments": 20,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-21T07:30:24.870Z",
+   "via": "claude",
+   "hidden": true
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Lazy farming strats",
+   "text": "Low-effort farm: blue tier-15 maps, look for big Abyss remnants (6+), reroll small ones, and open as many currency chests as you can. A cheap starting farm, not a craft – can't be priced.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Lazy%20farming%20strats%22&restrict_sr=1",
+   "at": "2026-12-20T19:30:24.870Z",
+   "votes": null,
+   "comments": 6,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-21T07:30:24.870Z",
+   "via": "claude",
+   "hidden": true
+  },
   {
    "src": "youtube",
    "who": "anime princess",

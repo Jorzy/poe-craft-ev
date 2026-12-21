@@ -133,6 +133,7 @@ export const crafts = [
     essence: "Greater Essence of the Body", addLabel: "+(120–139) to maximum Life", add: { text: "# to maximum Life", min: 120 },
   }),
   ...forge(),
+  ...bloodvial(),
   ...bench(),
   ...combine(),
   ...gems(),
@@ -427,4 +428,56 @@ function forge() {
       sell: bootsSell({ counts: [{ min: 1, mods: [{ text: "#% increased Armour (Local)", min: 68 }, { text: "# to Armour (Local)", min: 128 }] }] }),
     }),
   ];
+}
+
+// ---------------- Bloodvial: Bloodforged wands (the owner, 21 Dec 2026) ----------------
+// Bloodvial of Komaki (poe2db): "Applies a Bloodmark in place of a suffix modifier of your choice on a Weapon" – magic
+// items too. The Reforging Bench turns the mark into a random Bloodforged mod from the weapon's pool, and it is
+// FRACTURED; one Bloodmark per item (showgamer.com Bloodmark list, 14 Dec 2026). Wands and staves have 3:
+// Physical Spell Hits inflict Bleeding / Trigger Elemental Discharge when you Consume Ignite / Trigger Accelerated
+// Growth when you Drench – equal weights assumed (est), so Elemental Discharge is 1 in 3 (the owner's figure too).
+// Sold MAGIC, so the buyer can keep crafting (the owner): +levels prefix + the fractured Bloodforged suffix. They sell
+// slowly but they sell (the owner).
+// Perfect Orb of Augmentation: minimum modifier level 70 (poe2db). On a wand (Craft of Exile weights, class Wand) that
+// leaves, at item level 75–79: 5 × "+4 to Level of all <element> Spell Skills" (250 each), maximum Mana (1000) and
+// "% more Spell Damage" (100) = 2350, so +4 fire/cold/lightning is 750/2350 ≈ 32 %. From item level 80 the level-80
+// prefixes join (+1650) and it drops to 19 %, so the method buys ilvl 75–79. "+# to Level of all Spell Skills" can't
+// come from it (its top tier is level 60).
+// The trade text of the Bloodforged mod isn't in the saved stat list (from 12 Dec) – `build-crafts --check` reports it;
+// the live runs use the current list.
+function bloodvial() {
+  const ED = "Trigger Elemental Discharge when you Consume Ignite";
+  const LEVELS = { min: 1, mods: [
+    { text: "# to Level of all Spell Skills", min: 2, kinds: ["explicit"] },
+    ...["Fire", "Cold", "Lightning"].map((e) => ({ text: `# to Level of all ${e} Spell Skills`, min: 3, kinds: ["explicit"] })),
+  ] };
+  const KOMAKI = { label: "Bloodvial of Komaki on the suffix + Reforging Bench – Elemental Discharge 1 in 3 (equal odds assumed), a miss is a different fractured mod", cost: [["Bloodvial of Komaki", 1]], chance: 1 / 3, restart: true, est: true };
+  return [{
+    id: "p2-blood-wand-ed", name: "Dueling Wand: +levels + Bloodforged Elemental Discharge (magic)", category: "Weapon", group: "Gear", tier: "$$", phases: ["mid", "late"],
+    source: "The owner's idea (21 Dec 2026)",
+    summary: "Magic Dueling Wand with +3/+4 spell levels and a fractured \"Trigger Elemental Discharge when you Consume Ignite\" from a Bloodvial of Komaki (1 in 3 – assumed equal odds of the wand pool's 3 mods). Sold magic so the buyer can keep crafting. Sells slowly but sells.",
+    steps: [
+      "Either buy a magic Dueling Wand with +3/+4 to fire/cold/lightning spells (or +2/+3 all spells) and any suffix,",
+      "or buy a cheap magic Dueling Wand of item level 75–79 with only a suffix and use a Perfect Orb of Augmentation until +4 fire/cold/lightning spells (~32 %; from item level 80 only ~19 %).",
+      "Bloodvial of Komaki on the suffix (it becomes a Bloodmark), then reforge at the Reforging Bench.",
+      "Hit (1 in 3): fractured Elemental Discharge – sell it magic. Miss: a different fractured mod (Bleeding on physical spell hits, or Accelerated Growth) – start over.",
+    ],
+    sell: { type: "Dueling Wand", rarity: "magic", counts: [{ min: 1, mods: [{ text: ED, kinds: ["fractured"] }] }, LEVELS] },
+    sellLow: true,
+    methods: [
+      {
+        id: "buy-levels", name: "Buy +levels, then Komaki",
+        base: { trade: { type: "Dueling Wand", rarity: "magic", fractured: false, ilvl: [65], counts: [LEVELS], mods: [{ id: "pseudo.pseudo_number_of_suffix_mods", text: "# suffix", min: 1 }] }, note: "Magic Dueling Wand with +3/+4 element spells or +2/+3 all spells and a suffix (trade, 2nd cheapest)" },
+        stages: [KOMAKI],
+      },
+      {
+        id: "perfect-aug", name: "Perfect Augmentation, then Komaki",
+        base: { trade: { type: "Dueling Wand", rarity: "magic", fractured: false, ilvl: [75, 79], mods: [{ id: "pseudo.pseudo_number_of_suffix_mods", text: "# suffix", min: 1 }, { id: "pseudo.pseudo_number_of_empty_prefix_mods", text: "# open prefix", min: 1 }] }, note: "Magic Dueling Wand, item level 75–79, a suffix and no prefix (trade, 2nd cheapest)" },
+        stages: [
+          { label: "Perfect Orb of Augmentation – +4 fire/cold/lightning spells 750/2350 ≈ 32 % (a miss: new wand)", cost: [["Perfect Orb of Augmentation", 1]], chance: 750 / 2350, restart: true },
+          KOMAKI,
+        ],
+      },
+    ],
+  }];
 }

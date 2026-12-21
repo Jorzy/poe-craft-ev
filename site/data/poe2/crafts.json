@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T13:17:19.114Z",
+ "generatedAt": "2026-12-21T13:22:47.009Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -1597,6 +1597,203 @@
         ]
        ],
        "chance": 1,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-wand-ed",
+   "name": "Dueling Wand: +levels + Bloodforged Elemental Discharge (magic)",
+   "category": "Weapon",
+   "group": "Gear",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (21 Dec 2026)",
+   "summary": "Magic Dueling Wand with +3/+4 spell levels and a fractured \"Trigger Elemental Discharge when you Consume Ignite\" from a Bloodvial of Komaki (1 in 3 – assumed equal odds of the wand pool's 3 mods). Sold magic so the buyer can keep crafting. Sells slowly but sells.",
+   "steps": [
+    "Either buy a magic Dueling Wand with +3/+4 to fire/cold/lightning spells (or +2/+3 all spells) and any suffix,",
+    "or buy a cheap magic Dueling Wand of item level 75–79 with only a suffix and use a Perfect Orb of Augmentation until +4 fire/cold/lightning spells (~32 %; from item level 80 only ~19 %).",
+    "Bloodvial of Komaki on the suffix (it becomes a Bloodmark), then reforge at the Reforging Bench.",
+    "Hit (1 in 3): fractured Elemental Discharge – sell it magic. Miss: a different fractured mod (Bleeding on physical spell hits, or Accelerated Growth) – start over."
+   ],
+   "sell": {
+    "type": "Dueling Wand",
+    "rarity": "magic",
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "Trigger Elemental Discharge when you Consume Ignite",
+        "kinds": [
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Level of all Spell Skills",
+        "min": 2,
+        "kinds": [
+         "explicit"
+        ]
+       },
+       {
+        "text": "# to Level of all Fire Spell Skills",
+        "min": 3,
+        "kinds": [
+         "explicit"
+        ]
+       },
+       {
+        "text": "# to Level of all Cold Spell Skills",
+        "min": 3,
+        "kinds": [
+         "explicit"
+        ]
+       },
+       {
+        "text": "# to Level of all Lightning Spell Skills",
+        "min": 3,
+        "kinds": [
+         "explicit"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "buy-levels",
+     "name": "Buy +levels, then Komaki",
+     "base": {
+      "trade": {
+       "type": "Dueling Wand",
+       "rarity": "magic",
+       "fractured": false,
+       "ilvl": [
+        65
+       ],
+       "counts": [
+        {
+         "min": 1,
+         "mods": [
+          {
+           "text": "# to Level of all Spell Skills",
+           "min": 2,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "# to Level of all Fire Spell Skills",
+           "min": 3,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "# to Level of all Cold Spell Skills",
+           "min": 3,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "# to Level of all Lightning Spell Skills",
+           "min": 3,
+           "kinds": [
+            "explicit"
+           ]
+          }
+         ]
+        }
+       ],
+       "mods": [
+        {
+         "id": "pseudo.pseudo_number_of_suffix_mods",
+         "text": "# suffix",
+         "min": 1
+        }
+       ]
+      },
+      "note": "Magic Dueling Wand with +3/+4 element spells or +2/+3 all spells and a suffix (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki on the suffix + Reforging Bench – Elemental Discharge 1 in 3 (equal odds assumed), a miss is a different fractured mod",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true,
+       "est": true
+      }
+     ]
+    },
+    {
+     "id": "perfect-aug",
+     "name": "Perfect Augmentation, then Komaki",
+     "base": {
+      "trade": {
+       "type": "Dueling Wand",
+       "rarity": "magic",
+       "fractured": false,
+       "ilvl": [
+        75,
+        79
+       ],
+       "mods": [
+        {
+         "id": "pseudo.pseudo_number_of_suffix_mods",
+         "text": "# suffix",
+         "min": 1
+        },
+        {
+         "id": "pseudo.pseudo_number_of_empty_prefix_mods",
+         "text": "# open prefix",
+         "min": 1
+        }
+       ]
+      },
+      "note": "Magic Dueling Wand, item level 75–79, a suffix and no prefix (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Perfect Orb of Augmentation – +4 fire/cold/lightning spells 750/2350 ≈ 32 % (a miss: new wand)",
+       "cost": [
+        [
+         "Perfect Orb of Augmentation",
+         1
+        ]
+       ],
+       "chance": 0.3191489361702128,
+       "restart": true
+      },
+      {
+       "label": "Bloodvial of Komaki on the suffix + Reforging Bench – Elemental Discharge 1 in 3 (equal odds assumed), a miss is a different fractured mod",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true,
        "est": true
       }
      ]

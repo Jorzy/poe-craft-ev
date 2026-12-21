@@ -245,8 +245,12 @@ const SAVED_STATS = path.join(ROOT, "data", ...(P2 ? ["poe2"] : []), "trade-stat
 async function loadStats() {
   if (STATS) return;
   try {
-    setStats((await getJson(`${TRADE}/data/stats`)).json);
+    const json = (await getJson(`${TRADE}/data/stats`)).json;
+    setStats(json);
     STATS_SOURCE = "live";
+    // publish the whole list (site/data/[poe2/]trade-stats.json) so the stat texts can be checked offline with
+    // `build-crafts --check` – never fetch trade's API from the owner's machine (it shares his rate limit)
+    try { await writeFile(path.join(SITE_DATA, "trade-stats.json"), JSON.stringify(json)); } catch (err) { log(`trade-stats.json not written: ${err.message}`); }
   } catch (e) {
     let saved = null;
     try { saved = JSON.parse(await readFile(SAVED_STATS, "utf8")); } catch { /* none */ }
@@ -306,8 +310,9 @@ export function buildQuery(spec) {
     const filters = g.mods.flatMap((m) => {
       const kinds = m.kinds || ["explicit", "fractured", "desecrated"];
       const v = m.min != null || m.max != null ? { value: { ...(m.min != null ? { min: m.min } : {}), ...(m.max != null ? { max: m.max } : {}) } } : {};
-      const ids = kinds.filter((k) => k === "explicit" || STATS[`${k}::${m.text}`]).map((k) => ({ id: statId(k, m.text), ...v }));
-      return ids;
+      const found = kinds.filter((k) => STATS[`${k}::${m.text}`]);
+      if (!found.length) statId(kinds[0], m.text); // throws "Unknown … mod"
+      return found.map((k) => ({ id: statId(k, m.text), ...v }));
     });
     stats.push({ type: "count", value: { min: g.min ?? 1 }, filters });
   }

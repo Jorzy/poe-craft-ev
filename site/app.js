@@ -502,6 +502,12 @@ function modLine(m) {
 }
 const hasMin = (m) => m.min != null && m.min > 1 && m.text != null && (m.text.match(/#/g) || []).length === 1;
 
+// a `counts` group's tag: only fractured, only normal, or either (the default kinds include desecrated too)
+const countKind = (g) => {
+  const only = (k) => g.mods.every((m) => m.kinds?.length === 1 && m.kinds[0] === k);
+  return only("fractured") ? "fractured" : only("explicit") ? "searched" : "either";
+};
+
 // Lines for the item tooltip: [text, kind] where kind = searched | fractured | either | notable | expected
 function describeItem(c) {
   const s = c.sell || {};
@@ -517,7 +523,7 @@ function describeItem(c) {
   for (const m of s.anyKind || []) lines.push([modLine(m), "either", hasMin(m)]);
   for (const m of s.mods || []) lines.push([modLine(m) + (m.kind === "crafted" ? " (crafted)" : m.kind === "implicit" ? " (corrupted implicit)" : ""), m.kind === "fractured" ? "fractured" : "searched", hasMin(m)]);
   // counts: at least N of these mods, each normal, fractured or desecrated
-  for (const g of s.counts || []) lines.push([`${g.min > 1 ? `At least ${g.min} of` : g.mods.length > 1 ? "One of" : ""}${g.mods.length > 1 || g.min > 1 ? ": " : ""}${g.mods.map(modLine).join(" / ")}`, "either"]);
+  for (const g of s.counts || []) lines.push([`${g.min > 1 ? `At least ${g.min} of` : g.mods.length > 1 ? "One of" : ""}${g.mods.length > 1 || g.min > 1 ? ": " : ""}${g.mods.map(modLine).join(" / ")}`, countKind(g)]);
   for (const n of s.notables || []) lines.push([`1 Added Passive Skill is ${n}`, "notable"]);
   if (s.anyOf?.length) {
     const names = s.anyOf.map((x) => modLine(x).replace("1 Added Passive Skill is ", ""));

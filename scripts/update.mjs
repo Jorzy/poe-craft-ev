@@ -849,8 +849,9 @@ async function main() {
     const starved = (e) => !e.updatedAt && e.attemptedAt && /^429/.test(e.error || "");
     // FOCUS_CRAFTS (a craft id prefix, e.g. "p2-frac-"): those crafts' searches count 10× as overdue, so they come
     // first in the scan and are refreshed more often (the owner, 20 Dec 2026: "100% focus on the fracture data")
-    const focusPrefix = process.env.FOCUS_CRAFTS || "";
-    const boost = (e) => (focusPrefix && e.uses.some((u) => u.craft.startsWith(focusPrefix)) ? 10 : 1);
+    // several prefixes with commas, e.g. "fr-,fs-" (PoE 1's fractured bases)
+    const focusPrefixes = (process.env.FOCUS_CRAFTS || "").split(",").map((s) => s.trim()).filter(Boolean);
+    const boost = (e) => (focusPrefixes.length && e.uses.some((u) => focusPrefixes.some((p) => u.craft.startsWith(p))) ? 10 : 1);
     const due = new Map(Object.values(entries).map((e) => [e, boost(e) * (starved(e) ? Math.max(1.5, overdue(e, kind.get(e), tNow)) : overdue(e, kind.get(e), tNow))]));
     const byDue = ([, a], [, b]) => due.get(b) - due.get(a);
     const all = Object.entries(entries);
@@ -886,7 +887,7 @@ async function main() {
     // (13–15 Dec 2026: PoE 1 had 8 searches a run and a scan quota of 20, so its crafts got none for two days);
     // what the crafts leave still goes to the scan below.
     // with FOCUS_CRAFTS the scan may take its whole SCAN_BUDGET (3/4 of a PoE 2 run), not just half
-    const scanCap = fill && neverScan ? Math.max(SCAN_BUDGET, Math.floor(left / 2)) : Math.min(SCAN_BUDGET, focusPrefix ? left : Math.ceil(left / 2));
+    const scanCap = fill && neverScan ? Math.max(SCAN_BUDGET, Math.floor(left / 2)) : Math.min(SCAN_BUDGET, focusPrefixes.length ? left : Math.ceil(left / 2));
     const scanReserve = Math.max(0, Math.min(left, 2 * dueGroups.length, scanCap));
     // Guide searches that are due (age ≥ target) go before the scan; ones not yet due only fill what the
     // scan leaves (15 Dec 2026: PoE 2's 28 guide searches were refreshed every run at a quarter of their

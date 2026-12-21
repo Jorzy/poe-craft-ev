@@ -105,7 +105,12 @@ jobs:
           if [ $night = true ] && [ -z "$GAMES_IN" ] && [ "$EVENT" != push ] && [ "$n2" -gt 0 ]; then GAMES=both; fi
           # Focus on PoE 2: timed runs and pushes update PoE 2 only (the owner, 20 Dec 2026: no PoE 1 at all for now);
           # the page's buttons can still update PoE 1 by hand
-          if [ "$FOCUS" = poe2 ] && [ -z "$GAMES_IN" ] && [ "$n2" -gt 0 ]; then GAMES=poe2; fi
+          # …except 21 Dec 2026 until 23:00 Stockholm: the owner may craft in PoE 1 this evening, so timed runs update
+          # PoE 1 too (its fractured bases first, FOCUS_CRAFTS below). PoE 2 then gets ≤ 11 searches a run without 429 waits.
+          p1until=$(date -u -d 2026-12-21T22:00:00Z +%s)
+          if [ "$FOCUS" = poe2 ] && [ -z "$GAMES_IN" ] && [ "$n2" -gt 0 ]; then
+            if [ "$(date -u +%s)" -lt "$p1until" ] && [ "$EVENT" != push ]; then GAMES=both; else GAMES=poe2; fi
+          fi
           # PoE 2's trade searches (sell + base searches of its crafts)
           s2=$(node -p "require('./site/data/poe2/crafts.json').crafts.reduce((a, c) => a + (c.sell ? 1 : 0) + c.methods.filter((m) => m.base && m.base.trade).length, 0)")
           p1=false; p2=false
@@ -170,6 +175,7 @@ jobs:
           LEAGUE: ${{ vars.LEAGUE }}
           TRADE_BUDGET: ${{ steps.plan.outputs.b1 }}
           SCAN_BUDGET: ${{ github.event.inputs.scan_budget || '20' }}
+          FOCUS_CRAFTS: fr-,fs- # PoE 1's fractured bases first (owner, 21 Dec 2026 – crafting in PoE 1 this evening)
           PREV_TRADE_URL: ${{ steps.pages.outputs.base_url }}/data/trade.json
           PREV_HISTORY_URL: ${{ steps.pages.outputs.base_url }}/data/history.json
         run: node scripts/update.mjs

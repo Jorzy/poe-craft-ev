@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T06:31:53.624Z",
+ "generatedAt": "2026-12-22T06:41:47.862Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -930,8 +930,8 @@
    ]
   },
   {
-   "id": "p2-forge-body-life",
-   "name": "Body Armour: desecrate + Forgemark → armour + life",
+   "id": "p2-forge-body",
+   "name": "Body Armour: desecrate + Forgemark → 2× T2 armour, life, 2 res",
    "group": "Gear",
    "category": "Body Armour",
    "tier": "$$",
@@ -940,184 +940,7 @@
     "late"
    ],
    "source": "The owner's method (21 Dec 2026)",
-   "summary": "Armour body with T1 armour-to-elemental: desecrate prefixes for life (Preserved Rib + Sinistral omen), Incurable Hide on the misses, finish with a double Greater Exalt and a bench reforge of the marks. Sold as T2+ armour + 180+ life + T1 elemental + 28%+ res – compare with the double-armour row and trust the cheaper one.",
-   "steps": [
-    "Buy a rare body armour with T2+ armour (92%+ increased Armour or 249+ flat), T1 \"% of Armour also applies to Elemental Damage\" (44%+), 28%+ fire/cold/lightning resistance or strength, an open prefix and no desecrated mod.",
-    "Desecrate a prefix: Preserved Rib + Omen of Sinistral Necromancy, reveal at the Well of Souls (best of 3). Hoping for armour or life.",
-    "A miss: Incurable Hide on the bad mod (it becomes a Forgemark, and the item can be desecrated again) and desecrate a new prefix. Miss again: another Hide.",
-    "With the prefixes full the next desecration lands in the suffixes (now 6 mods) – Hide a bad suffix the same way.",
-    "Good suffixes but two marked prefixes? Gamble: a prefix desecration removes a random prefix, a mark 2 times in 3, for a new try. The same works the other way round.",
-    "Happy with it: Greater Exalted Orb with Omen of Greater Exaltation (adds 2 mods).",
-    "Incurable Hide on the bad mods, then the Reforging Bench: each mark becomes a random fractured mod. One reforge per item."
-   ],
-   "sell": {
-    "category": "armour.chest",
-    "rarity": "rare",
-    "counts": [
-     {
-      "min": 1,
-      "mods": [
-       {
-        "text": "#% increased Armour (Local)",
-        "min": 92
-       },
-       {
-        "text": "# to Armour (Local)",
-        "min": 249
-       }
-      ]
-     },
-     {
-      "min": 1,
-      "mods": [
-       {
-        "text": "#% of Armour also applies to Elemental Damage",
-        "min": 44
-       }
-      ]
-     }
-    ],
-    "mods": [
-     {
-      "id": "pseudo.pseudo_total_elemental_resistance",
-      "text": "+#% total Elemental Resistance",
-      "min": 28
-     },
-     {
-      "id": "pseudo.pseudo_total_life",
-      "text": "+# total maximum Life",
-      "min": 180
-     }
-    ],
-    "anyKind": []
-   },
-   "sellLow": true,
-   "methods": [
-    {
-     "id": "forge",
-     "name": "Desecrate + Forgemark",
-     "base": {
-      "trade": {
-       "category": "armour.chest",
-       "rarity": "rare",
-       "fractured": false,
-       "anyOf": [
-        {
-         "text": "#% to Fire Resistance",
-         "min": 28
-        },
-        {
-         "text": "#% to Cold Resistance",
-         "min": 28
-        },
-        {
-         "text": "#% to Lightning Resistance",
-         "min": 28
-        },
-        {
-         "text": "# to Strength",
-         "min": 28
-        }
-       ],
-       "notMods": [
-        "pseudo.pseudo_number_of_desecrated_mods"
-       ],
-       "counts": [
-        {
-         "min": 1,
-         "mods": [
-          {
-           "text": "#% increased Armour (Local)",
-           "min": 92,
-           "kinds": [
-            "explicit"
-           ]
-          },
-          {
-           "text": "# to Armour (Local)",
-           "min": 249,
-           "kinds": [
-            "explicit"
-           ]
-          }
-         ]
-        }
-       ],
-       "mods": [
-        {
-         "text": "#% of Armour also applies to Elemental Damage",
-         "min": 44
-        },
-        {
-         "id": "pseudo.pseudo_number_of_empty_prefix_mods",
-         "text": "# open prefix",
-         "min": 1
-        }
-       ]
-      },
-      "note": "Rare body: T2+ armour, T1 armour-to-elemental, 28%+ res or str, open prefix (trade, 2nd cheapest)"
-     },
-     "stages": [
-      {
-       "label": "Desecrate a prefix (Preserved Rib + Omen of Sinistral Necromancy), best of 3, until armour or life tier 3+ – a miss gets an Incurable Hide and another try",
-       "cost": [
-        [
-         "Preserved Rib",
-         1
-        ],
-        [
-         "Omen of Sinistral Necromancy",
-         1
-        ],
-        [
-         "Incurable Hide",
-         0.841
-        ]
-       ],
-       "chance": 0.159,
-       "est": true
-      },
-      {
-       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 more mods)",
-       "cost": [
-        [
-         "Greater Exalted Orb",
-         1
-        ],
-        [
-         "Omen of Greater Exaltation",
-         1
-        ]
-       ],
-       "chance": 1
-      },
-      {
-       "label": "Incurable Hide on the bad mods (~2) + Reforging Bench – each mark becomes a random fractured mod",
-       "cost": [
-        [
-         "Incurable Hide",
-         2
-        ]
-       ],
-       "chance": 1,
-       "est": true
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "p2-forge-body-armour",
-   "name": "Body Armour: desecrate + Forgemark → double armour",
-   "group": "Gear",
-   "category": "Body Armour",
-   "tier": "$$",
-   "phases": [
-    "mid",
-    "late"
-   ],
-   "source": "The owner's method (21 Dec 2026)",
-   "summary": "Same craft as the life row, sold as two armour prefixes at tier 3+ (% and flat) + T1 elemental + 28%+ res. The owner prices the craft at the cheaper of the two rows. Hybrid armour prefixes aren't counted by this search.",
+   "summary": "Armour body with T1 armour-to-elemental: desecrate prefixes for armour or life (Preserved Rib + Sinistral omen), Incurable Hide on the misses, finish with a double Greater Exalt and a bench reforge of the marks. Very random, so it is priced against a GOOD result: two T2 armour mods, T3+ life, two T3+ resistances and the T1 elemental mod.",
    "steps": [
     "Buy a rare body armour with T2+ armour (92%+ increased Armour or 249+ flat), T1 \"% of Armour also applies to Elemental Damage\" (44%+), 28%+ fire/cold/lightning resistance or strength, an open prefix and no desecrated mod.",
     "Desecrate a prefix: Preserved Rib + Omen of Sinistral Necromancy, reveal at the Well of Souls (best of 3). Hoping for armour or life.",
@@ -1136,11 +959,11 @@
       "mods": [
        {
         "text": "#% increased Armour (Local)",
-        "min": 80
+        "min": 92
        },
        {
         "text": "# to Armour (Local)",
-        "min": 222
+        "min": 249
        }
       ]
      },
@@ -1149,16 +972,30 @@
       "mods": [
        {
         "text": "#% of Armour also applies to Elemental Damage",
-        "min": 44
+        "min": 44,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
        }
       ]
      }
     ],
     "mods": [
      {
+      "id": "pseudo.pseudo_total_life",
+      "text": "+# total maximum Life",
+      "min": 180
+     },
+     {
+      "id": "pseudo.pseudo_count_elemental_resistances",
+      "text": "# elemental resistances",
+      "min": 2
+     },
+     {
       "id": "pseudo.pseudo_total_elemental_resistance",
       "text": "+#% total Elemental Resistance",
-      "min": 28
+      "min": 62
      }
     ],
     "anyKind": []
@@ -1279,8 +1116,8 @@
    ]
   },
   {
-   "id": "p2-forge-boots-life",
-   "name": "Boots: desecrate + Forgemark → movement speed + life",
+   "id": "p2-forge-boots",
+   "name": "Boots: desecrate + Forgemark → MS, T2 armour, life, 2 res",
    "group": "Gear",
    "category": "Boots",
    "tier": "$$",
@@ -1289,7 +1126,7 @@
     "late"
    ],
    "source": "The owner's method (21 Dec 2026)",
-   "summary": "Boots with 35% movement speed and T1 armour-to-elemental: desecrate prefixes for life, Incurable Hide on the misses, double Greater Exalt, bench reforge. Sold as 35% MS + 100+ life + T1 elemental + 28%+ res – compare with the armour row and trust the cheaper one.",
+   "summary": "Boots with 35% movement speed and T1 armour-to-elemental: desecrate prefixes for armour or life, Incurable Hide on the misses, double Greater Exalt, bench reforge. Very random, so it is priced against a GOOD result: 35% MS, a T2 armour mod, T3+ life, two T3+ resistances and the T1 elemental mod.",
    "steps": [
     "Buy rare boots with 35% movement speed, T1 \"% of Armour also applies to Elemental Damage\" (38%+), 28%+ fire/cold/lightning resistance or strength, an open prefix and no desecrated mod.",
     "Desecrate a prefix: Preserved Rib + Omen of Sinistral Necromancy, reveal at the Well of Souls (best of 3). Hoping for armour or life.",
@@ -1303,179 +1140,31 @@
     "category": "armour.boots",
     "rarity": "rare",
     "counts": [
-     {
-      "min": 1,
-      "mods": [
-       {
-        "text": "#% of Armour also applies to Elemental Damage",
-        "min": 38
-       }
-      ]
-     }
-    ],
-    "mods": [
-     {
-      "id": "pseudo.pseudo_increased_movement_speed",
-      "text": "#% increased Movement Speed",
-      "min": 35
-     },
-     {
-      "id": "pseudo.pseudo_total_elemental_resistance",
-      "text": "+#% total Elemental Resistance",
-      "min": 28
-     },
-     {
-      "id": "pseudo.pseudo_total_life",
-      "text": "+# total maximum Life",
-      "min": 100
-     }
-    ],
-    "anyKind": []
-   },
-   "sellLow": true,
-   "methods": [
-    {
-     "id": "forge",
-     "name": "Desecrate + Forgemark",
-     "base": {
-      "trade": {
-       "category": "armour.boots",
-       "rarity": "rare",
-       "fractured": false,
-       "anyOf": [
-        {
-         "text": "#% to Fire Resistance",
-         "min": 28
-        },
-        {
-         "text": "#% to Cold Resistance",
-         "min": 28
-        },
-        {
-         "text": "#% to Lightning Resistance",
-         "min": 28
-        },
-        {
-         "text": "# to Strength",
-         "min": 28
-        }
-       ],
-       "notMods": [
-        "pseudo.pseudo_number_of_desecrated_mods"
-       ],
-       "mods": [
-        {
-         "text": "#% increased Movement Speed",
-         "min": 35
-        },
-        {
-         "text": "#% of Armour also applies to Elemental Damage",
-         "min": 38
-        },
-        {
-         "id": "pseudo.pseudo_number_of_empty_prefix_mods",
-         "text": "# open prefix",
-         "min": 1
-        }
-       ]
-      },
-      "note": "Rare boots: 35% MS, T1 armour-to-elemental, 28%+ res or str, open prefix (trade, 2nd cheapest)"
-     },
-     "stages": [
-      {
-       "label": "Desecrate a prefix (Preserved Rib + Omen of Sinistral Necromancy), best of 3, until armour or life tier 3+ – a miss gets an Incurable Hide and another try",
-       "cost": [
-        [
-         "Preserved Rib",
-         1
-        ],
-        [
-         "Omen of Sinistral Necromancy",
-         1
-        ],
-        [
-         "Incurable Hide",
-         0.841
-        ]
-       ],
-       "chance": 0.159,
-       "est": true
-      },
-      {
-       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 more mods)",
-       "cost": [
-        [
-         "Greater Exalted Orb",
-         1
-        ],
-        [
-         "Omen of Greater Exaltation",
-         1
-        ]
-       ],
-       "chance": 1
-      },
-      {
-       "label": "Incurable Hide on the bad mods (~2) + Reforging Bench – each mark becomes a random fractured mod",
-       "cost": [
-        [
-         "Incurable Hide",
-         2
-        ]
-       ],
-       "chance": 1,
-       "est": true
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "p2-forge-boots-armour",
-   "name": "Boots: desecrate + Forgemark → movement speed + armour",
-   "group": "Gear",
-   "category": "Boots",
-   "tier": "$$",
-   "phases": [
-    "mid",
-    "late"
-   ],
-   "source": "The owner's method (21 Dec 2026)",
-   "summary": "Same craft as the boots life row, sold as 35% MS + a tier 3+ armour prefix (68%+ or 128+ flat) + T1 elemental + 28%+ res. The owner prices the craft at the cheaper of the two rows.",
-   "steps": [
-    "Buy rare boots with 35% movement speed, T1 \"% of Armour also applies to Elemental Damage\" (38%+), 28%+ fire/cold/lightning resistance or strength, an open prefix and no desecrated mod.",
-    "Desecrate a prefix: Preserved Rib + Omen of Sinistral Necromancy, reveal at the Well of Souls (best of 3). Hoping for armour or life.",
-    "A miss: Incurable Hide on the bad mod (it becomes a Forgemark, and the item can be desecrated again) and desecrate a new prefix. Miss again: another Hide.",
-    "With the prefixes full the next desecration lands in the suffixes (now 6 mods) – Hide a bad suffix the same way.",
-    "Good suffixes but two marked prefixes? Gamble: a prefix desecration removes a random prefix, a mark 2 times in 3, for a new try. The same works the other way round.",
-    "Happy with it: Greater Exalted Orb with Omen of Greater Exaltation (adds 2 mods).",
-    "Incurable Hide on the bad mods, then the Reforging Bench: each mark becomes a random fractured mod. One reforge per item."
-   ],
-   "sell": {
-    "category": "armour.boots",
-    "rarity": "rare",
-    "counts": [
-     {
-      "min": 1,
-      "mods": [
-       {
-        "text": "#% of Armour also applies to Elemental Damage",
-        "min": 38
-       }
-      ]
-     },
      {
       "min": 1,
       "mods": [
        {
         "text": "#% increased Armour (Local)",
-        "min": 68
+        "min": 80
        },
        {
         "text": "# to Armour (Local)",
         "min": 128
        }
       ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% of Armour also applies to Elemental Damage",
+        "min": 38,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
+       }
+      ]
      }
     ],
     "mods": [
@@ -1485,9 +1174,19 @@
       "min": 35
      },
      {
+      "id": "pseudo.pseudo_total_life",
+      "text": "+# total maximum Life",
+      "min": 100
+     },
+     {
+      "id": "pseudo.pseudo_count_elemental_resistances",
+      "text": "# elemental resistances",
+      "min": 2
+     },
+     {
       "id": "pseudo.pseudo_total_elemental_resistance",
       "text": "+#% total Elemental Resistance",
-      "min": 28
+      "min": 62
      }
     ],
     "anyKind": []

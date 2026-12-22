@@ -361,8 +361,10 @@ function bench() {
 // as 45 %, corrected the same day); only Incurable Hide is used (Undying Hide isn't worth it, the owner); a miss
 // costs a Hide; ~2 Hides on the last step. The bench itself seems free (no source gives a cost). Not modelled: the
 // slot limit (after two misses the next prefix try is the 2/3 gamble) and how good the reforged mods are.
-// The owner wants the cheaper of two finished outcomes as the sell price – each is its own row (armour + life,
-// armour + armour / boots: + armour) so the cheaper one is the one to trust.
+// Sell target (the owner, 22 Dec 2026 – the result is so random that only a GOOD finished item says anything): body:
+// two T2 armour mods (92%+ and 249+ flat), T3+ life (180+), two T3+ elemental resistances (31+ each → 2 res and 62+
+// total), T1 armour-to-elemental; boots: 35% MS, a T2 armour mod (80%+ or 128+ flat), T3+ life (100+), the same res,
+// T1 armour-to-elemental (38+). Kept to ~10 filters: 16 got "Query is too complex" from GGG.
 // Armour mods on armour are the "(Local)" trade stats. Thresholds from data/poe2/mod-weights.json (STR classes): body % armour T2 92+, flat armour T2 249+, life T3 180+,
 // "% of Armour also applies to Elemental Damage" T1 44+ (body) / 38+ (boots), resistance 26–30 tier → 28+ as the
 // owner wrote; boots movement speed T1 35, life T3 100+, % armour T3 68+, flat armour T3 128+.
@@ -372,7 +374,6 @@ function forge() {
   const BASE_EXTRA = { rarity: "rare", fractured: false, anyOf: RES_OR_STR, notMods: ["pseudo.pseudo_number_of_desecrated_mods"] };
   const OPEN_PREFIX = { id: "pseudo.pseudo_number_of_empty_prefix_mods", text: "# open prefix", min: 1 };
   const LIFE = (min) => ({ id: "pseudo.pseudo_total_life", text: "+# total maximum Life", min });
-  const RES = { id: "pseudo.pseudo_total_elemental_resistance", text: "+#% total Elemental Resistance", min: 28 };
   const stages = [
     { label: "Desecrate a prefix (Preserved Rib + Omen of Sinistral Necromancy), best of 3, until armour or life tier 3+ – a miss gets an Incurable Hide and another try", cost: [["Preserved Rib", 1], ["Omen of Sinistral Necromancy", 1], ["Incurable Hide", 0.841]], chance: 0.159, est: true },
     { label: "Greater Exalted Orb + Omen of Greater Exaltation (2 more mods)", cost: [["Greater Exalted Orb", 1], ["Omen of Greater Exaltation", 1]], chance: 1 },
@@ -399,35 +400,22 @@ function forge() {
   const BODY_ARMOUR = { min: 1, mods: [{ text: "#% increased Armour (Local)", min: 92 }, { text: "# to Armour (Local)", min: 249 }] };
   const bodyBase = { category: "armour.chest", ...BASE_EXTRA, counts: [{ ...BODY_ARMOUR, mods: BODY_ARMOUR.mods.map((m) => ({ ...m, kinds: ["explicit"] })) }], mods: [ELE(44), OPEN_PREFIX] };
   const bodyBuy = "a rare body armour with T2+ armour (92%+ increased Armour or 249+ flat), T1 \"% of Armour also applies to Elemental Damage\" (44%+), 28%+ fire/cold/lightning resistance or strength, an open prefix and no desecrated mod.";
-  const bodySell = (extra) => ({ category: "armour.chest", rarity: "rare", counts: [BODY_ARMOUR, { min: 1, mods: [ELE(44)] }, ...(extra.counts || [])], mods: [RES, ...(extra.mods || [])] });
+  const RES2 = [{ id: "pseudo.pseudo_count_elemental_resistances", text: "# elemental resistances", min: 2 }, { id: "pseudo.pseudo_total_elemental_resistance", text: "+#% total Elemental Resistance", min: 62 }];
+  const ELE_ANY = (min) => ({ min: 1, mods: [{ ...ELE(min), kinds: ["explicit", "fractured"] }] });
   const bootsBase = { category: "armour.boots", ...BASE_EXTRA, mods: [{ text: "#% increased Movement Speed", min: 35 }, ELE(38), OPEN_PREFIX] };
   const bootsBuy = "rare boots with 35% movement speed, T1 \"% of Armour also applies to Elemental Damage\" (38%+), 28%+ fire/cold/lightning resistance or strength, an open prefix and no desecrated mod.";
-  const bootsSell = (extra) => ({ category: "armour.boots", rarity: "rare", counts: [{ min: 1, mods: [ELE(38)] }, ...(extra.counts || [])], mods: [{ id: "pseudo.pseudo_increased_movement_speed", text: "#% increased Movement Speed", min: 35 }, RES, ...(extra.mods || [])] });
   return [
     row({
-      id: "p2-forge-body-life", name: "Body Armour: desecrate + Forgemark → armour + life", category: "Body Armour",
-      summary: "Armour body with T1 armour-to-elemental: desecrate prefixes for life (Preserved Rib + Sinistral omen), Incurable Hide on the misses, finish with a double Greater Exalt and a bench reforge of the marks. Sold as T2+ armour + 180+ life + T1 elemental + 28%+ res – compare with the double-armour row and trust the cheaper one.",
+      id: "p2-forge-body", name: "Body Armour: desecrate + Forgemark → 2× T2 armour, life, 2 res", category: "Body Armour",
+      summary: "Armour body with T1 armour-to-elemental: desecrate prefixes for armour or life (Preserved Rib + Sinistral omen), Incurable Hide on the misses, finish with a double Greater Exalt and a bench reforge of the marks. Very random, so it is priced against a GOOD result: two T2 armour mods, T3+ life, two T3+ resistances and the T1 elemental mod.",
       buy: bodyBuy, base: bodyBase, baseNote: "Rare body: T2+ armour, T1 armour-to-elemental, 28%+ res or str, open prefix",
-      sell: bodySell({ mods: [LIFE(180)] }),
+      sell: { category: "armour.chest", rarity: "rare", counts: [{ min: 2, mods: [{ text: "#% increased Armour (Local)", min: 92 }, { text: "# to Armour (Local)", min: 249 }] }, ELE_ANY(44)], mods: [LIFE(180), ...RES2] },
     }),
     row({
-      id: "p2-forge-body-armour", name: "Body Armour: desecrate + Forgemark → double armour", category: "Body Armour",
-      summary: "Same craft as the life row, sold as two armour prefixes at tier 3+ (% and flat) + T1 elemental + 28%+ res. The owner prices the craft at the cheaper of the two rows. Hybrid armour prefixes aren't counted by this search.",
-      buy: bodyBuy, base: bodyBase, baseNote: "Rare body: T2+ armour, T1 armour-to-elemental, 28%+ res or str, open prefix",
-      // no separate T2+ group here: with it GGG answered "Query is too complex" (16 filters, 22 Dec 2026)
-      sell: { category: "armour.chest", rarity: "rare", counts: [{ min: 2, mods: [{ text: "#% increased Armour (Local)", min: 80 }, { text: "# to Armour (Local)", min: 222 }] }, { min: 1, mods: [ELE(44)] }], mods: [RES] },
-    }),
-    row({
-      id: "p2-forge-boots-life", name: "Boots: desecrate + Forgemark → movement speed + life", category: "Boots",
-      summary: "Boots with 35% movement speed and T1 armour-to-elemental: desecrate prefixes for life, Incurable Hide on the misses, double Greater Exalt, bench reforge. Sold as 35% MS + 100+ life + T1 elemental + 28%+ res – compare with the armour row and trust the cheaper one.",
+      id: "p2-forge-boots", name: "Boots: desecrate + Forgemark → MS, T2 armour, life, 2 res", category: "Boots",
+      summary: "Boots with 35% movement speed and T1 armour-to-elemental: desecrate prefixes for armour or life, Incurable Hide on the misses, double Greater Exalt, bench reforge. Very random, so it is priced against a GOOD result: 35% MS, a T2 armour mod, T3+ life, two T3+ resistances and the T1 elemental mod.",
       buy: bootsBuy, base: bootsBase, baseNote: "Rare boots: 35% MS, T1 armour-to-elemental, 28%+ res or str, open prefix",
-      sell: bootsSell({ mods: [LIFE(100)] }),
-    }),
-    row({
-      id: "p2-forge-boots-armour", name: "Boots: desecrate + Forgemark → movement speed + armour", category: "Boots",
-      summary: "Same craft as the boots life row, sold as 35% MS + a tier 3+ armour prefix (68%+ or 128+ flat) + T1 elemental + 28%+ res. The owner prices the craft at the cheaper of the two rows.",
-      buy: bootsBuy, base: bootsBase, baseNote: "Rare boots: 35% MS, T1 armour-to-elemental, 28%+ res or str, open prefix",
-      sell: bootsSell({ counts: [{ min: 1, mods: [{ text: "#% increased Armour (Local)", min: 68 }, { text: "# to Armour (Local)", min: 128 }] }] }),
+      sell: { category: "armour.boots", rarity: "rare", counts: [{ min: 1, mods: [{ text: "#% increased Armour (Local)", min: 80 }, { text: "# to Armour (Local)", min: 128 }] }, ELE_ANY(38)], mods: [{ id: "pseudo.pseudo_increased_movement_speed", text: "#% increased Movement Speed", min: 35 }, LIFE(100), ...RES2] },
     }),
   ];
 }

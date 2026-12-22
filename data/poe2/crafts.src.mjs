@@ -412,9 +412,10 @@ function forge() {
     }),
     row({
       id: "p2-forge-body-armour", name: "Body Armour: desecrate + Forgemark → double armour", category: "Body Armour",
-      summary: "Same craft as the life row, sold as two armour prefixes (% and flat, one T2+) + T1 elemental + 28%+ res. The owner prices the craft at the cheaper of the two rows. Hybrid armour prefixes aren't counted by this search.",
+      summary: "Same craft as the life row, sold as two armour prefixes at tier 3+ (% and flat) + T1 elemental + 28%+ res. The owner prices the craft at the cheaper of the two rows. Hybrid armour prefixes aren't counted by this search.",
       buy: bodyBuy, base: bodyBase, baseNote: "Rare body: T2+ armour, T1 armour-to-elemental, 28%+ res or str, open prefix",
-      sell: bodySell({ counts: [{ min: 2, mods: [{ text: "#% increased Armour (Local)", min: 80 }, { text: "# to Armour (Local)", min: 222 }] }] }),
+      // no separate T2+ group here: with it GGG answered "Query is too complex" (16 filters, 22 Dec 2026)
+      sell: { category: "armour.chest", rarity: "rare", counts: [{ min: 2, mods: [{ text: "#% increased Armour (Local)", min: 80 }, { text: "# to Armour (Local)", min: 222 }] }, { min: 1, mods: [ELE(44)] }], mods: [RES] },
     }),
     row({
       id: "p2-forge-boots-life", name: "Boots: desecrate + Forgemark → movement speed + life", category: "Boots",
@@ -444,8 +445,7 @@ function forge() {
 // "% more Spell Damage" (100) = 2350, so +4 fire/cold/lightning is 750/2350 ≈ 32 %. From item level 80 the level-80
 // prefixes join (+1650) and it drops to 19 %, so the method buys ilvl 75–79. "+# to Level of all Spell Skills" can't
 // come from it (its top tier is level 60).
-// The trade text of the Bloodforged mod isn't in the saved stat list (from 12 Dec) – `build-crafts --check` reports it;
-// the live runs use the current list.
+// The Bloodforged mods are explicit/fractured stats on trade (stat_2083919829 for Elemental Discharge, list of 22 Dec).
 function bloodvial() {
   const ED = "Trigger Elemental Discharge when you Consume Ignite";
   const LEVELS = { min: 1, mods: [

@@ -67,5 +67,6 @@
  "fractured::Adds # to # Physical Damage": "fractured.stat_1940865751",
  "fractured::Gain #% of Damage as Extra Cold Damage": "fractured.stat_2505884597",
  "fractured::Gain #% of Damage as Extra Fire Damage": "fractured.stat_3015669065",
- "fractured::Gain #% of Damage as Extra Lightning Damage": "fractured.stat_3278136794"
+ "fractured::Gain #% of Damage as Extra Lightning Damage": "fractured.stat_3278136794",
+ "fractured::Trigger Elemental Discharge when you Consume Ignite": "fractured.stat_2083919829"
 }

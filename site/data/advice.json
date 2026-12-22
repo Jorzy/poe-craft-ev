@@ -1,6 +1,6 @@
 {
   "note": "General advice page (site/advice.html). Edit by hand: add an item to a section. game: poe1, poe2 or null (both). prices: poe.ninja names shown live. status: tested (owner did it), guide (from a guide, not tried), unverified (not checked in the current patch).",
-  "updated": "2026-12-20",
+  "updated": "2026-12-22",
   "sections": [
     {
       "id": "methods",
@@ -162,6 +162,87 @@
           "link": "tablets.html?game=poe2"
         },
         {
+          "game": "poe2",
+          "title": "Desecrate + Forgemark: armour body or boots with armour-to-elemental",
+          "status": "guide",
+          "steps": [
+            "Buy a rare body armour with T2+ armour (% or flat), T1 \"% of Armour also applies to Elemental Damage\", 28%+ resistance or strength and an open prefix – or boots with 35% movement speed instead of the armour.",
+            "Desecrate a prefix: Preserved Rib + Omen of Sinistral Necromancy, reveal at the Well of Souls. Hoping for armour or life.",
+            "A miss: Incurable Hide on the bad mod (it becomes a Forgemark and the item can be desecrated again), then a new prefix desecration. Miss again: another Hide.",
+            "Prefixes full: the next desecration lands in the suffixes – Hide a bad one the same way. Good suffixes but marked prefixes? A prefix desecration removes a random prefix, a mark 2 times in 3, for another try (and the other way round).",
+            "Happy: Greater Exalted Orb with Omen of Greater Exaltation (2 mods). Then Incurable Hide on the bad mods and the Reforging Bench – each mark becomes a random fractured mod."
+          ],
+          "text": "Armour or life at tier 3+ is only about 1 in 6 per desecration (15.9 %, Craft of Exile), so expect ~4 div of bones, omens and Hides before the finish. Only Incurable Hide – Undying Hide isn't worth it. Plain armour + life bodies sell cheaply; the profit is in the exceptional results. On the Crafts page as \"desecrate + Forgemark\" rows.",
+          "prices": [
+            "Preserved Rib",
+            "Omen of Sinistral Necromancy",
+            "Incurable Hide",
+            "Greater Exalted Orb",
+            "Omen of Greater Exaltation"
+          ],
+          "source": "The owner's method (21 Dec 2026)"
+        },
+        {
+          "game": "poe2",
+          "title": "Bloodvial of Komaki on a magic wand: Bloodforged Elemental Discharge",
+          "status": "guide",
+          "steps": [
+            "Buy a magic Dueling Wand with +3/+4 to fire, cold or lightning spells (or +2/+3 all spells) and any suffix – or an item level 75–79 one with only a suffix and Perfect Orb of Augmentation until +4 element spells (~32 %; from item level 80 only ~19 %).",
+            "Bloodvial of Komaki on the suffix: it becomes a Bloodmark.",
+            "Reforge at the Reforging Bench: the mark becomes a random fractured Bloodforged mod – on wands \"Trigger Elemental Discharge when you Consume Ignite\" 1 in 3.",
+            "Sell it magic, so the buyer can keep crafting."
+          ],
+          "text": "Wands and staves have three Komaki mods (Bleeding on physical spell hits, Elemental Discharge on consuming ignite, Accelerated Growth on drench); equal odds assumed. One Bloodmark per item, and a fractured item can't be marked. They sell slowly but they sell. Watch it like the fractured bases – if it works, the other Komaki pools can be scanned the same way.",
+          "prices": [
+            "Bloodvial of Komaki",
+            "Perfect Orb of Augmentation"
+          ],
+          "source": "The owner's idea (21 Dec 2026); poe2db, showgamer Bloodmark list"
+        },
+        {
+          "game": "poe2",
+          "title": "Budget +2 skill amulet with 30 spirit (fracture the good mods)",
+          "status": "tested",
+          "steps": [
+            "Gamble amulets of item level 25–35 at the act 2 vendor (any high-level character) until one has the +1 skill you want – roughly 1 in 50–100. Misses can go 3 → 1 at the Reforging Bench (act 3 Molten Vault).",
+            "Magic base: one Greater Essence – Body (life), Mind (mana), Ruin / Insulation / Thawing / Grounding (resistances). Not Opulence: it bricks the spirit step.",
+            "Fill the mods with Exalted Orbs, or Gnawed Collarbone desecrations upgraded with Sanguar Oil for more choices. Keep 5 Sanguar Oil.",
+            "Spirit already? Sanguar Oil all the good mods and reforge – done. No spirit: Oil everything except one bad prefix (all three suffixes too), reforge.",
+            "Spam on the one open prefix: Chaos Orb once; no spirit → Gnawed Collarbone, reveal and pick; repeat. About 10–20 tries."
+          ],
+          "text": "A cheap start, not a big earner: the market has moved to +3/+4 amulets, but it can make the first 2–4 div.",
+          "prices": [
+            "Sanguar Oil",
+            "Gnawed Collarbone",
+            "Chaos Orb"
+          ],
+          "source": "r/Poe2BudgetCraftGuide, done by the owner (Dec 2026)"
+        },
+        {
+          "game": "poe2",
+          "title": "+4 skill amulet with spirit: fractured +3, Breach and catalysts",
+          "status": "guide",
+          "steps": [
+            "Solar or Gold Amulet (Stellar works), item level 82 best, 75+ fine, with +3 to Level of all Spell or Melee Skills. Fill it to exactly 4 mods and Fracturing Orb it (1 in 4), or buy it fractured.",
+            "Annul down to one removable mod, then Essence of the Breach: a fractured +20% to Maximum Quality (40% cap).",
+            "Chaos Orb the removable mod for spirit: tier 3+ about 1 in 124, tier 2+ about 1 in 193.",
+            "Resistance catalysts, then Greater Exalted Orb with Omens of Dextral, Greater and Catalysing Exaltation: two suffixes, resistances favoured.",
+            "Desecrate the last open prefix (Preserved Collarbone).",
+            "Sibilant (spell) or Reaver (melee) Catalysts to 34%+ quality: the +3 becomes +4."
+          ],
+          "text": "Quality rounds down: +3 × 1.34 = 4.02 → +4. A +2 can't become +3 – it would need 50 % and the cap is 40 %. Projectile has no matching catalyst. About 20 div of materials; +4 spell amulets with spirit start around 25 div and good ones go much higher. On the Crafts page as \"+4 with spirit\".",
+          "prices": [
+            "Essence of the Breach",
+            "Fracturing Orb",
+            "Chaos Orb",
+            "Sibilant Catalyst",
+            "Reaver Catalyst",
+            "Omen of Catalysing Exaltation",
+            "Preserved Collarbone"
+          ],
+          "source": "The owner's endgame craft (21 Dec 2026); Mobalytics +4 Spells and Spirit guide (animeprincess)"
+        },
+        {
           "game": "poe1",
           "title": "Alt + Aug, then Regal and a bench craft",
           "status": "guide",
@@ -285,7 +366,7 @@
           "game": "poe2",
           "title": "Catalyst quality lifts jewellery mods of its type",
           "status": "guide",
-          "text": "Quality from catalysts raises the mods of that type on rings and amulets: 40% caster quality turns +3 to Level of all Spell Skills into +4. Omen of Catalysing Exaltation spends the quality to bias the next Exalted Orb (both with Greater Exaltation) towards that type – Skittering (speed) for cast speed. Seen in a +4 spell amulet guide that also fractures the +3 first.",
+          "text": "Quality from catalysts raises the mods of that type on rings and amulets: Quality rounds down, so caster quality of 34%+ turns +3 to Level of all Spell Skills into +4 (3 × 1.34 = 4.02); +2 → +3 would need 50% and the cap with Essence of the Breach is 40%. Omen of Catalysing Exaltation spends the quality to bias the next Exalted Orb (both with Greater Exaltation) towards that type – Skittering (speed) for cast speed. Seen in a +4 spell amulet guide that also fractures the +3 first.",
           "prices": [
             "Skittering Catalyst",
             "Omen of Catalysing Exaltation",

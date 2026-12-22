@@ -2,10 +2,84 @@
  "generatedAt": "2026-12-21T22:16:28.347Z",
  "status": {
   "youtube": "16/16 channels",
-  "reddit": "off – add REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET secrets",
+  "reddit": "Claude's Google scan 2026-12-22 (4 new)",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "How to craft +4 Melee skills amulets in POE 1.0",
+   "text": "Video guide (24 min) for the same +4 amulet the site now prices: fracture +3 melee, Chaos for spirit, Essence of the Breach, catalyst + exalt on prefix and suffix, desecrate a suffix, then quality to +4. The poster mentions about 150 div for the result. Matches the \"+4 with spirit\" rows on the Crafts page.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22How%20to%20craft%20%2B4%20Melee%20skills%20amulets%20in%20POE%201.0%22&restrict_sr=1",
+   "at": "2026-12-22T05:36:09.199Z",
+   "votes": null,
+   "comments": 5,
+   "relevance": 7,
+   "tags": [
+    "craft",
+    "farm",
+    "guide"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-22T06:36:09.199Z",
+   "via": "claude",
+   "hidden": true
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Easy way to desecrate mods on items with double fracture",
+   "text": "With two fractured prefixes (or suffixes) and no important crafted or desecrated mod, you can fish for the exact desecrated mod you want on that side. The rest of the method isn't in the snippet – worth reading in full.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Easy%20way%20to%20desecrate%20mods%20on%20items%20with%20double%20fracture%22&restrict_sr=1",
+   "at": "2026-12-21T22:36:09.199Z",
+   "votes": null,
+   "comments": 2,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-22T06:36:09.199Z",
+   "via": "claude",
+   "hidden": true
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "My Gucci flip flops are finally done. (+ a crafting guide.)",
+   "text": "Endgame boots with a crafting guide: starts from a fractured base that costs 100+ div on average, then annul down and finish. Expensive – a mirror-tier project, not a profit craft.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22My%20Gucci%20flip%20flops%20are%20finally%20done.%20(%2B%20a%20crafting%20guide.)%22&restrict_sr=1",
+   "at": "2026-12-22T01:36:09.199Z",
+   "votes": null,
+   "comments": 6,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-22T06:36:09.199Z",
+   "via": "claude",
+   "hidden": true
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Made these fricken cuties CHEAP (50d)",
+   "text": "Boots for about 50 div: bought an item level 82 base with the wanted fracture and 2 sockets (uncorrupted), then a Bloodvial (probably Eldra, for armour) for a Bloodforged mod. Another use of the Bloodvial + fractured base idea.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Made%20these%20fricken%20cuties%20CHEAP%20(50d)%22&restrict_sr=1",
+   "at": "2026-12-21T16:36:09.199Z",
+   "votes": null,
+   "comments": 1,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-22T06:36:09.199Z",
+   "via": "claude",
+   "hidden": true
+  },
   {
    "src": "youtube",
    "who": "anime princess",

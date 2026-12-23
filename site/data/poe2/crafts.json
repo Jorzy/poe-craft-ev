@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T22:08:21.030Z",
+ "generatedAt": "2026-12-23T22:26:36.190Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -8558,7 +8558,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare bow with the mod and at most 4 mods.",
+    "Buy a magic bow with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -8573,10 +8573,18 @@
       "max": 179
      }
     ],
+    "ilvl": [
+     82
+    ],
     "notMods": [
      "explicit.stat_691932474",
+     "explicit.stat_803737631",
      "fractured.stat_691932474",
-     "desecrated.stat_691932474"
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
     ],
     "notText": "No accuracy (a hybrid would fake the tier)",
     "maxMods": 4
@@ -8588,12 +8596,20 @@
      "base": {
       "trade": {
        "category": "weapon.bow",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
+       "ilvl": [
+        82
+       ],
        "notMods": [
         "explicit.stat_691932474",
+        "explicit.stat_803737631",
         "fractured.stat_691932474",
-        "desecrated.stat_691932474"
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
        ],
        "notText": "No accuracy (a hybrid would fake the tier)",
        "mods": [
@@ -8608,7 +8624,7 @@
         }
        ]
       },
-      "note": "Magic or rare bow, T1 % phys (170–179, ilvl 82), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic bow, T1 % phys (170–179, ilvl 82)"
      },
      "stages": [
       {
@@ -8688,7 +8704,7 @@
         }
        ]
       },
-      "note": "Magic or rare bow, T1 flat phys (26–39 to 44–66, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare bow, T1 flat phys (26–39 to 44–66, ilvl 75)"
      },
      "stages": [
       {
@@ -8768,7 +8784,7 @@
         }
        ]
       },
-      "note": "Magic or rare bow, T1 attack speed (17–19, ilvl 37), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare bow, T1 attack speed (17–19, ilvl 37)"
      },
      "stages": [
       {
@@ -8848,7 +8864,7 @@
         }
        ]
       },
-      "note": "Magic or rare bow, T1 crit chance (57–66, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare bow, T1 crit chance (57–66, ilvl 73)"
      },
      "stages": [
       {
@@ -8928,7 +8944,7 @@
         }
        ]
       },
-      "note": "Magic or rare bow, T1 crit damage (23–25, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare bow, T1 crit damage (23–25, ilvl 73)"
      },
      "stages": [
       {
@@ -9008,7 +9024,7 @@
         }
        ]
       },
-      "note": "Magic or rare bow, T1 +proj levels (4, ilvl 81), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare bow, T1 +proj levels (4, ilvl 81)"
      },
      "stages": [
       {
@@ -9052,7 +9068,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare crossbow with the mod and at most 4 mods.",
+    "Buy a magic crossbow with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -9067,10 +9083,18 @@
       "max": 179
      }
     ],
+    "ilvl": [
+     82
+    ],
     "notMods": [
      "explicit.stat_691932474",
+     "explicit.stat_803737631",
      "fractured.stat_691932474",
-     "desecrated.stat_691932474"
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
     ],
     "notText": "No accuracy (a hybrid would fake the tier)",
     "maxMods": 4
@@ -9082,12 +9106,20 @@
      "base": {
       "trade": {
        "category": "weapon.crossbow",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
+       "ilvl": [
+        82
+       ],
        "notMods": [
         "explicit.stat_691932474",
+        "explicit.stat_803737631",
         "fractured.stat_691932474",
-        "desecrated.stat_691932474"
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
        ],
        "notText": "No accuracy (a hybrid would fake the tier)",
        "mods": [
@@ -9102,7 +9134,7 @@
         }
        ]
       },
-      "note": "Magic or rare crossbow, T1 % phys (170–179, ilvl 82), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic crossbow, T1 % phys (170–179, ilvl 82)"
      },
      "stages": [
       {
@@ -9182,7 +9214,7 @@
         }
        ]
       },
-      "note": "Magic or rare crossbow, T1 flat phys (34–51 to 58–86, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare crossbow, T1 flat phys (34–51 to 58–86, ilvl 75)"
      },
      "stages": [
       {
@@ -9262,7 +9294,7 @@
         }
        ]
       },
-      "note": "Magic or rare crossbow, T1 attack speed (17–19, ilvl 37), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare crossbow, T1 attack speed (17–19, ilvl 37)"
      },
      "stages": [
       {
@@ -9342,7 +9374,7 @@
         }
        ]
       },
-      "note": "Magic or rare crossbow, T1 crit chance (57–66, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare crossbow, T1 crit chance (57–66, ilvl 73)"
      },
      "stages": [
       {
@@ -9422,7 +9454,7 @@
         }
        ]
       },
-      "note": "Magic or rare crossbow, T1 crit damage (23–25, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare crossbow, T1 crit damage (23–25, ilvl 73)"
      },
      "stages": [
       {
@@ -9502,7 +9534,7 @@
         }
        ]
       },
-      "note": "Magic or rare crossbow, T1 +proj levels (5, ilvl 81), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare crossbow, T1 +proj levels (5, ilvl 81)"
      },
      "stages": [
       {
@@ -9546,7 +9578,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare quarterstaff with the mod and at most 4 mods.",
+    "Buy a magic quarterstaff with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -9561,10 +9593,18 @@
       "max": 179
      }
     ],
+    "ilvl": [
+     82
+    ],
     "notMods": [
      "explicit.stat_691932474",
+     "explicit.stat_803737631",
      "fractured.stat_691932474",
-     "desecrated.stat_691932474"
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
     ],
     "notText": "No accuracy (a hybrid would fake the tier)",
     "maxMods": 4
@@ -9576,12 +9616,20 @@
      "base": {
       "trade": {
        "category": "weapon.warstaff",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
+       "ilvl": [
+        82
+       ],
        "notMods": [
         "explicit.stat_691932474",
+        "explicit.stat_803737631",
         "fractured.stat_691932474",
-        "desecrated.stat_691932474"
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
        ],
        "notText": "No accuracy (a hybrid would fake the tier)",
        "mods": [
@@ -9596,7 +9644,7 @@
         }
        ]
       },
-      "note": "Magic or rare quarterstaff, T1 % phys (170–179, ilvl 82), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic quarterstaff, T1 % phys (170–179, ilvl 82)"
      },
      "stages": [
       {
@@ -9676,7 +9724,7 @@
         }
        ]
       },
-      "note": "Magic or rare quarterstaff, T1 flat phys (34–51 to 58–86, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare quarterstaff, T1 flat phys (34–51 to 58–86, ilvl 75)"
      },
      "stages": [
       {
@@ -9756,7 +9804,7 @@
         }
        ]
       },
-      "note": "Magic or rare quarterstaff, T1 attack speed (26–28, ilvl 77), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare quarterstaff, T1 attack speed (26–28, ilvl 77)"
      },
      "stages": [
       {
@@ -9836,7 +9884,7 @@
         }
        ]
       },
-      "note": "Magic or rare quarterstaff, T1 crit chance (57–66, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare quarterstaff, T1 crit chance (57–66, ilvl 73)"
      },
      "stages": [
       {
@@ -9916,7 +9964,7 @@
         }
        ]
       },
-      "note": "Magic or rare quarterstaff, T1 crit damage (23–25, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare quarterstaff, T1 crit damage (23–25, ilvl 73)"
      },
      "stages": [
       {
@@ -9996,7 +10044,7 @@
         }
        ]
       },
-      "note": "Magic or rare quarterstaff, T1 +melee levels (5, ilvl 81), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare quarterstaff, T1 +melee levels (5, ilvl 81)"
      },
      "stages": [
       {
@@ -10040,7 +10088,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare spear with the mod and at most 4 mods.",
+    "Buy a magic spear with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -10055,10 +10103,18 @@
       "max": 179
      }
     ],
+    "ilvl": [
+     82
+    ],
     "notMods": [
      "explicit.stat_691932474",
+     "explicit.stat_803737631",
      "fractured.stat_691932474",
-     "desecrated.stat_691932474"
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
     ],
     "notText": "No accuracy (a hybrid would fake the tier)",
     "maxMods": 4
@@ -10070,12 +10126,20 @@
      "base": {
       "trade": {
        "category": "weapon.spear",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
+       "ilvl": [
+        82
+       ],
        "notMods": [
         "explicit.stat_691932474",
+        "explicit.stat_803737631",
         "fractured.stat_691932474",
-        "desecrated.stat_691932474"
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
        ],
        "notText": "No accuracy (a hybrid would fake the tier)",
        "mods": [
@@ -10090,7 +10154,7 @@
         }
        ]
       },
-      "note": "Magic or rare spear, T1 % phys (170–179, ilvl 82), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic spear, T1 % phys (170–179, ilvl 82)"
      },
      "stages": [
       {
@@ -10170,7 +10234,7 @@
         }
        ]
       },
-      "note": "Magic or rare spear, T1 flat phys (26–39 to 44–66, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare spear, T1 flat phys (26–39 to 44–66, ilvl 75)"
      },
      "stages": [
       {
@@ -10250,7 +10314,7 @@
         }
        ]
       },
-      "note": "Magic or rare spear, T1 attack speed (26–28, ilvl 77), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare spear, T1 attack speed (26–28, ilvl 77)"
      },
      "stages": [
       {
@@ -10330,7 +10394,7 @@
         }
        ]
       },
-      "note": "Magic or rare spear, T1 crit chance (57–66, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare spear, T1 crit chance (57–66, ilvl 73)"
      },
      "stages": [
       {
@@ -10410,7 +10474,7 @@
         }
        ]
       },
-      "note": "Magic or rare spear, T1 crit damage (23–25, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare spear, T1 crit damage (23–25, ilvl 73)"
      },
      "stages": [
       {
@@ -10490,7 +10554,7 @@
         }
        ]
       },
-      "note": "Magic or rare spear, T1 +proj levels (4, ilvl 81), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare spear, T1 +proj levels (4, ilvl 81)"
      },
      "stages": [
       {
@@ -10570,7 +10634,7 @@
         }
        ]
       },
-      "note": "Magic or rare spear, T1 +melee levels (4, ilvl 81), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare spear, T1 +melee levels (4, ilvl 81)"
      },
      "stages": [
       {
@@ -10614,7 +10678,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare one-handed mace with the mod and at most 4 mods.",
+    "Buy a magic one-handed mace with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -10629,10 +10693,18 @@
       "max": 179
      }
     ],
+    "ilvl": [
+     82
+    ],
     "notMods": [
      "explicit.stat_691932474",
+     "explicit.stat_803737631",
      "fractured.stat_691932474",
-     "desecrated.stat_691932474"
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
     ],
     "notText": "No accuracy (a hybrid would fake the tier)",
     "maxMods": 4
@@ -10644,12 +10716,20 @@
      "base": {
       "trade": {
        "category": "weapon.onemace",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
+       "ilvl": [
+        82
+       ],
        "notMods": [
         "explicit.stat_691932474",
+        "explicit.stat_803737631",
         "fractured.stat_691932474",
-        "desecrated.stat_691932474"
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
        ],
        "notText": "No accuracy (a hybrid would fake the tier)",
        "mods": [
@@ -10664,7 +10744,7 @@
         }
        ]
       },
-      "note": "Magic or rare one-handed mace, T1 % phys (170–179, ilvl 82), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic one-handed mace, T1 % phys (170–179, ilvl 82)"
      },
      "stages": [
       {
@@ -10744,7 +10824,7 @@
         }
        ]
       },
-      "note": "Magic or rare one-handed mace, T1 flat phys (26–39 to 44–66, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare one-handed mace, T1 flat phys (26–39 to 44–66, ilvl 75)"
      },
      "stages": [
       {
@@ -10824,7 +10904,7 @@
         }
        ]
       },
-      "note": "Magic or rare one-handed mace, T1 attack speed (26–28, ilvl 77), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare one-handed mace, T1 attack speed (26–28, ilvl 77)"
      },
      "stages": [
       {
@@ -10904,7 +10984,7 @@
         }
        ]
       },
-      "note": "Magic or rare one-handed mace, T1 crit chance (57–66, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare one-handed mace, T1 crit chance (57–66, ilvl 73)"
      },
      "stages": [
       {
@@ -10984,7 +11064,7 @@
         }
        ]
       },
-      "note": "Magic or rare one-handed mace, T1 crit damage (23–25, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare one-handed mace, T1 crit damage (23–25, ilvl 73)"
      },
      "stages": [
       {
@@ -11064,7 +11144,7 @@
         }
        ]
       },
-      "note": "Magic or rare one-handed mace, T1 +melee levels (4, ilvl 81), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare one-handed mace, T1 +melee levels (4, ilvl 81)"
      },
      "stages": [
       {
@@ -11108,7 +11188,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare two-handed mace with the mod and at most 4 mods.",
+    "Buy a magic two-handed mace with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -11123,10 +11203,18 @@
       "max": 179
      }
     ],
+    "ilvl": [
+     82
+    ],
     "notMods": [
      "explicit.stat_691932474",
+     "explicit.stat_803737631",
      "fractured.stat_691932474",
-     "desecrated.stat_691932474"
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
     ],
     "notText": "No accuracy (a hybrid would fake the tier)",
     "maxMods": 4
@@ -11138,12 +11226,20 @@
      "base": {
       "trade": {
        "category": "weapon.twomace",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
+       "ilvl": [
+        82
+       ],
        "notMods": [
         "explicit.stat_691932474",
+        "explicit.stat_803737631",
         "fractured.stat_691932474",
-        "desecrated.stat_691932474"
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
        ],
        "notText": "No accuracy (a hybrid would fake the tier)",
        "mods": [
@@ -11158,7 +11254,7 @@
         }
        ]
       },
-      "note": "Magic or rare two-handed mace, T1 % phys (170–179, ilvl 82), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic two-handed mace, T1 % phys (170–179, ilvl 82)"
      },
      "stages": [
       {
@@ -11238,7 +11334,7 @@
         }
        ]
       },
-      "note": "Magic or rare two-handed mace, T1 flat phys (34–51 to 58–86, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare two-handed mace, T1 flat phys (34–51 to 58–86, ilvl 75)"
      },
      "stages": [
       {
@@ -11318,7 +11414,7 @@
         }
        ]
       },
-      "note": "Magic or rare two-handed mace, T1 attack speed (26–28, ilvl 77), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare two-handed mace, T1 attack speed (26–28, ilvl 77)"
      },
      "stages": [
       {
@@ -11398,7 +11494,7 @@
         }
        ]
       },
-      "note": "Magic or rare two-handed mace, T1 crit chance (57–66, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare two-handed mace, T1 crit chance (57–66, ilvl 73)"
      },
      "stages": [
       {
@@ -11478,7 +11574,7 @@
         }
        ]
       },
-      "note": "Magic or rare two-handed mace, T1 crit damage (23–25, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare two-handed mace, T1 crit damage (23–25, ilvl 73)"
      },
      "stages": [
       {
@@ -11558,7 +11654,7 @@
         }
        ]
       },
-      "note": "Magic or rare two-handed mace, T1 +melee levels (5, ilvl 81), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare two-handed mace, T1 +melee levels (5, ilvl 81)"
      },
      "stages": [
       {
@@ -11602,7 +11698,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare one-handed sword with the mod and at most 4 mods.",
+    "Buy a magic one-handed sword with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -11617,10 +11713,18 @@
       "max": 179
      }
     ],
+    "ilvl": [
+     82
+    ],
     "notMods": [
      "explicit.stat_691932474",
+     "explicit.stat_803737631",
      "fractured.stat_691932474",
-     "desecrated.stat_691932474"
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
     ],
     "notText": "No accuracy (a hybrid would fake the tier)",
     "maxMods": 4
@@ -11632,12 +11736,20 @@
      "base": {
       "trade": {
        "category": "weapon.onesword",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
+       "ilvl": [
+        82
+       ],
        "notMods": [
         "explicit.stat_691932474",
+        "explicit.stat_803737631",
         "fractured.stat_691932474",
-        "desecrated.stat_691932474"
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
        ],
        "notText": "No accuracy (a hybrid would fake the tier)",
        "mods": [
@@ -11652,7 +11764,7 @@
         }
        ]
       },
-      "note": "Magic or rare one-handed sword, T1 % phys (170–179, ilvl 82), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic one-handed sword, T1 % phys (170–179, ilvl 82)"
      },
      "stages": [
       {
@@ -11732,7 +11844,7 @@
         }
        ]
       },
-      "note": "Magic or rare one-handed sword, T1 flat phys (26–39 to 44–66, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare one-handed sword, T1 flat phys (26–39 to 44–66, ilvl 75)"
      },
      "stages": [
       {
@@ -11812,7 +11924,7 @@
         }
        ]
       },
-      "note": "Magic or rare one-handed sword, T1 attack speed (26–28, ilvl 77), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare one-handed sword, T1 attack speed (26–28, ilvl 77)"
      },
      "stages": [
       {
@@ -11892,7 +12004,7 @@
         }
        ]
       },
-      "note": "Magic or rare one-handed sword, T1 crit chance (57–66, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare one-handed sword, T1 crit chance (57–66, ilvl 73)"
      },
      "stages": [
       {
@@ -11972,7 +12084,7 @@
         }
        ]
       },
-      "note": "Magic or rare one-handed sword, T1 crit damage (23–25, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare one-handed sword, T1 crit damage (23–25, ilvl 73)"
      },
      "stages": [
       {
@@ -12052,7 +12164,7 @@
         }
        ]
       },
-      "note": "Magic or rare one-handed sword, T1 +melee levels (4, ilvl 81), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare one-handed sword, T1 +melee levels (4, ilvl 81)"
      },
      "stages": [
       {
@@ -12096,7 +12208,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare two-handed sword with the mod and at most 4 mods.",
+    "Buy a magic two-handed sword with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -12111,10 +12223,18 @@
       "max": 179
      }
     ],
+    "ilvl": [
+     82
+    ],
     "notMods": [
      "explicit.stat_691932474",
+     "explicit.stat_803737631",
      "fractured.stat_691932474",
-     "desecrated.stat_691932474"
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
     ],
     "notText": "No accuracy (a hybrid would fake the tier)",
     "maxMods": 4
@@ -12126,12 +12246,20 @@
      "base": {
       "trade": {
        "category": "weapon.twosword",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
+       "ilvl": [
+        82
+       ],
        "notMods": [
         "explicit.stat_691932474",
+        "explicit.stat_803737631",
         "fractured.stat_691932474",
-        "desecrated.stat_691932474"
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
        ],
        "notText": "No accuracy (a hybrid would fake the tier)",
        "mods": [
@@ -12146,7 +12274,7 @@
         }
        ]
       },
-      "note": "Magic or rare two-handed sword, T1 % phys (170–179, ilvl 82), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic two-handed sword, T1 % phys (170–179, ilvl 82)"
      },
      "stages": [
       {
@@ -12226,7 +12354,7 @@
         }
        ]
       },
-      "note": "Magic or rare two-handed sword, T1 flat phys (34–51 to 58–86, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare two-handed sword, T1 flat phys (34–51 to 58–86, ilvl 75)"
      },
      "stages": [
       {
@@ -12306,7 +12434,7 @@
         }
        ]
       },
-      "note": "Magic or rare two-handed sword, T1 attack speed (26–28, ilvl 77), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare two-handed sword, T1 attack speed (26–28, ilvl 77)"
      },
      "stages": [
       {
@@ -12386,7 +12514,7 @@
         }
        ]
       },
-      "note": "Magic or rare two-handed sword, T1 crit chance (57–66, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare two-handed sword, T1 crit chance (57–66, ilvl 73)"
      },
      "stages": [
       {
@@ -12466,7 +12594,7 @@
         }
        ]
       },
-      "note": "Magic or rare two-handed sword, T1 crit damage (23–25, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare two-handed sword, T1 crit damage (23–25, ilvl 73)"
      },
      "stages": [
       {
@@ -12546,7 +12674,7 @@
         }
        ]
       },
-      "note": "Magic or rare two-handed sword, T1 +melee levels (5, ilvl 81), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare two-handed sword, T1 +melee levels (5, ilvl 81)"
      },
      "stages": [
       {
@@ -12590,7 +12718,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare one-handed axe with the mod and at most 4 mods.",
+    "Buy a magic one-handed axe with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -12605,10 +12733,18 @@
       "max": 179
      }
     ],
+    "ilvl": [
+     82
+    ],
     "notMods": [
      "explicit.stat_691932474",
+     "explicit.stat_803737631",
      "fractured.stat_691932474",
-     "desecrated.stat_691932474"
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
     ],
     "notText": "No accuracy (a hybrid would fake the tier)",
     "maxMods": 4
@@ -12620,12 +12756,20 @@
      "base": {
       "trade": {
        "category": "weapon.oneaxe",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
+       "ilvl": [
+        82
+       ],
        "notMods": [
         "explicit.stat_691932474",
+        "explicit.stat_803737631",
         "fractured.stat_691932474",
-        "desecrated.stat_691932474"
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
        ],
        "notText": "No accuracy (a hybrid would fake the tier)",
        "mods": [
@@ -12640,7 +12784,7 @@
         }
        ]
       },
-      "note": "Magic or rare one-handed axe, T1 % phys (170–179, ilvl 82), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic one-handed axe, T1 % phys (170–179, ilvl 82)"
      },
      "stages": [
       {
@@ -12720,7 +12864,7 @@
         }
        ]
       },
-      "note": "Magic or rare one-handed axe, T1 flat phys (26–39 to 44–66, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare one-handed axe, T1 flat phys (26–39 to 44–66, ilvl 75)"
      },
      "stages": [
       {
@@ -12800,7 +12944,7 @@
         }
        ]
       },
-      "note": "Magic or rare one-handed axe, T1 attack speed (26–28, ilvl 77), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare one-handed axe, T1 attack speed (26–28, ilvl 77)"
      },
      "stages": [
       {
@@ -12880,7 +13024,7 @@
         }
        ]
       },
-      "note": "Magic or rare one-handed axe, T1 crit chance (57–66, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare one-handed axe, T1 crit chance (57–66, ilvl 73)"
      },
      "stages": [
       {
@@ -12960,7 +13104,7 @@
         }
        ]
       },
-      "note": "Magic or rare one-handed axe, T1 crit damage (23–25, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare one-handed axe, T1 crit damage (23–25, ilvl 73)"
      },
      "stages": [
       {
@@ -13040,7 +13184,7 @@
         }
        ]
       },
-      "note": "Magic or rare one-handed axe, T1 +melee levels (4, ilvl 81), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare one-handed axe, T1 +melee levels (4, ilvl 81)"
      },
      "stages": [
       {
@@ -13084,7 +13228,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare two-handed axe with the mod and at most 4 mods.",
+    "Buy a magic two-handed axe with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -13099,10 +13243,18 @@
       "max": 179
      }
     ],
+    "ilvl": [
+     82
+    ],
     "notMods": [
      "explicit.stat_691932474",
+     "explicit.stat_803737631",
      "fractured.stat_691932474",
-     "desecrated.stat_691932474"
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
     ],
     "notText": "No accuracy (a hybrid would fake the tier)",
     "maxMods": 4
@@ -13114,12 +13266,20 @@
      "base": {
       "trade": {
        "category": "weapon.twoaxe",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
+       "ilvl": [
+        82
+       ],
        "notMods": [
         "explicit.stat_691932474",
+        "explicit.stat_803737631",
         "fractured.stat_691932474",
-        "desecrated.stat_691932474"
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
        ],
        "notText": "No accuracy (a hybrid would fake the tier)",
        "mods": [
@@ -13134,7 +13294,7 @@
         }
        ]
       },
-      "note": "Magic or rare two-handed axe, T1 % phys (170–179, ilvl 82), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic two-handed axe, T1 % phys (170–179, ilvl 82)"
      },
      "stages": [
       {
@@ -13214,7 +13374,7 @@
         }
        ]
       },
-      "note": "Magic or rare two-handed axe, T1 flat phys (34–51 to 58–86, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare two-handed axe, T1 flat phys (34–51 to 58–86, ilvl 75)"
      },
      "stages": [
       {
@@ -13294,7 +13454,7 @@
         }
        ]
       },
-      "note": "Magic or rare two-handed axe, T1 attack speed (26–28, ilvl 77), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare two-handed axe, T1 attack speed (26–28, ilvl 77)"
      },
      "stages": [
       {
@@ -13374,7 +13534,7 @@
         }
        ]
       },
-      "note": "Magic or rare two-handed axe, T1 crit chance (57–66, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare two-handed axe, T1 crit chance (57–66, ilvl 73)"
      },
      "stages": [
       {
@@ -13454,7 +13614,7 @@
         }
        ]
       },
-      "note": "Magic or rare two-handed axe, T1 crit damage (23–25, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare two-handed axe, T1 crit damage (23–25, ilvl 73)"
      },
      "stages": [
       {
@@ -13534,7 +13694,7 @@
         }
        ]
       },
-      "note": "Magic or rare two-handed axe, T1 +melee levels (5, ilvl 81), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare two-handed axe, T1 +melee levels (5, ilvl 81)"
      },
      "stages": [
       {
@@ -13578,7 +13738,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare flail with the mod and at most 4 mods.",
+    "Buy a magic flail with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -13593,10 +13753,18 @@
       "max": 179
      }
     ],
+    "ilvl": [
+     82
+    ],
     "notMods": [
      "explicit.stat_691932474",
+     "explicit.stat_803737631",
      "fractured.stat_691932474",
-     "desecrated.stat_691932474"
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
     ],
     "notText": "No accuracy (a hybrid would fake the tier)",
     "maxMods": 4
@@ -13608,12 +13776,20 @@
      "base": {
       "trade": {
        "category": "weapon.flail",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
+       "ilvl": [
+        82
+       ],
        "notMods": [
         "explicit.stat_691932474",
+        "explicit.stat_803737631",
         "fractured.stat_691932474",
-        "desecrated.stat_691932474"
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
        ],
        "notText": "No accuracy (a hybrid would fake the tier)",
        "mods": [
@@ -13628,7 +13804,7 @@
         }
        ]
       },
-      "note": "Magic or rare flail, T1 % phys (170–179, ilvl 82), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic flail, T1 % phys (170–179, ilvl 82)"
      },
      "stages": [
       {
@@ -13708,7 +13884,7 @@
         }
        ]
       },
-      "note": "Magic or rare flail, T1 flat phys (26–39 to 44–66, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare flail, T1 flat phys (26–39 to 44–66, ilvl 75)"
      },
      "stages": [
       {
@@ -13788,7 +13964,7 @@
         }
        ]
       },
-      "note": "Magic or rare flail, T1 attack speed (26–28, ilvl 77), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare flail, T1 attack speed (26–28, ilvl 77)"
      },
      "stages": [
       {
@@ -13868,7 +14044,7 @@
         }
        ]
       },
-      "note": "Magic or rare flail, T1 crit chance (57–66, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare flail, T1 crit chance (57–66, ilvl 73)"
      },
      "stages": [
       {
@@ -13948,7 +14124,7 @@
         }
        ]
       },
-      "note": "Magic or rare flail, T1 crit damage (23–25, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare flail, T1 crit damage (23–25, ilvl 73)"
      },
      "stages": [
       {
@@ -14028,7 +14204,7 @@
         }
        ]
       },
-      "note": "Magic or rare flail, T1 +melee levels (4, ilvl 81), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare flail, T1 +melee levels (4, ilvl 81)"
      },
      "stages": [
       {
@@ -14072,7 +14248,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare talisman with the mod and at most 4 mods.",
+    "Buy a magic talisman with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -14087,10 +14263,18 @@
       "max": 179
      }
     ],
+    "ilvl": [
+     82
+    ],
     "notMods": [
      "explicit.stat_691932474",
+     "explicit.stat_803737631",
      "fractured.stat_691932474",
-     "desecrated.stat_691932474"
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
     ],
     "notText": "No accuracy (a hybrid would fake the tier)",
     "maxMods": 4
@@ -14102,12 +14286,20 @@
      "base": {
       "trade": {
        "category": "weapon.talisman",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
+       "ilvl": [
+        82
+       ],
        "notMods": [
         "explicit.stat_691932474",
+        "explicit.stat_803737631",
         "fractured.stat_691932474",
-        "desecrated.stat_691932474"
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
        ],
        "notText": "No accuracy (a hybrid would fake the tier)",
        "mods": [
@@ -14122,7 +14314,7 @@
         }
        ]
       },
-      "note": "Magic or rare talisman, T1 % phys (170–179, ilvl 82), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic talisman, T1 % phys (170–179, ilvl 82)"
      },
      "stages": [
       {
@@ -14202,7 +14394,7 @@
         }
        ]
       },
-      "note": "Magic or rare talisman, T1 flat phys (34–51 to 58–86, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare talisman, T1 flat phys (34–51 to 58–86, ilvl 75)"
      },
      "stages": [
       {
@@ -14282,7 +14474,7 @@
         }
        ]
       },
-      "note": "Magic or rare talisman, T1 attack speed (26–28, ilvl 77), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare talisman, T1 attack speed (26–28, ilvl 77)"
      },
      "stages": [
       {
@@ -14362,7 +14554,7 @@
         }
        ]
       },
-      "note": "Magic or rare talisman, T1 crit chance (57–66, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare talisman, T1 crit chance (57–66, ilvl 73)"
      },
      "stages": [
       {
@@ -14442,7 +14634,7 @@
         }
        ]
       },
-      "note": "Magic or rare talisman, T1 crit damage (23–25, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare talisman, T1 crit damage (23–25, ilvl 73)"
      },
      "stages": [
       {
@@ -14522,7 +14714,7 @@
         }
        ]
       },
-      "note": "Magic or rare talisman, T1 +melee levels (5, ilvl 81), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare talisman, T1 +melee levels (5, ilvl 81)"
      },
      "stages": [
       {
@@ -14566,7 +14758,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare dagger with the mod and at most 4 mods.",
+    "Buy a magic dagger with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -14581,10 +14773,18 @@
       "max": 179
      }
     ],
+    "ilvl": [
+     82
+    ],
     "notMods": [
      "explicit.stat_691932474",
+     "explicit.stat_803737631",
      "fractured.stat_691932474",
-     "desecrated.stat_691932474"
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
     ],
     "notText": "No accuracy (a hybrid would fake the tier)",
     "maxMods": 4
@@ -14596,12 +14796,20 @@
      "base": {
       "trade": {
        "category": "weapon.dagger",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
+       "ilvl": [
+        82
+       ],
        "notMods": [
         "explicit.stat_691932474",
+        "explicit.stat_803737631",
         "fractured.stat_691932474",
-        "desecrated.stat_691932474"
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
        ],
        "notText": "No accuracy (a hybrid would fake the tier)",
        "mods": [
@@ -14616,7 +14824,7 @@
         }
        ]
       },
-      "note": "Magic or rare dagger, T1 % phys (170–179, ilvl 82), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic dagger, T1 % phys (170–179, ilvl 82)"
      },
      "stages": [
       {
@@ -14696,7 +14904,7 @@
         }
        ]
       },
-      "note": "Magic or rare dagger, T1 flat phys (26–39 to 44–66, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare dagger, T1 flat phys (26–39 to 44–66, ilvl 75)"
      },
      "stages": [
       {
@@ -14776,7 +14984,7 @@
         }
        ]
       },
-      "note": "Magic or rare dagger, T1 attack speed (26–28, ilvl 77), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare dagger, T1 attack speed (26–28, ilvl 77)"
      },
      "stages": [
       {
@@ -14856,7 +15064,7 @@
         }
        ]
       },
-      "note": "Magic or rare dagger, T1 crit chance (57–66, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare dagger, T1 crit chance (57–66, ilvl 73)"
      },
      "stages": [
       {
@@ -14936,7 +15144,7 @@
         }
        ]
       },
-      "note": "Magic or rare dagger, T1 crit damage (23–25, ilvl 73), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare dagger, T1 crit damage (23–25, ilvl 73)"
      },
      "stages": [
       {
@@ -15016,7 +15224,7 @@
         }
        ]
       },
-      "note": "Magic or rare dagger, T1 +melee levels (4, ilvl 81), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare dagger, T1 +melee levels (4, ilvl 81)"
      },
      "stages": [
       {
@@ -15096,7 +15304,7 @@
         }
        ]
       },
-      "note": "Magic or rare wand, T1 +spell levels (3, ilvl 60), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare wand, T1 +spell levels (3, ilvl 60)"
      },
      "stages": [
       {
@@ -15176,7 +15384,7 @@
         }
        ]
       },
-      "note": "Magic or rare wand, T1 +fire spell levels (4, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare wand, T1 +fire spell levels (4, ilvl 75)"
      },
      "stages": [
       {
@@ -15256,7 +15464,7 @@
         }
        ]
       },
-      "note": "Magic or rare wand, T1 +cold spell levels (4, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare wand, T1 +cold spell levels (4, ilvl 75)"
      },
      "stages": [
       {
@@ -15336,7 +15544,7 @@
         }
        ]
       },
-      "note": "Magic or rare wand, T1 +lightning spell levels (4, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare wand, T1 +lightning spell levels (4, ilvl 75)"
      },
      "stages": [
       {
@@ -15416,7 +15624,7 @@
         }
        ]
       },
-      "note": "Magic or rare wand, T1 +chaos spell levels (4, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare wand, T1 +chaos spell levels (4, ilvl 75)"
      },
      "stages": [
       {
@@ -15496,7 +15704,7 @@
         }
        ]
       },
-      "note": "Magic or rare wand, T1 +physical spell levels (4, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare wand, T1 +physical spell levels (4, ilvl 75)"
      },
      "stages": [
       {
@@ -15576,7 +15784,7 @@
         }
        ]
       },
-      "note": "Magic or rare wand, T1 cast speed (28–30, ilvl 80), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare wand, T1 cast speed (28–30, ilvl 80)"
      },
      "stages": [
       {
@@ -15656,7 +15864,7 @@
         }
        ]
       },
-      "note": "Magic or rare wand, T1 % spell damage (52–57, ilvl 80), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare wand, T1 % spell damage (52–57, ilvl 80)"
      },
      "stages": [
       {
@@ -15736,7 +15944,7 @@
         }
        ]
       },
-      "note": "Magic or rare wand, T1 gain as fire (28–30, ilvl 80), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare wand, T1 gain as fire (28–30, ilvl 80)"
      },
      "stages": [
       {
@@ -15816,7 +16024,7 @@
         }
        ]
       },
-      "note": "Magic or rare wand, T1 gain as cold (28–30, ilvl 80), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare wand, T1 gain as cold (28–30, ilvl 80)"
      },
      "stages": [
       {
@@ -15896,7 +16104,7 @@
         }
        ]
       },
-      "note": "Magic or rare wand, T1 gain as lightning (28–30, ilvl 80), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare wand, T1 gain as lightning (28–30, ilvl 80)"
      },
      "stages": [
       {
@@ -15976,7 +16184,7 @@
         }
        ]
       },
-      "note": "Magic or rare staff, T1 +spell levels (4, ilvl 78), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare staff, T1 +spell levels (4, ilvl 78)"
      },
      "stages": [
       {
@@ -16056,7 +16264,7 @@
         }
        ]
       },
-      "note": "Magic or rare staff, T1 +fire spell levels (5, ilvl 78), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare staff, T1 +fire spell levels (5, ilvl 78)"
      },
      "stages": [
       {
@@ -16136,7 +16344,7 @@
         }
        ]
       },
-      "note": "Magic or rare staff, T1 +cold spell levels (5, ilvl 78), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare staff, T1 +cold spell levels (5, ilvl 78)"
      },
      "stages": [
       {
@@ -16216,7 +16424,7 @@
         }
        ]
       },
-      "note": "Magic or rare staff, T1 +lightning spell levels (5, ilvl 78), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare staff, T1 +lightning spell levels (5, ilvl 78)"
      },
      "stages": [
       {
@@ -16296,7 +16504,7 @@
         }
        ]
       },
-      "note": "Magic or rare staff, T1 +chaos spell levels (5, ilvl 78), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare staff, T1 +chaos spell levels (5, ilvl 78)"
      },
      "stages": [
       {
@@ -16376,7 +16584,7 @@
         }
        ]
       },
-      "note": "Magic or rare staff, T1 +physical spell levels (5, ilvl 78), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare staff, T1 +physical spell levels (5, ilvl 78)"
      },
      "stages": [
       {
@@ -16456,7 +16664,7 @@
         }
        ]
       },
-      "note": "Magic or rare staff, T1 cast speed (43–48, ilvl 80), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare staff, T1 cast speed (43–48, ilvl 80)"
      },
      "stages": [
       {
@@ -16536,7 +16744,7 @@
         }
        ]
       },
-      "note": "Magic or rare staff, T1 % spell damage (88–99, ilvl 80), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare staff, T1 % spell damage (88–99, ilvl 80)"
      },
      "stages": [
       {
@@ -16616,7 +16824,7 @@
         }
        ]
       },
-      "note": "Magic or rare staff, T1 gain as fire (55–60, ilvl 80), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare staff, T1 gain as fire (55–60, ilvl 80)"
      },
      "stages": [
       {
@@ -16696,7 +16904,7 @@
         }
        ]
       },
-      "note": "Magic or rare staff, T1 gain as cold (55–60, ilvl 80), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare staff, T1 gain as cold (55–60, ilvl 80)"
      },
      "stages": [
       {
@@ -16776,7 +16984,7 @@
         }
        ]
       },
-      "note": "Magic or rare staff, T1 gain as lightning (55–60, ilvl 80), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare staff, T1 gain as lightning (55–60, ilvl 80)"
      },
      "stages": [
       {
@@ -16856,7 +17064,7 @@
         }
        ]
       },
-      "note": "Magic or rare sceptre, T1 +minion levels (4, ilvl 78), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare sceptre, T1 +minion levels (4, ilvl 78)"
      },
      "stages": [
       {
@@ -16900,7 +17108,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare body armour with the mod and at most 4 mods.",
+    "Buy a magic body armour with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -16924,7 +17132,7 @@
      "base": {
       "trade": {
        "category": "armour.chest",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
        "mods": [
         {
@@ -16938,7 +17146,7 @@
         }
        ]
       },
-      "note": "Magic or rare body armour, T1 life (225–250, ilvl 80), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic body armour, T1 life (225–250, ilvl 80)"
      },
      "stages": [
       {
@@ -16982,7 +17190,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare body armour with the mod and at most 4 mods.",
+    "Buy a magic body armour with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -17006,7 +17214,7 @@
      "base": {
       "trade": {
        "category": "armour.chest",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
        "mods": [
         {
@@ -17020,7 +17228,7 @@
         }
        ]
       },
-      "note": "Magic or rare body armour, T1 % ES (101–110, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic body armour, T1 % ES (101–110, ilvl 75)"
      },
      "stages": [
       {
@@ -17064,7 +17272,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare body armour with the mod and at most 4 mods.",
+    "Buy a magic body armour with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -17088,7 +17296,7 @@
      "base": {
       "trade": {
        "category": "armour.chest",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
        "mods": [
         {
@@ -17102,7 +17310,7 @@
         }
        ]
       },
-      "note": "Magic or rare body armour, T1 % evasion (101–110, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic body armour, T1 % evasion (101–110, ilvl 75)"
      },
      "stages": [
       {
@@ -17146,7 +17354,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare body armour with the mod and at most 4 mods.",
+    "Buy a magic body armour with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -17170,7 +17378,7 @@
      "base": {
       "trade": {
        "category": "armour.chest",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
        "mods": [
         {
@@ -17184,7 +17392,7 @@
         }
        ]
       },
-      "note": "Magic or rare body armour, T1 % armour (101–110, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic body armour, T1 % armour (101–110, ilvl 75)"
      },
      "stages": [
       {
@@ -17264,7 +17472,7 @@
         }
        ]
       },
-      "note": "Magic or rare body armour, T1 spirit (57–61, ilvl 78), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare body armour, T1 spirit (57–61, ilvl 78)"
      },
      "stages": [
       {
@@ -17308,7 +17516,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare helmet with the mod and at most 4 mods.",
+    "Buy a magic helmet with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -17332,7 +17540,7 @@
      "base": {
       "trade": {
        "category": "armour.helmet",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
        "mods": [
         {
@@ -17346,7 +17554,7 @@
         }
        ]
       },
-      "note": "Magic or rare helmet, T1 life (160–179, ilvl 65), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic helmet, T1 life (160–179, ilvl 65)"
      },
      "stages": [
       {
@@ -17390,7 +17598,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare helmet with the mod and at most 4 mods.",
+    "Buy a magic helmet with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -17414,7 +17622,7 @@
      "base": {
       "trade": {
        "category": "armour.helmet",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
        "mods": [
         {
@@ -17428,7 +17636,7 @@
         }
        ]
       },
-      "note": "Magic or rare helmet, T1 % ES (92–100, ilvl 65), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic helmet, T1 % ES (92–100, ilvl 65)"
      },
      "stages": [
       {
@@ -17472,7 +17680,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare helmet with the mod and at most 4 mods.",
+    "Buy a magic helmet with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -17496,7 +17704,7 @@
      "base": {
       "trade": {
        "category": "armour.helmet",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
        "mods": [
         {
@@ -17510,7 +17718,7 @@
         }
        ]
       },
-      "note": "Magic or rare helmet, T1 % evasion (92–100, ilvl 65), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic helmet, T1 % evasion (92–100, ilvl 65)"
      },
      "stages": [
       {
@@ -17554,7 +17762,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare helmet with the mod and at most 4 mods.",
+    "Buy a magic helmet with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -17578,7 +17786,7 @@
      "base": {
       "trade": {
        "category": "armour.helmet",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
        "mods": [
         {
@@ -17592,7 +17800,7 @@
         }
        ]
       },
-      "note": "Magic or rare helmet, T1 % armour (92–100, ilvl 65), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic helmet, T1 % armour (92–100, ilvl 65)"
      },
      "stages": [
       {
@@ -17672,7 +17880,7 @@
         }
        ]
       },
-      "note": "Magic or rare helmet, T1 +minion levels (2, ilvl 41), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare helmet, T1 +minion levels (2, ilvl 41)"
      },
      "stages": [
       {
@@ -17716,7 +17924,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare gloves with the mod and at most 4 mods.",
+    "Buy a magic gloves with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -17740,7 +17948,7 @@
      "base": {
       "trade": {
        "category": "armour.gloves",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
        "mods": [
         {
@@ -17754,7 +17962,7 @@
         }
        ]
       },
-      "note": "Magic or rare gloves, T1 life (140–159, ilvl 60), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic gloves, T1 life (140–159, ilvl 60)"
      },
      "stages": [
       {
@@ -17798,7 +18006,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare gloves with the mod and at most 4 mods.",
+    "Buy a magic gloves with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -17822,7 +18030,7 @@
      "base": {
       "trade": {
        "category": "armour.gloves",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
        "mods": [
         {
@@ -17836,7 +18044,7 @@
         }
        ]
       },
-      "note": "Magic or rare gloves, T1 % ES (92–100, ilvl 65), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic gloves, T1 % ES (92–100, ilvl 65)"
      },
      "stages": [
       {
@@ -17880,7 +18088,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare gloves with the mod and at most 4 mods.",
+    "Buy a magic gloves with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -17904,7 +18112,7 @@
      "base": {
       "trade": {
        "category": "armour.gloves",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
        "mods": [
         {
@@ -17918,7 +18126,7 @@
         }
        ]
       },
-      "note": "Magic or rare gloves, T1 % evasion (92–100, ilvl 65), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic gloves, T1 % evasion (92–100, ilvl 65)"
      },
      "stages": [
       {
@@ -17962,7 +18170,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare gloves with the mod and at most 4 mods.",
+    "Buy a magic gloves with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -17986,7 +18194,7 @@
      "base": {
       "trade": {
        "category": "armour.gloves",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
        "mods": [
         {
@@ -18000,7 +18208,7 @@
         }
        ]
       },
-      "note": "Magic or rare gloves, T1 % armour (92–100, ilvl 65), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic gloves, T1 % armour (92–100, ilvl 65)"
      },
      "stages": [
       {
@@ -18080,7 +18288,7 @@
         }
        ]
       },
-      "note": "Magic or rare gloves, T1 attack speed (14–16, ilvl 60), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare gloves, T1 attack speed (14–16, ilvl 60)"
      },
      "stages": [
       {
@@ -18160,7 +18368,7 @@
         }
        ]
       },
-      "note": "Magic or rare gloves, T1 +melee levels (2, ilvl 41), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare gloves, T1 +melee levels (2, ilvl 41)"
      },
      "stages": [
       {
@@ -18204,7 +18412,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare boots with the mod and at most 4 mods.",
+    "Buy a magic boots with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -18228,7 +18436,7 @@
      "base": {
       "trade": {
        "category": "armour.boots",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
        "mods": [
         {
@@ -18242,7 +18450,7 @@
         }
        ]
       },
-      "note": "Magic or rare boots, T1 life (140–159, ilvl 60), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic boots, T1 life (140–159, ilvl 60)"
      },
      "stages": [
       {
@@ -18286,7 +18494,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare boots with the mod and at most 4 mods.",
+    "Buy a magic boots with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -18310,7 +18518,7 @@
      "base": {
       "trade": {
        "category": "armour.boots",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
        "mods": [
         {
@@ -18324,7 +18532,7 @@
         }
        ]
       },
-      "note": "Magic or rare boots, T1 % ES (92–100, ilvl 65), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic boots, T1 % ES (92–100, ilvl 65)"
      },
      "stages": [
       {
@@ -18368,7 +18576,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare boots with the mod and at most 4 mods.",
+    "Buy a magic boots with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -18392,7 +18600,7 @@
      "base": {
       "trade": {
        "category": "armour.boots",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
        "mods": [
         {
@@ -18406,7 +18614,7 @@
         }
        ]
       },
-      "note": "Magic or rare boots, T1 % evasion (92–100, ilvl 65), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic boots, T1 % evasion (92–100, ilvl 65)"
      },
      "stages": [
       {
@@ -18450,7 +18658,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare boots with the mod and at most 4 mods.",
+    "Buy a magic boots with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -18474,7 +18682,7 @@
      "base": {
       "trade": {
        "category": "armour.boots",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
        "mods": [
         {
@@ -18488,7 +18696,7 @@
         }
        ]
       },
-      "note": "Magic or rare boots, T1 % armour (92–100, ilvl 65), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic boots, T1 % armour (92–100, ilvl 65)"
      },
      "stages": [
       {
@@ -18568,7 +18776,7 @@
         }
        ]
       },
-      "note": "Magic or rare boots, T1 movement speed (35, ilvl 82), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare boots, T1 movement speed (35, ilvl 82)"
      },
      "stages": [
       {
@@ -18612,7 +18820,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare focus with the mod and at most 4 mods.",
+    "Buy a magic focus with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -18636,7 +18844,7 @@
      "base": {
       "trade": {
        "category": "armour.focus",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
        "mods": [
         {
@@ -18650,7 +18858,7 @@
         }
        ]
       },
-      "note": "Magic or rare focus, T1 % ES (92–100, ilvl 65), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic focus, T1 % ES (92–100, ilvl 65)"
      },
      "stages": [
       {
@@ -18730,7 +18938,7 @@
         }
        ]
       },
-      "note": "Magic or rare focus, T1 +spell levels (1, ilvl 33), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare focus, T1 +spell levels (1, ilvl 33)"
      },
      "stages": [
       {
@@ -18810,7 +19018,7 @@
         }
        ]
       },
-      "note": "Magic or rare focus, T1 cast speed (25–27, ilvl 70), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare focus, T1 cast speed (25–27, ilvl 70)"
      },
      "stages": [
       {
@@ -18890,7 +19098,7 @@
         }
        ]
       },
-      "note": "Magic or rare amulet, T1 +spell levels (3, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare amulet, T1 +spell levels (3, ilvl 75)"
      },
      "stages": [
       {
@@ -18970,7 +19178,7 @@
         }
        ]
       },
-      "note": "Magic or rare amulet, T1 +minion levels (3, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare amulet, T1 +minion levels (3, ilvl 75)"
      },
      "stages": [
       {
@@ -19050,7 +19258,7 @@
         }
        ]
       },
-      "note": "Magic or rare amulet, T1 +melee levels (3, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare amulet, T1 +melee levels (3, ilvl 75)"
      },
      "stages": [
       {
@@ -19130,7 +19338,7 @@
         }
        ]
       },
-      "note": "Magic or rare amulet, T1 +proj levels (3, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare amulet, T1 +proj levels (3, ilvl 75)"
      },
      "stages": [
       {
@@ -19210,7 +19418,7 @@
         }
        ]
       },
-      "note": "Magic or rare amulet, T1 spirit (47–50, ilvl 54), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare amulet, T1 spirit (47–50, ilvl 54)"
      },
      "stages": [
       {
@@ -19254,7 +19462,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare amulet with the mod and at most 4 mods.",
+    "Buy a magic amulet with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -19278,7 +19486,7 @@
      "base": {
       "trade": {
        "category": "accessory.amulet",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
        "mods": [
         {
@@ -19292,7 +19500,7 @@
         }
        ]
       },
-      "note": "Magic or rare amulet, T1 life (140–159, ilvl 60), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic amulet, T1 life (140–159, ilvl 60)"
      },
      "stages": [
       {
@@ -19372,7 +19580,7 @@
         }
        ]
       },
-      "note": "Magic or rare amulet, T1 % life (7–8, ilvl 75), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare amulet, T1 % life (7–8, ilvl 75)"
      },
      "stages": [
       {
@@ -19416,7 +19624,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare ring with the mod and at most 4 mods.",
+    "Buy a magic ring with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -19440,7 +19648,7 @@
      "base": {
       "trade": {
        "category": "accessory.ring",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
        "mods": [
         {
@@ -19454,7 +19662,7 @@
         }
        ]
       },
-      "note": "Magic or rare ring, T1 life (120–139, ilvl 54), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic ring, T1 life (120–139, ilvl 54)"
      },
      "stages": [
       {
@@ -19534,7 +19742,7 @@
         }
        ]
       },
-      "note": "Magic or rare ring, T1 all res (15–16, ilvl 68), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare ring, T1 all res (15–16, ilvl 68)"
      },
      "stages": [
       {
@@ -19614,7 +19822,7 @@
         }
        ]
       },
-      "note": "Magic or rare ring, T1 cast speed (19–20, ilvl 60), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic or rare ring, T1 cast speed (19–20, ilvl 60)"
      },
      "stages": [
       {
@@ -19658,7 +19866,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare belt with the mod and at most 4 mods.",
+    "Buy a magic belt with the mod (on a rare, a lower tier + a hybrid can look like T1).",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -19682,7 +19890,7 @@
      "base": {
       "trade": {
        "category": "accessory.belt",
-       "rarity": "nonunique",
+       "rarity": "magic",
        "fractured": false,
        "mods": [
         {
@@ -19696,7 +19904,7 @@
         }
        ]
       },
-      "note": "Magic or rare belt, T1 life (160–179, ilvl 65), at most 4 mods (trade, 2nd cheapest)"
+      "note": "Magic belt, T1 life (160–179, ilvl 65)"
      },
      "stages": [
       {

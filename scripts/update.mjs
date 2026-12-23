@@ -576,6 +576,20 @@ function modValues(item) {
   return out;
 }
 
+// All mods of a fetched item except runes: [stat number, text, kind]
+function itemMods(item) {
+  return Object.entries(item || {}).filter(([k, v]) => /Mods$/.test(k) && k !== "runeMods" && Array.isArray(v)).flatMap(([k, v]) => v.map((m) => {
+    const hash = String(m?.hash || "");
+    return [hash.replace(/^stat\./, "").split(".").slice(1).join("."), typeof m === "object" ? m?.description : m, k.replace(/Mods$/, ""), m];
+  }));
+}
+// A search that leaves mods out (spec.notMods, e.g. accuracy on % phys bases) is checked on the listings too: the owner
+// still saw accuracy hybrids on 23 Dec 2026. Any kind of the stat counts, and accuracy also by its text.
+export function hasUnwanted(item, notStats) {
+  if (!notStats.size) return false;
+  return itemMods(item).some(([stat, text]) => notStats.has(stat) || (notStats.has("stat_691932474") && /to Accuracy Rating/i.test(String(text))));
+}
+
 async function runGroupSearch(league, list, curMap, take) {
   const base = list[0][1].body;
   // a search without any mod filter (the white bases of the Transmute rows) can't be grouped: one plain search
@@ -590,6 +604,8 @@ async function runGroupSearch(league, list, curMap, take) {
   const want = filt.map((f) => { const [kind, ...r] = f.id.split("."); return { kind, stat: r.join("."), min: f.value?.min ?? null, max: f.value?.max ?? null }; });
   const label = `${base.query.type || base.query.filters?.type_filters?.filters?.category?.option || "?"} ${want[0].kind} (${list.length} mods)`;
   const rows = list.map(() => null);
+  const notStats = new Set(rest.filter((g) => g.type === "not").flatMap((g) => g.filters.map((f) => f.id.split(".").slice(1).join("."))));
+  let dropped = 0;
   const sawAll = list.map(() => false);
   const open = new Set(list.map((_, i) => i));
   let searches = 0;
@@ -606,6 +622,7 @@ async function runGroupSearch(league, list, curMap, take) {
     const all = (s.total ?? ids.length) <= ids.length;
     const per = new Map(idx.map((i) => [i, new Map()]));
     for (const l of listings) {
+      if (hasUnwanted(l?.item, notStats)) { dropped++; continue; }
       for (const [id, v] of modValues(l?.item)) {
         for (const i of idx) if (filt[i].id === id && (want[i].min == null || v >= want[i].min) && (want[i].max == null || v <= want[i].max)) per.get(i).set(l?.id || l?.item?.id, l);
       }
@@ -619,7 +636,9 @@ async function runGroupSearch(league, list, curMap, take) {
     if (rows[i] == null || (open.has(i) && !rows[i].length)) return null; // not searched, or still unseen: keep the old price
     const r = priceFromListings(rows[i], curMap);
     // not all seen: at least this many are listed (shown as "≥N" instead of nothing)
-    return { ...r, sample: sampleOf(rows[i]), total: sawAll[i] ? rows[i].length : null, totalMin: sawAll[i] ? null : rows[i].length, grouped: true };
+    return { ...r, sample: sampleOf(rows[i]), total: sawAll[i] ? rows[i].length : null, totalMin: sawAll[i] ? null : rows[i].length, grouped: true,
+      // what the cheapest ones really are and how many the check above threw out – to see from outside that it works
+      ...(notStats.size ? { dropped, seenMods: rows[i].slice(0, 3).map((l) => itemMods(l.item).map(([, t, k, m]) => `${k}: ${t}${m?.mods ? ` ${JSON.stringify(m.mods).slice(0, 160)}` : ""}`)) } : {}) };
   });
   return { label, searches, results, tried: list.map((_, i) => rows[i] != null) };
 }
@@ -1005,7 +1024,8 @@ async function main() {
     };
     // New scan searches go first: when GGG's limit runs out mid-run the guide searches – refreshed every
     // run – lose least (13–14 Dec: the PoE 2 essence scan never ran because each run stopped earlier)
-    if (fill && neverScan) { await runScan(scanReserve); await runGuide(); await runScan(scanDone + Math.max(0, budget - done)); }
+    // …but craft searches that never ran get the first 12: on 23 Dec 2026 new rows waited run after run behind a new scan.
+    if (fill && neverScan) { const first = neverQ.slice(0, 12); await runGuide(first); await runScan(scanReserve); await runGuide(queue.filter((x) => !first.includes(x))); await runScan(scanDone + Math.max(0, budget - done)); }
     else { await runGuide(); await runScan(Math.max(scanReserve, budget - done)); }
     // what's left: guide searches past half their target age
     if (!stop && done < budget) await runGuide(extraQ, budget);

@@ -95,6 +95,10 @@ async function load(file) {
 
 const mods = await load("mods.min.json");
 const bases = await load("base_items.min.json");
+// Mods that also come on a hybrid (% phys + accuracy, % armour + life …): trade adds the two up, so a lower tier + a
+// hybrid shows as T1. These are searched in the exact T1 range (max); % phys also without accuracy, since every
+// % phys hybrid carries it (the owner, 23 Dec 2026).
+const HYBRID = ["#% increased Physical Damage", "#% increased Armour (Local)", "#% increased Evasion Rating (Local)", "#% increased Energy Shield", "# to maximum Life"];
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const out = [];
 for (const [cls, category, label, slot, bone, want] of CLASSES) {
@@ -114,7 +118,7 @@ for (const [cls, category, label, slot, bone, want] of CLASSES) {
     const [text, short] = MODS[key];
     const min = Math.floor(m.stats.length === 2 ? (m.stats[0].min + m.stats[1].min) / 2 : m.stats[0].min);
     const range = m.stats.map((s) => (s.min === s.max ? `${s.min}` : `${s.min}–${s.max}`)).join(" to ");
-    out.push({ id: `${slug(label)}-${slug(short.replace("%", "pct "))}`, label, slot, category, bone, side: m.generation_type, text, min, modLabel: `T1 ${short} (${range}, ilvl ${m.required_level})` });
+    out.push({ id: `${slug(label)}-${slug(short.replace("%", "pct "))}`, label, slot, category, bone, side: m.generation_type, text, min, ...(HYBRID.includes(text) ? { max: Math.floor(m.stats[0].max) } : {}), modLabel: `T1 ${short} (${range}, ilvl ${m.required_level})` });
   }
   console.log(`${cls}: ${want.filter((k) => top[k]).length}/${want.length} mods`);
 }

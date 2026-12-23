@@ -77,6 +77,7 @@ tr.craft { cursor: pointer; }
 tr.craft:hover td { background: var(--panel); }
 tr.craft.open td { background: var(--panel); border-bottom-color: transparent; }
 .cname { font-weight: 600; }
+.needs { font-weight: 700; font-size: 12px; margin-top: 2px; }
 .cmeta { color: var(--muted); font-size: 12px; margin-top: 2px; }
 .tier { color: var(--accent); font-weight: 600; margin-right: 6px; }
 .pos { color: var(--pos); }

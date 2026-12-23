@@ -11,6 +11,7 @@
    "side": "prefix",
    "text": "#% increased Physical Damage",
    "min": 170,
+   "max": 179,
    "modLabel": "T1 % phys (170–179, ilvl 82)"
   },
   {
@@ -77,6 +78,7 @@
    "side": "prefix",
    "text": "#% increased Physical Damage",
    "min": 170,
+   "max": 179,
    "modLabel": "T1 % phys (170–179, ilvl 82)"
   },
   {
@@ -143,6 +145,7 @@
    "side": "prefix",
    "text": "#% increased Physical Damage",
    "min": 170,
+   "max": 179,
    "modLabel": "T1 % phys (170–179, ilvl 82)"
   },
   {
@@ -209,6 +212,7 @@
    "side": "prefix",
    "text": "#% increased Physical Damage",
    "min": 170,
+   "max": 179,
    "modLabel": "T1 % phys (170–179, ilvl 82)"
   },
   {
@@ -286,6 +290,7 @@
    "side": "prefix",
    "text": "#% increased Physical Damage",
    "min": 170,
+   "max": 179,
    "modLabel": "T1 % phys (170–179, ilvl 82)"
   },
   {
@@ -352,6 +357,7 @@
    "side": "prefix",
    "text": "#% increased Physical Damage",
    "min": 170,
+   "max": 179,
    "modLabel": "T1 % phys (170–179, ilvl 82)"
   },
   {
@@ -418,6 +424,7 @@
    "side": "prefix",
    "text": "#% increased Physical Damage",
    "min": 170,
+   "max": 179,
    "modLabel": "T1 % phys (170–179, ilvl 82)"
   },
   {
@@ -484,6 +491,7 @@
    "side": "prefix",
    "text": "#% increased Physical Damage",
    "min": 170,
+   "max": 179,
    "modLabel": "T1 % phys (170–179, ilvl 82)"
   },
   {
@@ -550,6 +558,7 @@
    "side": "prefix",
    "text": "#% increased Physical Damage",
    "min": 170,
+   "max": 179,
    "modLabel": "T1 % phys (170–179, ilvl 82)"
   },
   {
@@ -616,6 +625,7 @@
    "side": "prefix",
    "text": "#% increased Physical Damage",
    "min": 170,
+   "max": 179,
    "modLabel": "T1 % phys (170–179, ilvl 82)"
   },
   {
@@ -682,6 +692,7 @@
    "side": "prefix",
    "text": "#% increased Physical Damage",
    "min": 170,
+   "max": 179,
    "modLabel": "T1 % phys (170–179, ilvl 82)"
   },
   {
@@ -748,6 +759,7 @@
    "side": "prefix",
    "text": "#% increased Physical Damage",
    "min": 170,
+   "max": 179,
    "modLabel": "T1 % phys (170–179, ilvl 82)"
   },
   {
@@ -814,6 +826,7 @@
    "side": "prefix",
    "text": "#% increased Physical Damage",
    "min": 170,
+   "max": 179,
    "modLabel": "T1 % phys (170–179, ilvl 82)"
   },
   {
@@ -1133,6 +1146,7 @@
    "side": "prefix",
    "text": "# to maximum Life",
    "min": 225,
+   "max": 250,
    "modLabel": "T1 life (225–250, ilvl 80)"
   },
   {
@@ -1144,6 +1158,7 @@
    "side": "prefix",
    "text": "#% increased Energy Shield",
    "min": 101,
+   "max": 110,
    "modLabel": "T1 % ES (101–110, ilvl 75)"
   },
   {
@@ -1155,6 +1170,7 @@
    "side": "prefix",
    "text": "#% increased Evasion Rating (Local)",
    "min": 101,
+   "max": 110,
    "modLabel": "T1 % evasion (101–110, ilvl 75)"
   },
   {
@@ -1166,6 +1182,7 @@
    "side": "prefix",
    "text": "#% increased Armour (Local)",
    "min": 101,
+   "max": 110,
    "modLabel": "T1 % armour (101–110, ilvl 75)"
   },
   {
@@ -1188,6 +1205,7 @@
    "side": "prefix",
    "text": "# to maximum Life",
    "min": 160,
+   "max": 179,
    "modLabel": "T1 life (160–179, ilvl 65)"
   },
   {
@@ -1199,6 +1217,7 @@
    "side": "prefix",
    "text": "#% increased Energy Shield",
    "min": 92,
+   "max": 100,
    "modLabel": "T1 % ES (92–100, ilvl 65)"
   },
   {
@@ -1210,6 +1229,7 @@
    "side": "prefix",
    "text": "#% increased Evasion Rating (Local)",
    "min": 92,
+   "max": 100,
    "modLabel": "T1 % evasion (92–100, ilvl 65)"
   },
   {
@@ -1221,6 +1241,7 @@
    "side": "prefix",
    "text": "#% increased Armour (Local)",
    "min": 92,
+   "max": 100,
    "modLabel": "T1 % armour (92–100, ilvl 65)"
   },
   {
@@ -1243,6 +1264,7 @@
    "side": "prefix",
    "text": "# to maximum Life",
    "min": 140,
+   "max": 159,
    "modLabel": "T1 life (140–159, ilvl 60)"
   },
   {
@@ -1254,6 +1276,7 @@
    "side": "prefix",
    "text": "#% increased Energy Shield",
    "min": 92,
+   "max": 100,
    "modLabel": "T1 % ES (92–100, ilvl 65)"
   },
   {
@@ -1265,6 +1288,7 @@
    "side": "prefix",
    "text": "#% increased Evasion Rating (Local)",
    "min": 92,
+   "max": 100,
    "modLabel": "T1 % evasion (92–100, ilvl 65)"
   },
   {
@@ -1276,6 +1300,7 @@
    "side": "prefix",
    "text": "#% increased Armour (Local)",
    "min": 92,
+   "max": 100,
    "modLabel": "T1 % armour (92–100, ilvl 65)"
   },
   {
@@ -1309,6 +1334,7 @@
    "side": "prefix",
    "text": "# to maximum Life",
    "min": 140,
+   "max": 159,
    "modLabel": "T1 life (140–159, ilvl 60)"
   },
   {
@@ -1320,6 +1346,7 @@
    "side": "prefix",
    "text": "#% increased Energy Shield",
    "min": 92,
+   "max": 100,
    "modLabel": "T1 % ES (92–100, ilvl 65)"
   },
   {
@@ -1331,6 +1358,7 @@
    "side": "prefix",
    "text": "#% increased Evasion Rating (Local)",
    "min": 92,
+   "max": 100,
    "modLabel": "T1 % evasion (92–100, ilvl 65)"
   },
   {
@@ -1342,6 +1370,7 @@
    "side": "prefix",
    "text": "#% increased Armour (Local)",
    "min": 92,
+   "max": 100,
    "modLabel": "T1 % armour (92–100, ilvl 65)"
   },
   {
@@ -1364,6 +1393,7 @@
    "side": "prefix",
    "text": "#% increased Energy Shield",
    "min": 92,
+   "max": 100,
    "modLabel": "T1 % ES (92–100, ilvl 65)"
   },
   {
@@ -1452,6 +1482,7 @@
    "side": "prefix",
    "text": "# to maximum Life",
    "min": 140,
+   "max": 159,
    "modLabel": "T1 life (140–159, ilvl 60)"
   },
   {
@@ -1474,6 +1505,7 @@
    "side": "prefix",
    "text": "# to maximum Life",
    "min": 120,
+   "max": 139,
    "modLabel": "T1 life (120–139, ilvl 54)"
   },
   {
@@ -1507,6 +1539,7 @@
    "side": "prefix",
    "text": "# to maximum Life",
    "min": 160,
+   "max": 179,
    "modLabel": "T1 life (160–179, ilvl 65)"
   }
  ]

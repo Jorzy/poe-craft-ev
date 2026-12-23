@@ -1,5 +1,6 @@
 {
  "desecrated::# to Armour (Local)": "desecrated.stat_3484657501",
+ "desecrated::# to maximum Life": "desecrated.stat_3299347043",
  "desecrated::# to Spirit": "desecrated.stat_3981240776",
  "desecrated::#% increased Armour (Local)": "desecrated.stat_1062208444",
  "explicit::# to Armour (Local)": "explicit.stat_3484657501",
@@ -60,7 +61,6 @@
  "fractured::#% increased Movement Speed": "fractured.stat_2250533757",
  "fractured::#% increased Physical Damage": "fractured.stat_1509134228",
  "fractured::#% increased Spell Damage": "fractured.stat_2974417149",
- "fractured::#% of Armour also applies to Elemental Damage": "fractured.stat_3362812763",
  "fractured::#% to all Elemental Resistances": "fractured.stat_2901986750",
  "fractured::#% to Critical Damage Bonus": "fractured.stat_2694482655",
  "fractured::Adds # to # Physical Damage": "fractured.stat_1940865751",

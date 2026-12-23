@@ -578,9 +578,16 @@ function modValues(item) {
 
 async function runGroupSearch(league, list, curMap, take) {
   const base = list[0][1].body;
+  // a search without any mod filter (the white bases of the Transmute rows) can't be grouped: one plain search
+  // (19–23 Dec 2026: these 12 crashed here on every try and kept 4-day-old prices)
+  if (!base.query.stats?.[0]?.filters?.length) {
+    const label = `${base.query.type || base.query.filters?.type_filters?.filters?.category?.option || "?"} (no mod)`;
+    if (!(await take())) return { label, searches: 0, results: [null], tried: [false] };
+    return { label, searches: 1, results: [await runTradeSearch(league, base, curMap)], tried: [true] };
+  }
   const filt = list.map(([, e]) => e.body.query.stats[0].filters[0]);
   const rest = fixedStats(base.query.stats);
-  const want = filt.map((f) => { const [kind, ...r] = f.id.split("."); return { kind, stat: r.join("."), min: f.value?.min ?? null }; });
+  const want = filt.map((f) => { const [kind, ...r] = f.id.split("."); return { kind, stat: r.join("."), min: f.value?.min ?? null, max: f.value?.max ?? null }; });
   const label = `${base.query.type || base.query.filters?.type_filters?.filters?.category?.option || "?"} ${want[0].kind} (${list.length} mods)`;
   const rows = list.map(() => null);
   const sawAll = list.map(() => false);
@@ -600,7 +607,7 @@ async function runGroupSearch(league, list, curMap, take) {
     const per = new Map(idx.map((i) => [i, new Map()]));
     for (const l of listings) {
       for (const [id, v] of modValues(l?.item)) {
-        for (const i of idx) if (filt[i].id === id && (want[i].min == null || v >= want[i].min)) per.get(i).set(l?.id || l?.item?.id, l);
+        for (const i of idx) if (filt[i].id === id && (want[i].min == null || v >= want[i].min) && (want[i].max == null || v <= want[i].max)) per.get(i).set(l?.id || l?.item?.id, l);
       }
     }
     for (const i of idx) {
@@ -633,8 +640,9 @@ export function checkHealth({ entries, profits, tradeUp, tradeError, run, prevLo
   const guide = stat(es.filter((e) => !e.scan)), scan = stat(es.filter((e) => e.scan));
   const never = es.filter((e) => !e.updatedAt && !e.attemptedAt).length;
   // a 429 only means the run hit GGG's limit before that search – it is retried, not broken
-  // nor is a 5xx (GGG's servers had 502s on 19–20 Dec 2026): both are retried on the next run
-  const errors = es.filter((e) => e.error && !/^429|limit for 6 h|^(search )?5\d\d/.test(e.error)).length;
+  // nor is a 5xx (GGG's servers had 502s on 19–20 Dec 2026, 503s and "405 Not Allowed" pages together on 23 Dec):
+  // all are retried on the next run
+  const errors = es.filter((e) => e.error && !/^429|limit for 6 h|^(search )?(5\d\d|405)/.test(e.error)).length;
   const log = [...(prevLog || []), { at: new Date(now).toISOString(), mode: run.mode, budget: run.budget, done: run.done, stoppedBy: run.stoppedBy, ...(run.rate ? { rate: run.rate } : {}), ...(run.waits ? { waits: run.waits, rateLog: run.rateLog } : {}) }].slice(-48);
   const recent = log.slice(-8);
   // a run that used (nearly) its whole budget before the 429 is sized right – PoE 2's budget is set at the limit,

@@ -89,9 +89,9 @@ export function fracture(o) {
     steps: [
       `Buy ${o.base} (ilvl ${o.baseIlvl[0]}+).`,
       o.essence ? `Spam ${o.essence} – it guarantees ${o.short}.` : o.hollow ? "Hollow Fossil guarantees the abyssal socket." : `Alt + Aug until ${o.short}${o.altFromGuide ? ` (${o.alt}, from the guide)` : ""}, then Regal + Exalt to reach 4 mods.`,
-      `Fracturing Orb: ${k === 4 ? "1/4" : "≈1/4.3"} to fracture the right mod – a miss means starting over.`,
-      `Alternative: ${helperSets.map((hs) => ["Fractured Fossil", ...hs].join(" + ")).join(" or ")} on a fresh base – the mod must roll and be the fractured one.`,
-      ...(o.noBuy ? [] : [`Or skip the rolling: buy a ${o.type || o.base} that already has ${o.short} (not fractured) and Fracturing Orb it – often the cheapest.`]),
+      `Fracturing Orb: ${k === 4 ? "1/4" : "≈1/4.3"}. A miss: start over.`,
+      `Alternative: ${helperSets.map((hs) => ["Fractured Fossil", ...hs].join(" + ")).join(" or ")} on a fresh base.`,
+      ...(o.noBuy ? [] : [`Or buy one that already has ${o.short} and Fracturing Orb it – often the cheapest.`]),
       ...(o.extraSteps || []),
     ],
     usedBy: o.usedBy || [],

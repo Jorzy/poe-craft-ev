@@ -165,6 +165,9 @@ function gems() {
   // to level it with an uncut gem (the owner, 16 Dec 2026), so the last step needs character level 90 and these.
   const REQ = { str_dex: "86 Str + 86 Dex", dex: "157 Dex", int: "157 Int" };
   const SKILL_REQ = { Eviscerate: "str_dex", Sandblast: "str_dex", Snipe: "dex", "Ice Shot": "dex", "Frost Bomb": "int", "Lightning Arrow": "dex", Spark: "int", "Ember Fusillade": "int" };
+  const REQ19 = { str_dex: "80 Str + 80 Dex", dex: "147 Dex", int: "147 Int" };
+  // shown in bold on the row and first in the details (the owner, 23 Dec 2026: the minimum requirements were hard to find)
+  const needs = (level, char, attrs) => [`Gem: level ${level}, 20% quality, 4+ sockets, corrupted`, `You: character level ${char}, ${attrs}`];
   const SKILLS = Object.keys(SKILL_REQ);
   const slug = (x) => x.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   // The owner's method (16 Dec 2026): the corruption's +1 stays whatever the base level, so the level 21 gem can start
@@ -173,19 +176,20 @@ function gems() {
   // gives no amount; some sources say 1 %, which would make it 20).
   const PRISMS = 4;
   const prep = (uncut) => [[uncut, 1], ["Gemcutter's Prism", PRISMS], ["Greater Jeweller's Orb", 1], ["Vaal Orb", 1]];
-  const STAGE19 = { label: "Level 19 uncut + 20 % quality + Greater Jeweller's Orb + Vaal Orb, until +1 level", cost: prep("Uncut Skill Gem (Level 19)"), chance: 0.125, est: true };
-  const STAGE_LOW = { label: "Cheap uncut (level 18) + 20 % quality + Greater Jeweller's Orb + Vaal Orb, until +1 level", cost: prep("Uncut Skill Gem (Level 18)"), chance: 0.125, est: true };
+  const STAGE19 = { label: "Level 19 uncut, 20% quality, 4 sockets, Vaal – until +1 level", cost: prep("Uncut Skill Gem (Level 19)"), chance: 0.125, est: true };
+  const STAGE_LOW = { label: "Cheap uncut (level 18), 20% quality, 4 sockets, Vaal – until +1 level", cost: prep("Uncut Skill Gem (Level 18)"), chance: 0.125, est: true };
   // The hit on its own: a 19+1 gem plays as a level 20 gem and needs no equipping to make – only engraving the
   // level 19 uncut, which at character level 74 isn't possible (the owner can engrave up to level 17), so likely 84.
   // Sold against every corrupted level 20 gem with 4+ sockets (trade can't tell 19+1 from 20/20 corrupted).
   const hit = SKILLS.map((g) => ({
     id: `p2-gem20c-${slug(g)}`, name: `${g}: 19+1 corrupted gem (plays as level 20)`, group: "Gem", category: "Skill Gem", tier: "$", phases: ["v1", "mid", "late"],
-    summary: `Level 19 ${g} with 4 support sockets, Vaal Orb until one gets +1 level: a corrupted gem that plays as level 20 – sold to players who would otherwise pay for a level 20 uncut. No level 20 uncut and no equipping needed. +1 level is ~1 in 8 (assumed); the misses are left out of the sum. Engraving a level 19 gem probably needs character level 84 (at 74 only level 17 can be engraved).`,
+    needs: needs(20, "84 (probably)", REQ19[SKILL_REQ[g]]),
+    summary: "Vaal level 19 gems until one gets +1: it plays as level 20 without a level 20 uncut. +1 is ~1 in 8 (assumed).",
     steps: [
-      `Engrave a level 19 Uncut Skill Gem into ${g} (probably needs character level 84).`,
-      `20 % quality (Gemcutter's Prisms) and a Greater Jeweller's Orb (4 support sockets) BEFORE the Vaal – corrupted gems can't be changed.`,
-      "Vaal Orb. Repeat with new gems until one gets +1 level (19+1, ~1 in 8).",
-      "Sell the 19+1 gem as a level 20 gem – or keep it for a level 21 once you are level 90.",
+      `Engrave a level 19 uncut into ${g}.`,
+      "20% quality and a Greater Jeweller's Orb BEFORE the Vaal.",
+      "Vaal Orb. Repeat until one gets +1 (~1 in 8).",
+      "Sell it, or keep it for a level 21.",
     ],
     sell: { type: g, rarity: "any", corrupted: true, gemLevel: [20, 20], gemSockets: [4], quality: 20 },
     sellLow: true,
@@ -197,14 +201,13 @@ function gems() {
   // and a normal level 20 gem is cut from one, so it rarely lists below that. Level 19: the uncut is only ~17 ex.
   return [...hit, ...SKILLS.map((g) => ({
     id: `p2-gem21-${slug(g)}`, name: `${g}: level 21 gem (cheap gem +1 corrupt, then level 20 uncut)`, group: "Gem", category: "Skill Gem", tier: "$$", phases: ["mid", "late"],
-    summary: `Level 21 ${g}, 20 % quality, 4 support sockets: engrave cheap uncut gems (any level the skill allows), quality and Greater Jeweller's Orb each, Vaal until one gets +1 level, then raise it with a level 20 uncut – the +1 stays. +1 level is ~1 in 8 (assumed, not published); the misses are left out of the sum. Needs a level 90 character with ${REQ[SKILL_REQ[g]]}: the gem must be equipped to level it with the uncut gem.`,
+    needs: needs(21, 90, REQ[SKILL_REQ[g]]),
+    summary: "Vaal cheap gems until one gets +1, then raise it with a level 20 uncut – the +1 stays. +1 is ~1 in 8 (assumed).",
     steps: [
-      `Requirements: the gem must be equipped to level it with an uncut gem, so you need character level 90 and ${REQ[SKILL_REQ[g]]} (level 20 gem).`,
-      `Buy cheap low-level Uncut Skill Gems (level 17–18 cost under 1 ex) and engrave them all into ${g}.`,
-      `20 % quality (Gemcutter's Prisms) and a Greater Jeweller's Orb (4 support sockets) on each, BEFORE the Vaal – corrupted gems can't be changed.`,
-      "Vaal Orb on all of them; keep the ones that got +1 level (~1 in 8).",
-      "Equip a +1 gem and use a level 20 Uncut Skill Gem on it: the base becomes 20 and the +1 stays = level 21.",
-      "Sell it below the cheapest comparable listing – level 21 gems sell to few buyers.",
+      `Engrave cheap uncuts (level 17–18, under 1 ex) into ${g}.`,
+      "20% quality and a Greater Jeweller's Orb on each BEFORE the Vaal.",
+      "Vaal them all; keep the +1 ones (~1 in 8).",
+      "Equip a +1 gem and use a level 20 uncut on it: level 21.",
     ],
     sell: { type: g, rarity: "any", corrupted: true, gemLevel: [21, 21], gemSockets: [4], quality: 20 },
     sellLow: true,
@@ -232,23 +235,26 @@ function fracture() {
   const { candidates } = JSON.parse(readFileSync(new URL("./fracture-scan.json", import.meta.url), "utf8"));
   // On the "Fractured Bases" tab like PoE 1's (group "Fractured", named "Base – fractured mod" so the tab groups them by
   // slot and mod); weapons are their own slot there (Bow, Crossbow…), as in PoE 1
-  const C = candidates.map((c) => [c.id, c.label, c.slot === "Weapon" ? c.label : c.slot, { category: c.category }, { text: c.text, min: c.min, label: c.modLabel }]);
+  const C = candidates.map((c) => [c.id, c.label, c.slot === "Weapon" ? c.label : c.slot, { category: c.category }, { text: c.text, min: c.min, max: c.max, label: c.modLabel }]);
+  // % phys: lower tier + hybrid adds up to a T1 number on trade; every % phys hybrid carries accuracy, so leave those
+  // out and search the exact T1 range (the owner, 23 Dec 2026). In the finished item's and the base's search.
+  const NO_ACC = { notMods: ["explicit.stat_691932474", "fractured.stat_691932474", "desecrated.stat_691932474"], notText: "No accuracy (a hybrid would fake the tier)" };
   return C.map(([id, label, slot, base, m]) => {
-    const mod = { text: m.text, min: m.min };
+    const mod = { text: m.text, min: m.min, ...(m.max != null ? { max: m.max } : {}) };
+    const noHybrid = m.text === "#% increased Physical Damage" ? NO_ACC : {};
     return {
       id: `p2-frac-${id}`, name: `${label} – fractured ${m.label}`, group: "Fractured", category: slot, tier: "$$$", phases: ["v1", "mid", "late"], scan: true,
-      summary: `Fracture a ${m.label} ${label.toLowerCase()}: buy any magic or rare one with the mod and at most 4 mods, fill it to exactly 4 (Augmentation / Regal / Exalt), then Fracturing Orb – the wanted mod is fractured 1 time in 4 (1.0 needs 4 fracturable mods; desecrated mods don't count). A miss needs a new base.`,
+      summary: "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
       steps: [
-        `Buy a magic or rare ${label.toLowerCase()} with ${m.label} and at most 4 mods (the base link) – the cheapest one usually has just the mod.`,
-        "Fill it to exactly 4 mods: Orb of Augmentation (magic with 1 mod), Regal Orb (magic → rare), Exalted Orb – only the ones it needs. None of the four may be desecrated: desecrated mods can't be fractured and don't count.",
-        "Fracturing Orb: one of the 4 mods is fractured – the wanted one 1 time in 4.",
-        "Hit: sell as a fractured base (or keep crafting). Miss: start again with a new base.",
+        `Buy a magic or rare ${label.toLowerCase()} with the mod and at most 4 mods.`,
+        "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
+        "Fracturing Orb. Hit: sell the base. Miss: new base.",
       ],
-      sell: { ...base, rarity: "rare", mods: [{ kind: "fractured", ...mod }] },
+      sell: { ...base, rarity: "rare", mods: [{ kind: "fractured", ...mod }], ...noHybrid },
       methods: [{
         id: "frac4", name: "Fill to 4 mods, Fracturing Orb (1/4)",
-        base: { trade: { ...base, rarity: "nonunique", fractured: false, mods: [mod, { id: "pseudo.pseudo_number_of_affix_mods", max: 4 }] }, note: `Magic or rare ${label.toLowerCase()}, ${m.label}, at most 4 mods (trade, 2nd cheapest)` },
-        stages: [{ label: "Aug / Regal / Exalt up to 4 mods + Fracturing Orb – the wanted mod 1 in 4", cost: [["Orb of Augmentation", 1], ["Regal Orb", 1], ["Exalted Orb", 1], ["Fracturing Orb", 1]], chance: 1 / 4, restart: true }],
+        base: { trade: { ...base, rarity: "nonunique", fractured: false, ...noHybrid, mods: [mod, { id: "pseudo.pseudo_number_of_affix_mods", max: 4 }] }, note: `Magic or rare ${label.toLowerCase()}, ${m.label}, at most 4 mods (trade, 2nd cheapest)` },
+        stages: [{ label: "Fill to 4 mods + Fracturing Orb (1 in 4)", cost: [["Orb of Augmentation", 1], ["Regal Orb", 1], ["Exalted Orb", 1], ["Fracturing Orb", 1]], chance: 1 / 4, restart: true }],
       }],
     };
   });
@@ -281,12 +287,12 @@ function transAug() {
       // scan quota, not the guide one: losing rows then refresh about daily (19 Dec 2026: as guide searches the 13 rows
       // pushed the PoE 2 scan from ~12 h to ~38 h old)
       scan: true,
-      summary: `White ${whites}, item level ${c.ilvl}+ (${c.why}): ${G(c.orbs)}Orb of Transmutation, then ${G(c.orbs)}Orb of Augmentation if the first mod is a ${other}. Hits ${want} (${tierText}) about ${range} of the time (mod weights from Craft of Exile${c.weightsFrom ? `; ${c.base}'s class has no known weights yet, so ${c.weightsFrom}'s are used` : ""}). Sell it magic so the buyer can use an essence.${c.tiers.length > 1 ? ` Priced at the lowest tier – ${high.name} sells for more.` : ""}`,
+      summary: `${want} (${tierText}) about ${range} of the time.${c.weightsFrom ? ` Weights borrowed from ${c.weightsFrom}.` : ""}${c.tiers.length > 1 ? ` Priced at the lowest tier; ${high.name} sells for more.` : ""}`,
       steps: [
-        `Buy white (normal) ${whites} with item level ${c.ilvl} or more${c.tiers.length > 1 || high.level < 82 ? ` – ${c.ilvl}–81 is cheapest and still rolls ${high.name}` : ""}.`,
-        `${G(c.orbs)}Orb of Transmutation${c.orbs === "greater" ? " (minimum modifier level 44: the low tiers can't roll)" : ""}. Got the ${c.label} mod: done. Got another ${c.side}: miss – the Augment can only add a ${other}.`,
-        `Got a ${other}: ${G(c.orbs)}Orb of Augmentation – it adds a ${c.side}, ${want} about 1 time in ${Math.round(c.pool[c.side] / c.tiers.reduce((a, t) => a + t.weight, 0))}.`,
-        `Hit: sell it magic (${tierText}). Miss: the next base.`,
+        `Buy white ${whites}, item level ${c.ilvl}${c.tiers.length > 1 || high.level < 82 ? "–81 (cheapest)" : "+"}.`,
+        `${G(c.orbs)}Orb of Transmutation. Hit: done. Another ${c.side}: miss.`,
+        `A ${other}: ${G(c.orbs)}Orb of Augmentation – 1 in ${Math.round(c.pool[c.side] / c.tiers.reduce((a, t) => a + t.weight, 0))}.`,
+        "Sell the hits magic, so the buyer can use an essence.",
       ],
       sell: { ...where, rarity: "magic", mods: [{ text: c.text, min: c.min }] },
       sellLow: true,
@@ -364,7 +370,9 @@ function bench() {
 // Sell target (the owner, 22 Dec 2026 – the result is so random that only a GOOD finished item says anything): body:
 // two T2 armour mods (92%+ and 249+ flat), T3+ life (180+), two T3+ elemental resistances (31+ each → 2 res and 62+
 // total), T1 armour-to-elemental; boots: 35% MS, a T2 armour mod (80%+ or 128+ flat), T3+ life (100+), the same res,
-// T1 armour-to-elemental (38+). Kept to ~10 filters: 16 got "Query is too complex" from GGG.
+// T1 armour-to-elemental (38+). At most T2 on everything the base doesn't bring (the owner, 23 Dec 2026: the search
+// showed triple-T1 boots – possible, not realistic), so the ranges have a max. MS and armour-to-elemental are the
+// base's own mods: normal mods only. Kept to ~12 filters: 16 got "Query is too complex" from GGG.
 // Armour mods on armour are the "(Local)" trade stats. Thresholds from data/poe2/mod-weights.json (STR classes): body % armour T2 92+, flat armour T2 249+, life T3 180+,
 // "% of Armour also applies to Elemental Damage" T1 44+ (body) / 38+ (boots), resistance 26–30 tier → 28+ as the
 // owner wrote; boots movement speed T1 35, life T3 100+, % armour T3 68+, flat armour T3 128+.
@@ -373,20 +381,19 @@ function forge() {
   const RES_OR_STR = ["#% to Fire Resistance", "#% to Cold Resistance", "#% to Lightning Resistance", "# to Strength"].map((text) => ({ text, min: 28 }));
   const BASE_EXTRA = { rarity: "rare", fractured: false, anyOf: RES_OR_STR, notMods: ["pseudo.pseudo_number_of_desecrated_mods"] };
   const OPEN_PREFIX = { id: "pseudo.pseudo_number_of_empty_prefix_mods", text: "# open prefix", min: 1 };
-  const LIFE = (min) => ({ id: "pseudo.pseudo_total_life", text: "+# total maximum Life", min });
   const stages = [
-    { label: "Desecrate a prefix (Preserved Rib + Omen of Sinistral Necromancy), best of 3, until armour or life tier 3+ – a miss gets an Incurable Hide and another try", cost: [["Preserved Rib", 1], ["Omen of Sinistral Necromancy", 1], ["Incurable Hide", 0.841]], chance: 0.159, est: true },
+    { label: "Desecrate a prefix until armour or life T3+ (a miss: Incurable Hide, try again)", cost: [["Preserved Rib", 1], ["Omen of Sinistral Necromancy", 1], ["Incurable Hide", 0.841]], chance: 0.159, est: true },
     { label: "Greater Exalted Orb + Omen of Greater Exaltation (2 more mods)", cost: [["Greater Exalted Orb", 1], ["Omen of Greater Exaltation", 1]], chance: 1 },
-    { label: "Incurable Hide on the bad mods (~2) + Reforging Bench – each mark becomes a random fractured mod", cost: [["Incurable Hide", 2]], chance: 1, est: true },
+    { label: "Incurable Hide on ~2 bad mods + Reforging Bench (random fractured mods)", cost: [["Incurable Hide", 2]], chance: 1, est: true },
   ];
   const steps = (buy) => [
     `Buy ${buy}`,
-    "Desecrate a prefix: Preserved Rib + Omen of Sinistral Necromancy, reveal at the Well of Souls (best of 3). Hoping for armour or life.",
-    "A miss: Incurable Hide on the bad mod (it becomes a Forgemark, and the item can be desecrated again) and desecrate a new prefix. Miss again: another Hide.",
-    "With the prefixes full the next desecration lands in the suffixes (now 6 mods) – Hide a bad suffix the same way.",
-    "Good suffixes but two marked prefixes? Gamble: a prefix desecration removes a random prefix, a mark 2 times in 3, for a new try. The same works the other way round.",
-    "Happy with it: Greater Exalted Orb with Omen of Greater Exaltation (adds 2 mods).",
-    "Incurable Hide on the bad mods, then the Reforging Bench: each mark becomes a random fractured mod. One reforge per item.",
+    "Desecrate a prefix (Preserved Rib + Omen of Sinistral Necromancy). You want armour or life.",
+    "Miss: Incurable Hide on it, then desecrate again.",
+    "Prefixes full: the next one lands in the suffixes. Hide a bad one the same way.",
+    "Good suffixes, two marked prefixes? Another prefix desecration removes a mark 2 times in 3.",
+    "Greater Exalted Orb + Omen of Greater Exaltation (2 mods).",
+    "Incurable Hide on the bad mods, then the Reforging Bench (once per item).",
   ];
   const row = (o) => ({
     id: o.id, name: o.name, group: "Gear", category: o.category, tier: "$$", phases: ["mid", "late"],
@@ -399,23 +406,24 @@ function forge() {
   });
   const BODY_ARMOUR = { min: 1, mods: [{ text: "#% increased Armour (Local)", min: 92 }, { text: "# to Armour (Local)", min: 249 }] };
   const bodyBase = { category: "armour.chest", ...BASE_EXTRA, counts: [{ ...BODY_ARMOUR, mods: BODY_ARMOUR.mods.map((m) => ({ ...m, kinds: ["explicit"] })) }], mods: [ELE(44), OPEN_PREFIX] };
-  const bodyBuy = "a rare body armour with T2+ armour (92%+ increased Armour or 249+ flat), T1 \"% of Armour also applies to Elemental Damage\" (44%+), 28%+ fire/cold/lightning resistance or strength, an open prefix and no desecrated mod.";
-  const RES2 = [{ id: "pseudo.pseudo_count_elemental_resistances", text: "# elemental resistances", min: 2 }, { id: "pseudo.pseudo_total_elemental_resistance", text: "+#% total Elemental Resistance", min: 62 }];
-  const ELE_ANY = (min) => ({ min: 1, mods: [{ ...ELE(min), kinds: ["explicit", "fractured"] }] });
+  const bodyBuy = "a rare body armour: T2+ armour, T1 armour-to-elemental (44%+), 28%+ res or strength, open prefix, no desecrated mod.";
+  const RES2 = [{ id: "pseudo.pseudo_count_elemental_resistances", text: "# elemental resistances", min: 2 }, { id: "pseudo.pseudo_total_elemental_resistance", text: "+#% total Elemental Resistance", min: 62, max: 80 }];
+  const LIFE = (min, max) => ({ min: 1, mods: [{ text: "# to maximum Life", min, max }] });
+  const ARMOUR = (n, pct, flat) => ({ min: n, mods: [{ text: "#% increased Armour (Local)", min: pct[0], max: pct[1] }, { text: "# to Armour (Local)", min: flat[0], max: flat[1] }] });
   const bootsBase = { category: "armour.boots", ...BASE_EXTRA, mods: [{ text: "#% increased Movement Speed", min: 35 }, ELE(38), OPEN_PREFIX] };
-  const bootsBuy = "rare boots with 35% movement speed, T1 \"% of Armour also applies to Elemental Damage\" (38%+), 28%+ fire/cold/lightning resistance or strength, an open prefix and no desecrated mod.";
+  const bootsBuy = "rare boots: 35% movement speed, T1 armour-to-elemental (38%+), 28%+ res or strength, open prefix, no desecrated mod.";
   return [
     row({
       id: "p2-forge-body", name: "Body Armour: desecrate + Forgemark → 2× T2 armour, life, 2 res", category: "Body Armour",
-      summary: "Armour body with T1 armour-to-elemental: desecrate prefixes for armour or life (Preserved Rib + Sinistral omen), Incurable Hide on the misses, finish with a double Greater Exalt and a bench reforge of the marks. Very random, so it is priced against a GOOD result: two T2 armour mods, T3+ life, two T3+ resistances and the T1 elemental mod.",
+      summary: "Desecrate for armour or life, mark the misses, double exalt, reforge. Very random – priced against a good but realistic result (T2–T3 mods).",
       buy: bodyBuy, base: bodyBase, baseNote: "Rare body: T2+ armour, T1 armour-to-elemental, 28%+ res or str, open prefix",
-      sell: { category: "armour.chest", rarity: "rare", counts: [{ min: 2, mods: [{ text: "#% increased Armour (Local)", min: 92 }, { text: "# to Armour (Local)", min: 249 }] }, ELE_ANY(44)], mods: [LIFE(180), ...RES2] },
+      sell: { category: "armour.chest", rarity: "rare", mods: [ELE(44), ...RES2], counts: [ARMOUR(2, [92, 100], [249, 277]), LIFE(180, 224)] },
     }),
     row({
       id: "p2-forge-boots", name: "Boots: desecrate + Forgemark → MS, T2 armour, life, 2 res", category: "Boots",
-      summary: "Boots with 35% movement speed and T1 armour-to-elemental: desecrate prefixes for armour or life, Incurable Hide on the misses, double Greater Exalt, bench reforge. Very random, so it is priced against a GOOD result: 35% MS, a T2 armour mod, T3+ life, two T3+ resistances and the T1 elemental mod.",
+      summary: "Desecrate for armour or life, mark the misses, double exalt, reforge. Very random – priced against a good but realistic result (T2–T3 mods).",
       buy: bootsBuy, base: bootsBase, baseNote: "Rare boots: 35% MS, T1 armour-to-elemental, 28%+ res or str, open prefix",
-      sell: { category: "armour.boots", rarity: "rare", counts: [{ min: 1, mods: [{ text: "#% increased Armour (Local)", min: 80 }, { text: "# to Armour (Local)", min: 128 }] }, ELE_ANY(38)], mods: [{ id: "pseudo.pseudo_increased_movement_speed", text: "#% increased Movement Speed", min: 35 }, LIFE(100), ...RES2] },
+      sell: { category: "armour.boots", rarity: "rare", mods: [{ text: "#% increased Movement Speed", min: 35 }, ELE(38), ...RES2], counts: [ARMOUR(1, [80, 91], [128, 159]), LIFE(100, 139)] },
     }),
   ];
 }
@@ -440,16 +448,15 @@ function bloodvial() {
     { text: "# to Level of all Spell Skills", min: 2, kinds: ["explicit"] },
     ...["Fire", "Cold", "Lightning"].map((e) => ({ text: `# to Level of all ${e} Spell Skills`, min: 3, kinds: ["explicit"] })),
   ] };
-  const KOMAKI = { label: "Bloodvial of Komaki on the suffix + Reforging Bench – Elemental Discharge 1 in 3 (equal odds assumed), a miss is a different fractured mod", cost: [["Bloodvial of Komaki", 1]], chance: 1 / 3, restart: true, est: true };
+  const KOMAKI = { label: "Bloodvial of Komaki + Reforging Bench: Elemental Discharge 1 in 3", cost: [["Bloodvial of Komaki", 1]], chance: 1 / 3, restart: true, est: true };
   return [{
     id: "p2-blood-wand-ed", name: "Dueling Wand: +levels + Bloodforged Elemental Discharge (magic)", category: "Weapon", group: "Gear", tier: "$$", phases: ["mid", "late"],
     source: "The owner's idea (21 Dec 2026)",
-    summary: "Magic Dueling Wand with +3/+4 spell levels and a fractured \"Trigger Elemental Discharge when you Consume Ignite\" from a Bloodvial of Komaki (1 in 3 – assumed equal odds of the wand pool's 3 mods). Sold magic so the buyer can keep crafting. Sells slowly but sells.",
+    summary: "Bloodvial of Komaki turns a suffix into Elemental Discharge 1 time in 3 (equal odds assumed). Sold magic; sells slowly.",
     steps: [
-      "Either buy a magic Dueling Wand with +3/+4 to fire/cold/lightning spells (or +2/+3 all spells) and any suffix,",
-      "or buy a cheap magic Dueling Wand of item level 75–79 with only a suffix and use a Perfect Orb of Augmentation until +4 fire/cold/lightning spells (~32 %; from item level 80 only ~19 %).",
-      "Bloodvial of Komaki on the suffix (it becomes a Bloodmark), then reforge at the Reforging Bench.",
-      "Hit (1 in 3): fractured Elemental Discharge – sell it magic. Miss: a different fractured mod (Bleeding on physical spell hits, or Accelerated Growth) – start over.",
+      "Buy a magic Dueling Wand with +levels and a suffix – or an item level 75–79 one with only a suffix, then Perfect Orb of Augmentation until +4 fire/cold/lightning (~32%).",
+      "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+      "Hit (1 in 3): sell it magic. Miss: start over.",
     ],
     sell: { type: "Dueling Wand", rarity: "magic", counts: [{ min: 1, mods: [{ text: ED, kinds: ["fractured"] }] }, LEVELS] },
     sellLow: true,
@@ -463,7 +470,7 @@ function bloodvial() {
         id: "perfect-aug", name: "Perfect Augmentation, then Komaki",
         base: { trade: { type: "Dueling Wand", rarity: "magic", fractured: false, ilvl: [75, 79], mods: [{ id: "pseudo.pseudo_number_of_suffix_mods", text: "# suffix", min: 1 }, { id: "pseudo.pseudo_number_of_empty_prefix_mods", text: "# open prefix", min: 1 }] }, note: "Magic Dueling Wand, item level 75–79, a suffix and no prefix (trade, 2nd cheapest)" },
         stages: [
-          { label: "Perfect Orb of Augmentation – +4 fire/cold/lightning spells 750/2350 ≈ 32 % (a miss: new wand)", cost: [["Perfect Orb of Augmentation", 1]], chance: 750 / 2350, restart: true },
+          { label: "Perfect Orb of Augmentation: +4 fire/cold/lightning ~32%", cost: [["Perfect Orb of Augmentation", 1]], chance: 750 / 2350, restart: true },
           KOMAKI,
         ],
       },
@@ -483,47 +490,76 @@ function bloodvial() {
 // Estimates (est): catalysts give 1–2 % each at this item level, so ~30 to fill 40 % and ~26 for 34 % (after the
 // Catalysing omen consumed the first quality); two Annulments down to one removable mod before the essence; the
 // exalt and desecration outcomes are taken as they come (the owner: "hope it hits something fun").
+// One row per base (the owner, 23 Dec 2026: "Finished item" showed any amulet), and a budget row to compare with:
+// +2 with 30+ spirit, the owner's own craft from r/Poe2BudgetCraftGuide. Sanguar Oil only works up to item level 35,
+// raises a mod one tier (+1 → +2) and the reforge fractures it, so it needs no Fracturing Orb. Five mods are locked and
+// one prefix stays open: Chaos hits spirit 1500/34300 = 4.4 % (Craft of Exile, prefixes at ilvl 35), the bone's best of
+// 3 is taken as three such rolls (12.5 %) → ~16 % per Chaos + bone, i.e. ~12 tries (the guide: 10–20).
 function amulets() {
   const BASES = ["Solar Amulet", "Gold Amulet", "Stellar Amulet"]; // spirit / rarity / all attributes implicit
-  return [["Spell", "Sibilant Catalyst", "caster"], ["Melee", "Reaver Catalyst", "attack"]].map(([kind, catalyst, tag]) => {
+  const slug = (t) => t.split(" ")[0].toLowerCase();
+  const kinds = [["Spell", "Sibilant Catalyst", "caster"], ["Melee", "Reaver Catalyst", "attack"]];
+  const plus4 = ([kind, catalyst, tag], t) => {
     const LV = `# to Level of all ${kind} Skills`;
     const after = [
-      { label: "Orb of Annulment down to one removable mod (~2), then Essence of the Breach: +20% to Maximum Quality (fractured)", cost: [["Orb of Annulment", 2], ["Essence of the Breach", 1]], chance: 1, est: true },
-      { label: "Chaos Orb until tier 3+ spirit (38+) – 1 in 124 (Craft of Exile weights)", cost: [["Chaos Orb", 1]], chance: 1400 / 173650 },
-      { label: "~30 Tul's Catalysts (resistance quality to 40%), then Greater Exalted Orb with Omens of Dextral, Greater and Catalysing Exaltation – 2 suffixes, resistances favoured", cost: [["Tul's Catalyst", 30], ["Greater Exalted Orb", 1], ["Omen of Dextral Exaltation", 1], ["Omen of Greater Exaltation", 1], ["Omen of Catalysing Exaltation", 1]], chance: 1, est: true },
-      { label: "Preserved Collarbone – the last open slot is a prefix (suffixes are full); reveal at the Well of Souls", cost: [["Preserved Collarbone", 1]], chance: 1 },
-      { label: `~26 ${catalyst}s to 34%+ ${tag} quality: +3 becomes +4 (quality rounds down)`, cost: [[catalyst, 26]], chance: 1, est: true },
+      { label: "Annul to one removable mod (~2), then Essence of the Breach (+20% max quality)", cost: [["Orb of Annulment", 2], ["Essence of the Breach", 1]], chance: 1, est: true },
+      { label: "Chaos Orb until T3+ spirit (38+)", cost: [["Chaos Orb", 1]], chance: 1400 / 173650 },
+      { label: "~30 resistance catalysts + Greater Exalted Orb with 3 omens (2 suffixes)", cost: [["Tul's Catalyst", 30], ["Greater Exalted Orb", 1], ["Omen of Dextral Exaltation", 1], ["Omen of Greater Exaltation", 1], ["Omen of Catalysing Exaltation", 1]], chance: 1, est: true },
+      { label: "Preserved Collarbone on the last prefix", cost: [["Preserved Collarbone", 1]], chance: 1 },
+      { label: `~26 ${catalyst}s to 34%: +3 becomes +4`, cost: [[catalyst, 26]], chance: 1, est: true },
     ];
     return {
-      id: `p2-amulet-${kind.toLowerCase()}4-spirit`, name: `Amulet: fractured +3 ${kind} → +4 with spirit (Breach + catalysts)`, category: "Amulet", group: "Gear", tier: "$$$", phases: ["late"],
-      source: "The owner's endgame craft (21 Dec 2026); +3 → +4 at 34% quality from the Mobalytics +4 Spells and Spirit guide",
-      summary: `Endgame ${kind.toLowerCase()} amulet: fractured +3 to Level of all ${kind} Skills, Essence of the Breach for 40% max quality, Chaos for tier 3+ spirit, a double Greater Exalt on resistance-catalysed suffixes, a desecrated prefix, then ${catalyst}s to 34%+ so the +3 shows as +4. About 20 div of materials (the owner's estimate). Sold as +4 ${kind.toLowerCase()} + 38+ spirit – the other mods add to the price.`,
+      id: `p2-amulet4-${kind.toLowerCase()}-${slug(t)}`, name: `${t}: +4 ${kind} with spirit`, category: "Amulet", group: "Gear", tier: "$$$", phases: ["late"],
+      source: "The owner's endgame craft; Mobalytics +4 Spells and Spirit guide",
+      summary: `Fractured +3, 40% max quality from Essence of the Breach, then ${catalyst}s: at 34% the +3 shows as +4.`,
       steps: [
-        `Buy a Solar, Gold or Stellar Amulet with +3 to Level of all ${kind} Skills – item level 82 is best, 75+ works – fill it to exactly 4 mods and Fracturing Orb it (1 in 4), or buy one already fractured.`,
-        "Annul down to one removable mod, then Essence of the Breach: +20% to Maximum Quality, fractured (the order versus the spirit step hardly matters).",
-        "Chaos Orb the removable mod until tier 2–3 spirit (T3+ about 1 in 124, T2+ about 1 in 193).",
-        "Resistance catalysts to 40%, then Greater Exalted Orb with Omen of Dextral Exaltation, Omen of Greater Exaltation and Omen of Catalysing Exaltation: two suffixes, resistances favoured.",
-        "Desecrate the last open prefix (Preserved Collarbone), reveal at the Well of Souls.",
-        `${catalyst}s until ${tag} quality is 34% or more – the +3 becomes +4. Going to 40% also lifts other ${tag} mods.`,
+        `${t}, item level 82 (75+ works) with +3 ${kind}: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.`,
+        "Annul to one removable mod, then Essence of the Breach.",
+        "Chaos Orb until T3+ spirit (1 in 124; T2+ 1 in 193).",
+        "Resistance catalysts to 40%, then Greater Exalted Orb with Omens of Dextral, Greater and Catalysing Exaltation.",
+        "Desecrate the last prefix (Preserved Collarbone).",
+        `${catalyst}s to 34%+ ${tag} quality.`,
       ],
-      sell: { category: "accessory.amulet", rarity: "rare", counts: [
-        { min: 1, mods: [{ text: LV, min: 4, kinds: ["explicit", "fractured"] }] },
-        { min: 1, mods: [{ text: "# to Spirit", min: 38 }] },
-      ] },
+      sell: { type: t, rarity: "rare", counts: [{ min: 1, mods: [{ text: LV, min: 4, kinds: ["explicit", "fractured"] }] }, { min: 1, mods: [{ text: "# to Spirit", min: 38 }] }] },
       sellLow: true,
-      // one search per base (the owner: Solar, Gold or Stellar Amulet – item level 82 best, 75+ works); the page takes the cheapest
-      methods: BASES.flatMap((t) => [
+      methods: [
         {
-          id: `fracture-${t.split(" ")[0].toLowerCase()}`, name: `Fracture the +3 yourself (${t})`,
-          base: { trade: { type: t, rarity: "rare", fractured: false, ilvl: [75], mods: [{ text: LV, min: 3 }], maxMods: 4 }, note: `Rare ${t} ilvl 75+ with +3 ${kind}, at most 4 mods (trade, 2nd cheapest)` },
-          stages: [{ label: "Exalt to exactly 4 mods + Fracturing Orb – the +3 is fractured 1 in 4 (a miss: new base)", cost: [["Exalted Orb", 1], ["Fracturing Orb", 1]], chance: 0.25, restart: true }, ...after],
+          id: "fracture", name: "Fracture the +3 yourself",
+          base: { trade: { type: t, rarity: "rare", fractured: false, ilvl: [75], mods: [{ text: LV, min: 3 }], maxMods: 4 }, note: `Rare ${t}, ilvl 75+, +3 ${kind}, at most 4 mods` },
+          stages: [{ label: "Fill to 4 mods + Fracturing Orb (1 in 4)", cost: [["Exalted Orb", 1], ["Fracturing Orb", 1]], chance: 0.25, restart: true }, ...after],
         },
         {
-          id: `buy-fractured-${t.split(" ")[0].toLowerCase()}`, name: `Buy a fractured +3 (${t})`,
-          base: { trade: { type: t, rarity: "rare", ilvl: [75], counts: [{ min: 1, mods: [{ text: LV, min: 3, kinds: ["fractured"] }] }] }, note: `Rare ${t} ilvl 75+ with a fractured +3 ${kind} (trade, 2nd cheapest)` },
+          id: "buy-fractured", name: "Buy a fractured +3",
+          base: { trade: { type: t, rarity: "rare", ilvl: [75], counts: [{ min: 1, mods: [{ text: LV, min: 3, kinds: ["fractured"] }] }] }, note: `Rare ${t}, ilvl 75+, fractured +3 ${kind}` },
           stages: after,
         },
-      ]),
+      ],
     };
-  });
+  };
+  const plus2 = ([kind], t) => {
+    const LV = `# to Level of all ${kind} Skills`;
+    return {
+      id: `p2-amulet2-${kind.toLowerCase()}-${slug(t)}`, name: `${t}: +2 ${kind} with spirit (budget)`, category: "Amulet", group: "Gear", tier: "$", phases: ["v1", "mid", "late"],
+      source: "The owner's craft; r/Poe2BudgetCraftGuide",
+      summary: "The cheap version: Sanguar Oil makes a +1 a fractured +2, no Fracturing Orb. Can't reach +3 (needs 50% quality, amulets stop at 40%).",
+      steps: [
+        `Magic ${t}, item level 35 or lower, with +1 ${kind}.`,
+        "Greater resistance, life or mana essence (not Opulence), then Exalted Orbs to 6 mods.",
+        "Sanguar Oil on every mod except one bad prefix (never leave a suffix), then the Reforging Bench.",
+        "Chaos Orb. No spirit: Gnawed Collarbone, pick. Repeat (~12 tries).",
+      ],
+      sell: { type: t, rarity: "rare", counts: [{ min: 1, mods: [{ text: LV, min: 2, max: 2, kinds: ["fractured"] }] }, { min: 1, mods: [{ text: "# to Spirit", min: 30 }] }] },
+      sellLow: true,
+      methods: [{
+        id: "oil", name: "Sanguar Oil",
+        base: { trade: { type: t, rarity: "magic", ilvl: [25, 35], mods: [{ text: LV, min: 1, max: 1 }] }, note: `Magic ${t}, ilvl 25–35, +1 ${kind}` },
+        stages: [
+          { label: "Greater Essence + ~3 Exalted Orbs to 6 mods", cost: [["Greater Essence of Grounding", 1], ["Exalted Orb", 3]], chance: 1 },
+          { label: "5 Sanguar Oil + Reforging Bench: +1 becomes a fractured +2", cost: [["Sanguar Oil", 5]], chance: 1 },
+          { label: "Chaos Orb, then Gnawed Collarbone, until 30+ spirit", cost: [["Chaos Orb", 1], ["Gnawed Collarbone", 1]], chance: 0.164, est: true },
+        ],
+      }],
+    };
+  };
+  return kinds.flatMap((k) => BASES.flatMap((t) => [plus4(k, t), plus2(k, t)]));
 }

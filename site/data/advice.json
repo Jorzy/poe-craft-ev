@@ -1,6 +1,6 @@
 {
   "note": "General advice page (site/advice.html). Edit by hand: add an item to a section. game: poe1, poe2 or null (both). prices: poe.ninja names shown live. status: tested (owner did it), guide (from a guide, not tried), unverified (not checked in the current patch).",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "sections": [
     {
       "id": "methods",
@@ -11,15 +11,15 @@
           "title": "A good rare for almost any slot (the SSF route)",
           "status": "guide",
           "steps": [
-            "Find a good base: high item level (82 for top tiers) and high required level.",
-            "Orb of Transmutation, then Orb of Augmentation – keep going until both mods are good.",
-            "An Essence for the third mod (it turns the magic item rare and adds its mod).",
-            "Desecrate (Preserved Jawbone / Rib / Collarbone). Omen of Sinistral Necromancy = a prefix, Dextral = a suffix. Reveal at the Well of Souls and pick the best of three.",
-            "Exalted Orb with Omen of Greater Exaltation: two random mods at once (fills the item to six).",
-            "This league: Forgemark the bad mods and Reforge them at the Reforging Bench – each becomes a new random mod and is fractured at the same time.",
-            "Vaal Orb (optional) – only when the item is already worth selling or using as it is."
+            "A good base: item level 82 and a high required level.",
+            "Orb of Transmutation + Augmentation until both mods are good.",
+            "An Essence for the third mod.",
+            "Desecrate (Omen of Sinistral Necromancy = prefix, Dextral = suffix), pick the best of three.",
+            "Exalted Orb + Omen of Greater Exaltation: two mods at once.",
+            "Forgemark the bad mods and reforge them: each becomes a random fractured mod.",
+            "Vaal Orb only if the item is already good enough."
           ],
-          "text": "Desecrating before the double exalt means you choose the side and pick one of three while there is still room; the exalts after it are random. Step 4 and 5 can swap if the side you want is already full.",
+          "text": "Desecrate before the double exalt: you pick the side and one of three. Swap 4 and 5 if that side is full.",
           "prices": [
             "Omen of Greater Exaltation",
             "Omen of Sinistral Necromancy",
@@ -33,12 +33,12 @@
           "title": "Same route with a Perfect Essence mod",
           "status": "tested",
           "steps": [
-            "Orb of Transmutation + Orb of Augmentation for the two mods you want – or buy that magic base.",
-            "Regal Orb → rare.",
-            "Perfect Essence: it works on a rare – removes a mod and adds its own, stronger mod. To choose what goes: Omen of Sinistral Crystallisation = it removes only a prefix, Omen of Dextral Crystallisation = only a suffix (also for Alloys and Corrupted Essences).",
-            "Desecrate and Exalt to fill the rest, as in the route above."
+            "Transmute + Augment for the two mods you want, or buy that magic base.",
+            "Regal Orb.",
+            "Perfect Essence: removes a mod and adds its own. Omen of Sinistral Crystallisation = removes a prefix, Dextral = a suffix.",
+            "Desecrate and exalt the rest, as above."
           ],
-          "text": "Use this when the normal essence mod isn't good enough and you want the Perfect one.",
+          "text": "When the normal essence mod isn't good enough.",
           "prices": [
             "Regal Orb",
             "Omen of Sinistral Crystallisation",
@@ -50,7 +50,7 @@
           "game": "poe2",
           "title": "Desecrate a full rare: Essence of the Abyss",
           "status": "guide",
-          "text": "Essence of the Abyss removes a random mod from a rare and adds \"Mark of the Abyssal Lord\". The next desecration (a bone of the right kind) always replaces the Mark with an unrevealed desecrated mod of a higher tier, so an item with six mods can still be desecrated. Use it to replace the weakest mod on an otherwise finished item. The removed mod is random – it is an essence of the corrupted kind, so an Omen of Sinistral or Dextral Crystallisation should limit it to a prefix or a suffix (not tested). Desecrate the Mark before any Fracturing Orb: a fractured Mark ruins the item.",
+          "text": "It swaps a random mod for \"Mark of the Abyssal Lord\"; the next desecration always replaces the Mark with a higher-tier mod. Good for the weakest mod on a finished item. An Omen of Sinistral / Dextral Crystallisation should pick the side (not tested). Never fracture before the Mark is gone.",
           "prices": [
             "Essence of the Abyss",
             "Preserved Rib",
@@ -63,18 +63,23 @@
           "game": "poe2",
           "title": "Transmute + Augment white bases, sell them magic",
           "status": "tested",
-          "text": "Pick the most played base of an item (e.g. Greatsword for two-handed swords) and buy white ones at the lowest item level that can roll the tiers you want – item level 76 Greatswords are cheaper than 82+ and still roll T2 % phys. Greater Orb of Transmutation, then a Greater Orb of Augmentation only if the first mod landed on the other side. Greater orbs can't roll mods below level 44, so the low tiers drop out of the pool. Check the odds with real mod weights (Craft of Exile): high tiers often weigh far less than common mods – % phys T4/T3/T2 weigh 200/100/50 against ~1000, so T4–T2 together is ~2.3 % (1 in 44), and +3 spell skills on an amulet only 0.26 %. Two-handed swords have no known weights yet (tools show the same weight for every mod, which overstates the odds). Sell the hits magic, so the buyer can still use an essence: T4 % phys ~2 div, T2 4+ div. The same idea works on any item where one mod sells the base and the hit rate is low – the Gear rows (Transmute + Augment) price several bases.",
           "prices": [
             "Greater Orb of Transmutation",
             "Greater Orb of Augmentation"
           ],
-          "source": "the owner (Dec 2026)"
+          "source": "the owner (Dec 2026)",
+          "steps": [
+            "Pick the most played base, white, at the lowest item level that rolls the tiers you want (76 for Greatswords).",
+            "Greater Orb of Transmutation; Greater Augmentation only if the first mod took the other side.",
+            "Sell the hits magic: T4 % phys ~2 div, T2 4+ div."
+          ],
+          "text": "High tiers are rare: T4–T2 % phys together ~2.3% (1 in 44), +3 spell skills on amulets 0.26%. The Crafts page prices several bases."
         },
         {
           "game": "poe2",
           "title": "Use the cheap essence, not the popular one",
           "status": "guide",
-          "text": "Everyone finishes magic movement speed + resistance boots with Greater Essence of Opulence (rarity), so it costs ~47 ex. A resistance essence (Greater Insulation, Thawing or Grounding, ~3 ex) gives a sellable rare too – then exalt the open slots and socket a resistance or Iron rune. Armour bases can roll 'armour applies to elemental damage', the big win. Same idea for 'filling up': buy nearly finished armour with one open slot and aim a Preserved Rib with an Omen of Dextral or Sinistral Necromancy. One guide skips rings and amulets as too volatile.",
+          "text": "Everyone uses Greater Essence of Opulence (~47 ex) on movement speed boots. A resistance essence (~3 ex) also gives a sellable rare: exalt the open slots and add a rune. Armour bases can roll 'armour applies to elemental damage', the big win.",
           "prices": [
             "Greater Essence of Opulence",
             "Greater Essence of Insulation",
@@ -89,11 +94,11 @@
           "title": "Fracture a T1 mod at 1 in 4",
           "status": "guide",
           "steps": [
-            "Buy any magic or rare item with the T1 mod you want and at most 4 mods – the cheapest usually has just the mod.",
-            "Fill it to exactly 4 mods with Orb of Augmentation / Regal Orb / Exalted Orb (only what it needs). None may be desecrated.",
-            "Fracturing Orb: it fractures one of the 4 mods – the target 1 time in 4. More than 4 mods lowers the odds. A miss: start again with a new base."
+            "Buy a magic or rare item with the T1 mod and at most 4 mods.",
+            "Fill it to exactly 4 (Augmentation / Regal / Exalt).",
+            "Fracturing Orb: 1 in 4. A miss: new base."
           ],
-          "text": "1.0 rule: the orb needs a rare with at least 4 FRACTURABLE mods, and desecrated mods can't be fractured. The old trick – 3 mods + an unrevealed desecrated mod for 1 in 3 – no longer works (it was from Early Access). The site's Fractured Bases tab prices this for every class and T1 mod.",
+          "text": "Desecrated mods can't be fractured and don't count. The Fractured Bases tab prices every class and T1 mod.",
           "prices": [
             "Fracturing Orb",
             "Regal Orb",
@@ -106,18 +111,18 @@
           "title": "Forgemark several mods before reforging (league mechanic)",
           "status": "guide",
           "steps": [
-            "Get Forgemark materials from the castle treasuries: Iron for weapons and quivers, Hide for armour and belts, Gold for jewellery, Raw Bloodstone for jewels.",
-            "Forgemark every mod you want gone – several at once.",
-            "Reforge at the Reforging Bench: each Forgemarked mod becomes a new random mod and is fractured."
+            "Materials: Iron for weapons, Hide for armour and belts, Gold for jewellery, Raw Bloodstone for jewels.",
+            "Forgemark every mod you want gone.",
+            "Reforging Bench: each becomes a random fractured mod."
           ],
-          "text": "Plan it: an item that already has a fractured mod can't be Forgemarked, so do all the mods in one go. The new mods are random – it builds a locked foundation, not a chosen one. Bloodvials (Komaki, Eldra, Rithva, Sevira) give exclusive Bloodforged mods.",
+          "text": "Do all mods in one go: an item with a fractured mod can't be marked. The new mods are random.",
           "source": "poe2wiki Solo Self Found Guide (16 Dec 2026), maxroll 1.0 overview"
         },
         {
           "game": "poe2",
           "title": "Forgemark for a double fracture: block the heavy mods first",
           "status": "guide",
-          "text": "Forgemark turns a marked mod into a new random fractured mod, and the new one can't repeat a mod group already on the item. So fill the slots you don't mark with heavy mods you don't want (on ES boots: life, mana, hybrid; suffixes: stun threshold, an ailment duration) and mark one prefix and one suffix. Most rerolls then land on the mods you want. Buy cheap junk bases of item level 82 (higher tiers), reveal a Rib to add a block where needed, and use the cheap Incurable Hide (level 35+ mods). One guide: 8 boots → 2 usable double fractures and 1 great one (35% movement speed + rarity). Same idea as bench-blocking before an Eldritch slam in PoE 1.",
+          "text": "A reforged mod can't repeat a mod group already on the item. So fill the other slots with common mods you don't want (life, mana, stun threshold), then mark one prefix and one suffix. Use item level 82 junk bases and Incurable Hide. One guide: 8 boots gave 2 usable double fractures and 1 great one.",
           "prices": [
             "Preserved Rib",
             "Chaos Orb",
@@ -166,13 +171,13 @@
           "title": "Desecrate + Forgemark: armour body or boots with armour-to-elemental",
           "status": "guide",
           "steps": [
-            "Buy a rare body armour with T2+ armour (% or flat), T1 \"% of Armour also applies to Elemental Damage\", 28%+ resistance or strength and an open prefix – or boots with 35% movement speed instead of the armour.",
-            "Desecrate a prefix: Preserved Rib + Omen of Sinistral Necromancy, reveal at the Well of Souls. Hoping for armour or life.",
-            "A miss: Incurable Hide on the bad mod (it becomes a Forgemark and the item can be desecrated again), then a new prefix desecration. Miss again: another Hide.",
-            "Prefixes full: the next desecration lands in the suffixes – Hide a bad one the same way. Good suffixes but marked prefixes? A prefix desecration removes a random prefix, a mark 2 times in 3, for another try (and the other way round).",
-            "Happy: Greater Exalted Orb with Omen of Greater Exaltation (2 mods). Then Incurable Hide on the bad mods and the Reforging Bench – each mark becomes a random fractured mod."
+            "Buy a body with T2+ armour (or 35% movement speed boots), T1 armour-to-elemental, 28%+ resistance or strength, an open prefix.",
+            "Desecrate a prefix: Preserved Rib + Omen of Sinistral Necromancy.",
+            "Miss: Incurable Hide on it, desecrate again.",
+            "Prefixes full: the next lands in the suffixes. With two marked prefixes, another prefix try removes a mark 2 times in 3.",
+            "Greater Exalted Orb + Omen of Greater Exaltation, Hide the bad mods, reforge."
           ],
-          "text": "Armour or life at tier 3+ is only about 1 in 6 per desecration (15.9 %, Craft of Exile), so expect ~4 div of bones, omens and Hides before the finish. Only Incurable Hide – Undying Hide isn't worth it. The outcome is very random, so the Crafts page prices it against a good result – body: two T2 armour mods, T3 life and two T3 resistances; boots: 35% movement speed, T2 armour, T3 life and two T3 resistances. Plain armour + life items sell for very little.",
+          "text": "Armour or life T3+ is ~1 in 6 per try, so expect ~4 div before the finish. Very random: the Crafts page prices it against a good but realistic result (T2–T3 mods).",
           "prices": [
             "Preserved Rib",
             "Omen of Sinistral Necromancy",
@@ -187,12 +192,11 @@
           "title": "Bloodvial of Komaki on a magic wand: Bloodforged Elemental Discharge",
           "status": "guide",
           "steps": [
-            "Buy a magic Dueling Wand with +3/+4 to fire, cold or lightning spells (or +2/+3 all spells) and any suffix – or an item level 75–79 one with only a suffix and Perfect Orb of Augmentation until +4 element spells (~32 %; from item level 80 only ~19 %).",
-            "Bloodvial of Komaki on the suffix: it becomes a Bloodmark.",
-            "Reforge at the Reforging Bench: the mark becomes a random fractured Bloodforged mod – on wands \"Trigger Elemental Discharge when you Consume Ignite\" 1 in 3.",
-            "Sell it magic, so the buyer can keep crafting."
+            "Magic Dueling Wand with +levels and a suffix – or item level 75–79 with only a suffix, then Perfect Orb of Augmentation (+4 element ~32%).",
+            "Bloodvial of Komaki on the suffix, then the Reforging Bench: 1 in 3.",
+            "Sell it magic."
           ],
-          "text": "Wands and staves have three Komaki mods (Bleeding on physical spell hits, Elemental Discharge on consuming ignite, Accelerated Growth on drench); equal odds assumed. One Bloodmark per item, and a fractured item can't be marked. They sell slowly but they sell. Watch it like the fractured bases – if it works, the other Komaki pools can be scanned the same way.",
+          "text": "Three possible mods, equal odds assumed. One Bloodmark per item. Sells slowly but sells.",
           "prices": [
             "Bloodvial of Komaki",
             "Perfect Orb of Augmentation"
@@ -204,13 +208,13 @@
           "title": "Budget +2 skill amulet with 30 spirit (fracture the good mods)",
           "status": "tested",
           "steps": [
-            "Gamble amulets of item level 25–35 at the act 2 vendor (any high-level character) until one has the +1 skill you want – roughly 1 in 50–100. Misses can go 3 → 1 at the Reforging Bench (act 3 Molten Vault).",
-            "Magic base: one Greater Essence – Body (life), Mind (mana), Ruin / Insulation / Thawing / Grounding (resistances). Not Opulence: it bricks the spirit step.",
-            "Fill the mods with Exalted Orbs, or Gnawed Collarbone desecrations upgraded with Sanguar Oil for more choices. Keep 5 Sanguar Oil.",
-            "Spirit already? Sanguar Oil all the good mods and reforge – done. No spirit: Oil everything except one bad prefix (all three suffixes too), reforge.",
-            "Spam on the one open prefix: Chaos Orb once; no spirit → Gnawed Collarbone, reveal and pick; repeat. About 10–20 tries."
+            "Gamble or buy an item level 25–35 amulet with +1 of the skill (1 in 50–100 at the act 2 vendor).",
+            "Greater Essence for life, mana or a resistance (not Opulence).",
+            "Exalted Orbs (or Gnawed Collarbone) to fill the mods.",
+            "Sanguar Oil on everything except one bad prefix, then reforge. Spirit already there? Oil the good mods and you're done.",
+            "Chaos Orb; no spirit: Gnawed Collarbone. Repeat, 10–20 tries."
           ],
-          "text": "A cheap start, not a big earner: the market has moved to +3/+4 amulets, but it can make the first 2–4 div.",
+          "text": "A cheap start for the first 2–4 div; the market has moved to +3/+4. Priced on the Crafts page next to the +4.",
           "prices": [
             "Sanguar Oil",
             "Gnawed Collarbone",
@@ -223,14 +227,14 @@
           "title": "+4 skill amulet with spirit: fractured +3, Breach and catalysts",
           "status": "guide",
           "steps": [
-            "Solar or Gold Amulet (Stellar works), item level 82 best, 75+ fine, with +3 to Level of all Spell or Melee Skills. Fill it to exactly 4 mods and Fracturing Orb it (1 in 4), or buy it fractured.",
-            "Annul down to one removable mod, then Essence of the Breach: a fractured +20% to Maximum Quality (40% cap).",
-            "Chaos Orb the removable mod for spirit: tier 3+ about 1 in 124, tier 2+ about 1 in 193.",
-            "Resistance catalysts, then Greater Exalted Orb with Omens of Dextral, Greater and Catalysing Exaltation: two suffixes, resistances favoured.",
-            "Desecrate the last open prefix (Preserved Collarbone).",
-            "Sibilant (spell) or Reaver (melee) Catalysts to 34%+ quality: the +3 becomes +4."
+            "Solar, Gold or Stellar Amulet, item level 82 (75+ works), +3 spell or melee. Fill to 4 mods, Fracturing Orb (1 in 4), or buy it fractured.",
+            "Annul to one removable mod, Essence of the Breach.",
+            "Chaos Orb for spirit: T3+ 1 in 124, T2+ 1 in 193.",
+            "Resistance catalysts, Greater Exalted Orb with Omens of Dextral, Greater and Catalysing Exaltation.",
+            "Desecrate the last prefix.",
+            "Sibilant (spell) or Reaver (melee) Catalysts to 34%+."
           ],
-          "text": "Quality rounds down: +3 × 1.34 = 4.02 → +4. A +2 can't become +3 – it would need 50 % and the cap is 40 %. Projectile has no matching catalyst. About 20 div of materials; +4 spell amulets with spirit start around 25 div and good ones go much higher. On the Crafts page as \"+4 with spirit\".",
+          "text": "Quality rounds down: +3 × 1.34 = +4. +2 can't become +3 (needs 50%, amulets stop at 40%). No catalyst fits projectile.",
           "prices": [
             "Essence of the Breach",
             "Fracturing Orb",
@@ -342,7 +346,7 @@
           "game": null,
           "title": "Read the price before you trust it",
           "status": "tested",
-          "text": "Early in a league few items are listed – low volume is normal, not a sign the craft is bad. But thin markets swing hard: one craft's second-cheapest listing went from ~900 to 14 ex in a day. Look at several listings and sales, not only the cheapest.",
+          "text": "Low volume is normal early in a league, but thin markets swing hard. Look at several listings and sales, not only the cheapest.",
           "source": "the site's own price history (Dec 2026)"
         }
       ]
@@ -355,7 +359,7 @@
           "game": "poe2",
           "title": "Omen of Putrefaction – keep bases for when it gets cheap",
           "status": "unverified",
-          "text": "With the omen active, the next desecration (a Rib on a rare) replaces ALL mods: up to six unrevealed mods, and the item is corrupted. Reveal them one by one at the Well of Souls, best of three each time. Because everything is replaced, only the base matters: run it on popular item level 82 bases, never on random ones. It cost ~0.5 ex in an earlier league once supply was up, but 30–40 ex at the start of 1.0 – put failed item level 82 bases (boots, body armours) in a tab and use them when the price drops.",
+          "text": "The next desecration replaces ALL mods (best of three each) and corrupts the item, so only the base matters: popular item level 82 bases. Keep failed ones in a tab and use them when the omen is cheap.",
           "prices": [
             "Omen of Putrefaction",
             "Preserved Rib"
@@ -366,7 +370,7 @@
           "game": "poe2",
           "title": "Catalyst quality lifts jewellery mods of its type",
           "status": "guide",
-          "text": "Quality from catalysts raises the mods of that type on rings and amulets: Quality rounds down, so caster quality of 34%+ turns +3 to Level of all Spell Skills into +4 (3 × 1.34 = 4.02); +2 → +3 would need 50% and the cap with Essence of the Breach is 40%. Omen of Catalysing Exaltation spends the quality to bias the next Exalted Orb (both with Greater Exaltation) towards that type – Skittering (speed) for cast speed. Seen in a +4 spell amulet guide that also fractures the +3 first.",
+          "text": "Quality rounds down: +3 levels become +4 at 34%. +2 → +3 needs 50%; amulets stop at 40% with Essence of the Breach. Omen of Catalysing Exaltation spends the quality to steer the next Exalted Orb to that type.",
           "prices": [
             "Skittering Catalyst",
             "Omen of Catalysing Exaltation",
@@ -378,7 +382,7 @@
           "game": "poe2",
           "title": "Gem reshaping isn't a money maker",
           "status": "tested",
-          "text": "The Hooded One can reshape a skill gem into an uncut gem of the same level for gold. The level 20 gems that list for ~1 alch are Runeforged league gems, not normal skill gems, so they don't give the cheap route it looks like. A normal level 20 gem was cut from an Uncut Skill Gem (Level 20), so it rarely lists below the uncut's price – and the uncut itself is worth less than 3 div. A level 19 uncut is worth only a few ex. Reshape a gem you already own and no longer use; don't buy gems to reshape.",
+          "text": "The cheap level 20 gems on trade are Runeforged league gems, so that isn't the cheap route it looks like. A normal level 20 gem rarely lists below its uncut's price. Only reshape gems you already own.",
           "prices": [
             "Uncut Skill Gem (Level 20)",
             "Uncut Skill Gem (Level 19)"
@@ -393,7 +397,7 @@
             "Fracturing Orb: needs a rare with at least 4 fracturable mods; desecrated mods can't be fractured (poe2db, patch notes).",
             "Fluxes (Chilling, Blazing, Crackling, Void) now change ONE random mod to their type – they can no longer make several mods of one type.",
             "Caster gem levels (+spell levels) moved from suffixes to prefixes, with lower maximums (staff +4 all / +5 one type, wand +3 / +4, focus +1).",
-            "Essence of the Breach's +20% maximum quality mod is now fractured; the item quality cap rose from 40% to 50%.",
+            "Essence of the Breach's +20% maximum quality is now fractured; amulets reach 40%, Breach Rings 50%.",
             "Two-handed added damage mods ~9% lower; gloves lost crit damage bonus but can roll crit chance.",
             "The recombinator is gone in 1.0 – recombination crafts from Early Access guides no longer exist (the owner, 17 Dec 2026).",
             "Crimson Copper (and Crimson Leather/Silver) only work on items of item level 35 or lower.",

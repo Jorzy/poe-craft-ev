@@ -583,7 +583,7 @@ function itemMods(item) {
     return [hash.replace(/^stat\./, "").split(".").slice(1).join("."), typeof m === "object" ? m?.description : m, k.replace(/Mods$/, ""), m];
   }));
 }
-const modLines = (l) => itemMods(l.item).map(([, t, k, m]) => `${k}: ${t}${m?.mods?.some((p) => p.tier) ? ` [${m.mods.map((p) => `${p.tier || "?"} ${p.name || ""}`.trim()).join(" + ")}]` : ""}`);
+const modLines = (l) => [`${l.item?.baseType || l.item?.typeLine || "?"}, ilvl ${l.item?.ilvl ?? "?"}`, ...itemMods(l.item).map(([, t, k, m]) => `${k}: ${t}${m?.mods?.some((p) => p.tier) ? ` [${m.mods.map((p) => `${p.tier || "?"} ${p.name || ""}`.trim()).join(" + ")}]` : ""}`)];
 // A search that leaves mods out (spec.notMods, e.g. accuracy on % phys bases) is checked on the listings too: the owner
 // still saw accuracy hybrids on 23 Dec 2026. Any kind of the stat counts, and accuracy also by its text.
 export function hasUnwanted(item, notStats) {
@@ -662,6 +662,8 @@ export async function runGroupSearch(league, list, curMap, take) {
     const r = priceFromListings(rows[i], curMap);
     // not all seen: at least this many are listed (shown as "≥N" instead of nothing)
     return { ...r, sample: sampleOf(rows[i]), total: sawAll[i] ? rows[i].length : null, totalMin: sawAll[i] ? null : rows[i].length, grouped: true,
+      // base types of the cheapest listings: a class search takes every base, and a weak one is worth far less
+      ...(want[i].max != null ? { seenBases: rows[i].slice(0, 20).map((l) => l.item?.baseType || l.item?.typeLine || "?") } : {}),
       // what the cheapest ones really are and how many the check above threw out – to see from outside that it works
       ...(want[i].max != null ? { dropped, seenMods: rows[i].slice(0, 3).map(modLines), rejectedMods: rejected.map(modLines) } : {}) };
   });

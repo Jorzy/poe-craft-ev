@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T21:56:20.042Z",
+ "generatedAt": "2026-12-23T22:08:21.030Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -1751,22 +1751,21 @@
   },
   {
    "id": "p2-amulet2-spell-solar",
-   "name": "Solar Amulet: +2 Spell with spirit (budget)",
+   "name": "Solar Amulet: +2 Spell with spirit (cheaper)",
    "category": "Amulet",
    "group": "Gear",
-   "tier": "$",
+   "tier": "$$",
    "phases": [
     "v1",
     "mid",
     "late"
    ],
-   "source": "The owner's craft; r/Poe2BudgetCraftGuide",
-   "summary": "The cheap version: Sanguar Oil makes a +1 a fractured +2, no Fracturing Orb. Can't reach +3 (needs 50% quality, amulets stop at 40%).",
+   "source": "The owner's +4 craft, cheaper version",
+   "summary": "Like the +4 row but from a fractured +2, without Breach and catalysts (+2 can't reach +3).",
    "steps": [
-    "Magic Solar Amulet, item level 35 or lower, with +1 Spell.",
-    "Greater resistance, life or mana essence (not Opulence), then Exalted Orbs to 6 mods.",
-    "Sanguar Oil on every mod except one bad prefix (never leave a suffix), then the Reforging Bench.",
-    "Chaos Orb. No spirit: Gnawed Collarbone, pick. Repeat (~12 tries)."
+    "Solar Amulet, item level 60+, with +2 Spell: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.",
+    "Chaos Orb until T3+ spirit (1 in 124).",
+    "Greater Exalted Orb + Omen of Greater Exaltation."
    ],
    "sell": {
     "type": "Solar Amulet",
@@ -1780,6 +1779,7 @@
         "min": 2,
         "max": 2,
         "kinds": [
+         "explicit",
          "fractured"
         ]
        }
@@ -1790,7 +1790,7 @@
       "mods": [
        {
         "text": "# to Spirit",
-        "min": 30
+        "min": 38
        }
       ]
      }
@@ -1800,65 +1800,121 @@
    "sellLow": true,
    "methods": [
     {
-     "id": "oil",
-     "name": "Sanguar Oil",
+     "id": "fracture",
+     "name": "Fracture the +2 yourself",
      "base": {
       "trade": {
        "type": "Solar Amulet",
-       "rarity": "magic",
+       "rarity": "nonunique",
+       "fractured": false,
        "ilvl": [
-        25,
-        35
+        60
        ],
        "mods": [
         {
          "text": "# to Level of all Spell Skills",
-         "min": 1,
-         "max": 1
+         "min": 2,
+         "max": 2
         }
-       ]
+       ],
+       "maxMods": 4
       },
-      "note": "Magic Solar Amulet, ilvl 25–35, +1 Spell"
+      "note": "Solar Amulet, ilvl 60+, +2 Spell, at most 4 mods"
      },
      "stages": [
       {
-       "label": "Greater Essence + ~3 Exalted Orbs to 6 mods",
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
        "cost": [
         [
-         "Greater Essence of Grounding",
+         "Exalted Orb",
          1
         ],
         [
-         "Exalted Orb",
-         3
+         "Fracturing Orb",
+         1
         ]
        ],
-       "chance": 1
+       "chance": 0.25,
+       "restart": true
       },
       {
-       "label": "5 Sanguar Oil + Reforging Bench: +1 becomes a fractured +2",
-       "cost": [
-        [
-         "Sanguar Oil",
-         5
-        ]
-       ],
-       "chance": 1
-      },
-      {
-       "label": "Chaos Orb, then Gnawed Collarbone, until 30+ spirit",
+       "label": "Chaos Orb until T3+ spirit (38+)",
        "cost": [
         [
          "Chaos Orb",
          1
+        ]
+       ],
+       "chance": 0.00806219406852865
+      },
+      {
+       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "cost": [
+        [
+         "Greater Exalted Orb",
+         1
         ],
         [
-         "Gnawed Collarbone",
+         "Omen of Greater Exaltation",
          1
         ]
        ],
-       "chance": 0.164,
-       "est": true
+       "chance": 1
+      }
+     ]
+    },
+    {
+     "id": "buy-fractured",
+     "name": "Buy a fractured +2",
+     "base": {
+      "trade": {
+       "type": "Solar Amulet",
+       "rarity": "rare",
+       "ilvl": [
+        60
+       ],
+       "counts": [
+        {
+         "min": 1,
+         "mods": [
+          {
+           "text": "# to Level of all Spell Skills",
+           "min": 2,
+           "max": 2,
+           "kinds": [
+            "fractured"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "note": "Rare Solar Amulet, ilvl 60+, fractured +2 Spell"
+     },
+     "stages": [
+      {
+       "label": "Chaos Orb until T3+ spirit (38+)",
+       "cost": [
+        [
+         "Chaos Orb",
+         1
+        ]
+       ],
+       "chance": 0.00806219406852865
+      },
+      {
+       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "cost": [
+        [
+         "Greater Exalted Orb",
+         1
+        ],
+        [
+         "Omen of Greater Exaltation",
+         1
+        ]
+       ],
+       "chance": 1
       }
      ]
     }
@@ -2133,22 +2189,21 @@
   },
   {
    "id": "p2-amulet2-spell-gold",
-   "name": "Gold Amulet: +2 Spell with spirit (budget)",
+   "name": "Gold Amulet: +2 Spell with spirit (cheaper)",
    "category": "Amulet",
    "group": "Gear",
-   "tier": "$",
+   "tier": "$$",
    "phases": [
     "v1",
     "mid",
     "late"
    ],
-   "source": "The owner's craft; r/Poe2BudgetCraftGuide",
-   "summary": "The cheap version: Sanguar Oil makes a +1 a fractured +2, no Fracturing Orb. Can't reach +3 (needs 50% quality, amulets stop at 40%).",
+   "source": "The owner's +4 craft, cheaper version",
+   "summary": "Like the +4 row but from a fractured +2, without Breach and catalysts (+2 can't reach +3).",
    "steps": [
-    "Magic Gold Amulet, item level 35 or lower, with +1 Spell.",
-    "Greater resistance, life or mana essence (not Opulence), then Exalted Orbs to 6 mods.",
-    "Sanguar Oil on every mod except one bad prefix (never leave a suffix), then the Reforging Bench.",
-    "Chaos Orb. No spirit: Gnawed Collarbone, pick. Repeat (~12 tries)."
+    "Gold Amulet, item level 60+, with +2 Spell: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.",
+    "Chaos Orb until T3+ spirit (1 in 124).",
+    "Greater Exalted Orb + Omen of Greater Exaltation."
    ],
    "sell": {
     "type": "Gold Amulet",
@@ -2162,6 +2217,7 @@
         "min": 2,
         "max": 2,
         "kinds": [
+         "explicit",
          "fractured"
         ]
        }
@@ -2172,7 +2228,7 @@
       "mods": [
        {
         "text": "# to Spirit",
-        "min": 30
+        "min": 38
        }
       ]
      }
@@ -2182,65 +2238,121 @@
    "sellLow": true,
    "methods": [
     {
-     "id": "oil",
-     "name": "Sanguar Oil",
+     "id": "fracture",
+     "name": "Fracture the +2 yourself",
      "base": {
       "trade": {
        "type": "Gold Amulet",
-       "rarity": "magic",
+       "rarity": "nonunique",
+       "fractured": false,
        "ilvl": [
-        25,
-        35
+        60
        ],
        "mods": [
         {
          "text": "# to Level of all Spell Skills",
-         "min": 1,
-         "max": 1
+         "min": 2,
+         "max": 2
         }
-       ]
+       ],
+       "maxMods": 4
       },
-      "note": "Magic Gold Amulet, ilvl 25–35, +1 Spell"
+      "note": "Gold Amulet, ilvl 60+, +2 Spell, at most 4 mods"
      },
      "stages": [
       {
-       "label": "Greater Essence + ~3 Exalted Orbs to 6 mods",
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
        "cost": [
         [
-         "Greater Essence of Grounding",
+         "Exalted Orb",
          1
         ],
         [
-         "Exalted Orb",
-         3
+         "Fracturing Orb",
+         1
         ]
        ],
-       "chance": 1
+       "chance": 0.25,
+       "restart": true
       },
       {
-       "label": "5 Sanguar Oil + Reforging Bench: +1 becomes a fractured +2",
-       "cost": [
-        [
-         "Sanguar Oil",
-         5
-        ]
-       ],
-       "chance": 1
-      },
-      {
-       "label": "Chaos Orb, then Gnawed Collarbone, until 30+ spirit",
+       "label": "Chaos Orb until T3+ spirit (38+)",
        "cost": [
         [
          "Chaos Orb",
          1
+        ]
+       ],
+       "chance": 0.00806219406852865
+      },
+      {
+       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "cost": [
+        [
+         "Greater Exalted Orb",
+         1
         ],
         [
-         "Gnawed Collarbone",
+         "Omen of Greater Exaltation",
          1
         ]
        ],
-       "chance": 0.164,
-       "est": true
+       "chance": 1
+      }
+     ]
+    },
+    {
+     "id": "buy-fractured",
+     "name": "Buy a fractured +2",
+     "base": {
+      "trade": {
+       "type": "Gold Amulet",
+       "rarity": "rare",
+       "ilvl": [
+        60
+       ],
+       "counts": [
+        {
+         "min": 1,
+         "mods": [
+          {
+           "text": "# to Level of all Spell Skills",
+           "min": 2,
+           "max": 2,
+           "kinds": [
+            "fractured"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "note": "Rare Gold Amulet, ilvl 60+, fractured +2 Spell"
+     },
+     "stages": [
+      {
+       "label": "Chaos Orb until T3+ spirit (38+)",
+       "cost": [
+        [
+         "Chaos Orb",
+         1
+        ]
+       ],
+       "chance": 0.00806219406852865
+      },
+      {
+       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "cost": [
+        [
+         "Greater Exalted Orb",
+         1
+        ],
+        [
+         "Omen of Greater Exaltation",
+         1
+        ]
+       ],
+       "chance": 1
       }
      ]
     }
@@ -2515,22 +2627,21 @@
   },
   {
    "id": "p2-amulet2-spell-stellar",
-   "name": "Stellar Amulet: +2 Spell with spirit (budget)",
+   "name": "Stellar Amulet: +2 Spell with spirit (cheaper)",
    "category": "Amulet",
    "group": "Gear",
-   "tier": "$",
+   "tier": "$$",
    "phases": [
     "v1",
     "mid",
     "late"
    ],
-   "source": "The owner's craft; r/Poe2BudgetCraftGuide",
-   "summary": "The cheap version: Sanguar Oil makes a +1 a fractured +2, no Fracturing Orb. Can't reach +3 (needs 50% quality, amulets stop at 40%).",
+   "source": "The owner's +4 craft, cheaper version",
+   "summary": "Like the +4 row but from a fractured +2, without Breach and catalysts (+2 can't reach +3).",
    "steps": [
-    "Magic Stellar Amulet, item level 35 or lower, with +1 Spell.",
-    "Greater resistance, life or mana essence (not Opulence), then Exalted Orbs to 6 mods.",
-    "Sanguar Oil on every mod except one bad prefix (never leave a suffix), then the Reforging Bench.",
-    "Chaos Orb. No spirit: Gnawed Collarbone, pick. Repeat (~12 tries)."
+    "Stellar Amulet, item level 60+, with +2 Spell: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.",
+    "Chaos Orb until T3+ spirit (1 in 124).",
+    "Greater Exalted Orb + Omen of Greater Exaltation."
    ],
    "sell": {
     "type": "Stellar Amulet",
@@ -2544,6 +2655,7 @@
         "min": 2,
         "max": 2,
         "kinds": [
+         "explicit",
          "fractured"
         ]
        }
@@ -2554,7 +2666,7 @@
       "mods": [
        {
         "text": "# to Spirit",
-        "min": 30
+        "min": 38
        }
       ]
      }
@@ -2564,65 +2676,121 @@
    "sellLow": true,
    "methods": [
     {
-     "id": "oil",
-     "name": "Sanguar Oil",
+     "id": "fracture",
+     "name": "Fracture the +2 yourself",
      "base": {
       "trade": {
        "type": "Stellar Amulet",
-       "rarity": "magic",
+       "rarity": "nonunique",
+       "fractured": false,
        "ilvl": [
-        25,
-        35
+        60
        ],
        "mods": [
         {
          "text": "# to Level of all Spell Skills",
-         "min": 1,
-         "max": 1
+         "min": 2,
+         "max": 2
         }
-       ]
+       ],
+       "maxMods": 4
       },
-      "note": "Magic Stellar Amulet, ilvl 25–35, +1 Spell"
+      "note": "Stellar Amulet, ilvl 60+, +2 Spell, at most 4 mods"
      },
      "stages": [
       {
-       "label": "Greater Essence + ~3 Exalted Orbs to 6 mods",
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
        "cost": [
         [
-         "Greater Essence of Grounding",
+         "Exalted Orb",
          1
         ],
         [
-         "Exalted Orb",
-         3
+         "Fracturing Orb",
+         1
         ]
        ],
-       "chance": 1
+       "chance": 0.25,
+       "restart": true
       },
       {
-       "label": "5 Sanguar Oil + Reforging Bench: +1 becomes a fractured +2",
-       "cost": [
-        [
-         "Sanguar Oil",
-         5
-        ]
-       ],
-       "chance": 1
-      },
-      {
-       "label": "Chaos Orb, then Gnawed Collarbone, until 30+ spirit",
+       "label": "Chaos Orb until T3+ spirit (38+)",
        "cost": [
         [
          "Chaos Orb",
          1
+        ]
+       ],
+       "chance": 0.00806219406852865
+      },
+      {
+       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "cost": [
+        [
+         "Greater Exalted Orb",
+         1
         ],
         [
-         "Gnawed Collarbone",
+         "Omen of Greater Exaltation",
          1
         ]
        ],
-       "chance": 0.164,
-       "est": true
+       "chance": 1
+      }
+     ]
+    },
+    {
+     "id": "buy-fractured",
+     "name": "Buy a fractured +2",
+     "base": {
+      "trade": {
+       "type": "Stellar Amulet",
+       "rarity": "rare",
+       "ilvl": [
+        60
+       ],
+       "counts": [
+        {
+         "min": 1,
+         "mods": [
+          {
+           "text": "# to Level of all Spell Skills",
+           "min": 2,
+           "max": 2,
+           "kinds": [
+            "fractured"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "note": "Rare Stellar Amulet, ilvl 60+, fractured +2 Spell"
+     },
+     "stages": [
+      {
+       "label": "Chaos Orb until T3+ spirit (38+)",
+       "cost": [
+        [
+         "Chaos Orb",
+         1
+        ]
+       ],
+       "chance": 0.00806219406852865
+      },
+      {
+       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "cost": [
+        [
+         "Greater Exalted Orb",
+         1
+        ],
+        [
+         "Omen of Greater Exaltation",
+         1
+        ]
+       ],
+       "chance": 1
       }
      ]
     }
@@ -2897,22 +3065,21 @@
   },
   {
    "id": "p2-amulet2-melee-solar",
-   "name": "Solar Amulet: +2 Melee with spirit (budget)",
+   "name": "Solar Amulet: +2 Melee with spirit (cheaper)",
    "category": "Amulet",
    "group": "Gear",
-   "tier": "$",
+   "tier": "$$",
    "phases": [
     "v1",
     "mid",
     "late"
    ],
-   "source": "The owner's craft; r/Poe2BudgetCraftGuide",
-   "summary": "The cheap version: Sanguar Oil makes a +1 a fractured +2, no Fracturing Orb. Can't reach +3 (needs 50% quality, amulets stop at 40%).",
+   "source": "The owner's +4 craft, cheaper version",
+   "summary": "Like the +4 row but from a fractured +2, without Breach and catalysts (+2 can't reach +3).",
    "steps": [
-    "Magic Solar Amulet, item level 35 or lower, with +1 Melee.",
-    "Greater resistance, life or mana essence (not Opulence), then Exalted Orbs to 6 mods.",
-    "Sanguar Oil on every mod except one bad prefix (never leave a suffix), then the Reforging Bench.",
-    "Chaos Orb. No spirit: Gnawed Collarbone, pick. Repeat (~12 tries)."
+    "Solar Amulet, item level 60+, with +2 Melee: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.",
+    "Chaos Orb until T3+ spirit (1 in 124).",
+    "Greater Exalted Orb + Omen of Greater Exaltation."
    ],
    "sell": {
     "type": "Solar Amulet",
@@ -2926,6 +3093,7 @@
         "min": 2,
         "max": 2,
         "kinds": [
+         "explicit",
          "fractured"
         ]
        }
@@ -2936,7 +3104,7 @@
       "mods": [
        {
         "text": "# to Spirit",
-        "min": 30
+        "min": 38
        }
       ]
      }
@@ -2946,65 +3114,121 @@
    "sellLow": true,
    "methods": [
     {
-     "id": "oil",
-     "name": "Sanguar Oil",
+     "id": "fracture",
+     "name": "Fracture the +2 yourself",
      "base": {
       "trade": {
        "type": "Solar Amulet",
-       "rarity": "magic",
+       "rarity": "nonunique",
+       "fractured": false,
        "ilvl": [
-        25,
-        35
+        60
        ],
        "mods": [
         {
          "text": "# to Level of all Melee Skills",
-         "min": 1,
-         "max": 1
+         "min": 2,
+         "max": 2
         }
-       ]
+       ],
+       "maxMods": 4
       },
-      "note": "Magic Solar Amulet, ilvl 25–35, +1 Melee"
+      "note": "Solar Amulet, ilvl 60+, +2 Melee, at most 4 mods"
      },
      "stages": [
       {
-       "label": "Greater Essence + ~3 Exalted Orbs to 6 mods",
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
        "cost": [
         [
-         "Greater Essence of Grounding",
+         "Exalted Orb",
          1
         ],
         [
-         "Exalted Orb",
-         3
+         "Fracturing Orb",
+         1
         ]
        ],
-       "chance": 1
+       "chance": 0.25,
+       "restart": true
       },
       {
-       "label": "5 Sanguar Oil + Reforging Bench: +1 becomes a fractured +2",
-       "cost": [
-        [
-         "Sanguar Oil",
-         5
-        ]
-       ],
-       "chance": 1
-      },
-      {
-       "label": "Chaos Orb, then Gnawed Collarbone, until 30+ spirit",
+       "label": "Chaos Orb until T3+ spirit (38+)",
        "cost": [
         [
          "Chaos Orb",
          1
+        ]
+       ],
+       "chance": 0.00806219406852865
+      },
+      {
+       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "cost": [
+        [
+         "Greater Exalted Orb",
+         1
         ],
         [
-         "Gnawed Collarbone",
+         "Omen of Greater Exaltation",
          1
         ]
        ],
-       "chance": 0.164,
-       "est": true
+       "chance": 1
+      }
+     ]
+    },
+    {
+     "id": "buy-fractured",
+     "name": "Buy a fractured +2",
+     "base": {
+      "trade": {
+       "type": "Solar Amulet",
+       "rarity": "rare",
+       "ilvl": [
+        60
+       ],
+       "counts": [
+        {
+         "min": 1,
+         "mods": [
+          {
+           "text": "# to Level of all Melee Skills",
+           "min": 2,
+           "max": 2,
+           "kinds": [
+            "fractured"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "note": "Rare Solar Amulet, ilvl 60+, fractured +2 Melee"
+     },
+     "stages": [
+      {
+       "label": "Chaos Orb until T3+ spirit (38+)",
+       "cost": [
+        [
+         "Chaos Orb",
+         1
+        ]
+       ],
+       "chance": 0.00806219406852865
+      },
+      {
+       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "cost": [
+        [
+         "Greater Exalted Orb",
+         1
+        ],
+        [
+         "Omen of Greater Exaltation",
+         1
+        ]
+       ],
+       "chance": 1
       }
      ]
     }
@@ -3279,22 +3503,21 @@
   },
   {
    "id": "p2-amulet2-melee-gold",
-   "name": "Gold Amulet: +2 Melee with spirit (budget)",
+   "name": "Gold Amulet: +2 Melee with spirit (cheaper)",
    "category": "Amulet",
    "group": "Gear",
-   "tier": "$",
+   "tier": "$$",
    "phases": [
     "v1",
     "mid",
     "late"
    ],
-   "source": "The owner's craft; r/Poe2BudgetCraftGuide",
-   "summary": "The cheap version: Sanguar Oil makes a +1 a fractured +2, no Fracturing Orb. Can't reach +3 (needs 50% quality, amulets stop at 40%).",
+   "source": "The owner's +4 craft, cheaper version",
+   "summary": "Like the +4 row but from a fractured +2, without Breach and catalysts (+2 can't reach +3).",
    "steps": [
-    "Magic Gold Amulet, item level 35 or lower, with +1 Melee.",
-    "Greater resistance, life or mana essence (not Opulence), then Exalted Orbs to 6 mods.",
-    "Sanguar Oil on every mod except one bad prefix (never leave a suffix), then the Reforging Bench.",
-    "Chaos Orb. No spirit: Gnawed Collarbone, pick. Repeat (~12 tries)."
+    "Gold Amulet, item level 60+, with +2 Melee: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.",
+    "Chaos Orb until T3+ spirit (1 in 124).",
+    "Greater Exalted Orb + Omen of Greater Exaltation."
    ],
    "sell": {
     "type": "Gold Amulet",
@@ -3308,6 +3531,7 @@
         "min": 2,
         "max": 2,
         "kinds": [
+         "explicit",
          "fractured"
         ]
        }
@@ -3318,7 +3542,7 @@
       "mods": [
        {
         "text": "# to Spirit",
-        "min": 30
+        "min": 38
        }
       ]
      }
@@ -3328,65 +3552,121 @@
    "sellLow": true,
    "methods": [
     {
-     "id": "oil",
-     "name": "Sanguar Oil",
+     "id": "fracture",
+     "name": "Fracture the +2 yourself",
      "base": {
       "trade": {
        "type": "Gold Amulet",
-       "rarity": "magic",
+       "rarity": "nonunique",
+       "fractured": false,
        "ilvl": [
-        25,
-        35
+        60
        ],
        "mods": [
         {
          "text": "# to Level of all Melee Skills",
-         "min": 1,
-         "max": 1
+         "min": 2,
+         "max": 2
         }
-       ]
+       ],
+       "maxMods": 4
       },
-      "note": "Magic Gold Amulet, ilvl 25–35, +1 Melee"
+      "note": "Gold Amulet, ilvl 60+, +2 Melee, at most 4 mods"
      },
      "stages": [
       {
-       "label": "Greater Essence + ~3 Exalted Orbs to 6 mods",
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
        "cost": [
         [
-         "Greater Essence of Grounding",
+         "Exalted Orb",
          1
         ],
         [
-         "Exalted Orb",
-         3
+         "Fracturing Orb",
+         1
         ]
        ],
-       "chance": 1
+       "chance": 0.25,
+       "restart": true
       },
       {
-       "label": "5 Sanguar Oil + Reforging Bench: +1 becomes a fractured +2",
-       "cost": [
-        [
-         "Sanguar Oil",
-         5
-        ]
-       ],
-       "chance": 1
-      },
-      {
-       "label": "Chaos Orb, then Gnawed Collarbone, until 30+ spirit",
+       "label": "Chaos Orb until T3+ spirit (38+)",
        "cost": [
         [
          "Chaos Orb",
          1
+        ]
+       ],
+       "chance": 0.00806219406852865
+      },
+      {
+       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "cost": [
+        [
+         "Greater Exalted Orb",
+         1
         ],
         [
-         "Gnawed Collarbone",
+         "Omen of Greater Exaltation",
          1
         ]
        ],
-       "chance": 0.164,
-       "est": true
+       "chance": 1
+      }
+     ]
+    },
+    {
+     "id": "buy-fractured",
+     "name": "Buy a fractured +2",
+     "base": {
+      "trade": {
+       "type": "Gold Amulet",
+       "rarity": "rare",
+       "ilvl": [
+        60
+       ],
+       "counts": [
+        {
+         "min": 1,
+         "mods": [
+          {
+           "text": "# to Level of all Melee Skills",
+           "min": 2,
+           "max": 2,
+           "kinds": [
+            "fractured"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "note": "Rare Gold Amulet, ilvl 60+, fractured +2 Melee"
+     },
+     "stages": [
+      {
+       "label": "Chaos Orb until T3+ spirit (38+)",
+       "cost": [
+        [
+         "Chaos Orb",
+         1
+        ]
+       ],
+       "chance": 0.00806219406852865
+      },
+      {
+       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "cost": [
+        [
+         "Greater Exalted Orb",
+         1
+        ],
+        [
+         "Omen of Greater Exaltation",
+         1
+        ]
+       ],
+       "chance": 1
       }
      ]
     }
@@ -3661,22 +3941,21 @@
   },
   {
    "id": "p2-amulet2-melee-stellar",
-   "name": "Stellar Amulet: +2 Melee with spirit (budget)",
+   "name": "Stellar Amulet: +2 Melee with spirit (cheaper)",
    "category": "Amulet",
    "group": "Gear",
-   "tier": "$",
+   "tier": "$$",
    "phases": [
     "v1",
     "mid",
     "late"
    ],
-   "source": "The owner's craft; r/Poe2BudgetCraftGuide",
-   "summary": "The cheap version: Sanguar Oil makes a +1 a fractured +2, no Fracturing Orb. Can't reach +3 (needs 50% quality, amulets stop at 40%).",
+   "source": "The owner's +4 craft, cheaper version",
+   "summary": "Like the +4 row but from a fractured +2, without Breach and catalysts (+2 can't reach +3).",
    "steps": [
-    "Magic Stellar Amulet, item level 35 or lower, with +1 Melee.",
-    "Greater resistance, life or mana essence (not Opulence), then Exalted Orbs to 6 mods.",
-    "Sanguar Oil on every mod except one bad prefix (never leave a suffix), then the Reforging Bench.",
-    "Chaos Orb. No spirit: Gnawed Collarbone, pick. Repeat (~12 tries)."
+    "Stellar Amulet, item level 60+, with +2 Melee: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.",
+    "Chaos Orb until T3+ spirit (1 in 124).",
+    "Greater Exalted Orb + Omen of Greater Exaltation."
    ],
    "sell": {
     "type": "Stellar Amulet",
@@ -3690,6 +3969,7 @@
         "min": 2,
         "max": 2,
         "kinds": [
+         "explicit",
          "fractured"
         ]
        }
@@ -3700,7 +3980,7 @@
       "mods": [
        {
         "text": "# to Spirit",
-        "min": 30
+        "min": 38
        }
       ]
      }
@@ -3710,65 +3990,121 @@
    "sellLow": true,
    "methods": [
     {
-     "id": "oil",
-     "name": "Sanguar Oil",
+     "id": "fracture",
+     "name": "Fracture the +2 yourself",
      "base": {
       "trade": {
        "type": "Stellar Amulet",
-       "rarity": "magic",
+       "rarity": "nonunique",
+       "fractured": false,
        "ilvl": [
-        25,
-        35
+        60
        ],
        "mods": [
         {
          "text": "# to Level of all Melee Skills",
-         "min": 1,
-         "max": 1
+         "min": 2,
+         "max": 2
         }
-       ]
+       ],
+       "maxMods": 4
       },
-      "note": "Magic Stellar Amulet, ilvl 25–35, +1 Melee"
+      "note": "Stellar Amulet, ilvl 60+, +2 Melee, at most 4 mods"
      },
      "stages": [
       {
-       "label": "Greater Essence + ~3 Exalted Orbs to 6 mods",
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
        "cost": [
         [
-         "Greater Essence of Grounding",
+         "Exalted Orb",
          1
         ],
         [
-         "Exalted Orb",
-         3
+         "Fracturing Orb",
+         1
         ]
        ],
-       "chance": 1
+       "chance": 0.25,
+       "restart": true
       },
       {
-       "label": "5 Sanguar Oil + Reforging Bench: +1 becomes a fractured +2",
-       "cost": [
-        [
-         "Sanguar Oil",
-         5
-        ]
-       ],
-       "chance": 1
-      },
-      {
-       "label": "Chaos Orb, then Gnawed Collarbone, until 30+ spirit",
+       "label": "Chaos Orb until T3+ spirit (38+)",
        "cost": [
         [
          "Chaos Orb",
          1
+        ]
+       ],
+       "chance": 0.00806219406852865
+      },
+      {
+       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "cost": [
+        [
+         "Greater Exalted Orb",
+         1
         ],
         [
-         "Gnawed Collarbone",
+         "Omen of Greater Exaltation",
          1
         ]
        ],
-       "chance": 0.164,
-       "est": true
+       "chance": 1
+      }
+     ]
+    },
+    {
+     "id": "buy-fractured",
+     "name": "Buy a fractured +2",
+     "base": {
+      "trade": {
+       "type": "Stellar Amulet",
+       "rarity": "rare",
+       "ilvl": [
+        60
+       ],
+       "counts": [
+        {
+         "min": 1,
+         "mods": [
+          {
+           "text": "# to Level of all Melee Skills",
+           "min": 2,
+           "max": 2,
+           "kinds": [
+            "fractured"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "note": "Rare Stellar Amulet, ilvl 60+, fractured +2 Melee"
+     },
+     "stages": [
+      {
+       "label": "Chaos Orb until T3+ spirit (38+)",
+       "cost": [
+        [
+         "Chaos Orb",
+         1
+        ]
+       ],
+       "chance": 0.00806219406852865
+      },
+      {
+       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "cost": [
+        [
+         "Greater Exalted Orb",
+         1
+        ],
+        [
+         "Omen of Greater Exaltation",
+         1
+        ]
+       ],
+       "chance": 1
       }
      ]
     }

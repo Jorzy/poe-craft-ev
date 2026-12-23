@@ -490,11 +490,10 @@ function bloodvial() {
 // Estimates (est): catalysts give 1–2 % each at this item level, so ~30 to fill 40 % and ~26 for 34 % (after the
 // Catalysing omen consumed the first quality); two Annulments down to one removable mod before the essence; the
 // exalt and desecration outcomes are taken as they come (the owner: "hope it hits something fun").
-// One row per base (the owner, 23 Dec 2026: "Finished item" showed any amulet), and a budget row to compare with:
-// +2 with 30+ spirit, the owner's own craft from r/Poe2BudgetCraftGuide. Sanguar Oil only works up to item level 35,
-// raises a mod one tier (+1 → +2) and the reforge fractures it, so it needs no Fracturing Orb. Five mods are locked and
-// one prefix stays open: Chaos hits spirit 1500/34300 = 4.4 % (Craft of Exile, prefixes at ilvl 35), the bone's best of
-// 3 is taken as three such rolls (12.5 %) → ~16 % per Chaos + bone, i.e. ~12 tries (the guide: 10–20).
+// One row per base (the owner, 23 Dec 2026: "Finished item" showed any amulet), and a cheaper +2 row to compare with:
+// the same craft without Essence of the Breach and the level catalysts (+2 can't reach +3), fractured or bought
+// fractured – the owner didn't want the Sanguar Oil route (item level 35 or lower) there; that one is only on the
+// General page. No annuls: Chaos swaps one of the three loose mods at a time, then the double exalt fills the item.
 function amulets() {
   const BASES = ["Solar Amulet", "Gold Amulet", "Stellar Amulet"]; // spirit / rarity / all attributes implicit
   const slug = (t) => t.split(" ")[0].toLowerCase();
@@ -538,27 +537,33 @@ function amulets() {
   };
   const plus2 = ([kind], t) => {
     const LV = `# to Level of all ${kind} Skills`;
+    const after = [
+      { label: "Chaos Orb until T3+ spirit (38+)", cost: [["Chaos Orb", 1]], chance: 1400 / 173650 },
+      { label: "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)", cost: [["Greater Exalted Orb", 1], ["Omen of Greater Exaltation", 1]], chance: 1 },
+    ];
     return {
-      id: `p2-amulet2-${kind.toLowerCase()}-${slug(t)}`, name: `${t}: +2 ${kind} with spirit (budget)`, category: "Amulet", group: "Gear", tier: "$", phases: ["v1", "mid", "late"],
-      source: "The owner's craft; r/Poe2BudgetCraftGuide",
-      summary: "The cheap version: Sanguar Oil makes a +1 a fractured +2, no Fracturing Orb. Can't reach +3 (needs 50% quality, amulets stop at 40%).",
+      id: `p2-amulet2-${kind.toLowerCase()}-${slug(t)}`, name: `${t}: +2 ${kind} with spirit (cheaper)`, category: "Amulet", group: "Gear", tier: "$$", phases: ["v1", "mid", "late"],
+      source: "The owner's +4 craft, cheaper version",
+      summary: "Like the +4 row but from a fractured +2, without Breach and catalysts (+2 can't reach +3).",
       steps: [
-        `Magic ${t}, item level 35 or lower, with +1 ${kind}.`,
-        "Greater resistance, life or mana essence (not Opulence), then Exalted Orbs to 6 mods.",
-        "Sanguar Oil on every mod except one bad prefix (never leave a suffix), then the Reforging Bench.",
-        "Chaos Orb. No spirit: Gnawed Collarbone, pick. Repeat (~12 tries).",
+        `${t}, item level 60+, with +2 ${kind}: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.`,
+        "Chaos Orb until T3+ spirit (1 in 124).",
+        "Greater Exalted Orb + Omen of Greater Exaltation.",
       ],
-      sell: { type: t, rarity: "rare", counts: [{ min: 1, mods: [{ text: LV, min: 2, max: 2, kinds: ["fractured"] }] }, { min: 1, mods: [{ text: "# to Spirit", min: 30 }] }] },
+      sell: { type: t, rarity: "rare", counts: [{ min: 1, mods: [{ text: LV, min: 2, max: 2, kinds: ["explicit", "fractured"] }] }, { min: 1, mods: [{ text: "# to Spirit", min: 38 }] }] },
       sellLow: true,
-      methods: [{
-        id: "oil", name: "Sanguar Oil",
-        base: { trade: { type: t, rarity: "magic", ilvl: [25, 35], mods: [{ text: LV, min: 1, max: 1 }] }, note: `Magic ${t}, ilvl 25–35, +1 ${kind}` },
-        stages: [
-          { label: "Greater Essence + ~3 Exalted Orbs to 6 mods", cost: [["Greater Essence of Grounding", 1], ["Exalted Orb", 3]], chance: 1 },
-          { label: "5 Sanguar Oil + Reforging Bench: +1 becomes a fractured +2", cost: [["Sanguar Oil", 5]], chance: 1 },
-          { label: "Chaos Orb, then Gnawed Collarbone, until 30+ spirit", cost: [["Chaos Orb", 1], ["Gnawed Collarbone", 1]], chance: 0.164, est: true },
-        ],
-      }],
+      methods: [
+        {
+          id: "fracture", name: "Fracture the +2 yourself",
+          base: { trade: { type: t, rarity: "nonunique", fractured: false, ilvl: [60], mods: [{ text: LV, min: 2, max: 2 }], maxMods: 4 }, note: `${t}, ilvl 60+, +2 ${kind}, at most 4 mods` },
+          stages: [{ label: "Fill to 4 mods + Fracturing Orb (1 in 4)", cost: [["Exalted Orb", 1], ["Fracturing Orb", 1]], chance: 0.25, restart: true }, ...after],
+        },
+        {
+          id: "buy-fractured", name: "Buy a fractured +2",
+          base: { trade: { type: t, rarity: "rare", ilvl: [60], counts: [{ min: 1, mods: [{ text: LV, min: 2, max: 2, kinds: ["fractured"] }] }] }, note: `Rare ${t}, ilvl 60+, fractured +2 ${kind}` },
+          stages: after,
+        },
+      ],
     };
   };
   return kinds.flatMap((k) => BASES.flatMap((t) => [plus4(k, t), plus2(k, t)]));

@@ -242,22 +242,21 @@ function fracture() {
   const NO_ACC = { ilvl: [82], notMods: ["explicit", "fractured", "desecrated", "crafted"].flatMap((k) => [`${k}.stat_691932474`, `${k}.stat_803737631`]), notText: "No accuracy (a hybrid would fake the tier)" };
   return C.map(([id, label, slot, base, m]) => {
     const mod = { text: m.text, min: m.min, ...(m.max != null ? { max: m.max } : {}) };
-    // Mods with a hybrid (they have a max) are bought MAGIC: one prefix only, so a lower tier + a hybrid can't both be
-    // on it. The rare bases still showed accuracy hybrids (the owner, 23 Dec 2026).
-    const buy = m.max != null ? "magic" : "nonunique", buyText = m.max != null ? "magic" : "magic or rare";
+    // Mods with a hybrid (they have a max): the run reads each listing's mod tiers and only counts a real T1 (genuineTier
+    // in update.mjs). Magic-only bases were tried on 23 Dec 2026 – safe, but dearer (the owner).
     const noHybrid = m.text === "#% increased Physical Damage" ? NO_ACC : {};
     return {
       id: `p2-frac-${id}`, name: `${label} – fractured ${m.label}`, group: "Fractured", category: slot, tier: "$$$", phases: ["v1", "mid", "late"], scan: true,
       summary: "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
       steps: [
-        m.max != null ? `Buy a magic ${label.toLowerCase()} with the mod (on a rare, a lower tier + a hybrid can look like T1).` : `Buy a magic or rare ${label.toLowerCase()} with the mod and at most 4 mods.`,
+        `Buy a magic or rare ${label.toLowerCase()} with the mod and at most 4 mods.${m.max != null ? " Check that it is one mod, not a lower tier + a hybrid." : ""}`,
         "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
         "Fracturing Orb. Hit: sell the base. Miss: new base.",
       ],
       sell: { ...base, rarity: "rare", mods: [{ kind: "fractured", ...mod }], ...noHybrid },
       methods: [{
         id: "frac4", name: "Fill to 4 mods, Fracturing Orb (1/4)",
-        base: { trade: { ...base, rarity: buy, fractured: false, ...noHybrid, mods: [mod, { id: "pseudo.pseudo_number_of_affix_mods", max: 4 }] }, note: `${buyText[0].toUpperCase()}${buyText.slice(1)} ${label.toLowerCase()}, ${m.label}` },
+        base: { trade: { ...base, rarity: "nonunique", fractured: false, ...noHybrid, mods: [mod, { id: "pseudo.pseudo_number_of_affix_mods", max: 4 }] }, note: `Magic or rare ${label.toLowerCase()}, ${m.label}, at most 4 mods` },
         stages: [{ label: "Fill to 4 mods + Fracturing Orb (1 in 4)", cost: [["Orb of Augmentation", 1], ["Regal Orb", 1], ["Exalted Orb", 1], ["Fracturing Orb", 1]], chance: 1 / 4, restart: true }],
       }],
     };
@@ -552,6 +551,9 @@ function amulets() {
       steps: [
         `${t}, item level 60+, with +2 ${kind}: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.`,
         "Chaos Orb until T3+ spirit (1 in 124).",
+        // EssenceGlobalDefences1 is a prefix (RePoE), like spirit; the omen makes the essence take a suffix (poe2db). Not in
+        // the cost: the sell search doesn't ask for the mod. The owner did it without the omen (23 Dec 2026).
+        "Optional: Perfect Essence of Enhancement (20–30% global defences) with Omen of Dextral Crystallisation, so it removes a suffix and never the spirit. Needs an open prefix and a loose suffix.",
         "Greater Exalted Orb + Omen of Greater Exaltation.",
       ],
       sell: { type: t, rarity: "rare", counts: [{ min: 1, mods: [{ text: LV, min: 2, max: 2, kinds: ["explicit", "fractured"] }] }, { min: 1, mods: [{ text: "# to Spirit", min: 38 }] }] },

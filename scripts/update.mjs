@@ -566,7 +566,7 @@ function modValues(item) {
   for (const kind of ["explicit", "fractured"]) {
     const lines = item?.[`${kind}Mods`] || [];
     lines.forEach((m, li) => {
-      if (m && typeof m === "object") out.push([String(m.hash || "").replace(/^stat\./, ""), lineValue(m.description)]);
+      if (m && typeof m === "object") out.push([String(m.hash || "").replace(/^stat\./, ""), lineValue(m.description), m.mods]);
       else {
         const h = item?.extended?.hashes?.[kind]?.[li]?.[0];
         if (h) out.push([String(h).startsWith(`${kind}.`) ? String(h) : `${kind}.${String(h).replace(/^[a-z_]+\./, "")}`, lineValue(m)]);
@@ -583,6 +583,7 @@ function itemMods(item) {
     return [hash.replace(/^stat\./, "").split(".").slice(1).join("."), typeof m === "object" ? m?.description : m, k.replace(/Mods$/, ""), m];
   }));
 }
+const modLines = (l) => itemMods(l.item).map(([, t, k, m]) => `${k}: ${t}${m?.mods?.some((p) => p.tier) ? ` [${m.mods.map((p) => `${p.tier || "?"} ${p.name || ""}`.trim()).join(" + ")}]` : ""}`);
 // A search that leaves mods out (spec.notMods, e.g. accuracy on % phys bases) is checked on the listings too: the owner
 // still saw accuracy hybrids on 23 Dec 2026. Any kind of the stat counts, and accuracy also by its text.
 export function hasUnwanted(item, notStats) {
@@ -590,7 +591,13 @@ export function hasUnwanted(item, notStats) {
   return itemMods(item).some(([stat, text]) => notStats.has(stat) || (notStats.has("stat_691932474") && /to Accuracy Rating/i.test(String(text))));
 }
 
-async function runGroupSearch(league, list, curMap, take) {
+// Is the line's number one real mod of the wanted tier? Trade adds up all mods with the same stat (T2 % phys + a % phys /
+// accuracy hybrid = "174%"), but the fetch answer lists the parts: mods: [{ name: "Merciless", tier: "P1", level: 82,
+// magnitudes: [{ min: "170", max: "179" }] }] (seen 23 Dec 2026). One part must start at the tier's own minimum.
+// No parts in the answer: can't tell, so it counts.
+export const genuineTier = (parts, min) => !Array.isArray(parts) || !parts.length || parts.some((p) => Number(p?.magnitudes?.[0]?.min) >= min);
+
+export async function runGroupSearch(league, list, curMap, take) {
   const base = list[0][1].body;
   // a search without any mod filter (the white bases of the Transmute rows) can't be grouped: one plain search
   // (19–23 Dec 2026: these 12 crashed here on every try and kept 4-day-old prices)
@@ -605,7 +612,11 @@ async function runGroupSearch(league, list, curMap, take) {
   const label = `${base.query.type || base.query.filters?.type_filters?.filters?.category?.option || "?"} ${want[0].kind} (${list.length} mods)`;
   const rows = list.map(() => null);
   const notStats = new Set(rest.filter((g) => g.type === "not").flatMap((g) => g.filters.map((f) => f.id.split(".").slice(1).join("."))));
+  // mods with an exact range (a max) can be faked by a hybrid: checked per listing, and more listings are read when
+  // the fakes leave too few (at most CHECK_LISTINGS)
+  const CHECK_LISTINGS = 50;
   let dropped = 0;
+  const rejected = [];
   const sawAll = list.map(() => false);
   const open = new Set(list.map((_, i) => i));
   let searches = 0;
@@ -618,15 +629,29 @@ async function runGroupSearch(league, list, curMap, take) {
     const s = await tradeSearchRaw(league, { ...base, query: { ...base.query, stats } });
     searches++;
     const ids = (s.result || []).slice(0, FETCH_LISTINGS);
-    const listings = ids.length ? await fetchIds(ids, s.id, true) : [];
-    const all = (s.total ?? ids.length) <= ids.length;
+    let listings = ids.length ? await fetchIds(ids, s.id, true) : [];
+    let read = ids.length;
     const per = new Map(idx.map((i) => [i, new Map()]));
-    for (const l of listings) {
-      if (hasUnwanted(l?.item, notStats)) { dropped++; continue; }
-      for (const [id, v] of modValues(l?.item)) {
-        for (const i of idx) if (filt[i].id === id && (want[i].min == null || v >= want[i].min) && (want[i].max == null || v <= want[i].max)) per.get(i).set(l?.id || l?.item?.id, l);
+    const drop = (l) => { dropped++; if (rejected.length < 3) rejected.push(l); };
+    const sort = (batch) => {
+      for (const l of batch) {
+        if (hasUnwanted(l?.item, notStats)) { drop(l); continue; }
+        for (const [id, v, parts] of modValues(l?.item)) {
+          for (const i of idx) {
+            if (filt[i].id !== id || (want[i].min != null && v < want[i].min) || (want[i].max != null && v > want[i].max)) continue;
+            if (want[i].max != null && !genuineTier(parts, want[i].min)) { drop(l); continue; }
+            per.get(i).set(l?.id || l?.item?.id, l);
+          }
+        }
       }
+    };
+    sort(listings);
+    while (dropped && read < Math.min(CHECK_LISTINGS, (s.result || []).length) && idx.some((i) => want[i].max != null && per.get(i).size < GROUP_MIN_SEEN)) {
+      listings = await fetchIds(s.result.slice(read, read + 10), s.id, true);
+      read += 10;
+      sort(listings);
     }
+    const all = (s.total ?? read) <= read;
     for (const i of idx) {
       rows[i] = [...per.get(i).values()];
       if (all || rows[i].length >= GROUP_MIN_SEEN) { open.delete(i); sawAll[i] = all; }
@@ -638,7 +663,7 @@ async function runGroupSearch(league, list, curMap, take) {
     // not all seen: at least this many are listed (shown as "≥N" instead of nothing)
     return { ...r, sample: sampleOf(rows[i]), total: sawAll[i] ? rows[i].length : null, totalMin: sawAll[i] ? null : rows[i].length, grouped: true,
       // what the cheapest ones really are and how many the check above threw out – to see from outside that it works
-      ...(notStats.size ? { dropped, seenMods: rows[i].slice(0, 3).map((l) => itemMods(l.item).map(([, t, k, m]) => `${k}: ${t}${m?.mods ? ` ${JSON.stringify(m.mods).slice(0, 160)}` : ""}`)) } : {}) };
+      ...(want[i].max != null ? { dropped, seenMods: rows[i].slice(0, 3).map(modLines), rejectedMods: rejected.map(modLines) } : {}) };
   });
   return { label, searches, results, tried: list.map((_, i) => rows[i] != null) };
 }

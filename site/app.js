@@ -305,15 +305,22 @@ function evalCraft(ctx, c) {
   // With enough estimated sales, price from what actually sold instead of what is listed (not for sellLow:
   // what sold from its search includes the better items)
   const useSold = ctx.live && SETTINGS.useSold && !c.sellLow && !fracMin(c) && t?.sales?.n >= MIN_SALES && t.sales.median != null;
-  const raw = useSold ? t.sales.median : asking;
+  let raw = useSold ? t.sales.median : asking;
+  // floor + goodChance: the sell search is a good result; the other tries sell for the floor, so the price is the average
+  let mix = null;
+  if (c.floor) {
+    const floor = tradeOf(ctx, c.id, "floor")?.low ?? null, k = SETTINGS.sellPct / 100;
+    if (floor != null && raw != null) mix = { good: raw * k, floor: floor * k, p: c.goodChance };
+    raw = floor == null ? null : raw == null ? floor : c.goodChance * raw + (1 - c.goodChance) * floor;
+  }
   const sellC = raw != null ? raw * (SETTINGS.sellPct / 100) : null;
   const profit = sellC != null && best.complete ? sellC - best.total : null;
-  return { methods, best, t, sellC, sellSrc: c.sellNinja || c.sellNinjaAvg ? "poe.ninja" : useSold ? "sold" : "listed", asking, profit, margin: profit != null && best.total > 0 ? profit / best.total : null };
+  return { methods, best, t, sellC, mix, sellSrc: c.sellNinja || c.sellNinjaAvg ? "poe.ninja" : useSold ? "sold" : "listed", asking, profit, margin: profit != null && best.total > 0 ? profit / best.total : null };
 }
 
 // ---------- risk (Monte Carlo over the cheapest method) ----------
 
-function simulate(best, sellC) {
+function simulate(best, sellC, mix = null) {
   if (!best.complete) return null;
   // mulberry32 – a proper 32-bit PRNG (plain LCG math overflows double precision)
   const rnd = (() => { let a = 987654321 >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
@@ -332,7 +339,8 @@ function simulate(best, sellC) {
   totals.sort();
   const q = (x) => totals[Math.min(SIMS - 1, Math.floor(x * SIMS))];
   let loss = null;
-  if (sellC != null) { let n = 0; for (const t of totals) if (t > sellC) n++; loss = n / SIMS; }
+  const over = (x) => { let n = 0; for (const t of totals) if (t > x) n++; return n / SIMS; };
+  if (sellC != null) loss = mix ? mix.p * over(mix.good) + (1 - mix.p) * over(mix.floor) : over(sellC);
   return { p10: q(0.1), p50: q(0.5), p90: q(0.9), loss };
 }
 
@@ -559,7 +567,7 @@ function buildRows() {
       listingsMin: !c.sellNinja && cur.t?.entry?.total == null && cur.t?.entry?.totalMin != null,
       search: [c.name, c.category, c.summary, ...(c.sell?.notables || []), ...((c.sell?.anyOf || []).map((x) => x.text))].join(" ").toLowerCase(),
     };
-    r.risk = simulate(cur.best, cur.sellC);
+    r.risk = simulate(cur.best, cur.sellC, cur.mix);
     r.conf = confidence(r);
     r.trend = trend(c);
     return r;
@@ -685,7 +693,7 @@ function rowHtml(r, group = null, level = 0) {
         <div>${c.phases.map((p) => `<span class="phase">${PHASES[p] || p}</span>`).join("")}</div></td>
     <td class="num">${best.complete ? money(best.total) : '<span class="muted">–</span>'}${warn}${est}<div class="small muted">hardest step ${chanceTxt(best.minChance)}</div></td>
     <td class="num" title="Budget that finishes the craft in 90% of simulated runs (median ${risk ? money(risk.p50, false, true) : "–"})">${risk ? money(risk.p90) : '<span class="muted">–</span>'}</td>
-    <td class="num">${money(r.sellC)}${r.sellSrc === "sold" ? '<span class="badge data" title="Median estimated sold price">sold</span>' : ""}${freshnessHtml(r)}</td>
+    <td class="num">${money(r.sellC)}${r.sellSrc === "sold" ? '<span class="badge data" title="Median estimated sold price">sold</span>' : ""}${r.cur.mix ? `<div class="small muted" title="Average of a good result and the floor">good ${money(r.cur.mix.good)} (${chanceTxt(r.cur.mix.p)})</div>` : ""}${freshnessHtml(r)}</td>
     <td class="num ${r.profit > 0 ? "pos" : r.profit < 0 ? "neg" : ""}">${money(r.profit, true)}</td>
     <td class="num ${r.margin > 0 ? "pos" : r.margin < 0 ? "neg" : ""}">${pct(r.margin)}</td>
     <td class="num ${lossCls}" title="Share of simulated runs that cost more than the sell price">${risk?.loss == null ? '<span class="muted">–</span>' : pct(risk.loss)}</td>
@@ -744,7 +752,7 @@ function marketHtml(r) {
   if (!t || !s) return "";
   if (s.perDay == null) return `<h3>Market</h3><p class="small muted">Watching this search since ${ago(t.entry.observedSince)} – sales rate and time-to-sell appear after a few hours.</p>`;
   const vals = t.vals || [];
-  const price = r.sellC;
+  const price = r.cur.mix?.good ?? r.sellC;
   const ahead = price == null ? null : vals.filter((v) => v < price).length;
   const capped = price != null && ahead === vals.length && (t.entry.total ?? 0) > vals.length;
   const days = (k) => (s.perDay > 0 && ahead != null ? (ahead + k) / s.perDay : Infinity);
@@ -804,7 +812,7 @@ function detailHtml(r) {
 ` : "";
   const recent = r.t?.usedFresh ? ` listed in the last ${SETTINGS.maxAge} days` : "";
   const soldNote = r.sellSrc === "sold" ? `<p class="small">Using the median <strong>sold</strong> price (${r.t.sales.n} estimated sales); listed price ${money(c.group === "Fractured" || c.sellLow ? r.t.low : r.t.sell)}.</p>` : "";
-  const sellNote = c.sellLow ? `2nd cheapest${recent}` : fracMin(c) ? `cheapest${recent}` : c.group === "Fractured" ? `2nd cheapest${recent}` : `${(r.t?.vals?.length ?? 0) >= 8 ? "lower quartile" : "2nd cheapest"} of the cheapest listings${recent}`;
+  const sellNote = r.cur.mix ? `average: a good result ${money(r.cur.mix.good)} (${chanceTxt(r.cur.mix.p)}, estimate), otherwise the floor ${money(r.cur.mix.floor)}; good ones` : c.sellLow ? `2nd cheapest${recent}` : fracMin(c) ? `cheapest${recent}` : c.group === "Fractured" ? `2nd cheapest${recent}` : `${(r.t?.vals?.length ?? 0) >= 8 ? "lower quartile" : "2nd cheapest"} of the cheapest listings${recent}`;
   return `
   <tr class="detail"><td colspan="11">
     <div class="detail-grid detail">
@@ -822,6 +830,8 @@ function detailHtml(r) {
           ? `<p>${money(r.sellC)} – average poe.ninja price of the ${c.sellNinjaAvg.length} possible results (each assumed equally likely). Updated ${ago(DATA.prices.updatedAt)}.</p>`
           : c.sellNinja
           ? `<p>${money(r.sellC)} – poe.ninja price of ${esc(c.sellNinja)}${SETTINGS.sellPct !== 100 ? `, at your ${SETTINGS.sellPct}%` : ""} (volume ${r.listings ?? "?"}). Updated ${ago(DATA.prices.updatedAt)}.</p>`
+          : c.floor && r.sellC != null && !r.cur.mix
+          ? `<p>${money(r.sellC)} – floor price; no good result priced yet.</p>`
           : r.sellC == null && !(e?.total > 0)
           ? `<p class="muted">${e?.updatedAt ? `None listed on trade when last searched (${ago(e.updatedAt)}).` : e?.error ? "No price yet." : "Not searched yet – a later run fills it in."}</p>`
           : `<p>${money(r.sellC)} – ${r.sellSrc === "sold" ? "median estimated sold price" : sellNote}${SETTINGS.sellPct !== 100 ? `, at your ${SETTINGS.sellPct}%` : ""}, ${r.listings ?? "?"} listed. Updated ${ago(e?.updatedAt)}.</p>`}

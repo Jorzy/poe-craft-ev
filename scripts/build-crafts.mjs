@@ -103,7 +103,7 @@ if (checkIdx > 0) {
   setStats(JSON.parse(await readFile(process.argv[checkIdx + 1], "utf8")));
   let bad = 0;
   for (const c of crafts) {
-    const specs = [...(c.sell ? [["sell", c.sell]] : []), ...c.methods.filter((m) => m.base?.trade).map((m) => [`base:${m.id}`, m.base.trade])];
+    const specs = [...(c.sell ? [["sell", c.sell]] : []), ...(c.floor ? [["floor", c.floor]] : []), ...c.methods.filter((m) => m.base?.trade).map((m) => [`base:${m.id}`, m.base.trade])];
     for (const [role, spec] of specs) {
       try {
         buildQuery(spec);

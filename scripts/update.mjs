@@ -833,6 +833,7 @@ async function main() {
   for (const c of STATS ? crafts : []) {
     const specs = [];
     if (c.sell) specs.push(["sell", c.sell]);
+    if (c.floor) specs.push(["floor", c.floor]); // what a miss sells for (see goodChance in crafts.src.mjs)
     for (const m of c.methods) if (m.base?.trade) specs.push([`base:${m.id}`, m.base.trade]);
     for (const [role, spec] of specs) {
       try {
@@ -849,6 +850,8 @@ async function main() {
             total: old?.total ?? null, totalMin: old?.totalMin ?? null, sample: old?.sample ?? [],
             updatedAt: legacy ? null : old?.updatedAt ?? null, error: old?.error ?? null, attemptedAt: legacy ? null : old?.attemptedAt ?? null,
             items: legacy ? [] : old?.items ?? [], sales: legacy ? [] : old?.sales ?? [], observedSince: legacy ? null : old?.observedSince ?? null,
+            // what the cheapest listings were (runGroupSearch) – without this the next run threw it away (24–25 Dec 2026)
+            ...(old?.seenBases ? { seenBases: old.seenBases, seenMods: old.seenMods, rejectedMods: old.rejectedMods, dropped: old.dropped } : {}),
           };
         }
         entries[key].uses.push({ craft: c.id, role });
@@ -922,7 +925,11 @@ async function main() {
     // several prefixes with commas, e.g. "fr-,fs-" (PoE 1's fractured bases)
     const focusPrefixes = (process.env.FOCUS_CRAFTS || "").split(",").map((s) => s.trim()).filter(Boolean);
     const boost = (e) => (focusPrefixes.length && e.uses.some((u) => focusPrefixes.some((p) => u.craft.startsWith(p))) ? 10 : 1);
-    const due = new Map(Object.values(entries).map((e) => [e, boost(e) * (starved(e) ? Math.max(1.5, overdue(e, kind.get(e), tNow)) : overdue(e, kind.get(e), tNow))]));
+    // % phys fractures without their base types yet are put early once (the owner is waiting for them, 25 Dec 2026);
+    // at most every 2 h per search, so one that finds nothing can't take the scan over
+    const noBases = (e) => e.scan && !e.seenBases && e.updatedAt && e.body?.query?.stats?.[0]?.filters?.[0]?.value?.max != null && e.uses.some((u) => /-pct-phys$/.test(u.craft)) && !(e.attemptedAt && tNow - Date.parse(e.attemptedAt) < 2 * 36e5);
+    const late = (e) => Math.max(starved(e) ? 1.5 : 0, noBases(e) ? 5 : 0, overdue(e, kind.get(e), tNow));
+    const due = new Map(Object.values(entries).map((e) => [e, boost(e) * late(e)]));
     const byDue = ([, a], [, b]) => due.get(b) - due.get(a);
     const all = Object.entries(entries);
     const count = (scan, k) => all.filter(([, e]) => !!e.scan === scan && kind.get(e) === k).length;

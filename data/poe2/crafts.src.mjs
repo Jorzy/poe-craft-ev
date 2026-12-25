@@ -500,6 +500,16 @@ function bloodvial() {
 function amulets() {
   const BASES = ["Solar Amulet", "Gold Amulet", "Stellar Amulet"]; // spirit / rarity / all attributes implicit
   const slug = (t) => t.split(" ")[0].toLowerCase();
+  // Priced against a good result (the owner, 25 Dec 2026), at the odds of getting one; a miss sells for the floor
+  // (`floor`: levels + spirit only). Good: 60%+ total elemental resistance and a good prefix. Odds from the Craft of
+  // Exile weights (class Amulet, Greater Exalted Orb = level 35+): two suffixes give 60%+ 5.5–8% of the time, ~24% when
+  // the catalysts make cold/all resistance 5× as likely (poe2wiki: 5× at 20% quality; 40% isn't documented). +4: × ~28%
+  // for 100+ life or 5%+ life among the Collarbone's 3 choices → ~1 in 15. +2: the essence always gives the prefix, but
+  // a leftover suffix often leaves only one open → ~1 in 20.
+  const SPIRIT = { min: 1, mods: [{ text: "# to Spirit", min: 38, kinds: ["explicit", "desecrated"] }] };
+  const RES = [{ id: "pseudo.pseudo_total_elemental_resistance", text: "+#% total Elemental Resistance", min: 60 }];
+  const LIFE_PCT = { text: "#% increased maximum Life", min: 5, kinds: ["explicit", "desecrated"] };
+  const DEFENCES = { text: "#% increased Global Armour, Evasion and Energy Shield", min: 20, kinds: ["explicit", "crafted"] };
   const kinds = [["Spell", "Sibilant Catalyst", "caster"], ["Melee", "Reaver Catalyst", "attack"]];
   const plus4 = ([kind, catalyst, tag], t) => {
     const LV = `# to Level of all ${kind} Skills`;
@@ -513,7 +523,7 @@ function amulets() {
     return {
       id: `p2-amulet4-${kind.toLowerCase()}-${slug(t)}`, name: `${t}: +4 ${kind} with spirit`, category: "Amulet", group: "Gear", tier: "$$$", phases: ["late"],
       source: "The owner's endgame craft; Mobalytics +4 Spells and Spirit guide",
-      summary: `Fractured +3, 40% max quality from Essence of the Breach, then ${catalyst}s: at 34% the +3 shows as +4.`,
+      summary: `Fractured +3, 40% max quality from Essence of the Breach, then ${catalyst}s: at 34% the +3 shows as +4. Good result about 1 in 15; the rest sell for the floor.`,
       steps: [
         `${t}, item level 82 (75+ works) with +3 ${kind}: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.`,
         "Annul to one removable mod, then Essence of the Breach.",
@@ -522,7 +532,9 @@ function amulets() {
         "Desecrate the last prefix (Preserved Collarbone).",
         `${catalyst}s to 34%+ ${tag} quality.`,
       ],
-      sell: { type: t, rarity: "rare", counts: [{ min: 1, mods: [{ text: LV, min: 4, kinds: ["explicit", "fractured"] }] }, { min: 1, mods: [{ text: "# to Spirit", min: 38 }] }] },
+      sell: { type: t, rarity: "rare", mods: RES, counts: [{ min: 1, mods: [{ text: LV, min: 4, kinds: ["explicit", "fractured"] }] }, SPIRIT, { min: 1, mods: [{ text: "# to maximum Life", min: 100, kinds: ["explicit", "desecrated"] }, LIFE_PCT, DEFENCES] }] },
+      floor: { type: t, rarity: "rare", counts: [{ min: 1, mods: [{ text: LV, min: 4, kinds: ["explicit", "fractured"] }] }, { min: 1, mods: [{ text: "# to Spirit", min: 38 }] }] },
+      goodChance: 1 / 15,
       sellLow: true,
       methods: [
         {
@@ -542,21 +554,24 @@ function amulets() {
     const LV = `# to Level of all ${kind} Skills`;
     const after = [
       { label: "Chaos Orb until T3+ spirit (38+)", cost: [["Chaos Orb", 1]], chance: 1400 / 173650 },
-      { label: "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)", cost: [["Greater Exalted Orb", 1], ["Omen of Greater Exaltation", 1]], chance: 1 },
+      { label: "Perfect Essence of Enhancement + Omen of Dextral Crystallisation (20–30% global defences)", cost: [["Perfect Essence of Enhancement", 1], ["Omen of Dextral Crystallisation", 1]], chance: 1, est: true },
+      { label: "Greater Exalted Orb + Omens of Dextral and Greater Exaltation (suffixes)", cost: [["Greater Exalted Orb", 1], ["Omen of Dextral Exaltation", 1], ["Omen of Greater Exaltation", 1]], chance: 1 },
     ];
     return {
       id: `p2-amulet2-${kind.toLowerCase()}-${slug(t)}`, name: `${t}: +2 ${kind} with spirit (cheaper)`, category: "Amulet", group: "Gear", tier: "$$", phases: ["v1", "mid", "late"],
       source: "The owner's +4 craft, cheaper version",
-      summary: "Like the +4 row but from a fractured +2, without Breach and catalysts (+2 can't reach +3).",
+      summary: "Like the +4 row but from a fractured +2, without Breach and catalysts (+2 can't reach +3). Good result about 1 in 20; the rest sell for the floor.",
       steps: [
         `${t}, item level 60+, with +2 ${kind}: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.`,
         "Chaos Orb until T3+ spirit (1 in 124).",
-        // EssenceGlobalDefences1 is a prefix (RePoE), like spirit; the omen makes the essence take a suffix (poe2db). Not in
-        // the cost: the sell search doesn't ask for the mod. The owner did it without the omen (23 Dec 2026).
-        "Optional: Perfect Essence of Enhancement (20–30% global defences) with Omen of Dextral Crystallisation, so it removes a suffix and never the spirit. Needs an open prefix and a loose suffix.",
-        "Greater Exalted Orb + Omen of Greater Exaltation.",
+        // EssenceGlobalDefences1 is a prefix (RePoE), like spirit; the omen makes the essence take a suffix (poe2db).
+        // The owner did it without the omen (23 Dec 2026).
+        "Perfect Essence of Enhancement (20–30% global defences) with Omen of Dextral Crystallisation, so it removes a suffix and never the spirit. Needs an open prefix and a loose suffix.",
+        "Greater Exalted Orb with Omens of Dextral and Greater Exaltation: hope for resistances.",
       ],
-      sell: { type: t, rarity: "rare", counts: [{ min: 1, mods: [{ text: LV, min: 2, max: 2, kinds: ["explicit", "fractured"] }] }, { min: 1, mods: [{ text: "# to Spirit", min: 38 }] }] },
+      sell: { type: t, rarity: "rare", mods: RES, counts: [{ min: 1, mods: [{ text: LV, min: 2, max: 2, kinds: ["explicit", "fractured"] }] }, SPIRIT, { min: 1, mods: [LIFE_PCT, DEFENCES] }] },
+      floor: { type: t, rarity: "rare", counts: [{ min: 1, mods: [{ text: LV, min: 2, max: 2, kinds: ["explicit", "fractured"] }] }, { min: 1, mods: [{ text: "# to Spirit", min: 38 }] }] },
+      goodChance: 1 / 20,
       sellLow: true,
       methods: [
         {

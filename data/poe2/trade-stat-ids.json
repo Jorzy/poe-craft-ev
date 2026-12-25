@@ -1,8 +1,10 @@
 {
+ "crafted::#% increased Global Armour, Evasion and Energy Shield": "crafted.stat_1177404658",
  "desecrated::# to Armour (Local)": "desecrated.stat_3484657501",
  "desecrated::# to maximum Life": "desecrated.stat_3299347043",
  "desecrated::# to Spirit": "desecrated.stat_3981240776",
  "desecrated::#% increased Armour (Local)": "desecrated.stat_1062208444",
+ "desecrated::#% increased maximum Life": "desecrated.stat_983749596",
  "explicit::# to Armour (Local)": "explicit.stat_3484657501",
  "explicit::# to Level of all Chaos Spell Skills": "explicit.stat_4226189338",
  "explicit::# to Level of all Cold Spell Skills": "explicit.stat_2254480358",
@@ -24,6 +26,7 @@
  "explicit::#% increased Critical Hit Chance (Local)": "explicit.stat_2375316951",
  "explicit::#% increased Energy Shield": "explicit.stat_4015621042",
  "explicit::#% increased Evasion Rating (Local)": "explicit.stat_124859000",
+ "explicit::#% increased Global Armour, Evasion and Energy Shield": "explicit.stat_1177404658",
  "explicit::#% increased maximum Life": "explicit.stat_983749596",
  "explicit::#% increased Movement Speed": "explicit.stat_2250533757",
  "explicit::#% increased Physical Damage": "explicit.stat_1509134228",

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T23:26:38.273Z",
+ "generatedAt": "2026-12-25T19:15:32.853Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -1492,7 +1492,7 @@
     "late"
    ],
    "source": "The owner's endgame craft; Mobalytics +4 Spells and Spirit guide",
-   "summary": "Fractured +3, 40% max quality from Essence of the Breach, then Sibilant Catalysts: at 34% the +3 shows as +4.",
+   "summary": "Fractured +3, 40% max quality from Essence of the Breach, then Sibilant Catalysts: at 34% the +3 shows as +4. Good result about 1 in 15; the rest sell for the floor.",
    "steps": [
     "Solar Amulet, item level 82 (75+ works) with +3 Spell: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.",
     "Annul to one removable mod, then Essence of the Breach.",
@@ -1502,6 +1502,75 @@
     "Sibilant Catalysts to 34%+ caster quality."
    ],
    "sell": {
+    "type": "Solar Amulet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Level of all Spell Skills",
+        "min": 4,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Spirit",
+        "min": 38,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to maximum Life",
+        "min": 100,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       },
+       {
+        "text": "#% increased maximum Life",
+        "min": 5,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       },
+       {
+        "text": "#% increased Global Armour, Evasion and Energy Shield",
+        "min": 20,
+        "kinds": [
+         "explicit",
+         "crafted"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "floor": {
     "type": "Solar Amulet",
     "rarity": "rare",
     "counts": [
@@ -1527,9 +1596,9 @@
        }
       ]
      }
-    ],
-    "anyKind": []
+    ]
    },
+   "goodChance": 0.06666666666666667,
    "sellLow": true,
    "methods": [
     {
@@ -1761,14 +1830,76 @@
     "late"
    ],
    "source": "The owner's +4 craft, cheaper version",
-   "summary": "Like the +4 row but from a fractured +2, without Breach and catalysts (+2 can't reach +3).",
+   "summary": "Like the +4 row but from a fractured +2, without Breach and catalysts (+2 can't reach +3). Good result about 1 in 20; the rest sell for the floor.",
    "steps": [
     "Solar Amulet, item level 60+, with +2 Spell: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.",
     "Chaos Orb until T3+ spirit (1 in 124).",
-    "Optional: Perfect Essence of Enhancement (20–30% global defences) with Omen of Dextral Crystallisation, so it removes a suffix and never the spirit. Needs an open prefix and a loose suffix.",
-    "Greater Exalted Orb + Omen of Greater Exaltation."
+    "Perfect Essence of Enhancement (20–30% global defences) with Omen of Dextral Crystallisation, so it removes a suffix and never the spirit. Needs an open prefix and a loose suffix.",
+    "Greater Exalted Orb with Omens of Dextral and Greater Exaltation: hope for resistances."
    ],
    "sell": {
+    "type": "Solar Amulet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Level of all Spell Skills",
+        "min": 2,
+        "max": 2,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Spirit",
+        "min": 38,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased maximum Life",
+        "min": 5,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       },
+       {
+        "text": "#% increased Global Armour, Evasion and Energy Shield",
+        "min": 20,
+        "kinds": [
+         "explicit",
+         "crafted"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "floor": {
     "type": "Solar Amulet",
     "rarity": "rare",
     "counts": [
@@ -1795,9 +1926,9 @@
        }
       ]
      }
-    ],
-    "anyKind": []
+    ]
    },
+   "goodChance": 0.05,
    "sellLow": true,
    "methods": [
     {
@@ -1849,10 +1980,29 @@
        "chance": 0.00806219406852865
       },
       {
-       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "label": "Perfect Essence of Enhancement + Omen of Dextral Crystallisation (20–30% global defences)",
+       "cost": [
+        [
+         "Perfect Essence of Enhancement",
+         1
+        ],
+        [
+         "Omen of Dextral Crystallisation",
+         1
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      },
+      {
+       "label": "Greater Exalted Orb + Omens of Dextral and Greater Exaltation (suffixes)",
        "cost": [
         [
          "Greater Exalted Orb",
+         1
+        ],
+        [
+         "Omen of Dextral Exaltation",
          1
         ],
         [
@@ -1904,10 +2054,29 @@
        "chance": 0.00806219406852865
       },
       {
-       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "label": "Perfect Essence of Enhancement + Omen of Dextral Crystallisation (20–30% global defences)",
+       "cost": [
+        [
+         "Perfect Essence of Enhancement",
+         1
+        ],
+        [
+         "Omen of Dextral Crystallisation",
+         1
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      },
+      {
+       "label": "Greater Exalted Orb + Omens of Dextral and Greater Exaltation (suffixes)",
        "cost": [
         [
          "Greater Exalted Orb",
+         1
+        ],
+        [
+         "Omen of Dextral Exaltation",
          1
         ],
         [
@@ -1931,7 +2100,7 @@
     "late"
    ],
    "source": "The owner's endgame craft; Mobalytics +4 Spells and Spirit guide",
-   "summary": "Fractured +3, 40% max quality from Essence of the Breach, then Sibilant Catalysts: at 34% the +3 shows as +4.",
+   "summary": "Fractured +3, 40% max quality from Essence of the Breach, then Sibilant Catalysts: at 34% the +3 shows as +4. Good result about 1 in 15; the rest sell for the floor.",
    "steps": [
     "Gold Amulet, item level 82 (75+ works) with +3 Spell: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.",
     "Annul to one removable mod, then Essence of the Breach.",
@@ -1941,6 +2110,75 @@
     "Sibilant Catalysts to 34%+ caster quality."
    ],
    "sell": {
+    "type": "Gold Amulet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Level of all Spell Skills",
+        "min": 4,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Spirit",
+        "min": 38,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to maximum Life",
+        "min": 100,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       },
+       {
+        "text": "#% increased maximum Life",
+        "min": 5,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       },
+       {
+        "text": "#% increased Global Armour, Evasion and Energy Shield",
+        "min": 20,
+        "kinds": [
+         "explicit",
+         "crafted"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "floor": {
     "type": "Gold Amulet",
     "rarity": "rare",
     "counts": [
@@ -1966,9 +2204,9 @@
        }
       ]
      }
-    ],
-    "anyKind": []
+    ]
    },
+   "goodChance": 0.06666666666666667,
    "sellLow": true,
    "methods": [
     {
@@ -2200,14 +2438,76 @@
     "late"
    ],
    "source": "The owner's +4 craft, cheaper version",
-   "summary": "Like the +4 row but from a fractured +2, without Breach and catalysts (+2 can't reach +3).",
+   "summary": "Like the +4 row but from a fractured +2, without Breach and catalysts (+2 can't reach +3). Good result about 1 in 20; the rest sell for the floor.",
    "steps": [
     "Gold Amulet, item level 60+, with +2 Spell: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.",
     "Chaos Orb until T3+ spirit (1 in 124).",
-    "Optional: Perfect Essence of Enhancement (20–30% global defences) with Omen of Dextral Crystallisation, so it removes a suffix and never the spirit. Needs an open prefix and a loose suffix.",
-    "Greater Exalted Orb + Omen of Greater Exaltation."
+    "Perfect Essence of Enhancement (20–30% global defences) with Omen of Dextral Crystallisation, so it removes a suffix and never the spirit. Needs an open prefix and a loose suffix.",
+    "Greater Exalted Orb with Omens of Dextral and Greater Exaltation: hope for resistances."
    ],
    "sell": {
+    "type": "Gold Amulet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Level of all Spell Skills",
+        "min": 2,
+        "max": 2,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Spirit",
+        "min": 38,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased maximum Life",
+        "min": 5,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       },
+       {
+        "text": "#% increased Global Armour, Evasion and Energy Shield",
+        "min": 20,
+        "kinds": [
+         "explicit",
+         "crafted"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "floor": {
     "type": "Gold Amulet",
     "rarity": "rare",
     "counts": [
@@ -2234,9 +2534,9 @@
        }
       ]
      }
-    ],
-    "anyKind": []
+    ]
    },
+   "goodChance": 0.05,
    "sellLow": true,
    "methods": [
     {
@@ -2288,10 +2588,29 @@
        "chance": 0.00806219406852865
       },
       {
-       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "label": "Perfect Essence of Enhancement + Omen of Dextral Crystallisation (20–30% global defences)",
+       "cost": [
+        [
+         "Perfect Essence of Enhancement",
+         1
+        ],
+        [
+         "Omen of Dextral Crystallisation",
+         1
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      },
+      {
+       "label": "Greater Exalted Orb + Omens of Dextral and Greater Exaltation (suffixes)",
        "cost": [
         [
          "Greater Exalted Orb",
+         1
+        ],
+        [
+         "Omen of Dextral Exaltation",
          1
         ],
         [
@@ -2343,10 +2662,29 @@
        "chance": 0.00806219406852865
       },
       {
-       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "label": "Perfect Essence of Enhancement + Omen of Dextral Crystallisation (20–30% global defences)",
+       "cost": [
+        [
+         "Perfect Essence of Enhancement",
+         1
+        ],
+        [
+         "Omen of Dextral Crystallisation",
+         1
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      },
+      {
+       "label": "Greater Exalted Orb + Omens of Dextral and Greater Exaltation (suffixes)",
        "cost": [
         [
          "Greater Exalted Orb",
+         1
+        ],
+        [
+         "Omen of Dextral Exaltation",
          1
         ],
         [
@@ -2370,7 +2708,7 @@
     "late"
    ],
    "source": "The owner's endgame craft; Mobalytics +4 Spells and Spirit guide",
-   "summary": "Fractured +3, 40% max quality from Essence of the Breach, then Sibilant Catalysts: at 34% the +3 shows as +4.",
+   "summary": "Fractured +3, 40% max quality from Essence of the Breach, then Sibilant Catalysts: at 34% the +3 shows as +4. Good result about 1 in 15; the rest sell for the floor.",
    "steps": [
     "Stellar Amulet, item level 82 (75+ works) with +3 Spell: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.",
     "Annul to one removable mod, then Essence of the Breach.",
@@ -2380,6 +2718,75 @@
     "Sibilant Catalysts to 34%+ caster quality."
    ],
    "sell": {
+    "type": "Stellar Amulet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Level of all Spell Skills",
+        "min": 4,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Spirit",
+        "min": 38,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to maximum Life",
+        "min": 100,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       },
+       {
+        "text": "#% increased maximum Life",
+        "min": 5,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       },
+       {
+        "text": "#% increased Global Armour, Evasion and Energy Shield",
+        "min": 20,
+        "kinds": [
+         "explicit",
+         "crafted"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "floor": {
     "type": "Stellar Amulet",
     "rarity": "rare",
     "counts": [
@@ -2405,9 +2812,9 @@
        }
       ]
      }
-    ],
-    "anyKind": []
+    ]
    },
+   "goodChance": 0.06666666666666667,
    "sellLow": true,
    "methods": [
     {
@@ -2639,14 +3046,76 @@
     "late"
    ],
    "source": "The owner's +4 craft, cheaper version",
-   "summary": "Like the +4 row but from a fractured +2, without Breach and catalysts (+2 can't reach +3).",
+   "summary": "Like the +4 row but from a fractured +2, without Breach and catalysts (+2 can't reach +3). Good result about 1 in 20; the rest sell for the floor.",
    "steps": [
     "Stellar Amulet, item level 60+, with +2 Spell: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.",
     "Chaos Orb until T3+ spirit (1 in 124).",
-    "Optional: Perfect Essence of Enhancement (20–30% global defences) with Omen of Dextral Crystallisation, so it removes a suffix and never the spirit. Needs an open prefix and a loose suffix.",
-    "Greater Exalted Orb + Omen of Greater Exaltation."
+    "Perfect Essence of Enhancement (20–30% global defences) with Omen of Dextral Crystallisation, so it removes a suffix and never the spirit. Needs an open prefix and a loose suffix.",
+    "Greater Exalted Orb with Omens of Dextral and Greater Exaltation: hope for resistances."
    ],
    "sell": {
+    "type": "Stellar Amulet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Level of all Spell Skills",
+        "min": 2,
+        "max": 2,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Spirit",
+        "min": 38,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased maximum Life",
+        "min": 5,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       },
+       {
+        "text": "#% increased Global Armour, Evasion and Energy Shield",
+        "min": 20,
+        "kinds": [
+         "explicit",
+         "crafted"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "floor": {
     "type": "Stellar Amulet",
     "rarity": "rare",
     "counts": [
@@ -2673,9 +3142,9 @@
        }
       ]
      }
-    ],
-    "anyKind": []
+    ]
    },
+   "goodChance": 0.05,
    "sellLow": true,
    "methods": [
     {
@@ -2727,10 +3196,29 @@
        "chance": 0.00806219406852865
       },
       {
-       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "label": "Perfect Essence of Enhancement + Omen of Dextral Crystallisation (20–30% global defences)",
+       "cost": [
+        [
+         "Perfect Essence of Enhancement",
+         1
+        ],
+        [
+         "Omen of Dextral Crystallisation",
+         1
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      },
+      {
+       "label": "Greater Exalted Orb + Omens of Dextral and Greater Exaltation (suffixes)",
        "cost": [
         [
          "Greater Exalted Orb",
+         1
+        ],
+        [
+         "Omen of Dextral Exaltation",
          1
         ],
         [
@@ -2782,10 +3270,29 @@
        "chance": 0.00806219406852865
       },
       {
-       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "label": "Perfect Essence of Enhancement + Omen of Dextral Crystallisation (20–30% global defences)",
+       "cost": [
+        [
+         "Perfect Essence of Enhancement",
+         1
+        ],
+        [
+         "Omen of Dextral Crystallisation",
+         1
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      },
+      {
+       "label": "Greater Exalted Orb + Omens of Dextral and Greater Exaltation (suffixes)",
        "cost": [
         [
          "Greater Exalted Orb",
+         1
+        ],
+        [
+         "Omen of Dextral Exaltation",
          1
         ],
         [
@@ -2809,7 +3316,7 @@
     "late"
    ],
    "source": "The owner's endgame craft; Mobalytics +4 Spells and Spirit guide",
-   "summary": "Fractured +3, 40% max quality from Essence of the Breach, then Reaver Catalysts: at 34% the +3 shows as +4.",
+   "summary": "Fractured +3, 40% max quality from Essence of the Breach, then Reaver Catalysts: at 34% the +3 shows as +4. Good result about 1 in 15; the rest sell for the floor.",
    "steps": [
     "Solar Amulet, item level 82 (75+ works) with +3 Melee: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.",
     "Annul to one removable mod, then Essence of the Breach.",
@@ -2819,6 +3326,75 @@
     "Reaver Catalysts to 34%+ attack quality."
    ],
    "sell": {
+    "type": "Solar Amulet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Level of all Melee Skills",
+        "min": 4,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Spirit",
+        "min": 38,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to maximum Life",
+        "min": 100,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       },
+       {
+        "text": "#% increased maximum Life",
+        "min": 5,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       },
+       {
+        "text": "#% increased Global Armour, Evasion and Energy Shield",
+        "min": 20,
+        "kinds": [
+         "explicit",
+         "crafted"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "floor": {
     "type": "Solar Amulet",
     "rarity": "rare",
     "counts": [
@@ -2844,9 +3420,9 @@
        }
       ]
      }
-    ],
-    "anyKind": []
+    ]
    },
+   "goodChance": 0.06666666666666667,
    "sellLow": true,
    "methods": [
     {
@@ -3078,14 +3654,76 @@
     "late"
    ],
    "source": "The owner's +4 craft, cheaper version",
-   "summary": "Like the +4 row but from a fractured +2, without Breach and catalysts (+2 can't reach +3).",
+   "summary": "Like the +4 row but from a fractured +2, without Breach and catalysts (+2 can't reach +3). Good result about 1 in 20; the rest sell for the floor.",
    "steps": [
     "Solar Amulet, item level 60+, with +2 Melee: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.",
     "Chaos Orb until T3+ spirit (1 in 124).",
-    "Optional: Perfect Essence of Enhancement (20–30% global defences) with Omen of Dextral Crystallisation, so it removes a suffix and never the spirit. Needs an open prefix and a loose suffix.",
-    "Greater Exalted Orb + Omen of Greater Exaltation."
+    "Perfect Essence of Enhancement (20–30% global defences) with Omen of Dextral Crystallisation, so it removes a suffix and never the spirit. Needs an open prefix and a loose suffix.",
+    "Greater Exalted Orb with Omens of Dextral and Greater Exaltation: hope for resistances."
    ],
    "sell": {
+    "type": "Solar Amulet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Level of all Melee Skills",
+        "min": 2,
+        "max": 2,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Spirit",
+        "min": 38,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased maximum Life",
+        "min": 5,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       },
+       {
+        "text": "#% increased Global Armour, Evasion and Energy Shield",
+        "min": 20,
+        "kinds": [
+         "explicit",
+         "crafted"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "floor": {
     "type": "Solar Amulet",
     "rarity": "rare",
     "counts": [
@@ -3112,9 +3750,9 @@
        }
       ]
      }
-    ],
-    "anyKind": []
+    ]
    },
+   "goodChance": 0.05,
    "sellLow": true,
    "methods": [
     {
@@ -3166,10 +3804,29 @@
        "chance": 0.00806219406852865
       },
       {
-       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "label": "Perfect Essence of Enhancement + Omen of Dextral Crystallisation (20–30% global defences)",
+       "cost": [
+        [
+         "Perfect Essence of Enhancement",
+         1
+        ],
+        [
+         "Omen of Dextral Crystallisation",
+         1
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      },
+      {
+       "label": "Greater Exalted Orb + Omens of Dextral and Greater Exaltation (suffixes)",
        "cost": [
         [
          "Greater Exalted Orb",
+         1
+        ],
+        [
+         "Omen of Dextral Exaltation",
          1
         ],
         [
@@ -3221,10 +3878,29 @@
        "chance": 0.00806219406852865
       },
       {
-       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "label": "Perfect Essence of Enhancement + Omen of Dextral Crystallisation (20–30% global defences)",
+       "cost": [
+        [
+         "Perfect Essence of Enhancement",
+         1
+        ],
+        [
+         "Omen of Dextral Crystallisation",
+         1
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      },
+      {
+       "label": "Greater Exalted Orb + Omens of Dextral and Greater Exaltation (suffixes)",
        "cost": [
         [
          "Greater Exalted Orb",
+         1
+        ],
+        [
+         "Omen of Dextral Exaltation",
          1
         ],
         [
@@ -3248,7 +3924,7 @@
     "late"
    ],
    "source": "The owner's endgame craft; Mobalytics +4 Spells and Spirit guide",
-   "summary": "Fractured +3, 40% max quality from Essence of the Breach, then Reaver Catalysts: at 34% the +3 shows as +4.",
+   "summary": "Fractured +3, 40% max quality from Essence of the Breach, then Reaver Catalysts: at 34% the +3 shows as +4. Good result about 1 in 15; the rest sell for the floor.",
    "steps": [
     "Gold Amulet, item level 82 (75+ works) with +3 Melee: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.",
     "Annul to one removable mod, then Essence of the Breach.",
@@ -3258,6 +3934,75 @@
     "Reaver Catalysts to 34%+ attack quality."
    ],
    "sell": {
+    "type": "Gold Amulet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Level of all Melee Skills",
+        "min": 4,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Spirit",
+        "min": 38,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to maximum Life",
+        "min": 100,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       },
+       {
+        "text": "#% increased maximum Life",
+        "min": 5,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       },
+       {
+        "text": "#% increased Global Armour, Evasion and Energy Shield",
+        "min": 20,
+        "kinds": [
+         "explicit",
+         "crafted"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "floor": {
     "type": "Gold Amulet",
     "rarity": "rare",
     "counts": [
@@ -3283,9 +4028,9 @@
        }
       ]
      }
-    ],
-    "anyKind": []
+    ]
    },
+   "goodChance": 0.06666666666666667,
    "sellLow": true,
    "methods": [
     {
@@ -3517,14 +4262,76 @@
     "late"
    ],
    "source": "The owner's +4 craft, cheaper version",
-   "summary": "Like the +4 row but from a fractured +2, without Breach and catalysts (+2 can't reach +3).",
+   "summary": "Like the +4 row but from a fractured +2, without Breach and catalysts (+2 can't reach +3). Good result about 1 in 20; the rest sell for the floor.",
    "steps": [
     "Gold Amulet, item level 60+, with +2 Melee: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.",
     "Chaos Orb until T3+ spirit (1 in 124).",
-    "Optional: Perfect Essence of Enhancement (20–30% global defences) with Omen of Dextral Crystallisation, so it removes a suffix and never the spirit. Needs an open prefix and a loose suffix.",
-    "Greater Exalted Orb + Omen of Greater Exaltation."
+    "Perfect Essence of Enhancement (20–30% global defences) with Omen of Dextral Crystallisation, so it removes a suffix and never the spirit. Needs an open prefix and a loose suffix.",
+    "Greater Exalted Orb with Omens of Dextral and Greater Exaltation: hope for resistances."
    ],
    "sell": {
+    "type": "Gold Amulet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Level of all Melee Skills",
+        "min": 2,
+        "max": 2,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Spirit",
+        "min": 38,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased maximum Life",
+        "min": 5,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       },
+       {
+        "text": "#% increased Global Armour, Evasion and Energy Shield",
+        "min": 20,
+        "kinds": [
+         "explicit",
+         "crafted"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "floor": {
     "type": "Gold Amulet",
     "rarity": "rare",
     "counts": [
@@ -3551,9 +4358,9 @@
        }
       ]
      }
-    ],
-    "anyKind": []
+    ]
    },
+   "goodChance": 0.05,
    "sellLow": true,
    "methods": [
     {
@@ -3605,10 +4412,29 @@
        "chance": 0.00806219406852865
       },
       {
-       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "label": "Perfect Essence of Enhancement + Omen of Dextral Crystallisation (20–30% global defences)",
+       "cost": [
+        [
+         "Perfect Essence of Enhancement",
+         1
+        ],
+        [
+         "Omen of Dextral Crystallisation",
+         1
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      },
+      {
+       "label": "Greater Exalted Orb + Omens of Dextral and Greater Exaltation (suffixes)",
        "cost": [
         [
          "Greater Exalted Orb",
+         1
+        ],
+        [
+         "Omen of Dextral Exaltation",
          1
         ],
         [
@@ -3660,10 +4486,29 @@
        "chance": 0.00806219406852865
       },
       {
-       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "label": "Perfect Essence of Enhancement + Omen of Dextral Crystallisation (20–30% global defences)",
+       "cost": [
+        [
+         "Perfect Essence of Enhancement",
+         1
+        ],
+        [
+         "Omen of Dextral Crystallisation",
+         1
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      },
+      {
+       "label": "Greater Exalted Orb + Omens of Dextral and Greater Exaltation (suffixes)",
        "cost": [
         [
          "Greater Exalted Orb",
+         1
+        ],
+        [
+         "Omen of Dextral Exaltation",
          1
         ],
         [
@@ -3687,7 +4532,7 @@
     "late"
    ],
    "source": "The owner's endgame craft; Mobalytics +4 Spells and Spirit guide",
-   "summary": "Fractured +3, 40% max quality from Essence of the Breach, then Reaver Catalysts: at 34% the +3 shows as +4.",
+   "summary": "Fractured +3, 40% max quality from Essence of the Breach, then Reaver Catalysts: at 34% the +3 shows as +4. Good result about 1 in 15; the rest sell for the floor.",
    "steps": [
     "Stellar Amulet, item level 82 (75+ works) with +3 Melee: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.",
     "Annul to one removable mod, then Essence of the Breach.",
@@ -3697,6 +4542,75 @@
     "Reaver Catalysts to 34%+ attack quality."
    ],
    "sell": {
+    "type": "Stellar Amulet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Level of all Melee Skills",
+        "min": 4,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Spirit",
+        "min": 38,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to maximum Life",
+        "min": 100,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       },
+       {
+        "text": "#% increased maximum Life",
+        "min": 5,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       },
+       {
+        "text": "#% increased Global Armour, Evasion and Energy Shield",
+        "min": 20,
+        "kinds": [
+         "explicit",
+         "crafted"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "floor": {
     "type": "Stellar Amulet",
     "rarity": "rare",
     "counts": [
@@ -3722,9 +4636,9 @@
        }
       ]
      }
-    ],
-    "anyKind": []
+    ]
    },
+   "goodChance": 0.06666666666666667,
    "sellLow": true,
    "methods": [
     {
@@ -3956,14 +4870,76 @@
     "late"
    ],
    "source": "The owner's +4 craft, cheaper version",
-   "summary": "Like the +4 row but from a fractured +2, without Breach and catalysts (+2 can't reach +3).",
+   "summary": "Like the +4 row but from a fractured +2, without Breach and catalysts (+2 can't reach +3). Good result about 1 in 20; the rest sell for the floor.",
    "steps": [
     "Stellar Amulet, item level 60+, with +2 Melee: fill to exactly 4 mods and Fracturing Orb (1 in 4), or buy it fractured.",
     "Chaos Orb until T3+ spirit (1 in 124).",
-    "Optional: Perfect Essence of Enhancement (20–30% global defences) with Omen of Dextral Crystallisation, so it removes a suffix and never the spirit. Needs an open prefix and a loose suffix.",
-    "Greater Exalted Orb + Omen of Greater Exaltation."
+    "Perfect Essence of Enhancement (20–30% global defences) with Omen of Dextral Crystallisation, so it removes a suffix and never the spirit. Needs an open prefix and a loose suffix.",
+    "Greater Exalted Orb with Omens of Dextral and Greater Exaltation: hope for resistances."
    ],
    "sell": {
+    "type": "Stellar Amulet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Level of all Melee Skills",
+        "min": 2,
+        "max": 2,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Spirit",
+        "min": 38,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased maximum Life",
+        "min": 5,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       },
+       {
+        "text": "#% increased Global Armour, Evasion and Energy Shield",
+        "min": 20,
+        "kinds": [
+         "explicit",
+         "crafted"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "floor": {
     "type": "Stellar Amulet",
     "rarity": "rare",
     "counts": [
@@ -3990,9 +4966,9 @@
        }
       ]
      }
-    ],
-    "anyKind": []
+    ]
    },
+   "goodChance": 0.05,
    "sellLow": true,
    "methods": [
     {
@@ -4044,10 +5020,29 @@
        "chance": 0.00806219406852865
       },
       {
-       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "label": "Perfect Essence of Enhancement + Omen of Dextral Crystallisation (20–30% global defences)",
+       "cost": [
+        [
+         "Perfect Essence of Enhancement",
+         1
+        ],
+        [
+         "Omen of Dextral Crystallisation",
+         1
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      },
+      {
+       "label": "Greater Exalted Orb + Omens of Dextral and Greater Exaltation (suffixes)",
        "cost": [
         [
          "Greater Exalted Orb",
+         1
+        ],
+        [
+         "Omen of Dextral Exaltation",
          1
         ],
         [
@@ -4099,10 +5094,29 @@
        "chance": 0.00806219406852865
       },
       {
-       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "label": "Perfect Essence of Enhancement + Omen of Dextral Crystallisation (20–30% global defences)",
+       "cost": [
+        [
+         "Perfect Essence of Enhancement",
+         1
+        ],
+        [
+         "Omen of Dextral Crystallisation",
+         1
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      },
+      {
+       "label": "Greater Exalted Orb + Omens of Dextral and Greater Exaltation (suffixes)",
        "cost": [
         [
          "Greater Exalted Orb",
+         1
+        ],
+        [
+         "Omen of Dextral Exaltation",
          1
         ],
         [

@@ -438,7 +438,8 @@ function forge() {
 // FRACTURED; one Bloodmark per item (showgamer.com Bloodmark list, 14 Dec 2026). Wands and staves have 3:
 // Physical Spell Hits inflict Bleeding / Trigger Elemental Discharge when you Consume Ignite / Trigger Accelerated
 // Growth when you Drench – 1 in 3 if equal, but the owner got 1 hit in 11 on 26 Dec 2026 after a
-// feeling of ~1 in 4 before: 1 in 6 is used, a guess between the two until more tries are counted. Bought +levels wands break even at ~1 in 12.
+// feeling of ~1 in 4 before: 1 in 6 is used, a guess between the two until more tries are counted.
+// All 10 misses were Physical Spell Hits inflict Bleeding, none Accelerated Growth: weighted, like rings and belts. Bought +levels wands break even at ~1 in 12.
 // Sold MAGIC, so the buyer can keep crafting (the owner): +levels prefix + the fractured Bloodforged suffix. They sell
 // slowly but they sell (the owner).
 // Perfect Orb of Augmentation: minimum modifier level 70 (poe2db). On a wand (Craft of Exile weights, class Wand) that
@@ -449,17 +450,19 @@ function forge() {
 // The Bloodforged mods are explicit/fractured stats on trade (stat_2083919829 for Elemental Discharge, list of 22 Dec).
 function bloodvial() {
   const ED = "Trigger Elemental Discharge when you Consume Ignite";
+  // +4 of one element or +3 to all; +3 / +2 aren't good enough (the owner, 26 Dec 2026)
   const LEVELS = { min: 1, mods: [
-    { text: "# to Level of all Spell Skills", min: 2, kinds: ["explicit"] },
-    ...["Fire", "Cold", "Lightning"].map((e) => ({ text: `# to Level of all ${e} Spell Skills`, min: 3, kinds: ["explicit"] })),
+    { text: "# to Level of all Spell Skills", min: 3, kinds: ["explicit"] },
+    ...["Fire", "Cold", "Lightning"].map((e) => ({ text: `# to Level of all ${e} Spell Skills`, min: 4, kinds: ["explicit"] })),
   ] };
   const KOMAKI = { label: "Bloodvial of Komaki + Reforging Bench: Elemental Discharge ~1 in 6", cost: [["Bloodvial of Komaki", 1]], chance: 1 / 6, restart: true, est: true };
   return [{
     id: "p2-blood-wand-ed", name: "Dueling Wand: +levels + Bloodforged Elemental Discharge (magic)", category: "Weapon", group: "Gear", tier: "$$", phases: ["mid", "late"],
     source: "The owner's idea (21 Dec 2026)",
+    needs: ["Wand: +4 fire/cold/lightning or +3 all spells"],
     summary: "Bloodvial of Komaki turns a suffix into Elemental Discharge about 1 time in 6 (from the owner's tries). Sold magic; sells slowly.",
     steps: [
-      "Buy a magic Dueling Wand with +levels and a suffix – or an item level 75–79 one with only a suffix, then Perfect Orb of Augmentation until +4 fire/cold/lightning (~32%).",
+      "Buy a magic Dueling Wand with +4 fire/cold/lightning or +3 all spells and a suffix – or an item level 75–79 one with only a suffix, then Perfect Orb of Augmentation until +4 fire/cold/lightning (~32%).",
       "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
       "Hit (~1 in 6): sell it magic. Miss: start over.",
     ],
@@ -468,7 +471,7 @@ function bloodvial() {
     methods: [
       {
         id: "buy-levels", name: "Buy +levels, then Komaki",
-        base: { trade: { type: "Dueling Wand", rarity: "magic", fractured: false, ilvl: [65], counts: [LEVELS], mods: [{ id: "pseudo.pseudo_number_of_suffix_mods", text: "# suffix", min: 1 }] }, note: "Magic Dueling Wand with +3/+4 element spells or +2/+3 all spells and a suffix (trade, 2nd cheapest)" },
+        base: { trade: { type: "Dueling Wand", rarity: "magic", fractured: false, ilvl: [65], counts: [LEVELS], mods: [{ id: "pseudo.pseudo_number_of_suffix_mods", text: "# suffix", min: 1 }] }, note: "Magic Dueling Wand with +4 fire/cold/lightning or +3 all spells and a suffix (trade, 2nd cheapest)" },
         stages: [KOMAKI],
       },
       {
@@ -504,7 +507,7 @@ function bloodforged() {
   const skill = (s) => [`Grants Skill: ${s}`, s];
   const MACE = [SPLASH, ["Impales # time on Hit with Slam Skills", "Slams Impale"], CRATER, STONE];
   const SWORD = [SPLASH, CHUNKS, BLADE];
-  const CASTER = [["Physical Spell Hits inflict Bleeding", "Physical Spells Bleed"], ["Trigger Elemental Discharge when you Consume Ignite", "Elemental Discharge", , 1 / 6], ["Trigger Accelerated Growth when you Drench an enemy", "Accelerated Growth"]];
+  const CASTER = [["Physical Spell Hits inflict Bleeding", "Physical Spells Bleed", , 0.8], ["Trigger Elemental Discharge when you Consume Ignite", "Elemental Discharge", , 1 / 6], ["Trigger Accelerated Growth when you Drench an enemy", "Accelerated Growth", , 1 / 30]];
   // [name, slot, trade category, vial, pool size, mods]
   const POOLS = [
     ["Bow", "Bow", "weapon.bow", K, 4, [["#% chance to Poison on Hit with Attacks", "Always Poison", 100], ["#% chance to gain Nature's Archon when your Plants Overgrow", "Nature's Archon"], ["Repeatable Attacks have #% chance to Repeat an additional time", "Attacks Repeat"], PUSTULE]],

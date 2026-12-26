@@ -510,6 +510,8 @@ function amulets() {
   const RES = [{ id: "pseudo.pseudo_total_elemental_resistance", text: "+#% total Elemental Resistance", min: 60 }];
   const LIFE_PCT = { text: "#% increased maximum Life", min: 5, kinds: ["explicit", "desecrated"] };
   const DEFENCES = { text: "#% increased Global Armour, Evasion and Energy Shield", min: 20, kinds: ["explicit", "crafted"] };
+  // +4 leaves global defences out: no essence there, and with them (11 filters) GGG answered "Query is too complex"
+  // on every try, 25–26 Dec 2026; 9 filters pass.
   const kinds = [["Spell", "Sibilant Catalyst", "caster"], ["Melee", "Reaver Catalyst", "attack"]];
   const plus4 = ([kind, catalyst, tag], t) => {
     const LV = `# to Level of all ${kind} Skills`;
@@ -532,7 +534,7 @@ function amulets() {
         "Desecrate the last prefix (Preserved Collarbone).",
         `${catalyst}s to 34%+ ${tag} quality.`,
       ],
-      sell: { type: t, rarity: "rare", mods: RES, counts: [{ min: 1, mods: [{ text: LV, min: 4, kinds: ["explicit", "fractured"] }] }, SPIRIT, { min: 1, mods: [{ text: "# to maximum Life", min: 100, kinds: ["explicit", "desecrated"] }, LIFE_PCT, DEFENCES] }] },
+      sell: { type: t, rarity: "rare", mods: RES, counts: [{ min: 1, mods: [{ text: LV, min: 4, kinds: ["explicit", "fractured"] }] }, SPIRIT, { min: 1, mods: [{ text: "# to maximum Life", min: 100, kinds: ["explicit", "desecrated"] }, LIFE_PCT] }] },
       floor: { type: t, rarity: "rare", counts: [{ min: 1, mods: [{ text: LV, min: 4, kinds: ["explicit", "fractured"] }] }, { min: 1, mods: [{ text: "# to Spirit", min: 38 }] }] },
       goodChance: 1 / 15,
       sellLow: true,

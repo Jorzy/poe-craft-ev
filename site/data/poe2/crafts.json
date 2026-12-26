@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T19:15:32.853Z",
+ "generatedAt": "2026-12-26T08:16:53.512Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -1556,14 +1556,6 @@
          "explicit",
          "desecrated"
         ]
-       },
-       {
-        "text": "#% increased Global Armour, Evasion and Energy Shield",
-        "min": 20,
-        "kinds": [
-         "explicit",
-         "crafted"
-        ]
        }
       ]
      }
@@ -2163,14 +2155,6 @@
         "kinds": [
          "explicit",
          "desecrated"
-        ]
-       },
-       {
-        "text": "#% increased Global Armour, Evasion and Energy Shield",
-        "min": 20,
-        "kinds": [
-         "explicit",
-         "crafted"
         ]
        }
       ]
@@ -2772,14 +2756,6 @@
          "explicit",
          "desecrated"
         ]
-       },
-       {
-        "text": "#% increased Global Armour, Evasion and Energy Shield",
-        "min": 20,
-        "kinds": [
-         "explicit",
-         "crafted"
-        ]
        }
       ]
      }
@@ -3379,14 +3355,6 @@
         "kinds": [
          "explicit",
          "desecrated"
-        ]
-       },
-       {
-        "text": "#% increased Global Armour, Evasion and Energy Shield",
-        "min": 20,
-        "kinds": [
-         "explicit",
-         "crafted"
         ]
        }
       ]
@@ -3988,14 +3956,6 @@
          "explicit",
          "desecrated"
         ]
-       },
-       {
-        "text": "#% increased Global Armour, Evasion and Energy Shield",
-        "min": 20,
-        "kinds": [
-         "explicit",
-         "crafted"
-        ]
        }
       ]
      }
@@ -4595,14 +4555,6 @@
         "kinds": [
          "explicit",
          "desecrated"
-        ]
-       },
-       {
-        "text": "#% increased Global Armour, Evasion and Energy Shield",
-        "min": 20,
-        "kinds": [
-         "explicit",
-         "crafted"
         ]
        }
       ]

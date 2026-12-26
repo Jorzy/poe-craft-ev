@@ -619,17 +619,22 @@ export async function runGroupSearch(league, list, curMap, take) {
   const rejected = [];
   const sawAll = list.map(() => false);
   const open = new Set(list.map((_, i) => i));
-  let searches = 0;
-  for (let round = 0; round < GROUP_ROUNDS && open.size; round++) {
+  let searches = 0, failed = null;
+  // An error in a later round (mostly the 429) keeps what the earlier rounds found: until 26 Dec 2026 it was all thrown
+  // away, so big groups were searched again and again and their rare mods (+levels) never got a price.
+  const safe = async (f) => { try { return await f(); } catch (err) { if (!rows.some((r) => r?.length)) throw err; failed = err; return null; } };
+  for (let round = 0; round < GROUP_ROUNDS && open.size && !failed; round++) {
     if (!(await take())) break;
     const idx = [...open];
     const done = list.map((_, i) => i).filter((i) => !open.has(i));
     const stats = [{ type: "count", value: { min: 1 }, filters: idx.map((i) => filt[i]) }, ...rest];
     if (done.length) stats.push({ type: "not", filters: done.map((i) => ({ id: filt[i].id })) });
-    const s = await tradeSearchRaw(league, { ...base, query: { ...base.query, stats } });
+    const s = await safe(() => tradeSearchRaw(league, { ...base, query: { ...base.query, stats } }));
     searches++;
+    if (!s) break;
     const ids = (s.result || []).slice(0, FETCH_LISTINGS);
-    let listings = ids.length ? await fetchIds(ids, s.id, true) : [];
+    let listings = ids.length ? await safe(() => fetchIds(ids, s.id, true)) : [];
+    if (!listings) break;
     let read = ids.length;
     const per = new Map(idx.map((i) => [i, new Map()]));
     const drop = (l) => { dropped++; if (rejected.length < 3) rejected.push(l); };
@@ -667,7 +672,7 @@ export async function runGroupSearch(league, list, curMap, take) {
       // what the cheapest ones really are and how many the check above threw out – to see from outside that it works
       ...(want[i].max != null ? { dropped, seenMods: rows[i].slice(0, 3).map(modLines), rejectedMods: rejected.map(modLines) } : {}) };
   });
-  return { label, searches, results, tried: list.map((_, i) => rows[i] != null) };
+  return { label, searches, results, tried: list.map((_, i) => rows[i] != null), failed, open };
 }
 
 // ---------- health check ----------
@@ -919,7 +924,10 @@ async function main() {
     // 18 Dec 2026 it was put first (overdue 100) so 90 new fracture searches wouldn't wait 16 h – then the same two
     // fracture groups hit the 429 again every run and took the whole scan quota for two days (5 scan prices a day,
     // scan median 63 h). Only 429s, so a broken query can't loop.
-    const starved = (e) => !e.updatedAt && e.attemptedAt && /^429/.test(e.error || "");
+    // 26 Dec 2026: 5xx too, and 5 instead of 1.5 once 6 h have passed since the last try – at 1.5 they stood behind most
+    // of the scan (p90 overdue 3) and 11 searches had no price after two days. At most 4 tries a day each.
+    const starved = (e) => !e.updatedAt && e.attemptedAt && /^(429|(search )?5\d\d)/.test(e.error || "");
+    const starvedDue = (e) => (tNow - Date.parse(e.attemptedAt) > 6 * 36e5 ? 5 : 1.5);
     // FOCUS_CRAFTS (a craft id prefix, e.g. "p2-frac-"): those crafts' searches count 10× as overdue, so they come
     // first in the scan and are refreshed more often (the owner, 20 Dec 2026: "100% focus on the fracture data")
     // several prefixes with commas, e.g. "fr-,fs-" (PoE 1's fractured bases)
@@ -928,7 +936,7 @@ async function main() {
     // % phys fractures without their base types yet are put early once (the owner is waiting for them, 25 Dec 2026);
     // at most every 2 h per search, so one that finds nothing can't take the scan over
     const noBases = (e) => e.scan && !e.seenBases && e.updatedAt && e.body?.query?.stats?.[0]?.filters?.[0]?.value?.max != null && e.uses.some((u) => /-pct-phys$/.test(u.craft)) && !(e.attemptedAt && tNow - Date.parse(e.attemptedAt) < 2 * 36e5);
-    const late = (e) => Math.max(starved(e) ? 1.5 : 0, noBases(e) ? 5 : 0, overdue(e, kind.get(e), tNow));
+    const late = (e) => Math.max(starved(e) ? starvedDue(e) : 0, noBases(e) ? 5 : 0, overdue(e, kind.get(e), tNow));
     const due = new Map(Object.values(entries).map((e) => [e, boost(e) * late(e)]));
     const byDue = ([, a], [, b]) => due.get(b) - due.get(a);
     const all = Object.entries(entries);
@@ -1048,6 +1056,7 @@ async function main() {
             // searched, but no listing of this mod among the cheapest: not "never run" any more (that kept
             // fill mode on), its old price stays and it is due again by its age
             else if (g.tried[j]) e.attemptedAt = new Date().toISOString();
+            if (g.failed && g.open.has(j)) onError(e, g.failed);
           });
           log(`    group ${g.label}: ${g.searches} searches, ${g.results.filter(Boolean).length}/${list.length} priced`);
         } catch (err) {

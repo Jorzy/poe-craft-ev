@@ -134,6 +134,7 @@ export const crafts = [
   }),
   ...forge(),
   ...bloodvial(),
+  ...voidFlux(),
   ...amulets(),
   ...bench(),
   ...combine(),
@@ -549,6 +550,46 @@ function bloodforged() {
       stages: [{ label: `${vial} + Reforging Bench`, cost: [[vial, 1]], chance: p ?? 1 / n, restart: true, est: true }],
     }],
   })));
+}
+
+// ---------------- Void Flux: elemental → chaos resistance (the owner, 26 Dec 2026) ----------------
+// "Transforms a random Fire, Cold or Lightning Resistance modifier on an item to an equivalent Chaos resistance modifier"
+// (RePoE 1.0). One random modifier since 1.0 (poe2wiki), so the bases have two high ones and either gives the same result.
+// Tiers (poe2wiki): T1 (41–45) → T1 chaos (24–27), T2 (36–40) → T2 (20–23); T4–T3 go up one tier. It works on an essence's
+// resistance too (the owner's gloves, in game). Not known: fractured and corrupted ones, or an item that already has
+// chaos resistance – left out of the base searches. Reddit (before 1.0): a desecrated elemental + chaos hybrid became T1
+// chaos at any item level; not checked in 1.0. The same slot, life and resistances before and after, so the price gap is
+// what the chaos resistance adds; it has to beat the flux (~36 ex).
+function voidFlux() {
+  // explicit only: with every kind the searches pass 11 filters ("Query is too complex")
+  const res = (min) => ["Fire", "Cold", "Lightning"].map((e) => ({ text: `#% to ${e} Resistance`, min, kinds: ["explicit"] }));
+  const SLOTS = [
+    ["Ring", "accessory.ring", [["# to maximum Life", 80]]], ["Amulet", "accessory.amulet", [["# to maximum Life", 80]]], ["Belt", "accessory.belt", [["# to maximum Life", 100]]],
+    ["Boots", "armour.boots", [["#% increased Movement Speed", 30], ["# to maximum Life", 100]]], ["Gloves", "armour.gloves", [["# to maximum Life", 100]]],
+    ["Helmet", "armour.helmet", [["# to maximum Life", 100]]], ["Body Armour", "armour.chest", [["# to maximum Life", 120]]],
+  ];
+  return SLOTS.map(([slot, category, core]) => {
+    const mods = core.map(([text, min]) => ({ text, min }));
+    const coreTxt = core.map(([t, m]) => (t.startsWith("#%") ? `${m}%+ movement speed` : `${m}+ life`)).join(", ");
+    return {
+      id: `p2-flux-${slot.toLowerCase().replace(/ /g, "-")}`, name: `${slot}: Void Flux elemental → chaos resistance`, category: slot, group: "Gear", tier: "$", phases: ["v1", "mid", "late"], scan: true,
+      source: "The owner's idea (26 Dec 2026); tiers from poe2wiki",
+      needs: [`Two of fire/cold/lightning resistance at 36%+, ${coreTxt}`],
+      summary: "Void Flux turns one random elemental resistance into chaos resistance of the same tier. Both are high, so either is fine.",
+      steps: [
+        `Buy a rare ${slot.toLowerCase()} with two elemental resistances at 36%+ and no chaos resistance.`,
+        "Void Flux: one of them becomes 20–27% chaos resistance (41%+ gives 24–27%).",
+        "Sell it. Better other mods make the gap bigger.",
+      ],
+      sell: { category, rarity: "rare", mods: [...mods, { text: "#% to Chaos Resistance", min: 20 }], counts: [{ min: 1, mods: res(36) }] },
+      sellLow: true,
+      methods: [{
+        id: "flux", name: "Buy two high resistances, Void Flux",
+        base: { trade: { category, rarity: "rare", fractured: false, mods, counts: [{ min: 2, mods: res(36) }], notMods: ["explicit.stat_2923486259"], notText: "No chaos resistance yet" }, note: `Rare ${slot.toLowerCase()}, ${coreTxt}, two elemental resistances at 36%+` },
+        stages: [{ label: "Void Flux", cost: [["Void Flux", 1]], chance: 1 }],
+      }],
+    };
+  });
 }
 
 // ---------------- +4 skill amulet with spirit (the owner's endgame craft, 21 Dec 2026) ----------------

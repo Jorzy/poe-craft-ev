@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T19:54:16.090Z",
+ "generatedAt": "2026-12-26T21:32:52.144Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -1480,6 +1480,931 @@
        "chance": 0.16666666666666666,
        "restart": true,
        "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-flux-ring",
+   "name": "Ring: Void Flux elemental → chaos resistance",
+   "category": "Ring",
+   "group": "Gear",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "source": "The owner's idea (26 Dec 2026); tiers from poe2wiki",
+   "needs": [
+    "Two of fire/cold/lightning resistance at 36%+, 80+ life"
+   ],
+   "summary": "Void Flux turns one random elemental resistance into chaos resistance of the same tier. Both are high, so either is fine.",
+   "steps": [
+    "Buy a rare ring with two elemental resistances at 36%+ and no chaos resistance.",
+    "Void Flux: one of them becomes 20–27% chaos resistance (41%+ gives 24–27%).",
+    "Sell it. Better other mods make the gap bigger."
+   ],
+   "sell": {
+    "category": "accessory.ring",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "# to maximum Life",
+      "min": 80
+     },
+     {
+      "text": "#% to Chaos Resistance",
+      "min": 20
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% to Fire Resistance",
+        "min": 36,
+        "kinds": [
+         "explicit"
+        ]
+       },
+       {
+        "text": "#% to Cold Resistance",
+        "min": 36,
+        "kinds": [
+         "explicit"
+        ]
+       },
+       {
+        "text": "#% to Lightning Resistance",
+        "min": 36,
+        "kinds": [
+         "explicit"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "flux",
+     "name": "Buy two high resistances, Void Flux",
+     "base": {
+      "trade": {
+       "category": "accessory.ring",
+       "rarity": "rare",
+       "fractured": false,
+       "mods": [
+        {
+         "text": "# to maximum Life",
+         "min": 80
+        }
+       ],
+       "counts": [
+        {
+         "min": 2,
+         "mods": [
+          {
+           "text": "#% to Fire Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% to Cold Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% to Lightning Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          }
+         ]
+        }
+       ],
+       "notMods": [
+        "explicit.stat_2923486259"
+       ],
+       "notText": "No chaos resistance yet"
+      },
+      "note": "Rare ring, 80+ life, two elemental resistances at 36%+"
+     },
+     "stages": [
+      {
+       "label": "Void Flux",
+       "cost": [
+        [
+         "Void Flux",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-flux-amulet",
+   "name": "Amulet: Void Flux elemental → chaos resistance",
+   "category": "Amulet",
+   "group": "Gear",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "source": "The owner's idea (26 Dec 2026); tiers from poe2wiki",
+   "needs": [
+    "Two of fire/cold/lightning resistance at 36%+, 80+ life"
+   ],
+   "summary": "Void Flux turns one random elemental resistance into chaos resistance of the same tier. Both are high, so either is fine.",
+   "steps": [
+    "Buy a rare amulet with two elemental resistances at 36%+ and no chaos resistance.",
+    "Void Flux: one of them becomes 20–27% chaos resistance (41%+ gives 24–27%).",
+    "Sell it. Better other mods make the gap bigger."
+   ],
+   "sell": {
+    "category": "accessory.amulet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "# to maximum Life",
+      "min": 80
+     },
+     {
+      "text": "#% to Chaos Resistance",
+      "min": 20
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% to Fire Resistance",
+        "min": 36,
+        "kinds": [
+         "explicit"
+        ]
+       },
+       {
+        "text": "#% to Cold Resistance",
+        "min": 36,
+        "kinds": [
+         "explicit"
+        ]
+       },
+       {
+        "text": "#% to Lightning Resistance",
+        "min": 36,
+        "kinds": [
+         "explicit"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "flux",
+     "name": "Buy two high resistances, Void Flux",
+     "base": {
+      "trade": {
+       "category": "accessory.amulet",
+       "rarity": "rare",
+       "fractured": false,
+       "mods": [
+        {
+         "text": "# to maximum Life",
+         "min": 80
+        }
+       ],
+       "counts": [
+        {
+         "min": 2,
+         "mods": [
+          {
+           "text": "#% to Fire Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% to Cold Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% to Lightning Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          }
+         ]
+        }
+       ],
+       "notMods": [
+        "explicit.stat_2923486259"
+       ],
+       "notText": "No chaos resistance yet"
+      },
+      "note": "Rare amulet, 80+ life, two elemental resistances at 36%+"
+     },
+     "stages": [
+      {
+       "label": "Void Flux",
+       "cost": [
+        [
+         "Void Flux",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-flux-belt",
+   "name": "Belt: Void Flux elemental → chaos resistance",
+   "category": "Belt",
+   "group": "Gear",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "source": "The owner's idea (26 Dec 2026); tiers from poe2wiki",
+   "needs": [
+    "Two of fire/cold/lightning resistance at 36%+, 100+ life"
+   ],
+   "summary": "Void Flux turns one random elemental resistance into chaos resistance of the same tier. Both are high, so either is fine.",
+   "steps": [
+    "Buy a rare belt with two elemental resistances at 36%+ and no chaos resistance.",
+    "Void Flux: one of them becomes 20–27% chaos resistance (41%+ gives 24–27%).",
+    "Sell it. Better other mods make the gap bigger."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "# to maximum Life",
+      "min": 100
+     },
+     {
+      "text": "#% to Chaos Resistance",
+      "min": 20
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% to Fire Resistance",
+        "min": 36,
+        "kinds": [
+         "explicit"
+        ]
+       },
+       {
+        "text": "#% to Cold Resistance",
+        "min": 36,
+        "kinds": [
+         "explicit"
+        ]
+       },
+       {
+        "text": "#% to Lightning Resistance",
+        "min": 36,
+        "kinds": [
+         "explicit"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "flux",
+     "name": "Buy two high resistances, Void Flux",
+     "base": {
+      "trade": {
+       "category": "accessory.belt",
+       "rarity": "rare",
+       "fractured": false,
+       "mods": [
+        {
+         "text": "# to maximum Life",
+         "min": 100
+        }
+       ],
+       "counts": [
+        {
+         "min": 2,
+         "mods": [
+          {
+           "text": "#% to Fire Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% to Cold Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% to Lightning Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          }
+         ]
+        }
+       ],
+       "notMods": [
+        "explicit.stat_2923486259"
+       ],
+       "notText": "No chaos resistance yet"
+      },
+      "note": "Rare belt, 100+ life, two elemental resistances at 36%+"
+     },
+     "stages": [
+      {
+       "label": "Void Flux",
+       "cost": [
+        [
+         "Void Flux",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-flux-boots",
+   "name": "Boots: Void Flux elemental → chaos resistance",
+   "category": "Boots",
+   "group": "Gear",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "source": "The owner's idea (26 Dec 2026); tiers from poe2wiki",
+   "needs": [
+    "Two of fire/cold/lightning resistance at 36%+, 30%+ movement speed, 100+ life"
+   ],
+   "summary": "Void Flux turns one random elemental resistance into chaos resistance of the same tier. Both are high, so either is fine.",
+   "steps": [
+    "Buy a rare boots with two elemental resistances at 36%+ and no chaos resistance.",
+    "Void Flux: one of them becomes 20–27% chaos resistance (41%+ gives 24–27%).",
+    "Sell it. Better other mods make the gap bigger."
+   ],
+   "sell": {
+    "category": "armour.boots",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "#% increased Movement Speed",
+      "min": 30
+     },
+     {
+      "text": "# to maximum Life",
+      "min": 100
+     },
+     {
+      "text": "#% to Chaos Resistance",
+      "min": 20
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% to Fire Resistance",
+        "min": 36,
+        "kinds": [
+         "explicit"
+        ]
+       },
+       {
+        "text": "#% to Cold Resistance",
+        "min": 36,
+        "kinds": [
+         "explicit"
+        ]
+       },
+       {
+        "text": "#% to Lightning Resistance",
+        "min": 36,
+        "kinds": [
+         "explicit"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "flux",
+     "name": "Buy two high resistances, Void Flux",
+     "base": {
+      "trade": {
+       "category": "armour.boots",
+       "rarity": "rare",
+       "fractured": false,
+       "mods": [
+        {
+         "text": "#% increased Movement Speed",
+         "min": 30
+        },
+        {
+         "text": "# to maximum Life",
+         "min": 100
+        }
+       ],
+       "counts": [
+        {
+         "min": 2,
+         "mods": [
+          {
+           "text": "#% to Fire Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% to Cold Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% to Lightning Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          }
+         ]
+        }
+       ],
+       "notMods": [
+        "explicit.stat_2923486259"
+       ],
+       "notText": "No chaos resistance yet"
+      },
+      "note": "Rare boots, 30%+ movement speed, 100+ life, two elemental resistances at 36%+"
+     },
+     "stages": [
+      {
+       "label": "Void Flux",
+       "cost": [
+        [
+         "Void Flux",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-flux-gloves",
+   "name": "Gloves: Void Flux elemental → chaos resistance",
+   "category": "Gloves",
+   "group": "Gear",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "source": "The owner's idea (26 Dec 2026); tiers from poe2wiki",
+   "needs": [
+    "Two of fire/cold/lightning resistance at 36%+, 100+ life"
+   ],
+   "summary": "Void Flux turns one random elemental resistance into chaos resistance of the same tier. Both are high, so either is fine.",
+   "steps": [
+    "Buy a rare gloves with two elemental resistances at 36%+ and no chaos resistance.",
+    "Void Flux: one of them becomes 20–27% chaos resistance (41%+ gives 24–27%).",
+    "Sell it. Better other mods make the gap bigger."
+   ],
+   "sell": {
+    "category": "armour.gloves",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "# to maximum Life",
+      "min": 100
+     },
+     {
+      "text": "#% to Chaos Resistance",
+      "min": 20
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% to Fire Resistance",
+        "min": 36,
+        "kinds": [
+         "explicit"
+        ]
+       },
+       {
+        "text": "#% to Cold Resistance",
+        "min": 36,
+        "kinds": [
+         "explicit"
+        ]
+       },
+       {
+        "text": "#% to Lightning Resistance",
+        "min": 36,
+        "kinds": [
+         "explicit"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "flux",
+     "name": "Buy two high resistances, Void Flux",
+     "base": {
+      "trade": {
+       "category": "armour.gloves",
+       "rarity": "rare",
+       "fractured": false,
+       "mods": [
+        {
+         "text": "# to maximum Life",
+         "min": 100
+        }
+       ],
+       "counts": [
+        {
+         "min": 2,
+         "mods": [
+          {
+           "text": "#% to Fire Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% to Cold Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% to Lightning Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          }
+         ]
+        }
+       ],
+       "notMods": [
+        "explicit.stat_2923486259"
+       ],
+       "notText": "No chaos resistance yet"
+      },
+      "note": "Rare gloves, 100+ life, two elemental resistances at 36%+"
+     },
+     "stages": [
+      {
+       "label": "Void Flux",
+       "cost": [
+        [
+         "Void Flux",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-flux-helmet",
+   "name": "Helmet: Void Flux elemental → chaos resistance",
+   "category": "Helmet",
+   "group": "Gear",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "source": "The owner's idea (26 Dec 2026); tiers from poe2wiki",
+   "needs": [
+    "Two of fire/cold/lightning resistance at 36%+, 100+ life"
+   ],
+   "summary": "Void Flux turns one random elemental resistance into chaos resistance of the same tier. Both are high, so either is fine.",
+   "steps": [
+    "Buy a rare helmet with two elemental resistances at 36%+ and no chaos resistance.",
+    "Void Flux: one of them becomes 20–27% chaos resistance (41%+ gives 24–27%).",
+    "Sell it. Better other mods make the gap bigger."
+   ],
+   "sell": {
+    "category": "armour.helmet",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "# to maximum Life",
+      "min": 100
+     },
+     {
+      "text": "#% to Chaos Resistance",
+      "min": 20
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% to Fire Resistance",
+        "min": 36,
+        "kinds": [
+         "explicit"
+        ]
+       },
+       {
+        "text": "#% to Cold Resistance",
+        "min": 36,
+        "kinds": [
+         "explicit"
+        ]
+       },
+       {
+        "text": "#% to Lightning Resistance",
+        "min": 36,
+        "kinds": [
+         "explicit"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "flux",
+     "name": "Buy two high resistances, Void Flux",
+     "base": {
+      "trade": {
+       "category": "armour.helmet",
+       "rarity": "rare",
+       "fractured": false,
+       "mods": [
+        {
+         "text": "# to maximum Life",
+         "min": 100
+        }
+       ],
+       "counts": [
+        {
+         "min": 2,
+         "mods": [
+          {
+           "text": "#% to Fire Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% to Cold Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% to Lightning Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          }
+         ]
+        }
+       ],
+       "notMods": [
+        "explicit.stat_2923486259"
+       ],
+       "notText": "No chaos resistance yet"
+      },
+      "note": "Rare helmet, 100+ life, two elemental resistances at 36%+"
+     },
+     "stages": [
+      {
+       "label": "Void Flux",
+       "cost": [
+        [
+         "Void Flux",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-flux-body-armour",
+   "name": "Body Armour: Void Flux elemental → chaos resistance",
+   "category": "Body Armour",
+   "group": "Gear",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "source": "The owner's idea (26 Dec 2026); tiers from poe2wiki",
+   "needs": [
+    "Two of fire/cold/lightning resistance at 36%+, 120+ life"
+   ],
+   "summary": "Void Flux turns one random elemental resistance into chaos resistance of the same tier. Both are high, so either is fine.",
+   "steps": [
+    "Buy a rare body armour with two elemental resistances at 36%+ and no chaos resistance.",
+    "Void Flux: one of them becomes 20–27% chaos resistance (41%+ gives 24–27%).",
+    "Sell it. Better other mods make the gap bigger."
+   ],
+   "sell": {
+    "category": "armour.chest",
+    "rarity": "rare",
+    "mods": [
+     {
+      "text": "# to maximum Life",
+      "min": 120
+     },
+     {
+      "text": "#% to Chaos Resistance",
+      "min": 20
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% to Fire Resistance",
+        "min": 36,
+        "kinds": [
+         "explicit"
+        ]
+       },
+       {
+        "text": "#% to Cold Resistance",
+        "min": 36,
+        "kinds": [
+         "explicit"
+        ]
+       },
+       {
+        "text": "#% to Lightning Resistance",
+        "min": 36,
+        "kinds": [
+         "explicit"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "flux",
+     "name": "Buy two high resistances, Void Flux",
+     "base": {
+      "trade": {
+       "category": "armour.chest",
+       "rarity": "rare",
+       "fractured": false,
+       "mods": [
+        {
+         "text": "# to maximum Life",
+         "min": 120
+        }
+       ],
+       "counts": [
+        {
+         "min": 2,
+         "mods": [
+          {
+           "text": "#% to Fire Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% to Cold Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% to Lightning Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          }
+         ]
+        }
+       ],
+       "notMods": [
+        "explicit.stat_2923486259"
+       ],
+       "notText": "No chaos resistance yet"
+      },
+      "note": "Rare body armour, 120+ life, two elemental resistances at 36%+"
+     },
+     "stages": [
+      {
+       "label": "Void Flux",
+       "cost": [
+        [
+         "Void Flux",
+         1
+        ]
+       ],
+       "chance": 1
       }
      ]
     }

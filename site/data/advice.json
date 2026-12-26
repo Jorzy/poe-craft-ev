@@ -1,6 +1,6 @@
 {
   "note": "General advice page (site/advice.html). Edit by hand: add an item to a section. game: poe1, poe2 or null (both). prices: poe.ninja names shown live. status: tested (owner did it), guide (from a guide, not tried), unverified (not checked in the current patch).",
-  "updated": "2026-12-23",
+  "updated": "2026-12-26",
   "sections": [
     {
       "id": "methods",
@@ -88,6 +88,24 @@
             "Greater Iron Rune"
           ],
           "source": "Daviddav video (Dec 2026)"
+        },
+        {
+          "game": "poe2",
+          "title": "Guaranteed 20–23% chaos resistance: elemental essence + Void Flux",
+          "status": "tested",
+          "steps": [
+            "Magic item with a good mod and no elemental resistance.",
+            "Greater Essence of Insulation, Thawing or Grounding: 31–35% fire, cold or lightning resistance.",
+            "Void Flux: it becomes T2 chaos resistance (20–23%)."
+          ],
+          "text": "Better than Greater Essence of Ruin (16–19%). With several elemental resistances the flux picks one at random. 41%+ gives 24–27%.",
+          "prices": [
+            "Void Flux",
+            "Greater Essence of Insulation",
+            "Greater Essence of Grounding",
+            "Greater Essence of Ruin"
+          ],
+          "source": "The owner (26 Dec 2026: 31% lightning became T2 chaos); tiers from poe2wiki"
         },
         {
           "game": "poe2",
@@ -192,11 +210,11 @@
           "title": "Bloodvial of Komaki on a magic wand: Bloodforged Elemental Discharge",
           "status": "guide",
           "steps": [
-            "Magic Dueling Wand with +levels and a suffix – or item level 75–79 with only a suffix, then Perfect Orb of Augmentation (+4 element ~32%).",
-            "Bloodvial of Komaki on the suffix, then the Reforging Bench: 1 in 3.",
+            "Magic Dueling Wand with +4 fire/cold/lightning or +3 all spells and a suffix – or item level 75–79 with only a suffix, then Perfect Orb of Augmentation (+4 element ~32%).",
+            "Bloodvial of Komaki on the suffix, then the Reforging Bench: about 1 in 6.",
             "Sell it magic."
           ],
-          "text": "Three possible mods, equal odds assumed. One Bloodmark per item. Sells slowly but sells.",
+          "text": "Three possible mods; most misses are Physical Spells Bleed. One Bloodmark per item. Sells slowly but sells.",
           "prices": [
             "Bloodvial of Komaki",
             "Perfect Orb of Augmentation"

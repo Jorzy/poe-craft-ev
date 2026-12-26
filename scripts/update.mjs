@@ -541,6 +541,8 @@ async function runTradeSearch(league, body, curMap) {
 const GROUP_ROUNDS = Number(process.env.GROUP_ROUNDS ?? 4);
 // The scan's prices are the 2nd cheapest (fractured bases and bases to buy alike), so 3 listings do
 const GROUP_MIN_SEEN = 3;
+// At most this many mods in one search: 11 (wands) works, more may get GGG's "Query is too complex" (belts have 21)
+const GROUP_MAX_MODS = 11;
 
 // Searches group when they differ only in the first filter of their "and" group (the fracture scan's
 // single mod; the PoE 2 essence scan's bought mod, with the essence's mod fixed).
@@ -958,7 +960,8 @@ async function main() {
     const groups = new Map();
     for (const [k, e] of all) {
       if (!e.scan) continue;
-      const g = groupKey(e.body) ?? `single:${k}`;
+      let g = groupKey(e.body) ?? `single:${k}`;
+      while (groups.get(g)?.length >= GROUP_MAX_MODS) g += "+"; // the rest of a big group is its own search
       if (!groups.has(g)) groups.set(g, []);
       groups.get(g).push([k, e]);
     }

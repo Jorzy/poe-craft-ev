@@ -139,6 +139,7 @@ export const crafts = [
   ...combine(),
   ...gems(),
   ...fracture(),
+  ...bloodforged(),
   ...transAug(),
   // the essence scan, minus the pairs hand-picked above (same item class, mod and essence)
   ...essenceScan(new Set([
@@ -479,6 +480,67 @@ function bloodvial() {
       },
     ],
   }];
+}
+
+// ---------------- Bloodforged scan (the owner, 26 Dec 2026: more crafts like the Dueling Wand one) ----------------
+// Every Bloodforged mod per item class, priced as a fractured base: a Bloodvial on any magic/rare item with a suffix,
+// then the Reforging Bench. Pools from RePoE 1.0 (domain "conquerors", "of Blood", level 65): every weight is 1, so each
+// mod is 1 in the pool's size. Amulets: which vial gives which mod is from RankedBoost (Rithva 6, Sevira 5) –
+// poe2crafting.com says the pool only depends on the item (1 in 9). Body armour: 4 mods on all + 1 per pure defence.
+// Left out: sceptres (in the data, but players report the bench refuses them) and traps. Reddit (Dec 2026): a runeforged
+// item loses a Bloodforged skill, and Sevira on belts is "easy currency" as nearly every outcome sells.
+// The base costs ~2 ex (any magic one), so no base search. Misses aren't counted, though many sell too.
+function bloodforged() {
+  const K = "Bloodvial of Komaki", E = "Bloodvial of Eldra", R = "Bloodvial of Rithva", V = "Bloodvial of Sevira";
+  const SPLASH = ["Strikes deal Splash Damage", "Strikes Splash"], ICE = ["Trigger Ice Fragments when you Hit a Frozen enemy", "Ice Fragments"],
+    MOON = ["Spend a Power Charge if able when you Hit an enemy to Trigger Moonbeams", "Moonbeams"], STONE = ["Trigger Skittering Stone on Slam", "Skittering Stone"],
+    CRATER = ["Spend an Endurance Charge if able when you Slam to Trigger Crater", "Crater"], CHUNKS = ["Trigger Flesh Chunks on kill", "Flesh Chunks"],
+    BLADE = ["Trigger Impaling Blade when you Heavy Stun an enemy", "Impaling Blade"], PUSTULE = ["Trigger Toxic Pustule when you Poison an enemy", "Toxic Pustule"];
+  const skill = (s) => [`Grants Skill: ${s}`, s];
+  const MACE = [SPLASH, ["Impales # time on Hit with Slam Skills", "Slams Impale"], CRATER, STONE];
+  const SWORD = [SPLASH, CHUNKS, BLADE];
+  const CASTER = [["Physical Spell Hits inflict Bleeding", "Physical Spells Bleed"], ["Trigger Elemental Discharge when you Consume Ignite", "Elemental Discharge"], ["Trigger Accelerated Growth when you Drench an enemy", "Accelerated Growth"]];
+  // [name, slot, trade category, vial, pool size, mods]
+  const POOLS = [
+    ["Bow", "Bow", "weapon.bow", K, 4, [["#% chance to Poison on Hit with Attacks", "Always Poison", 100], ["#% chance to gain Nature's Archon when your Plants Overgrow", "Nature's Archon"], ["Repeatable Attacks have #% chance to Repeat an additional time", "Attacks Repeat"], PUSTULE]],
+    ["Crossbow", "Crossbow", "weapon.crossbow", K, 3, [["#% chance to double Projectiles of Merging Skills", "Merging Projectiles"], ["The final bolt of Crossbow Attacks inflicts Bleeding on Hit", "Final Bolt Bleeds"], ICE]],
+    ["Dagger", "Dagger", "weapon.dagger", K, 4, [["Trigger Engulf In Darkness on Hit with Chaos Skills", "Engulf In Darkness"], BLADE, PUSTULE]],
+    ["Spear", "Spear", "weapon.spear", K, 4, [["Inflicts Corrupted Blood equal to #% of Physical Hit Damage", "Corrupted Blood"], SPLASH, ICE, MOON]],
+    ["Quarterstaff", "Quarterstaff", "weapon.warstaff", K, 6, [["Freeze you inflict can be Consumed # times before being removed", "Freeze Consumed +1"], SPLASH, ICE, MOON, STONE]],
+    ["One-Handed Mace", "One-Handed Mace", "weapon.onemace", K, 4, MACE],
+    ["Two-Handed Mace", "Two-Handed Mace", "weapon.twomace", K, 4, MACE],
+    ["One-Handed Sword", "One-Handed Sword", "weapon.onesword", K, 3, SWORD],
+    ["Two-Handed Sword", "Two-Handed Sword", "weapon.twosword", K, 4, [...SWORD, ["Your Sand Disks are Vampiric", "Vampiric Sand Disks"]]],
+    ["Talisman", "Talisman", "weapon.talisman", K, 7, [["Lunar Blessing remains active in Bear and Wyvern Forms", "Lunar Blessing"], ["Walking Calamity remains active in Werewolf and Wyvern Forms", "Walking Calamity"], SPLASH, CHUNKS, MOON, CRATER, STONE]],
+    ["Wand", "Wand", "weapon.wand", K, 3, CASTER],
+    ["Staff", "Staff", "weapon.staff", K, 3, CASTER],
+    ["Body Armour", "Body Armour", "armour.chest", E, 5, [skill("Withering Presence"), skill("Heart of Ice"), ["Corrupted Blood cannot be inflicted on you", "No Corrupted Blood"], ["Gain #% of maximum Life as Extra maximum Energy Shield", "Life as Extra ES"], ["#% reduced Armour Break taken", "No Armour Break"], ["#% of Evasion Rating also grants Elemental Damage reduction", "Evasion to Elemental"], ["#% of Elemental Damage taken Recouped as Life", "Elemental Recoup"]]],
+    ["Helmet", "Helmet", "armour.helmet", E, 3, [["Shrine Buffs you gain become Vampiric Shrine Buffs", "Vampiric Shrines"], ["Curse Skills have #% increased Skill Effect Duration", "Curse Duration"], ["Skills generate # Glory when you Warcry", "Glory on Warcry"]]],
+    ["Gloves", "Gloves", "armour.gloves", E, 4, [["Critical Strikes have Culling Strike", "Crit Culling Strike"], ["Pinned you inflict on Rare or Unique targets can be Consumed # time before being removed", "Pin Consumed +1"], ["Inflict Haunted for # second on Blinding an enemy", "Haunted on Blind"], ["#% increased Blind Effect", "Blind Effect"]]],
+    ["Boots", "Boots", "armour.boots", E, 3, [["Immune to Chill", "Chill Immune"], ["Cannot be Frozen", "Freeze Immune"], skill("Decompose")]],
+    ["Ring", "Ring", "accessory.ring", R, 5, [["# to Level of all Wind Skill Gems", "+1 Wind Skills"], ["Enemies in your Storms have #% to all Elemental Resistances", "Storm Resistance"], ["#% increased Skill Speed while in Storm Skills you use yourself", "Speed in Storms"], ["Break #% of Armour on Heavy Stunning an Enemy", "Armour Break on Stun"], ["#% increased Reservation Efficiency of Skills", "Reservation Efficiency"]]],
+    ["Amulet", "Amulet", "accessory.amulet", R, 6, [skill("Unleash"), skill("Impurity"), skill("Spellslinger"), skill("Sigil of Power"), ["# to Level of all Warcry Skill Gems", "+2–3 Warcry Skills"], ["Warcries inflict Blind", "Warcry Blind"]]],
+    ["Amulet", "Amulet", "accessory.amulet", V, 5, [["Gain # Darkness on Hit with Chaos Skills", "Darkness on Hit"], ["Opening Blows Leech #% of Physical Attack Damage as Life", "Opening Blow Leech"], ["Skills which can be boosted by Elemental Ground Surfaces can\nalso be Boosted by Blood Ground", "Blood Ground Boost"]]],
+    ["Belt", "Belt", "accessory.belt", V, 8, [["# Charm Slot (Global)", "+1 Charm Slot"], ["#% increased bonuses gained from left Equipped Ring", "Left Ring Bonus"], ["#% increased bonuses gained from right Equipped Ring", "Right Ring Bonus"], ["Trigger Blood Nova when you use a Life Flask", "Blood Nova"], skill("Purity of Fire"), skill("Purity of Ice"), skill("Purity of Lightning")]],
+    // the eighth belt mod: one of 14 Legacies (equal odds assumed), each its own trade filter
+    ["Belt", "Belt", "accessory.belt", V, 8 * 14, ["Amethyst", "Basalt", "Bismuth", "Diamond", "Gold", "Granite", "Jade", "Quicksilver", "Ruby", "Sapphire", "Silver", "Stibnite", "Sulphur", "Topaz"].map((x) => [`Legacy of ${x}`, `Legacy of ${x}`])],
+  ];
+  const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return POOLS.flatMap(([label, category, cat, vial, n, mods]) => mods.map(([text, name, min]) => ({
+    id: `p2-blood-${slug(label)}-${slug(name)}`, name: `${label} – fractured ${name} (Bloodforged)`, group: "Fractured", category, tier: "$$", phases: ["v1", "mid", "late"], scan: true,
+    summary: `${vial}, then the bench: 1 in ${n} (equal odds). A miss can sell too – that isn't counted.`,
+    steps: [
+      `Any magic ${label.toLowerCase()}, item level 65+, with a suffix. A good prefix makes it sell for more.`,
+      `${vial} on the suffix, then the Reforging Bench.`,
+      "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill.",
+    ],
+    sell: { category: cat, rarity: "nonunique", mods: [{ kind: "fractured", text, ...(min != null ? { min } : {}) }] },
+    methods: [{
+      id: "vial", name: `${vial} (1 in ${n})`,
+      base: { chaos: 2, note: `Any magic ${label.toLowerCase()}, item level 65+, with a suffix` },
+      stages: [{ label: `${vial} + Reforging Bench`, cost: [[vial, 1]], chance: 1 / n, restart: true, est: true }],
+    }],
+  })));
 }
 
 // ---------------- +4 skill amulet with spirit (the owner's endgame craft, 21 Dec 2026) ----------------

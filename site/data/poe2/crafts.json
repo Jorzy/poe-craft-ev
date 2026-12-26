@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T08:16:53.512Z",
+ "generatedAt": "2026-12-26T19:38:24.125Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -20901,6 +20901,5353 @@
        ],
        "chance": 0.25,
        "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-bow-always-poison",
+   "name": "Bow – fractured Always Poison (Bloodforged)",
+   "group": "Fractured",
+   "category": "Bow",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic bow, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.bow",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% chance to Poison on Hit with Attacks",
+      "min": 100
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic bow, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-bow-nature-s-archon",
+   "name": "Bow – fractured Nature's Archon (Bloodforged)",
+   "group": "Fractured",
+   "category": "Bow",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic bow, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.bow",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% chance to gain Nature's Archon when your Plants Overgrow"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic bow, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-bow-attacks-repeat",
+   "name": "Bow – fractured Attacks Repeat (Bloodforged)",
+   "group": "Fractured",
+   "category": "Bow",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic bow, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.bow",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Repeatable Attacks have #% chance to Repeat an additional time"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic bow, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-bow-toxic-pustule",
+   "name": "Bow – fractured Toxic Pustule (Bloodforged)",
+   "group": "Fractured",
+   "category": "Bow",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic bow, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.bow",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Trigger Toxic Pustule when you Poison an enemy"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic bow, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-crossbow-merging-projectiles",
+   "name": "Crossbow – fractured Merging Projectiles (Bloodforged)",
+   "group": "Fractured",
+   "category": "Crossbow",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 3 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic crossbow, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.crossbow",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% chance to double Projectiles of Merging Skills"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 3)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic crossbow, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-crossbow-final-bolt-bleeds",
+   "name": "Crossbow – fractured Final Bolt Bleeds (Bloodforged)",
+   "group": "Fractured",
+   "category": "Crossbow",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 3 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic crossbow, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.crossbow",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "The final bolt of Crossbow Attacks inflicts Bleeding on Hit"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 3)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic crossbow, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-crossbow-ice-fragments",
+   "name": "Crossbow – fractured Ice Fragments (Bloodforged)",
+   "group": "Fractured",
+   "category": "Crossbow",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 3 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic crossbow, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.crossbow",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Trigger Ice Fragments when you Hit a Frozen enemy"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 3)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic crossbow, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-dagger-engulf-in-darkness",
+   "name": "Dagger – fractured Engulf In Darkness (Bloodforged)",
+   "group": "Fractured",
+   "category": "Dagger",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic dagger, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.dagger",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Trigger Engulf In Darkness on Hit with Chaos Skills"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic dagger, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-dagger-impaling-blade",
+   "name": "Dagger – fractured Impaling Blade (Bloodforged)",
+   "group": "Fractured",
+   "category": "Dagger",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic dagger, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.dagger",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Trigger Impaling Blade when you Heavy Stun an enemy"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic dagger, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-dagger-toxic-pustule",
+   "name": "Dagger – fractured Toxic Pustule (Bloodforged)",
+   "group": "Fractured",
+   "category": "Dagger",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic dagger, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.dagger",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Trigger Toxic Pustule when you Poison an enemy"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic dagger, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-spear-corrupted-blood",
+   "name": "Spear – fractured Corrupted Blood (Bloodforged)",
+   "group": "Fractured",
+   "category": "Spear",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic spear, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.spear",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Inflicts Corrupted Blood equal to #% of Physical Hit Damage"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic spear, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-spear-strikes-splash",
+   "name": "Spear – fractured Strikes Splash (Bloodforged)",
+   "group": "Fractured",
+   "category": "Spear",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic spear, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.spear",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Strikes deal Splash Damage"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic spear, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-spear-ice-fragments",
+   "name": "Spear – fractured Ice Fragments (Bloodforged)",
+   "group": "Fractured",
+   "category": "Spear",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic spear, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.spear",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Trigger Ice Fragments when you Hit a Frozen enemy"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic spear, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-spear-moonbeams",
+   "name": "Spear – fractured Moonbeams (Bloodforged)",
+   "group": "Fractured",
+   "category": "Spear",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic spear, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.spear",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Spend a Power Charge if able when you Hit an enemy to Trigger Moonbeams"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic spear, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-quarterstaff-freeze-consumed-1",
+   "name": "Quarterstaff – fractured Freeze Consumed +1 (Bloodforged)",
+   "group": "Fractured",
+   "category": "Quarterstaff",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 6 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic quarterstaff, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.warstaff",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Freeze you inflict can be Consumed # times before being removed"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 6)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic quarterstaff, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.16666666666666666,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-quarterstaff-strikes-splash",
+   "name": "Quarterstaff – fractured Strikes Splash (Bloodforged)",
+   "group": "Fractured",
+   "category": "Quarterstaff",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 6 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic quarterstaff, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.warstaff",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Strikes deal Splash Damage"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 6)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic quarterstaff, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.16666666666666666,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-quarterstaff-ice-fragments",
+   "name": "Quarterstaff – fractured Ice Fragments (Bloodforged)",
+   "group": "Fractured",
+   "category": "Quarterstaff",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 6 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic quarterstaff, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.warstaff",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Trigger Ice Fragments when you Hit a Frozen enemy"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 6)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic quarterstaff, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.16666666666666666,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-quarterstaff-moonbeams",
+   "name": "Quarterstaff – fractured Moonbeams (Bloodforged)",
+   "group": "Fractured",
+   "category": "Quarterstaff",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 6 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic quarterstaff, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.warstaff",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Spend a Power Charge if able when you Hit an enemy to Trigger Moonbeams"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 6)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic quarterstaff, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.16666666666666666,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-quarterstaff-skittering-stone",
+   "name": "Quarterstaff – fractured Skittering Stone (Bloodforged)",
+   "group": "Fractured",
+   "category": "Quarterstaff",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 6 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic quarterstaff, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.warstaff",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Trigger Skittering Stone on Slam"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 6)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic quarterstaff, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.16666666666666666,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-one-handed-mace-strikes-splash",
+   "name": "One-Handed Mace – fractured Strikes Splash (Bloodforged)",
+   "group": "Fractured",
+   "category": "One-Handed Mace",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic one-handed mace, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.onemace",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Strikes deal Splash Damage"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic one-handed mace, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-one-handed-mace-slams-impale",
+   "name": "One-Handed Mace – fractured Slams Impale (Bloodforged)",
+   "group": "Fractured",
+   "category": "One-Handed Mace",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic one-handed mace, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.onemace",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Impales # time on Hit with Slam Skills"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic one-handed mace, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-one-handed-mace-crater",
+   "name": "One-Handed Mace – fractured Crater (Bloodforged)",
+   "group": "Fractured",
+   "category": "One-Handed Mace",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic one-handed mace, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.onemace",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Spend an Endurance Charge if able when you Slam to Trigger Crater"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic one-handed mace, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-one-handed-mace-skittering-stone",
+   "name": "One-Handed Mace – fractured Skittering Stone (Bloodforged)",
+   "group": "Fractured",
+   "category": "One-Handed Mace",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic one-handed mace, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.onemace",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Trigger Skittering Stone on Slam"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic one-handed mace, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-two-handed-mace-strikes-splash",
+   "name": "Two-Handed Mace – fractured Strikes Splash (Bloodforged)",
+   "group": "Fractured",
+   "category": "Two-Handed Mace",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic two-handed mace, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.twomace",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Strikes deal Splash Damage"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic two-handed mace, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-two-handed-mace-slams-impale",
+   "name": "Two-Handed Mace – fractured Slams Impale (Bloodforged)",
+   "group": "Fractured",
+   "category": "Two-Handed Mace",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic two-handed mace, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.twomace",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Impales # time on Hit with Slam Skills"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic two-handed mace, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-two-handed-mace-crater",
+   "name": "Two-Handed Mace – fractured Crater (Bloodforged)",
+   "group": "Fractured",
+   "category": "Two-Handed Mace",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic two-handed mace, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.twomace",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Spend an Endurance Charge if able when you Slam to Trigger Crater"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic two-handed mace, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-two-handed-mace-skittering-stone",
+   "name": "Two-Handed Mace – fractured Skittering Stone (Bloodforged)",
+   "group": "Fractured",
+   "category": "Two-Handed Mace",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic two-handed mace, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.twomace",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Trigger Skittering Stone on Slam"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic two-handed mace, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-one-handed-sword-strikes-splash",
+   "name": "One-Handed Sword – fractured Strikes Splash (Bloodforged)",
+   "group": "Fractured",
+   "category": "One-Handed Sword",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 3 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic one-handed sword, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.onesword",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Strikes deal Splash Damage"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 3)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic one-handed sword, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-one-handed-sword-flesh-chunks",
+   "name": "One-Handed Sword – fractured Flesh Chunks (Bloodforged)",
+   "group": "Fractured",
+   "category": "One-Handed Sword",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 3 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic one-handed sword, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.onesword",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Trigger Flesh Chunks on kill"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 3)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic one-handed sword, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-one-handed-sword-impaling-blade",
+   "name": "One-Handed Sword – fractured Impaling Blade (Bloodforged)",
+   "group": "Fractured",
+   "category": "One-Handed Sword",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 3 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic one-handed sword, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.onesword",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Trigger Impaling Blade when you Heavy Stun an enemy"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 3)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic one-handed sword, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-two-handed-sword-strikes-splash",
+   "name": "Two-Handed Sword – fractured Strikes Splash (Bloodforged)",
+   "group": "Fractured",
+   "category": "Two-Handed Sword",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic two-handed sword, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.twosword",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Strikes deal Splash Damage"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic two-handed sword, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-two-handed-sword-flesh-chunks",
+   "name": "Two-Handed Sword – fractured Flesh Chunks (Bloodforged)",
+   "group": "Fractured",
+   "category": "Two-Handed Sword",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic two-handed sword, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.twosword",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Trigger Flesh Chunks on kill"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic two-handed sword, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-two-handed-sword-impaling-blade",
+   "name": "Two-Handed Sword – fractured Impaling Blade (Bloodforged)",
+   "group": "Fractured",
+   "category": "Two-Handed Sword",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic two-handed sword, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.twosword",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Trigger Impaling Blade when you Heavy Stun an enemy"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic two-handed sword, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-two-handed-sword-vampiric-sand-disks",
+   "name": "Two-Handed Sword – fractured Vampiric Sand Disks (Bloodforged)",
+   "group": "Fractured",
+   "category": "Two-Handed Sword",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic two-handed sword, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.twosword",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Your Sand Disks are Vampiric"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic two-handed sword, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-talisman-lunar-blessing",
+   "name": "Talisman – fractured Lunar Blessing (Bloodforged)",
+   "group": "Fractured",
+   "category": "Talisman",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 7 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic talisman, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.talisman",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Lunar Blessing remains active in Bear and Wyvern Forms"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 7)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic talisman, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.14285714285714285,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-talisman-walking-calamity",
+   "name": "Talisman – fractured Walking Calamity (Bloodforged)",
+   "group": "Fractured",
+   "category": "Talisman",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 7 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic talisman, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.talisman",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Walking Calamity remains active in Werewolf and Wyvern Forms"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 7)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic talisman, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.14285714285714285,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-talisman-strikes-splash",
+   "name": "Talisman – fractured Strikes Splash (Bloodforged)",
+   "group": "Fractured",
+   "category": "Talisman",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 7 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic talisman, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.talisman",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Strikes deal Splash Damage"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 7)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic talisman, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.14285714285714285,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-talisman-flesh-chunks",
+   "name": "Talisman – fractured Flesh Chunks (Bloodforged)",
+   "group": "Fractured",
+   "category": "Talisman",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 7 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic talisman, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.talisman",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Trigger Flesh Chunks on kill"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 7)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic talisman, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.14285714285714285,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-talisman-moonbeams",
+   "name": "Talisman – fractured Moonbeams (Bloodforged)",
+   "group": "Fractured",
+   "category": "Talisman",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 7 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic talisman, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.talisman",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Spend a Power Charge if able when you Hit an enemy to Trigger Moonbeams"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 7)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic talisman, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.14285714285714285,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-talisman-crater",
+   "name": "Talisman – fractured Crater (Bloodforged)",
+   "group": "Fractured",
+   "category": "Talisman",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 7 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic talisman, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.talisman",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Spend an Endurance Charge if able when you Slam to Trigger Crater"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 7)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic talisman, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.14285714285714285,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-talisman-skittering-stone",
+   "name": "Talisman – fractured Skittering Stone (Bloodforged)",
+   "group": "Fractured",
+   "category": "Talisman",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 7 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic talisman, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.talisman",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Trigger Skittering Stone on Slam"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 7)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic talisman, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.14285714285714285,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-wand-physical-spells-bleed",
+   "name": "Wand – fractured Physical Spells Bleed (Bloodforged)",
+   "group": "Fractured",
+   "category": "Wand",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 3 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic wand, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.wand",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Physical Spell Hits inflict Bleeding"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 3)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic wand, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-wand-elemental-discharge",
+   "name": "Wand – fractured Elemental Discharge (Bloodforged)",
+   "group": "Fractured",
+   "category": "Wand",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 3 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic wand, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.wand",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Trigger Elemental Discharge when you Consume Ignite"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 3)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic wand, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-wand-accelerated-growth",
+   "name": "Wand – fractured Accelerated Growth (Bloodforged)",
+   "group": "Fractured",
+   "category": "Wand",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 3 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic wand, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.wand",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Trigger Accelerated Growth when you Drench an enemy"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 3)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic wand, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-staff-physical-spells-bleed",
+   "name": "Staff – fractured Physical Spells Bleed (Bloodforged)",
+   "group": "Fractured",
+   "category": "Staff",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 3 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic staff, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.staff",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Physical Spell Hits inflict Bleeding"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 3)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic staff, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-staff-elemental-discharge",
+   "name": "Staff – fractured Elemental Discharge (Bloodforged)",
+   "group": "Fractured",
+   "category": "Staff",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 3 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic staff, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.staff",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Trigger Elemental Discharge when you Consume Ignite"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 3)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic staff, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-staff-accelerated-growth",
+   "name": "Staff – fractured Accelerated Growth (Bloodforged)",
+   "group": "Fractured",
+   "category": "Staff",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Komaki, then the bench: 1 in 3 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic staff, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "weapon.staff",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Trigger Accelerated Growth when you Drench an enemy"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Komaki (1 in 3)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic staff, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-body-armour-withering-presence",
+   "name": "Body Armour – fractured Withering Presence (Bloodforged)",
+   "group": "Fractured",
+   "category": "Body Armour",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Eldra, then the bench: 1 in 5 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic body armour, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Eldra on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "armour.chest",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Grants Skill: Withering Presence"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Eldra (1 in 5)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic body armour, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Eldra + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Eldra",
+         1
+        ]
+       ],
+       "chance": 0.2,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-body-armour-heart-of-ice",
+   "name": "Body Armour – fractured Heart of Ice (Bloodforged)",
+   "group": "Fractured",
+   "category": "Body Armour",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Eldra, then the bench: 1 in 5 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic body armour, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Eldra on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "armour.chest",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Grants Skill: Heart of Ice"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Eldra (1 in 5)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic body armour, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Eldra + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Eldra",
+         1
+        ]
+       ],
+       "chance": 0.2,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-body-armour-no-corrupted-blood",
+   "name": "Body Armour – fractured No Corrupted Blood (Bloodforged)",
+   "group": "Fractured",
+   "category": "Body Armour",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Eldra, then the bench: 1 in 5 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic body armour, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Eldra on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "armour.chest",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Corrupted Blood cannot be inflicted on you"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Eldra (1 in 5)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic body armour, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Eldra + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Eldra",
+         1
+        ]
+       ],
+       "chance": 0.2,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-body-armour-life-as-extra-es",
+   "name": "Body Armour – fractured Life as Extra ES (Bloodforged)",
+   "group": "Fractured",
+   "category": "Body Armour",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Eldra, then the bench: 1 in 5 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic body armour, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Eldra on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "armour.chest",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Gain #% of maximum Life as Extra maximum Energy Shield"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Eldra (1 in 5)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic body armour, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Eldra + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Eldra",
+         1
+        ]
+       ],
+       "chance": 0.2,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-body-armour-no-armour-break",
+   "name": "Body Armour – fractured No Armour Break (Bloodforged)",
+   "group": "Fractured",
+   "category": "Body Armour",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Eldra, then the bench: 1 in 5 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic body armour, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Eldra on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "armour.chest",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% reduced Armour Break taken"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Eldra (1 in 5)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic body armour, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Eldra + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Eldra",
+         1
+        ]
+       ],
+       "chance": 0.2,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-body-armour-evasion-to-elemental",
+   "name": "Body Armour – fractured Evasion to Elemental (Bloodforged)",
+   "group": "Fractured",
+   "category": "Body Armour",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Eldra, then the bench: 1 in 5 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic body armour, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Eldra on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "armour.chest",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% of Evasion Rating also grants Elemental Damage reduction"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Eldra (1 in 5)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic body armour, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Eldra + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Eldra",
+         1
+        ]
+       ],
+       "chance": 0.2,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-body-armour-elemental-recoup",
+   "name": "Body Armour – fractured Elemental Recoup (Bloodforged)",
+   "group": "Fractured",
+   "category": "Body Armour",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Eldra, then the bench: 1 in 5 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic body armour, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Eldra on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "armour.chest",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% of Elemental Damage taken Recouped as Life"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Eldra (1 in 5)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic body armour, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Eldra + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Eldra",
+         1
+        ]
+       ],
+       "chance": 0.2,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-helmet-vampiric-shrines",
+   "name": "Helmet – fractured Vampiric Shrines (Bloodforged)",
+   "group": "Fractured",
+   "category": "Helmet",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Eldra, then the bench: 1 in 3 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic helmet, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Eldra on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "armour.helmet",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Shrine Buffs you gain become Vampiric Shrine Buffs"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Eldra (1 in 3)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic helmet, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Eldra + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Eldra",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-helmet-curse-duration",
+   "name": "Helmet – fractured Curse Duration (Bloodforged)",
+   "group": "Fractured",
+   "category": "Helmet",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Eldra, then the bench: 1 in 3 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic helmet, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Eldra on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "armour.helmet",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Curse Skills have #% increased Skill Effect Duration"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Eldra (1 in 3)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic helmet, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Eldra + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Eldra",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-helmet-glory-on-warcry",
+   "name": "Helmet – fractured Glory on Warcry (Bloodforged)",
+   "group": "Fractured",
+   "category": "Helmet",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Eldra, then the bench: 1 in 3 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic helmet, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Eldra on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "armour.helmet",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Skills generate # Glory when you Warcry"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Eldra (1 in 3)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic helmet, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Eldra + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Eldra",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-gloves-crit-culling-strike",
+   "name": "Gloves – fractured Crit Culling Strike (Bloodforged)",
+   "group": "Fractured",
+   "category": "Gloves",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Eldra, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic gloves, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Eldra on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "armour.gloves",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Critical Strikes have Culling Strike"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Eldra (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic gloves, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Eldra + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Eldra",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-gloves-pin-consumed-1",
+   "name": "Gloves – fractured Pin Consumed +1 (Bloodforged)",
+   "group": "Fractured",
+   "category": "Gloves",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Eldra, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic gloves, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Eldra on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "armour.gloves",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Pinned you inflict on Rare or Unique targets can be Consumed # time before being removed"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Eldra (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic gloves, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Eldra + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Eldra",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-gloves-haunted-on-blind",
+   "name": "Gloves – fractured Haunted on Blind (Bloodforged)",
+   "group": "Fractured",
+   "category": "Gloves",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Eldra, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic gloves, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Eldra on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "armour.gloves",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Inflict Haunted for # second on Blinding an enemy"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Eldra (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic gloves, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Eldra + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Eldra",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-gloves-blind-effect",
+   "name": "Gloves – fractured Blind Effect (Bloodforged)",
+   "group": "Fractured",
+   "category": "Gloves",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Eldra, then the bench: 1 in 4 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic gloves, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Eldra on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "armour.gloves",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Blind Effect"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Eldra (1 in 4)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic gloves, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Eldra + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Eldra",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-boots-chill-immune",
+   "name": "Boots – fractured Chill Immune (Bloodforged)",
+   "group": "Fractured",
+   "category": "Boots",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Eldra, then the bench: 1 in 3 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic boots, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Eldra on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "armour.boots",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Immune to Chill"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Eldra (1 in 3)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic boots, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Eldra + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Eldra",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-boots-freeze-immune",
+   "name": "Boots – fractured Freeze Immune (Bloodforged)",
+   "group": "Fractured",
+   "category": "Boots",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Eldra, then the bench: 1 in 3 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic boots, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Eldra on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "armour.boots",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Cannot be Frozen"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Eldra (1 in 3)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic boots, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Eldra + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Eldra",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-boots-decompose",
+   "name": "Boots – fractured Decompose (Bloodforged)",
+   "group": "Fractured",
+   "category": "Boots",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Eldra, then the bench: 1 in 3 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic boots, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Eldra on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "armour.boots",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Grants Skill: Decompose"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Eldra (1 in 3)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic boots, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Eldra + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Eldra",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-ring-1-wind-skills",
+   "name": "Ring – fractured +1 Wind Skills (Bloodforged)",
+   "group": "Fractured",
+   "category": "Ring",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Rithva, then the bench: 1 in 5 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic ring, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Rithva on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.ring",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "# to Level of all Wind Skill Gems"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Rithva (1 in 5)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic ring, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Rithva + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Rithva",
+         1
+        ]
+       ],
+       "chance": 0.2,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-ring-storm-resistance",
+   "name": "Ring – fractured Storm Resistance (Bloodforged)",
+   "group": "Fractured",
+   "category": "Ring",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Rithva, then the bench: 1 in 5 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic ring, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Rithva on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.ring",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Enemies in your Storms have #% to all Elemental Resistances"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Rithva (1 in 5)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic ring, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Rithva + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Rithva",
+         1
+        ]
+       ],
+       "chance": 0.2,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-ring-speed-in-storms",
+   "name": "Ring – fractured Speed in Storms (Bloodforged)",
+   "group": "Fractured",
+   "category": "Ring",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Rithva, then the bench: 1 in 5 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic ring, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Rithva on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.ring",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Skill Speed while in Storm Skills you use yourself"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Rithva (1 in 5)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic ring, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Rithva + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Rithva",
+         1
+        ]
+       ],
+       "chance": 0.2,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-ring-armour-break-on-stun",
+   "name": "Ring – fractured Armour Break on Stun (Bloodforged)",
+   "group": "Fractured",
+   "category": "Ring",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Rithva, then the bench: 1 in 5 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic ring, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Rithva on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.ring",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Break #% of Armour on Heavy Stunning an Enemy"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Rithva (1 in 5)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic ring, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Rithva + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Rithva",
+         1
+        ]
+       ],
+       "chance": 0.2,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-ring-reservation-efficiency",
+   "name": "Ring – fractured Reservation Efficiency (Bloodforged)",
+   "group": "Fractured",
+   "category": "Ring",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Rithva, then the bench: 1 in 5 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic ring, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Rithva on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.ring",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Reservation Efficiency of Skills"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Rithva (1 in 5)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic ring, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Rithva + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Rithva",
+         1
+        ]
+       ],
+       "chance": 0.2,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-amulet-unleash",
+   "name": "Amulet – fractured Unleash (Bloodforged)",
+   "group": "Fractured",
+   "category": "Amulet",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Rithva, then the bench: 1 in 6 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic amulet, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Rithva on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.amulet",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Grants Skill: Unleash"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Rithva (1 in 6)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic amulet, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Rithva + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Rithva",
+         1
+        ]
+       ],
+       "chance": 0.16666666666666666,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-amulet-impurity",
+   "name": "Amulet – fractured Impurity (Bloodforged)",
+   "group": "Fractured",
+   "category": "Amulet",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Rithva, then the bench: 1 in 6 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic amulet, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Rithva on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.amulet",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Grants Skill: Impurity"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Rithva (1 in 6)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic amulet, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Rithva + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Rithva",
+         1
+        ]
+       ],
+       "chance": 0.16666666666666666,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-amulet-spellslinger",
+   "name": "Amulet – fractured Spellslinger (Bloodforged)",
+   "group": "Fractured",
+   "category": "Amulet",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Rithva, then the bench: 1 in 6 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic amulet, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Rithva on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.amulet",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Grants Skill: Spellslinger"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Rithva (1 in 6)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic amulet, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Rithva + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Rithva",
+         1
+        ]
+       ],
+       "chance": 0.16666666666666666,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-amulet-sigil-of-power",
+   "name": "Amulet – fractured Sigil of Power (Bloodforged)",
+   "group": "Fractured",
+   "category": "Amulet",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Rithva, then the bench: 1 in 6 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic amulet, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Rithva on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.amulet",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Grants Skill: Sigil of Power"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Rithva (1 in 6)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic amulet, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Rithva + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Rithva",
+         1
+        ]
+       ],
+       "chance": 0.16666666666666666,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-amulet-2-3-warcry-skills",
+   "name": "Amulet – fractured +2–3 Warcry Skills (Bloodforged)",
+   "group": "Fractured",
+   "category": "Amulet",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Rithva, then the bench: 1 in 6 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic amulet, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Rithva on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.amulet",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "# to Level of all Warcry Skill Gems"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Rithva (1 in 6)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic amulet, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Rithva + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Rithva",
+         1
+        ]
+       ],
+       "chance": 0.16666666666666666,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-amulet-warcry-blind",
+   "name": "Amulet – fractured Warcry Blind (Bloodforged)",
+   "group": "Fractured",
+   "category": "Amulet",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Rithva, then the bench: 1 in 6 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic amulet, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Rithva on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.amulet",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Warcries inflict Blind"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Rithva (1 in 6)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic amulet, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Rithva + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Rithva",
+         1
+        ]
+       ],
+       "chance": 0.16666666666666666,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-amulet-darkness-on-hit",
+   "name": "Amulet – fractured Darkness on Hit (Bloodforged)",
+   "group": "Fractured",
+   "category": "Amulet",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 5 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic amulet, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.amulet",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Gain # Darkness on Hit with Chaos Skills"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 5)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic amulet, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.2,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-amulet-opening-blow-leech",
+   "name": "Amulet – fractured Opening Blow Leech (Bloodforged)",
+   "group": "Fractured",
+   "category": "Amulet",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 5 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic amulet, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.amulet",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Opening Blows Leech #% of Physical Attack Damage as Life"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 5)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic amulet, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.2,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-amulet-blood-ground-boost",
+   "name": "Amulet – fractured Blood Ground Boost (Bloodforged)",
+   "group": "Fractured",
+   "category": "Amulet",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 5 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic amulet, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.amulet",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Skills which can be boosted by Elemental Ground Surfaces can\nalso be Boosted by Blood Ground"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 5)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic amulet, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.2,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-belt-1-charm-slot",
+   "name": "Belt – fractured +1 Charm Slot (Bloodforged)",
+   "group": "Fractured",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 8 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "# Charm Slot (Global)"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 8)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic belt, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-belt-left-ring-bonus",
+   "name": "Belt – fractured Left Ring Bonus (Bloodforged)",
+   "group": "Fractured",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 8 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased bonuses gained from left Equipped Ring"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 8)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic belt, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-belt-right-ring-bonus",
+   "name": "Belt – fractured Right Ring Bonus (Bloodforged)",
+   "group": "Fractured",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 8 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased bonuses gained from right Equipped Ring"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 8)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic belt, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-belt-blood-nova",
+   "name": "Belt – fractured Blood Nova (Bloodforged)",
+   "group": "Fractured",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 8 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Trigger Blood Nova when you use a Life Flask"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 8)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic belt, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-belt-purity-of-fire",
+   "name": "Belt – fractured Purity of Fire (Bloodforged)",
+   "group": "Fractured",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 8 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Grants Skill: Purity of Fire"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 8)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic belt, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-belt-purity-of-ice",
+   "name": "Belt – fractured Purity of Ice (Bloodforged)",
+   "group": "Fractured",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 8 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Grants Skill: Purity of Ice"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 8)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic belt, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-belt-purity-of-lightning",
+   "name": "Belt – fractured Purity of Lightning (Bloodforged)",
+   "group": "Fractured",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 8 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Grants Skill: Purity of Lightning"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 8)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic belt, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-belt-legacy-of-amethyst",
+   "name": "Belt – fractured Legacy of Amethyst (Bloodforged)",
+   "group": "Fractured",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 112 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Legacy of Amethyst"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 112)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic belt, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.008928571428571428,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-belt-legacy-of-basalt",
+   "name": "Belt – fractured Legacy of Basalt (Bloodforged)",
+   "group": "Fractured",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 112 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Legacy of Basalt"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 112)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic belt, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.008928571428571428,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-belt-legacy-of-bismuth",
+   "name": "Belt – fractured Legacy of Bismuth (Bloodforged)",
+   "group": "Fractured",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 112 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Legacy of Bismuth"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 112)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic belt, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.008928571428571428,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-belt-legacy-of-diamond",
+   "name": "Belt – fractured Legacy of Diamond (Bloodforged)",
+   "group": "Fractured",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 112 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Legacy of Diamond"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 112)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic belt, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.008928571428571428,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-belt-legacy-of-gold",
+   "name": "Belt – fractured Legacy of Gold (Bloodforged)",
+   "group": "Fractured",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 112 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Legacy of Gold"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 112)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic belt, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.008928571428571428,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-belt-legacy-of-granite",
+   "name": "Belt – fractured Legacy of Granite (Bloodforged)",
+   "group": "Fractured",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 112 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Legacy of Granite"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 112)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic belt, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.008928571428571428,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-belt-legacy-of-jade",
+   "name": "Belt – fractured Legacy of Jade (Bloodforged)",
+   "group": "Fractured",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 112 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Legacy of Jade"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 112)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic belt, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.008928571428571428,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-belt-legacy-of-quicksilver",
+   "name": "Belt – fractured Legacy of Quicksilver (Bloodforged)",
+   "group": "Fractured",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 112 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Legacy of Quicksilver"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 112)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic belt, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.008928571428571428,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-belt-legacy-of-ruby",
+   "name": "Belt – fractured Legacy of Ruby (Bloodforged)",
+   "group": "Fractured",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 112 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Legacy of Ruby"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 112)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic belt, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.008928571428571428,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-belt-legacy-of-sapphire",
+   "name": "Belt – fractured Legacy of Sapphire (Bloodforged)",
+   "group": "Fractured",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 112 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Legacy of Sapphire"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 112)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic belt, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.008928571428571428,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-belt-legacy-of-silver",
+   "name": "Belt – fractured Legacy of Silver (Bloodforged)",
+   "group": "Fractured",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 112 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Legacy of Silver"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 112)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic belt, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.008928571428571428,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-belt-legacy-of-stibnite",
+   "name": "Belt – fractured Legacy of Stibnite (Bloodforged)",
+   "group": "Fractured",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 112 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Legacy of Stibnite"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 112)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic belt, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.008928571428571428,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-belt-legacy-of-sulphur",
+   "name": "Belt – fractured Legacy of Sulphur (Bloodforged)",
+   "group": "Fractured",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 112 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Legacy of Sulphur"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 112)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic belt, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.008928571428571428,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-belt-legacy-of-topaz",
+   "name": "Belt – fractured Legacy of Topaz (Bloodforged)",
+   "group": "Fractured",
+   "category": "Belt",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Bloodvial of Sevira, then the bench: 1 in 112 (equal odds). A miss can sell too – that isn't counted.",
+   "steps": [
+    "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
+    "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
+    "Sell it magic. Don't runeforge it: that can remove a Bloodforged skill."
+   ],
+   "sell": {
+    "category": "accessory.belt",
+    "rarity": "nonunique",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "Legacy of Topaz"
+     }
+    ],
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Bloodvial of Sevira (1 in 112)",
+     "base": {
+      "chaos": 2,
+      "note": "Any magic belt, item level 65+, with a suffix"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Sevira + Reforging Bench",
+       "cost": [
+        [
+         "Bloodvial of Sevira",
+         1
+        ]
+       ],
+       "chance": 0.008928571428571428,
+       "restart": true,
+       "est": true
       }
      ]
     }

@@ -1043,25 +1043,35 @@ async function main() {
         if (stop || scanDone >= limit) break;
         if (doneGroups.has(list)) continue;
         doneGroups.add(list);
-        try {
-          const g = await runGroupSearch(league, list, curMap, async () => {
-            if (scanDone >= limit || !(await canSearch())) return false;
-            scanDone++; done++;
-            return true;
-          });
-          groupsDone++;
-          list.forEach(([, e], j) => {
-            const label = e.uses.map((u) => `${u.craft}/${u.role}`).join(", ");
-            if (g.results[j]) applyResult(e, g.results[j], curMap, label);
-            // searched, but no listing of this mod among the cheapest: not "never run" any more (that kept
-            // fill mode on), its old price stays and it is due again by its age
-            else if (g.tried[j]) e.attemptedAt = new Date().toISOString();
-            if (g.failed && g.open.has(j)) onError(e, g.failed);
-          });
-          log(`    group ${g.label}: ${g.searches} searches, ${g.results.filter(Boolean).length}/${list.length} priced`);
-        } catch (err) {
-          log(`  scan group ${list[0][1].uses[0].craft}…: ${err.message}`);
-          for (const [, e] of list) onError(e, err);
+        // A 429 that is waited out: the group's missing mods get a second go. Until 26 Dec 2026 the run went on with the
+        // next group, so the first group after the limit lost its rare mods run after run (10 fractures without a price).
+        let todo = list;
+        for (let go = 0; go < 2; go++) {
+          let failed = null, missing = todo;
+          try {
+            const g = await runGroupSearch(league, todo, curMap, async () => {
+              if (scanDone >= limit || !(await canSearch())) return false;
+              scanDone++; done++;
+              return true;
+            });
+            groupsDone++;
+            if (g.failed) { failed = g.failed; missing = todo.filter((_, j) => g.open.has(j)); }
+            todo.forEach(([, e], j) => {
+              const label = e.uses.map((u) => `${u.craft}/${u.role}`).join(", ");
+              if (g.results[j]) applyResult(e, g.results[j], curMap, label);
+              // searched, but no listing of this mod among the cheapest: not "never run" any more (that kept
+              // fill mode on), its old price stays and it is due again by its age
+              else if (g.tried[j]) e.attemptedAt = new Date().toISOString();
+              if (g.failed && g.open.has(j)) onError(e, g.failed);
+            });
+            log(`    group ${g.label}: ${g.searches} searches, ${g.results.filter(Boolean).length}/${todo.length} priced`);
+          } catch (err) {
+            log(`  scan group ${list[0][1].uses[0].craft}…: ${err.message}`);
+            failed = err;
+            for (const [, e] of todo) onError(e, err);
+          }
+          if (failed?.status !== 429 || stop || !resumeAt || !missing.length) break;
+          todo = missing;
         }
       }
     };

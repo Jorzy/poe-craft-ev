@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PoE Craft EV – what is worth crafting right now</title>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <header class="top">
@@ -24,8 +24,9 @@
         <a id="navTablets" class="navbtn" href="tablets.html?game=poe2" hidden title="PoE 2: roll your tablets and sell the good ones – a guide with trade links">🗺️ Tablet guide</a>
       </nav>
     </div>
-    <div class="headright">
-      <div id="status" class="status" aria-live="polite">Loading prices…</div>
+    <details id="statusBox" class="statusbox">
+      <summary><span id="status" class="status" aria-live="polite">Loading prices…</span></summary>
+      <div id="statusMore" class="status"></div>
       <div class="runbox">
         <div class="runbtns" role="group" aria-label="Update prices now" title="Start the GitHub Action that fetches new prices – for one game or both (both share GGG's trade limit)">
           <span class="small muted">↻ Update now:</span>
@@ -35,7 +36,7 @@
         </div>
         <div id="runStatus" class="small muted" aria-live="polite"></div>
       </div>
-    </div>
+    </details>
   </header>
 
   <nav class="tabs" aria-label="Views">
@@ -47,81 +48,93 @@
   </nav>
 
   <section class="controls" aria-label="Filters">
-    <input id="q" type="search" placeholder="Search craft, notable or base…" aria-label="Search">
-    <label id="groupWrap">Group
-      <select id="group"><option value="">All</option><option>Gear</option><option>Cluster</option><option value="Vaal">Vaal (uniques)</option><option>Flask</option><option>Bench</option><option>Combine</option><option>Gem</option></select>
-    </label>
-    <label id="sourceWrap" hidden>Source
-      <select id="source"><option value="">All</option><option value="guide">Guides</option><option value="scan">Fracture scan</option></select>
-    </label>
-    <label>Slot
-      <select id="category"><option value="">All</option></select>
-    </label>
-    <label id="defenceWrap" hidden>Defence
-      <select id="defence"><option value="">All</option><option>Armour</option><option>Evasion</option><option>Energy Shield</option><option>Armour/Evasion</option><option>Armour/ES</option><option>Evasion/ES</option></select>
-    </label>
-    <label>League phase
-      <select id="phase">
-        <option value="">All</option>
-        <option value="start">League start (day 1–3)</option>
-        <option value="v1">Week 1</option>
-        <option value="mid">Week 2–4</option>
-        <option value="late">Late league</option>
-      </select>
-    </label>
-    <label>Budget
-      <select id="tier"><option value="">All</option><option value="$">$ (≤2 div)</option><option value="$$">$$ (3–10 div)</option><option value="$$$">$$$ (&gt;10 div)</option></select>
-    </label>
-    <label title="Hide crafts whose 90% budget is above this">My budget (div)
-      <input id="maxcost" type="number" min="0" step="1" placeholder="—">
-    </label>
-    <label>Min listings
-      <input id="minlist" type="number" min="0" step="1" value="0">
-    </label>
-    <label title="Hide crafts whose item sells less often than this (estimated)">Min sold/day
-      <input id="minsales" type="number" min="0" step="0.5" value="0">
-    </label>
-    <label title="Hide crafts that earn less than this per item. Empty = show everything, losses included">Min profit (div)
-      <input id="minprofit" type="number" step="0.5" value="0.5" placeholder="all">
-    </label>
-    <label class="check"><input id="hidenosell" type="checkbox" checked> Hide without sell price</label>
-    <label class="check" id="groupmodsWrap" hidden title="Group by slot, then mod: a slot row shows the best profit in it; open it for one row per mod, the other bases behind 'N other bases'"><input id="groupmods" type="checkbox" checked> Group by slot and mod</label>
-    <label>Show in
-      <select id="unit"><option value="div">divine</option><option value="c">chaos</option></select>
-    </label>
+    <div class="mainbar">
+      <input id="q" type="search" placeholder="Search craft, notable or base…" aria-label="Search">
+      <label id="groupWrap" class="fold">Group
+        <select id="group"><option value="">All</option><option>Gear</option><option>Cluster</option><option value="Vaal">Vaal (uniques)</option><option>Flask</option><option>Bench</option><option>Combine</option><option>Gem</option></select>
+      </label>
+      <label class="fold">Slot
+        <select id="category"><option value="">All</option></select>
+      </label>
+      <label class="fold" title="Hide crafts whose 90% budget is above this">My budget (div)
+        <input id="maxcost" type="number" inputmode="decimal" min="0" step="1" placeholder="—">
+      </label>
+      <label class="fold" title="Hide crafts that earn less than this per item. Empty = show everything, losses included">Min profit (div)
+        <input id="minprofit" type="number" inputmode="decimal" step="0.5" value="0.5" placeholder="all">
+      </label>
+      <button id="moreBtn" type="button" class="settingsbtn" aria-expanded="false" aria-controls="moreFilters"></button>
+    </div>
+    <div id="moreFilters" class="morebar" hidden>
+      <label id="sourceWrap" hidden>Source
+        <select id="source"><option value="">All</option><option value="guide">Guides</option><option value="scan">Fracture scan</option></select>
+      </label>
+      <label id="defenceWrap" hidden>Defence
+        <select id="defence"><option value="">All</option><option>Armour</option><option>Evasion</option><option>Energy Shield</option><option>Armour/Evasion</option><option>Armour/ES</option><option>Evasion/ES</option></select>
+      </label>
+      <label>League phase
+        <select id="phase">
+          <option value="">All</option>
+          <option value="start">League start (day 1–3)</option>
+          <option value="v1">Week 1</option>
+          <option value="mid">Week 2–4</option>
+          <option value="late">Late league</option>
+        </select>
+      </label>
+      <label>Price class
+        <select id="tier"><option value="">All</option><option value="$">$ (≤2 div)</option><option value="$$">$$ (3–10 div)</option><option value="$$$">$$$ (&gt;10 div)</option></select>
+      </label>
+      <label>Min listings
+        <input id="minlist" type="number" inputmode="numeric" min="0" step="1" value="0">
+      </label>
+      <label title="Hide crafts whose item sells less often than this (estimated)">Min sold/day
+        <input id="minsales" type="number" inputmode="decimal" min="0" step="0.5" value="0">
+      </label>
+      <label>Show in
+        <select id="unit"><option value="div">divine</option><option value="c">chaos</option></select>
+      </label>
+      <label class="check"><input id="hidenosell" type="checkbox" checked> Hide without sell price</label>
+      <label class="check" id="groupmodsWrap" hidden title="Group by slot, then mod: a slot row shows the best profit in it; open it for one row per mod, the other bases behind 'N other bases'"><input id="groupmods" type="checkbox" checked> Group by slot and mod</label>
+    </div>
+    <div id="views" class="views" role="group" aria-label="Quick views"></div>
   </section>
 
-  <p id="tabnote2" class="tabnote" hidden>
+  <details id="tabnote2" class="tabnote" hidden><summary>How fracturing works here</summary>
     PoE 2: buy any magic or rare item with the mod and <strong>at most 4 mods</strong>, fill it to exactly 4 (Augmentation / Regal / Exalt), then <strong>Fracturing Orb</strong>: the wanted mod is fractured
     1 time in 4; a miss needs a new base. (1.0: the orb needs 4 <em>fracturable</em> mods and desecrated mods can't be fractured, so blocking a side with a desecrated mod no longer works.)
     The candidates are every weapon, caster, armour and jewellery class × the mods worth fracturing on it, at the top tier that rolls there (RePoE).
     Searched per item class, so a class's prices refresh together – every few hours when profitable, about daily for the big losses.
-  </p>
-  <p id="tabnote" class="tabnote" hidden>
+  </details>
+  <details id="tabnote" class="tabnote" hidden><summary>How fracturing works here</summary>
     Each base is priced two ways: <strong>Fracturing Orb</strong> (get the mod on a rare with 4+ mods, then 1/4–1/4.3 to fracture the right one)
     and <strong>Fractured Fossil</strong> (the mod has to roll and be the fractured one). A miss consumes the base either way.
     "Used by" shows which crafts start from the base – that is where the demand comes from.
     <br><strong>Fracture scan</strong> rows are generated weekly: for each armour slot and defence type the top base crafters pay most for on poe.ninja,
     with every mod worth fracturing that can roll on it (life, % defence, the % defence + stun hybrid, resists, suppress, movement speed, abyssal socket).
     Their trade prices refresh every few hours when profitable, less often the bigger the loss. Each base is also priced as <strong>buy an item that already has the mod</strong> and Fracturing Orb it.
-  </p>
+  </details>
 
   <main>
+    <div class="listbar">
+      <div id="summary" class="summary" aria-live="polite"></div>
+      <label class="sortsel">Sort by
+        <select id="sortSel"><option value="profit">Profit</option><option value="cost">Cost (low first)</option><option value="loss">Loss risk (low first)</option><option value="margin">Margin</option><option value="listings">Supply</option><option value="conf">Confidence</option><option value="name">Name</option></select>
+      </label>
+    </div>
     <nav class="pager" id="pagerTop" aria-label="Pages"></nav>
     <table id="tbl">
       <thead>
         <tr>
-          <th data-sort="name" id="colName">Craft</th>
-          <th data-sort="cost" class="num" title="Average cost to finish one item">Exp. cost</th>
-          <th data-sort="budget" class="num" title="Budget that finishes the craft in 90% of simulated runs">90% budget</th>
-          <th data-sort="sell" class="num">Sell price</th>
-          <th data-sort="profit" class="num">Exp. profit</th>
-          <th data-sort="margin" class="num">Margin</th>
-          <th data-sort="loss" class="num" title="Share of simulated runs that cost more than the sell price">Loss risk</th>
-          <th data-sort="conf" title="How much to trust the profit number – hover a value for the reasons">Confidence</th>
-          <th data-sort="trend" title="Expected profit per day, last 30 days; sorted by 7-day change">Trend</th>
-          <th data-sort="listings" class="num" title="Similar items listed on trade; 'old' = how many of the cheapest were listed 5+ days ago; sold/day = estimated sales">Supply</th>
-          <th>Links</th>
+          <th data-sort="name" class="c-name" id="colName">Craft</th>
+          <th data-sort="cost" class="num c-cost" title="Average cost to finish one item">Exp. cost</th>
+          <th data-sort="budget" class="num c-budget" title="Budget that finishes the craft in 90% of simulated runs">90% budget</th>
+          <th data-sort="sell" class="num c-sell">Sell price</th>
+          <th data-sort="profit" class="num c-profit">Exp. profit</th>
+          <th data-sort="margin" class="num c-margin">Margin</th>
+          <th data-sort="loss" class="num c-loss" title="Share of simulated runs that cost more than the sell price">Loss risk</th>
+          <th data-sort="conf" class="c-conf" title="How much to trust the profit number – hover a value for the reasons">Confidence</th>
+          <th data-sort="trend" class="c-trend" title="Expected profit per day, last 30 days; sorted by 7-day change">Trend</th>
+          <th data-sort="listings" class="num c-supply" title="Similar items listed on trade; 'old' = how many of the cheapest were listed 5+ days ago; sold/day = estimated sales">Supply</th>
+          <th class="c-links">Links</th>
         </tr>
       </thead>
       <tbody id="rows"></tbody>
@@ -179,6 +192,6 @@
   </footer>
 
   <script src="multiselect.js?v=2"></script>
-  <script src="app.js?v=3" type="module"></script>
+  <script src="app.js?v=4" type="module"></script>
 </body>
 </html>

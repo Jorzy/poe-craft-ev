@@ -25,7 +25,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 let DATA = null;
 let ROWS = [];
 let BY_ID = {};
-const state = { tab: "crafts", sort: "profit", asc: false, open: new Set(), openGroups: new Set(), openSlots: new Set(), page: 1 };
+const state = { tab: "crafts", sort: "profit", asc: false, open: new Set(), openGroups: new Set(), openSlots: new Set(), page: 1, view: "", before: null };
 const PAGE_SIZES = [25, 50, 100, 0]; // 0 = all
 
 // ---------- settings (saved in this browser) ----------
@@ -34,13 +34,31 @@ const FILTERS = ["q", "group", "source", "defence", "category", "phase", "tier",
 // Filters that are checkbox dropdowns (site/multiselect.js): any number ticked, none = all
 const MULTI = ["group", "source", "defence", "category", "phase", "tier"];
 const picked = (id) => MultiSelect.values($(id));
-const DEFAULTS = { freeLifeforce: false, sellPct: 100, maxAge: 5, useSold: true, runBudget: 60, runScan: 30, overrides: {}, tiers: {} };
+const DEFAULTS = { freeLifeforce: false, sellPct: 100, maxAge: 5, useSold: true, runBudget: 60, runScan: 30, overrides: {}, tiers: {}, saved: [] };
 let SETTINGS = { ...DEFAULTS, ui: {} };
 try { SETTINGS = { ...SETTINGS, ...JSON.parse(localStorage.getItem(STORE) || "{}") }; } catch {}
 const saveSettings = () => localStorage.setItem(STORE, JSON.stringify(SETTINGS));
+// What the filters start as; anything else counts as "changed" (the number on the filter button, "Reset filters")
+const DEF_FILTERS = { q: "", maxcost: "", minlist: "0", minsales: "0", minprofit: "0.5", hidenosell: true, groupmods: true, unit: "div" };
+const MAIN_FILTERS = ["group", "category", "maxcost", "minprofit"]; // in the first row, folded on phones
+const filterValue = (f) => (MULTI.includes(f) ? picked(f) : $(f).type === "checkbox" ? $(f).checked : $(f).value);
+const isChanged = (f) => (MULTI.includes(f) ? picked(f).length > 0 : f in DEF_FILTERS && filterValue(f) !== DEF_FILTERS[f]);
+function setFilters(values) {
+  for (const [f, v] of Object.entries(values)) {
+    if (!$(f)) continue;
+    if (MULTI.includes(f)) MultiSelect.set($(f), v);
+    else if ($(f).type === "checkbox") $(f).checked = !!v; else $(f).value = v;
+  }
+}
+const allFilters = () => Object.fromEntries(FILTERS.map((f) => [f, filterValue(f)]));
+const noPicks = () => Object.fromEntries(MULTI.map((f) => [f, []]));
+const resetFilters = () => { setFilters({ ...DEF_FILTERS, ...noPicks(), unit: $("unit").value }); state.view = ""; };
+// every craft, losses and unpriced ones included
+const showAll = () => { setFilters({ maxcost: "", minlist: 0, minsales: 0, minprofit: "", hidenosell: false, ...noPicks() }); state.view = ""; };
 
 function saveUi() {
-  SETTINGS.ui = { tab: state.tab, sort: state.sort, asc: state.asc, pageSize: pageSize(), filters: Object.fromEntries(FILTERS.map((f) => [f, MULTI.includes(f) ? picked(f) : $(f).type === "checkbox" ? $(f).checked : $(f).value])) };
+  if (state.before) return; // filters cleared to show one craft: keep the user's own as the saved ones
+  SETTINGS.ui = { tab: state.tab, sort: state.sort, asc: state.asc, view: state.view, more: SETTINGS.ui?.more, statusOpen: SETTINGS.ui?.statusOpen, pageSize: pageSize(), filters: allFilters() };
   saveSettings();
 }
 function restoreUi() {
@@ -48,6 +66,7 @@ function restoreUi() {
   if (location.hash === "#fractured") state.tab = "fractured";
   else if (ui.tab) state.tab = ui.tab;
   if (ui.sort) { state.sort = ui.sort; state.asc = !!ui.asc; }
+  if (VIEWS[ui.view]) state.view = ui.view;
   for (const [f, v] of Object.entries(ui.filters || {})) {
     if (!$(f) || f === "category") continue;
     if (MULTI.includes(f)) MultiSelect.set($(f), v); // older saves hold one value as a string
@@ -585,7 +604,9 @@ function selfFracture(craftId) {
 function healthHtml(h) {
   if (!h || h.level === "ok") return "";
   const tip = `Craft searches: median age ${h.guide?.ageP50} h (${h.guide?.overdueP50}× target). Scan: oldest ${h.scan?.ageMax} h. Never run: ${h.never}. Failed: ${h.errors}. Runs stopped at GGG's limit lately: ${h.stoppedRecently}.${h.targetScale && (h.targetScale.guide > 1 || h.targetScale.scan > 1) ? ` Target ages stretched to fit GGG's limit: craft ×${h.targetScale.guide}, scan ×${h.targetScale.scan}.` : ""} Checked ${ago(h.at)}.`;
-  return `<div class="${h.level === "bad" ? "bad" : "warnline"}" title="${esc(tip)}">⚠ ${esc(h.messages.join("; "))}</div>`;
+  // "scan prices are behind: 10% are over 3.75× their target age" says little to a reader: the age does
+  const text = h.messages.every((m) => /prices are behind/.test(m)) ? `Some prices are old (the oldest ${Math.round(Math.max(h.guide?.ageMax || 0, h.scan?.ageMax || 0))} h). The age is under each sell price.` : h.messages.join("; ");
+  return `<div class="${h.level === "bad" ? "bad" : "warnline"}" title="${esc(h.messages.join("; ") + ". " + tip)}">⚠ ${esc(text)}</div>`;
 }
 
 function renderStatus() {
@@ -595,11 +616,11 @@ function renderStatus() {
   const withData = entries.filter((e) => e.chaos != null).length;
   const oldest = entries.map((e) => e.updatedAt).filter(Boolean).sort()[0];
   const custom = [SETTINGS.freeLifeforce && "free lifeforce", SETTINGS.sellPct !== 100 && `selling at ${SETTINGS.sellPct}%`, SETTINGS.maxAge !== DEFAULTS.maxAge && (SETTINGS.maxAge ? `listings up to ${SETTINGS.maxAge} days` : "listings of any age"), Object.keys(SETTINGS.overrides).length && `${Object.keys(SETTINGS.overrides).length} own prices`].filter(Boolean);
-  $("status").innerHTML = `
-    <div>${P2 ? "PoE 2 · " : ""}League <strong>${esc(p.league)}</strong>${P2 && p.league === "Standard" ? " (until 1.0 starts)" : ""} · 1 div = ${Math.round(p.divine).toLocaleString("en-US")}${UNIT}</div>
-    <div>poe.ninja: <span class="${min > STALE_MIN ? "bad" : "ok"}">${ago(p.updatedAt)}</span>${min > STALE_MIN ? " – prices are stale!" : ""}</div>
+  const health = DATA.trade.health, stale = min > STALE_MIN;
+  $("status").innerHTML = `${esc(p.league)}${P2 && p.league === "Standard" ? " (until 1.0 starts)" : ""} · 1 div = ${Math.round(p.divine).toLocaleString("en-US")}${UNIT} · prices <span class="${stale ? "bad" : "ok"}">${ago(p.updatedAt)}</span>${stale ? " – stale!" : ""}${health && health.level !== "ok" ? ' <span class="warnline">⚠</span>' : ""}`;
+  $("statusMore").innerHTML = `
     ${entries.length ? `<div>Trade: ${withData}/${entries.length} searches priced · oldest ${ago(oldest)}</div>` : ""}
-    ${healthHtml(DATA.trade.health)}
+    ${healthHtml(health)}
     ${custom.length ? `<div class="warnline">Your settings: ${esc(custom.join(", "))}</div>` : ""}`;
 }
 
@@ -618,7 +639,7 @@ function renderTabChrome() {
   $("tabnote").hidden = !fr || P2;
   $("tabnote2").hidden = !fr || !P2;
   $("groupmodsWrap").hidden = !fr;
-  $("colName").textContent = fr ? "Fractured base" : "Craft";
+  ($("colName").querySelector("button") || $("colName")).textContent = fr ? "Fractured base" : "Craft";
   const cats = [...new Set(ROWS.filter(inTab).map((r) => r.c.category))].sort();
   const was = picked("category"), saved = SETTINGS.ui?.filters?.category;
   const cur = new Set(was.length ? was : Array.isArray(saved) ? saved : saved ? [saved] : []);
@@ -627,29 +648,77 @@ function renderTabChrome() {
   MultiSelect.enhance($("category"));
 }
 
-function filterRows() {
-  const q = $("q").value.trim().toLowerCase();
+// Quick views: one click instead of several filters. "saved" ignores the other filters, so a saved craft never
+// disappears (the owner, 22 Dec 2026: "where did my crafts from yesterday go?" – Min profit had hidden them).
+const isSaved = (r) => (SETTINGS.saved || []).includes(r.c.id);
+const perDay = (r) => r.t?.sales?.perDay ?? null;
+const VIEWS = {
+  safe: { label: "Safer", tip: "Loss risk at most 25%, confidence medium or high, at least 5 listed and about one sold a day", test: (r) => r.profit > 0 && (r.risk?.loss ?? 1) <= 0.25 && r.conf.level >= 2 && (r.listings ?? 0) >= 5 && (perDay(r) == null ? !!(r.c.sellNinja || r.c.sellNinjaAvg) : perDay(r) >= 1) },
+  cheap: { label: "Cheap to try", tip: "90% budget at most 5 div", test: (r) => r.risk && r.risk.p90 <= 5 * (DATA.prices.divine || 1) },
+  fast: { label: "Sells fast", tip: "About 5 or more sold a day (estimated)", test: (r) => (perDay(r) ?? 0) >= 5 },
+  saved: { label: "★ Saved", tip: "The crafts you starred, whatever the other filters say", test: isSaved },
+};
+
+function rowFilter() {
   const g = state.tab === "crafts" ? picked("group") : [];
   const src = state.tab === "fractured" ? picked("source") : [], def = state.tab === "fractured" ? picked("defence") : [];
-  const cat = picked("category"), ph = picked("phase"), tier = picked("tier");
-  const maxc = Number($("maxcost").value) * (DATA.prices.divine || 1);
+  const cat = picked("category"), ph = picked("phase"), tier = picked("tier"), div = DATA.prices.divine || 1;
+  const maxc = Number($("maxcost").value) * div;
   const minl = Number($("minlist").value) || 0;
   const mins = Number($("minsales").value) || 0;
-  const minp = $("minprofit").value === "" ? null : Number($("minprofit").value) * (DATA.prices.divine || 1);
-  return ROWS.filter((r) =>
-    inTab(r) &&
-    (!q || r.search.includes(q)) &&
-    (!g.length || g.includes(r.c.group)) &&
-    (!src.length || src.includes(r.c.scan ? "scan" : "guide")) &&
-    (!def.length || def.includes(r.c.defence)) &&
-    (!cat.length || cat.includes(r.c.category)) &&
-    (!ph.length || ph.some((p) => r.c.phases.includes(p))) &&
-    (!tier.length || tier.includes(r.c.tier)) &&
-    (!maxc || (r.risk && r.risk.p90 <= maxc)) &&
-    (!minl || (r.listings ?? 0) >= minl) &&
-    (!mins || (r.t?.sales?.perDay ?? 0) >= mins) &&
-    (minp == null || (r.profit != null && r.profit >= minp)) &&
-    (!$("hidenosell").checked || r.sellC != null));
+  const minp = $("minprofit").value === "" ? null : Number($("minprofit").value) * div;
+  const noSell = $("hidenosell").checked, view = VIEWS[state.view];
+  // null = shown, otherwise the first reason it is hidden (keys of HIDDEN_TEXT)
+  return (r) =>
+    state.view === "saved" ? (isSaved(r) ? null : "view")
+    : (g.length && !g.includes(r.c.group)) || (src.length && !src.includes(r.c.scan ? "scan" : "guide")) || (def.length && !def.includes(r.c.defence))
+      || (cat.length && !cat.includes(r.c.category)) || (ph.length && !ph.some((p) => r.c.phases.includes(p))) || (tier.length && !tier.includes(r.c.tier)) ? "picks"
+    : noSell && r.sellC == null ? "nosell"
+    : minp != null && !(r.profit != null && r.profit >= minp) ? "profit"
+    : maxc && !(r.risk && r.risk.p90 <= maxc) ? "cost"
+    : minl && !((r.listings ?? 0) >= minl) ? "listings"
+    : mins && !((perDay(r) ?? 0) >= mins) ? "sales"
+    : view && !view.test(r) ? "view" : null;
+}
+const HIDDEN_TEXT = {
+  picks: () => "by the dropdowns", nosell: () => "without a price", profit: () => `under ${$("minprofit").value} div profit`, cost: () => "over your budget",
+  listings: () => "with few listings", sales: () => "that sell slowly", view: () => `outside "${VIEWS[state.view].label}"`,
+};
+let HIDDEN = {}; // reason → how many, for the summary line
+function filterRows() {
+  const q = $("q").value.trim().toLowerCase(), why = rowFilter();
+  HIDDEN = {};
+  return ROWS.filter((r) => {
+    if (!inTab(r) || (q && !r.search.includes(q))) return false;
+    const w = why(r);
+    if (w) HIDDEN[w] = (HIDDEN[w] || 0) + 1;
+    return !w;
+  });
+}
+
+// "15 of 70 crafts · hidden: 41 under 0.5 div profit, 14 without a price [Show all]"
+function renderSummary(shown) {
+  const hidden = Object.entries(HIDDEN).sort((a, b) => b[1] - a[1]), nHidden = hidden.reduce((a, [, n]) => a + n, 0);
+  const what = state.tab === "fractured" ? "bases" : "crafts", q = $("q").value.trim();
+  const changed = state.view || FILTERS.some((f) => f !== "unit" && f !== "groupmods" && isChanged(f));
+  $("summary").innerHTML = state.before
+    ? `Filters cleared to show this craft. <button type="button" class="linkbtn" data-act="back">← Back to my list</button>`
+    : state.view === "saved" ? `<strong>${shown}</strong> saved`
+    : `<strong>${shown}</strong> of ${shown + nHidden} ${what}${q ? ` matching “${esc(q)}”` : ""}${nHidden ? ` · hidden: ${hidden.slice(0, 3).map(([k, n]) => `${n} ${esc(HIDDEN_TEXT[k]())}`).join(", ")} <button type="button" class="linkbtn" data-act="all">Show all</button>` : ""}${changed ? ' <button type="button" class="linkbtn" data-act="reset">Reset filters</button>' : ""}`;
+}
+
+function renderFilterChrome() {
+  const phone = matchMedia("(max-width: 760px)").matches, open = !!SETTINGS.ui?.more;
+  const n = FILTERS.filter((f) => f !== "q" && f !== "unit" && (phone || !MAIN_FILTERS.includes(f)) && !$(f).closest("[id$=Wrap]")?.hidden && isChanged(f)).length;
+  $("moreFilters").hidden = !open;
+  document.querySelector(".controls").classList.toggle("open", open);
+  $("moreBtn").textContent = `${phone ? "Filters" : "More filters"}${n ? ` (${n})` : ""} ${open ? "▴" : "▾"}`;
+  $("moreBtn").setAttribute("aria-expanded", String(open));
+  $("moreBtn").classList.toggle("on", n > 0);
+  const nSaved = ROWS.filter((r) => inTab(r) && isSaved(r)).length;
+  $("views").innerHTML = [["", { label: "All", tip: "No quick view" }], ...Object.entries(VIEWS)].map(([k, v]) =>
+    `<button type="button" class="view" data-view="${k}" aria-pressed="${state.view === k}" title="${esc(v.tip)}">${esc(v.label)}${k === "saved" && nSaved ? ` (${nSaved})` : ""}</button>`).join("");
+  $("sortSel").value = [...$("sortSel").options].some((o) => o.value === state.sort) ? state.sort : "profit";
 }
 
 function sortRows(rows) {
@@ -681,26 +750,26 @@ function rowHtml(r, group = null, level = 0) {
   const buildsUrl = ninjaBuildsUrl(c.usage);
   const baseUrl = best.base.url || ninjaBaseUrl(best.m.base);
   const open = state.open.has(c.id);
+  const saved = isSaved(r);
   const usedBy = (c.usedBy || []).length ? ` · used by ${c.usedBy.length} craft${c.usedBy.length > 1 ? "s" : ""}` : "";
   const risk = r.risk;
   const lossCls = risk?.loss == null ? "" : risk.loss > 0.5 ? "neg" : risk.loss > 0.25 ? "warn" : "pos";
   return `
   <tr class="craft${open ? " open" : ""}${level ? ` lvl${level}` : ""}" data-id="${esc(c.id)}">
-    <td><div class="cname"><span class="tier">${esc(c.tier)}</span>${esc(c.name)}</div>
-        <div class="cmeta">${esc(c.category)} · ${esc(best.m.name)}${c.methods.length > 1 ? ` (best of ${c.methods.length})` : ""}${usedBy}${c.scan ? ` · <span class="scantag" title="Generated by the fracture scan">scan</span>` : ""}</div>
+    <td class="c-name"><div class="cname"><button type="button" class="star" data-star="${esc(c.id)}" aria-pressed="${saved}" aria-label="Save ${esc(c.name)}" title="${saved ? "Saved – click to remove" : "Save: find it again under ★ Saved"}">${saved ? "★" : "☆"}</button><span class="tier">${esc(c.tier)}</span><button type="button" class="cbtn" aria-expanded="${open}">${esc(c.name)}</button></div>
+        <div class="cmeta">${esc(c.category)} · ${esc(best.m.name)}${c.methods.length > 1 ? ` (best of ${c.methods.length})` : ""}${usedBy}${c.scan ? ` · <span class="scantag" title="Generated by the fracture scan">scan</span>` : ""}${c.phases.map((p) => ` <span class="phase">${PHASES[p] || p}</span>`).join("")}</div>
         ${group ? `<button type="button" class="grouptoggle" data-group="${esc(group.key)}" aria-expanded="${group.open}">${group.open ? "▾ hide" : "▸"} ${group.n} other base${group.n > 1 ? "s" : ""}</button>` : ""}
-        ${needsHtml(c)}
-        <div>${c.phases.map((p) => `<span class="phase">${PHASES[p] || p}</span>`).join("")}</div></td>
-    <td class="num">${best.complete ? money(best.total) : '<span class="muted">–</span>'}${warn}${est}<div class="small muted">hardest step ${chanceTxt(best.minChance)}</div></td>
-    <td class="num" title="Budget that finishes the craft in 90% of simulated runs (median ${risk ? money(risk.p50, false, true) : "–"})">${risk ? money(risk.p90) : '<span class="muted">–</span>'}</td>
-    <td class="num">${money(r.sellC)}${r.sellSrc === "sold" ? '<span class="badge data" title="Median estimated sold price">sold</span>' : ""}${r.cur.mix ? `<div class="small muted" title="Average of a good result and the floor">good ${money(r.cur.mix.good)} (${chanceTxt(r.cur.mix.p)})</div>` : ""}${freshnessHtml(r)}</td>
-    <td class="num ${r.profit > 0 ? "pos" : r.profit < 0 ? "neg" : ""}">${money(r.profit, true)}</td>
-    <td class="num ${r.margin > 0 ? "pos" : r.margin < 0 ? "neg" : ""}">${pct(r.margin)}</td>
-    <td class="num ${lossCls}" title="Share of simulated runs that cost more than the sell price">${risk?.loss == null ? '<span class="muted">–</span>' : pct(risk.loss)}</td>
-    <td><span class="conf conf${r.conf.level}" title="${esc(r.conf.reasons.join("\n"))}">${r.conf.label}</span></td>
-    <td class="trendcell">${sparkline(r.trend)}</td>
-    <td class="num">${r.listings == null ? '<span class="muted">–</span>' : r.listingsMin ? `<span title="At least this many: one search covered several mods and didn't reach the end of this one's listings">≥${r.listings}</span>` : r.listings}${staleHtml(r.t)}${salesCellHtml(r.t)}</td>
-    <td class="links">
+        ${needsHtml(c)}</td>
+    <td class="num c-cost" data-l="Exp. cost">${best.complete ? money(best.total) : '<span class="muted">–</span>'}${warn}${est}<div class="small muted">hardest step ${chanceTxt(best.minChance)}</div></td>
+    <td class="num c-budget" title="Budget that finishes the craft in 90% of simulated runs (median ${risk ? money(risk.p50, false, true) : "–"})">${risk ? money(risk.p90) : '<span class="muted">–</span>'}</td>
+    <td class="num c-sell" data-l="Sell price">${money(r.sellC)}${r.sellSrc === "sold" ? '<span class="badge data" title="Median estimated sold price">sold</span>' : ""}${r.cur.mix ? `<div class="small muted" title="Average of a good result and the floor">good ${money(r.cur.mix.good)} (${chanceTxt(r.cur.mix.p)})</div>` : ""}${freshnessHtml(r)}</td>
+    <td class="num c-profit ${r.profit > 0 ? "pos" : r.profit < 0 ? "neg" : ""}" data-l="Exp. profit">${money(r.profit, true)}</td>
+    <td class="num c-margin ${r.margin > 0 ? "pos" : r.margin < 0 ? "neg" : ""}">${pct(r.margin)}</td>
+    <td class="num c-loss ${lossCls}" data-l="Loss risk" title="Share of simulated runs that cost more than the sell price">${risk?.loss == null ? '<span class="muted">–</span>' : pct(risk.loss)}</td>
+    <td class="c-conf" data-l="Confidence"><span class="conf conf${r.conf.level}" title="${esc(r.conf.reasons.join("\n"))}">${r.conf.label}</span></td>
+    <td class="trendcell c-trend">${sparkline(r.trend)}</td>
+    <td class="num c-supply" data-l="Supply">${r.listings == null ? '<span class="muted">–</span>' : r.listingsMin ? `<span title="At least this many: one search covered several mods and didn't reach the end of this one's listings">≥${r.listings}</span>` : r.listings}${staleHtml(r.t)}${salesCellHtml(r.t)}</td>
+    <td class="links c-links">
       ${sellUrl ? `<a href="${esc(sellUrl)}" target="_blank" rel="noopener">${c.group === "Fractured" ? "Fractured base" : "Finished item"} ↗</a>` : ""}
       ${baseUrl ? `<a href="${esc(baseUrl)}" target="_blank" rel="noopener">${c.group === "Fractured" ? "Plain base" : "Base"} ↗</a>` : ""}
       ${buildsUrl ? `<a href="${esc(buildsUrl)}" target="_blank" rel="noopener">poe.ninja builds ↗</a>` : ""}
@@ -785,6 +854,33 @@ function tradeErrHtml(e) {
   return `<p class="small neg">The last trade search${when} failed${short ? `: ${esc(short)}` : ""}.${kept}</p>`;
 }
 
+// What to have in the stash: the average amounts for one finished item. Goes backwards through the steps: a miss that
+// starts over repeats every step before it. Adds up to the expected cost (evalMethod).
+function shoppingList(x) {
+  let entries = 1;
+  const tries = [];
+  for (let i = x.stages.length - 1; i >= 0; i--) {
+    tries[i] = entries / x.stages[i].p;
+    if (x.stages[i].restart) entries = tries[i];
+  }
+  const items = new Map();
+  x.stages.forEach((s, i) => {
+    for (const p of s.parts) { const it = items.get(p.it) || { q: 0, c: 0 }; it.q += p.q * tries[i]; it.c = p.c == null || it.c == null ? null : it.c + p.c * tries[i]; items.set(p.it, it); }
+  });
+  return { bases: entries, baseC: x.base.c == null ? null : x.base.c * entries, items: [...items].map(([it, v]) => ({ it, ...v })) };
+}
+const qtyTxt = (q) => (q >= 10 ? Math.round(q).toLocaleString("en-US") : Math.abs(q - Math.round(q)) < 0.05 ? String(Math.round(q)) : q.toFixed(1));
+function shoppingHtml(r) {
+  const x = r.cur.best;
+  if (!x.stages.some((s) => s.parts.length)) return "";
+  const l = shoppingList(x);
+  const line = (q, name, c) => `<li><span><b>${q}×</b> ${esc(name)}</span><span class="muted">${c == null ? "?" : money(c)}</span></li>`;
+  return `<h3>Shopping list</h3>
+    <p class="small muted">Average for one finished item, cheapest method (${esc(x.m.name)}). Bad luck can need up to ${r.risk ? money(r.risk.p90) : "more"} (90% budget).</p>
+    <ul class="shop">${line(qtyTxt(l.bases), x.m.base?.note || "Base", l.baseC)}${l.items.map((i) => line(qtyTxt(i.q), prettyItem(i.it).replace(/^cheapest:/, "cheapest "), i.c)).join("")}
+    <li class="sum"><span>Expected cost</span><span>${x.complete ? money(x.total) : "–"}</span></li></ul>`;
+}
+
 function detailHtml(r) {
   const c = r.c;
   const e = r.t?.entry;
@@ -810,21 +906,33 @@ function detailHtml(r) {
       <div><span class="muted small">Loss risk</span><strong>${risk.loss == null ? "–" : pct(risk.loss)}</strong></div>
     </div>
 ` : "";
+  const sellUrl = tradeUrl(tradeBody(c.id, "sell")), baseUrl = r.cur.best.base.url || ninjaBaseUrl(r.cur.best.m.base);
   const recent = r.t?.usedFresh ? ` listed in the last ${SETTINGS.maxAge} days` : "";
   const soldNote = r.sellSrc === "sold" ? `<p class="small">Using the median <strong>sold</strong> price (${r.t.sales.n} estimated sales); listed price ${money(c.group === "Fractured" || c.sellLow ? r.t.low : r.t.sell)}.</p>` : "";
   const sellNote = r.cur.mix ? `average: a good result ${money(r.cur.mix.good)} (${chanceTxt(r.cur.mix.p)}, estimate), otherwise the floor ${money(r.cur.mix.floor)}; good ones` : c.sellLow ? `2nd cheapest${recent}` : fracMin(c) ? `cheapest${recent}` : c.group === "Fractured" ? `2nd cheapest${recent}` : `${(r.t?.vals?.length ?? 0) >= 8 ? "lower quartile" : "2nd cheapest"} of the cheapest listings${recent}`;
   return `
   <tr class="detail"><td colspan="11">
+    <div class="dact">
+      ${baseUrl ? `<a class="dbtn main" href="${esc(baseUrl)}" target="_blank" rel="noopener">1. Buy the base ↗</a>` : ""}
+      ${sellUrl ? `<a class="dbtn${baseUrl ? "" : " main"}" href="${esc(sellUrl)}" target="_blank" rel="noopener">${c.group === "Fractured" ? "Fractured ones for sale" : "Finished items for sale"} ↗</a>` : ""}
+      <button type="button" class="dbtn" data-copylink="${esc(c.id)}">Copy link</button>
+    </div>
     <div class="detail-grid detail">
       <div>
         ${c.needs?.length ? `<h3>Minimum requirements</h3>${needsHtml(c)}` : ""}
-        <h3>Expected item</h3>
-        ${itemHtml(c)}
-        ${tierSwitchHtml(c)}
-        <h3>Process</h3>
+        <h3>Steps</h3>
         <p>${esc(c.summary)}</p>
         <ol>${c.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
         ${c.source ? `<p class="small muted">Source: ${esc(c.source)}</p>` : ""}
+        ${shoppingHtml(r)}
+        <h3>Expected item</h3>
+        ${itemHtml(c)}
+        ${tierSwitchHtml(c)}
+      </div>
+      <div>
+        ${riskHtml}
+        <h3>Methods (expected cost)</h3>
+        ${[r.cur.best, ...r.cur.methods.filter((x) => x !== r.cur.best)].map((x) => methodHtml(r, x)).join("")}
         <h3>Sell price</h3>
         ${c.sellNinjaAvg
           ? `<p>${money(r.sellC)} – average poe.ninja price of the ${c.sellNinjaAvg.length} possible results (each assumed equally likely). Updated ${ago(DATA.prices.updatedAt)}.</p>`
@@ -840,11 +948,6 @@ function detailHtml(r) {
         ${sample}${err}
         <p class="small">Confidence: <strong>${r.conf.label}</strong> – ${esc(r.conf.reasons.join("; "))}.</p>
         ${usedHtml}
-      </div>
-      <div>
-        ${riskHtml}
-        <h3>Methods (expected cost)</h3>
-        ${r.cur.methods.map((x) => methodHtml(r, x)).join("")}
       </div>
     </div>
   </td></tr>`;
@@ -910,11 +1013,11 @@ function slotRowHtml(s) {
   <tr class="slotrow${open ? " open" : ""}" data-slot="${esc(s.slot)}">
     <td><button type="button" class="slottoggle" data-slot="${esc(s.slot)}" aria-expanded="${open}">${open ? "▾" : "▸"} ${esc(s.slot)}</button>
         <div class="cmeta">${s.mods.length} mod${s.mods.length > 1 ? "s" : ""}${bases.length > 1 ? ` · ${bases.length} bases` : ""}</div></td>
-    <td class="num">${best?.cur.best.complete ? money(best.cur.best.total) : ""}</td>
-    <td></td>
-    <td class="num">${best ? money(best.sellC) : ""}</td>
+    <td class="num x">${best?.cur.best.complete ? money(best.cur.best.total) : ""}</td>
+    <td class="x c-budget"></td>
+    <td class="num x">${best ? money(best.sellC) : ""}</td>
     <td class="num ${best?.profit > 0 ? "pos" : best?.profit < 0 ? "neg" : ""}" title="Best expected profit in this slot">${best ? money(best.profit, true) : '<span class="muted">–</span>'}</td>
-    <td class="num ${best?.margin > 0 ? "pos" : best?.margin < 0 ? "neg" : ""}">${best ? pct(best.margin) : ""}</td>
+    <td class="num x c-margin ${best?.margin > 0 ? "pos" : best?.margin < 0 ? "neg" : ""}">${best ? pct(best.margin) : ""}</td>
     <td colspan="5" class="slotbest">${best ? `Best: <strong>${esc(modName)}</strong> on ${esc(baseName)}` : ""}<div class="small muted">${winners} of ${s.mods.length} mod${s.mods.length > 1 ? "s" : ""} with a profit</div></td>
   </tr>
   ${open ? s.mods.map((g) => modGroupHtml(g, 1)).join("") : ""}`;
@@ -934,9 +1037,15 @@ function render() {
   const none = !ROWS.length;
   $("tbl").hidden = none;
   document.querySelector(".controls").hidden = none;
-  $("empty").innerHTML = none ? noCraftsHtml() : "No entries match the filters.";
-  $("pagerTop").innerHTML = $("pagerBottom").innerHTML = pagerHtml(all.length, pages, grouped() ? ` slots · ${mods.length} mods · ${sorted.length} bases` : "");
+  $("empty").innerHTML = none ? noCraftsHtml()
+    : state.view === "saved" ? "Nothing saved yet – click the ☆ in front of a craft to find it here."
+    : 'Nothing matches the filters. <button type="button" class="linkbtn" data-act="all">Show all</button>';
+  $("pagerBottom").innerHTML = pagerHtml(all.length, pages, grouped() ? ` slots · ${mods.length} mods · ${sorted.length} bases` : "");
+  $("pagerTop").innerHTML = pages > 1 ? $("pagerBottom").innerHTML : "";
+  renderSummary(sorted.length);
+  renderFilterChrome();
   document.querySelectorAll("th[data-sort]").forEach((th) => {
+    if (th.dataset.sort === state.sort) th.setAttribute("aria-sort", state.asc ? "ascending" : "descending"); else th.removeAttribute("aria-sort");
     th.classList.toggle("sorted", th.dataset.sort === state.sort);
     th.classList.toggle("asc", th.dataset.sort === state.sort && state.asc);
   });
@@ -970,13 +1079,11 @@ function goTo(id) {
   const r = BY_ID[id];
   if (!r) return;
   const tab = r.c.group === "Fractured" ? "fractured" : "crafts";
+  const before = state.before || { tab: state.tab, view: state.view, page: state.page, filters: allFilters() };
+  state.before = before; // first: setTab renders, and that would save the cleared filters
   if (tab !== state.tab) setTab(tab);
-  for (const el of ["q", "maxcost"]) $(el).value = "";
-  for (const el of MULTI) MultiSelect.set($(el), []);
-  $("minlist").value = 0;
-  $("minsales").value = 0;
-  $("minprofit").value = "";
-  $("hidenosell").checked = false;
+  showAll();
+  $("q").value = "";
   state.open.add(id);
   const inGroup = (g) => g.lead.c.id === id || g.mates.some((x) => x.c.id === id);
   if (grouped()) { state.openSlots.add(r.c.category); state.openGroups.add(groupKey(r.c)); }
@@ -985,8 +1092,19 @@ function goTo(id) {
   const idx = grouped() ? slotGroups(mods).findIndex((s) => s.mods.some(inGroup)) : mods.findIndex(inGroup);
   if (size && idx >= 0) state.page = Math.floor(idx / size) + 1;
   render();
-  document.querySelector(`tr.craft[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "center" });
+  document.querySelector(`tr.craft[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "start" });
 }
+function goBack() {
+  const b = state.before;
+  state.before = null;
+  if (b.tab !== state.tab) setTab(b.tab);
+  setFilters(b.filters);
+  state.view = b.view;
+  state.page = b.page;
+  render();
+}
+// a link to one craft: …/?game=poe2#craft=<id>
+const craftLink = (id) => `${location.origin}${location.pathname}${P2 ? "?game=poe2" : ""}#craft=${encodeURIComponent(id)}`;
 
 // ---------- start the price update (GitHub Action) from the page ----------
 
@@ -1179,14 +1297,42 @@ function init() {
   SETTINGS.tiers ||= {};
   applyTiers();
   for (const id of MULTI) MultiSelect.enhance($(id));
+  const linked = location.hash.match(/^#craft=(.+)$/)?.[1];
   restoreUi();
   buildRows();
   renderStatus();
   renderTabChrome();
   render();
+  $("statusBox").open = !!SETTINGS.ui?.statusOpen;
+  $("statusBox").addEventListener("toggle", () => { (SETTINGS.ui ||= {}).statusOpen = $("statusBox").open; saveSettings(); });
+  // the table's header sticks just under the filter bar
+  const bar = document.querySelector(".controls");
+  const barHeight = () => document.documentElement.style.setProperty("--ctrl-h", `${bar.offsetHeight}px`);
+  barHeight();
+  new ResizeObserver(barHeight).observe(bar);
+  if (linked) goTo(decodeURIComponent(linked));
 
   document.querySelectorAll(".tabs button[data-tab]").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
-  document.querySelectorAll(".controls input, .controls select").forEach((el) => { if (!el.closest(".ms-pop")) el.addEventListener("input", () => { state.page = 1; render(); }); });
+  document.querySelectorAll(".controls input, .controls select").forEach((el) => { if (!el.closest(".ms-pop")) el.addEventListener("input", () => { state.page = 1; state.before = null; render(); }); });
+  $("moreBtn").addEventListener("click", () => { (SETTINGS.ui ||= {}).more = !SETTINGS.ui.more; saveSettings(); renderFilterChrome(); });
+  matchMedia("(max-width: 760px)").addEventListener("change", renderFilterChrome);
+  $("views").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button[data-view]");
+    if (!b) return;
+    state.view = state.view === b.dataset.view ? "" : b.dataset.view;
+    state.page = 1; state.before = null;
+    render();
+    $("views").querySelector(`[data-view="${b.dataset.view}"]`)?.focus();
+  });
+  document.querySelector("main").addEventListener("click", (ev) => {
+    const act = ev.target.closest("button[data-act]")?.dataset.act;
+    if (!act) return;
+    if (act === "back") { goBack(); return; }
+    if (act === "all") showAll(); else resetFilters();
+    state.page = 1; state.before = null;
+    render();
+  });
+  $("sortSel").addEventListener("change", (ev) => { state.sort = ev.target.value; state.asc = ["name", "cost", "loss"].includes(state.sort); state.page = 1; render(); });
   for (const id of ["pagerTop", "pagerBottom"]) {
     $(id).addEventListener("click", (ev) => {
       const b = ev.target.closest("button[data-page]");
@@ -1202,6 +1348,8 @@ function init() {
       render();
     });
   }
+  // a real button inside, so the sorting works from the keyboard
+  document.querySelectorAll("th[data-sort]").forEach((th) => { const b = document.createElement("button"); b.type = "button"; b.className = "thsort"; b.append(...th.childNodes); th.append(b); });
   document.querySelectorAll("th[data-sort]").forEach((th) => th.addEventListener("click", () => {
     const k = th.dataset.sort;
     if (state.sort === k) state.asc = !state.asc;
@@ -1215,6 +1363,20 @@ function init() {
       const k = st.dataset.slot;
       if (state.openSlots.has(k)) state.openSlots.delete(k); else state.openSlots.add(k);
       render();
+      return;
+    }
+    const star = ev.target.closest("button[data-star]");
+    if (star) {
+      const id = star.dataset.star, had = (SETTINGS.saved ||= []).includes(id);
+      SETTINGS.saved = had ? SETTINGS.saved.filter((x) => x !== id) : [...SETTINGS.saved, id];
+      saveSettings();
+      render();
+      return;
+    }
+    const cl = ev.target.closest("button[data-copylink]");
+    if (cl) {
+      const url = craftLink(cl.dataset.copylink);
+      navigator.clipboard.writeText(url).then(() => { cl.textContent = "Copied ✓"; setTimeout(() => { cl.textContent = "Copy link"; }, 1500); }, () => prompt("Copy this link:", url));
       return;
     }
     const gt = ev.target.closest("button[data-group]");
@@ -1241,6 +1403,7 @@ function init() {
     const id = tr.dataset.id;
     state.open.has(id) ? state.open.delete(id) : state.open.add(id);
     render();
+    $("rows").querySelector(`tr.craft[data-id="${CSS.escape(id)}"] .cbtn`)?.focus({ preventScroll: true });
   });
 
   $("openSettings").addEventListener("click", () => { renderSettings(); loadAutoGames(); $("settings").showModal(); });
@@ -1271,7 +1434,7 @@ function init() {
     applySettings();
   });
   $("resetSettings").addEventListener("click", () => {
-    SETTINGS = { ...DEFAULTS, overrides: {}, tiers: {}, ui: SETTINGS.ui };
+    SETTINGS = { ...DEFAULTS, overrides: {}, tiers: {}, saved: SETTINGS.saved || [], ui: SETTINGS.ui };
     applyTiers();
     renderSettings();
     applySettings();

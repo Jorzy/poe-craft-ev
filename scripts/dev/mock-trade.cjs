@@ -1,4 +1,4 @@
-// Usage (Node 17: add --experimental-fetch): MOCK_STATS=<saved trade stats.json> [MOCK_LIMITS=5:10:60,...] GAME=poe2 PREV_TRADE_URL=… \
+// Usage (Node 17: add --experimental-fetch): MOCK_STATS=<saved trade stats.json> [MOCK_LIMITS=5:10:60,...] [MOCK_429=<n>: the nth search gets a 429] GAME=poe2 PREV_TRADE_URL=… \
 //   node -r ./scripts/dev/mock-trade.cjs scripts/update.mjs   – in a copy of the repo
 // Dry-run preload: answers every pathofexile.com call locally (never touches GGG) and makes sleeps instant
 // on a virtual clock, so the trade queue and rate waits run end to end in seconds.
@@ -20,6 +20,7 @@ globalThis.fetch = async (url, opts) => {
   if (u.includes("/search")) {
     const t = Date.now(); calls.push(t); n++;
     const st = lim.map(([m, p]) => [calls.filter((c) => t - c < p * 1000).length, m, p]);
+    if (n === Number(process.env.MOCK_429)) { console.error(`MOCK 429 on purpose at search ${n}`); return new Response("{}", { status: 429, headers: { "retry-after": "600", "x-rate-limit-ip": LIMITS } }); }
     if (st.some(([c, m]) => c > m)) { over++; console.error(`MOCK 429 at search ${n}`); return new Response("{}", { status: 429, headers: { "retry-after": "60", "x-rate-limit-ip": LIMITS, "x-rate-limit-ip-state": st.map(([c, , p]) => `${c}:${p}:60`).join(",") } }); }
     return json({ id: "mock" + n, result: [], total: 0 }, { "x-rate-limit-ip": LIMITS, "x-rate-limit-ip-state": st.map(([c, , p]) => `${c}:${p}:0`).join(",") });
   }

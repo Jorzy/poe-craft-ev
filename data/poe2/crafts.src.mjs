@@ -484,8 +484,12 @@ function bloodvial() {
 
 // ---------------- Bloodforged scan (the owner, 26 Dec 2026: more crafts like the Dueling Wand one) ----------------
 // Every Bloodforged mod per item class, priced as a fractured base: a Bloodvial on any magic/rare item with a suffix,
-// then the Reforging Bench. Pools from RePoE 1.0 (domain "conquerors", "of Blood", level 65): every weight is 1, so each
-// mod is 1 in the pool's size. Amulets: which vial gives which mod is from RankedBoost (Rithva 6, Sevira 5) –
+// then the Reforging Bench. Pools from RePoE 1.0 (domain "conquerors", "of Blood", level 65). Every weight there is 1, but
+// that is a placeholder: players' tests (Reddit, read through Google's snippets, 26 Dec 2026) are far from equal.
+//   Rings, 45 Rithva: 12 speed in storms, 11 armour break, 3 wind skills, 0 reservation efficiency (so ~19 storm resistance).
+//   Belts, close to 50 Sevira: almost all Purity of Fire/Ice; 1 ring bonus, 1 charm slot, 1 Blood Nova.
+// Those odds are used below (5th field; 0 seen = 1 in 100, a guess). The other pools have no test: 1 in the pool's size,
+// so a dear mod there is probably rarer than shown. Amulets: which vial gives which mod is from RankedBoost (Rithva 6, Sevira 5) –
 // poe2crafting.com says the pool only depends on the item (1 in 9). Body armour: 4 mods on all + 1 per pure defence.
 // Left out: sceptres (in the data, but players report the bench refuses them) and traps. Reddit (Dec 2026): a runeforged
 // item loses a Bloodforged skill, and Sevira on belts is "easy currency" as nearly every outcome sells.
@@ -518,17 +522,17 @@ function bloodforged() {
     ["Helmet", "Helmet", "armour.helmet", E, 3, [["Shrine Buffs you gain become Vampiric Shrine Buffs", "Vampiric Shrines"], ["Curse Skills have #% increased Skill Effect Duration", "Curse Duration"], ["Skills generate # Glory when you Warcry", "Glory on Warcry"]]],
     ["Gloves", "Gloves", "armour.gloves", E, 4, [["Critical Strikes have Culling Strike", "Crit Culling Strike"], ["Pinned you inflict on Rare or Unique targets can be Consumed # time before being removed", "Pin Consumed +1"], ["Inflict Haunted for # second on Blinding an enemy", "Haunted on Blind"], ["#% increased Blind Effect", "Blind Effect"]]],
     ["Boots", "Boots", "armour.boots", E, 3, [["Immune to Chill", "Chill Immune"], ["Cannot be Frozen", "Freeze Immune"], skill("Decompose")]],
-    ["Ring", "Ring", "accessory.ring", R, 5, [["# to Level of all Wind Skill Gems", "+1 Wind Skills"], ["Enemies in your Storms have #% to all Elemental Resistances", "Storm Resistance"], ["#% increased Skill Speed while in Storm Skills you use yourself", "Speed in Storms"], ["Break #% of Armour on Heavy Stunning an Enemy", "Armour Break on Stun"], ["#% increased Reservation Efficiency of Skills", "Reservation Efficiency"]]],
+    ["Ring", "Ring", "accessory.ring", R, 5, [["# to Level of all Wind Skill Gems", "+1 Wind Skills", , 3 / 45], ["Enemies in your Storms have #% to all Elemental Resistances", "Storm Resistance", , 19 / 45], ["#% increased Skill Speed while in Storm Skills you use yourself", "Speed in Storms", , 12 / 45], ["Break #% of Armour on Heavy Stunning an Enemy", "Armour Break on Stun", , 11 / 45], ["#% increased Reservation Efficiency of Skills", "Reservation Efficiency", , 1 / 100]]],
     ["Amulet", "Amulet", "accessory.amulet", R, 6, [skill("Unleash"), skill("Impurity"), skill("Spellslinger"), skill("Sigil of Power"), ["# to Level of all Warcry Skill Gems", "+2–3 Warcry Skills"], ["Warcries inflict Blind", "Warcry Blind"]]],
     ["Amulet", "Amulet", "accessory.amulet", V, 5, [["Gain # Darkness on Hit with Chaos Skills", "Darkness on Hit"], ["Opening Blows Leech #% of Physical Attack Damage as Life", "Opening Blow Leech"], ["Skills which can be boosted by Elemental Ground Surfaces can\nalso be Boosted by Blood Ground", "Blood Ground Boost"]]],
-    ["Belt", "Belt", "accessory.belt", V, 8, [["# Charm Slot (Global)", "+1 Charm Slot"], ["#% increased bonuses gained from left Equipped Ring", "Left Ring Bonus"], ["#% increased bonuses gained from right Equipped Ring", "Right Ring Bonus"], ["Trigger Blood Nova when you use a Life Flask", "Blood Nova"], skill("Purity of Fire"), skill("Purity of Ice"), skill("Purity of Lightning")]],
-    // the eighth belt mod: one of 14 Legacies (equal odds assumed), each its own trade filter
-    ["Belt", "Belt", "accessory.belt", V, 8 * 14, ["Amethyst", "Basalt", "Bismuth", "Diamond", "Gold", "Granite", "Jade", "Quicksilver", "Ruby", "Sapphire", "Silver", "Stibnite", "Sulphur", "Topaz"].map((x) => [`Legacy of ${x}`, `Legacy of ${x}`])],
+    ["Belt", "Belt", "accessory.belt", V, 8, [["# Charm Slot (Global)", "+1 Charm Slot", , 1 / 50], ["#% increased bonuses gained from left Equipped Ring", "Left Ring Bonus", , 1 / 100], ["#% increased bonuses gained from right Equipped Ring", "Right Ring Bonus", , 1 / 100], ["Trigger Blood Nova when you use a Life Flask", "Blood Nova", , 1 / 50], ...["Fire", "Ice", "Lightning"].map((x) => [...skill(`Purity of ${x}`), , 0.3])]],
+    // the eighth belt mod: one of 14 Legacies , each its own trade filter; any of them guessed at 1 in 50
+    ["Belt", "Belt", "accessory.belt", V, 50 * 14, ["Amethyst", "Basalt", "Bismuth", "Diamond", "Gold", "Granite", "Jade", "Quicksilver", "Ruby", "Sapphire", "Silver", "Stibnite", "Sulphur", "Topaz"].map((x) => [`Legacy of ${x}`, `Legacy of ${x}`, , 1 / 700])],
   ];
   const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  return POOLS.flatMap(([label, category, cat, vial, n, mods]) => mods.map(([text, name, min]) => ({
+  return POOLS.flatMap(([label, category, cat, vial, n, mods]) => mods.map(([text, name, min, p]) => ({
     id: `p2-blood-${slug(label)}-${slug(name)}`, name: `${label} – fractured ${name} (Bloodforged)`, group: "Fractured", category, tier: "$$", phases: ["v1", "mid", "late"], scan: true,
-    summary: `${vial}, then the bench: 1 in ${n} (equal odds). A miss can sell too – that isn't counted.`,
+    summary: `${vial}, then the bench: ${p ? `about 1 in ${+(1 / p).toFixed(1)} (from a player's ~50 tries)` : `1 in ${n} if all are equal – not tested, the good ones may be rarer`}. Misses aren't counted.`,
     steps: [
       `Any magic ${label.toLowerCase()}, item level 65+, with a suffix. A good prefix makes it sell for more.`,
       `${vial} on the suffix, then the Reforging Bench.`,
@@ -536,9 +540,9 @@ function bloodforged() {
     ],
     sell: { category: cat, rarity: "nonunique", mods: [{ kind: "fractured", text, ...(min != null ? { min } : {}) }] },
     methods: [{
-      id: "vial", name: `${vial} (1 in ${n})`,
+      id: "vial", name: `${vial} (${p ? "~" : ""}1 in ${p ? +(1 / p).toFixed(1) : n})`,
       base: { chaos: 2, note: `Any magic ${label.toLowerCase()}, item level 65+, with a suffix` },
-      stages: [{ label: `${vial} + Reforging Bench`, cost: [[vial, 1]], chance: 1 / n, restart: true, est: true }],
+      stages: [{ label: `${vial} + Reforging Bench`, cost: [[vial, 1]], chance: p ?? 1 / n, restart: true, est: true }],
     }],
   })));
 }

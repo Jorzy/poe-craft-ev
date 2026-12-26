@@ -2,10 +2,82 @@
  "generatedAt": "2026-12-26T14:52:50.700Z",
  "status": {
   "youtube": "16/16 channels",
-  "reddit": "off – add REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET secrets",
+  "reddit": "Claude's Google scan 2026-12-26 (4 new)",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Small Experiment with Ring Bloodmark (tldr: Reservation Efficiency is Really Rare)",
+   "text": "45 Bloodvials of Rithva on rings: 12 skill speed in storms, 11 armour break, 3 wind skill levels, 0 reservation efficiency. The outcomes are weighted, not equal.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Small%20Experiment%20with%20Ring%20Bloodmark%20(tldr%3A%20Reservation%20Efficiency%20is%20Really%20Rare)%22&restrict_sr=1",
+   "at": "2026-12-21T19:41:05.567Z",
+   "votes": null,
+   "comments": 4,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-26T19:41:05.567Z",
+   "via": "claude",
+   "hidden": true
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Mageblood on rares with Bloodvial of sevira? that's kinda crazy",
+   "text": "Bloodvial of Sevira on rare belts can give a Mageblood Legacy. A commenter did close to 50 belts: almost all Purity of Fire/Ice, one charm slot, one ring bonus.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Mageblood%20on%20rares%20with%20Bloodvial%20of%20sevira%3F%20that's%20kinda%20crazy%22&restrict_sr=1",
+   "at": "2026-12-16T19:41:05.567Z",
+   "votes": null,
+   "comments": 22,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-26T19:41:05.567Z",
+   "via": "claude",
+   "hidden": true
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Some easy currency for you using Bloodvial of Sevira",
+   "text": "Use the vial on belts with one bad suffix and sell the result.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Some%20easy%20currency%20for%20you%20using%20Bloodvial%20of%20Sevira%22&restrict_sr=1",
+   "at": "2026-12-19T19:41:05.567Z",
+   "votes": null,
+   "comments": 10,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-26T19:41:05.567Z",
+   "via": "claude",
+   "hidden": true
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Chill Immune is God Blessing, Strongly recommend!!",
+   "text": "Bloodvial of Eldra on the least useful suffix of boots: Immune to Chill, Cannot be Frozen or Decompose.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Chill%20Immune%20is%20God%20Blessing%2C%20Strongly%20recommend!!%22&restrict_sr=1",
+   "at": "2026-12-19T19:41:05.567Z",
+   "votes": null,
+   "comments": 10,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-26T19:41:05.567Z",
+   "via": "claude",
+   "hidden": true
+  },
   {
    "src": "youtube",
    "who": "anime princess",

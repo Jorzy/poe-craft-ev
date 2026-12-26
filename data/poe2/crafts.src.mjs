@@ -563,29 +563,35 @@ function bloodforged() {
 function voidFlux() {
   // explicit only: with every kind the searches pass 11 filters ("Query is too complex")
   const res = (min) => ["Fire", "Cold", "Lightning"].map((e) => ({ text: `#% to ${e} Resistance`, min, kinds: ["explicit"] }));
+  // First prices (26 Dec 2026, two resistances, 2nd cheapest, flux 36 ex): ring 15 → 45 ex, boots 15 → 45, belt 15 → 30: the
+  // flux eats the gap. Amulets, gloves, helmets and body armours were 1–5 ex on both sides and were dropped. The chaos
+  // version is ~3× dearer, so better items may pay: three high resistances, and faster boots.
+  const LIFE = "# to maximum Life", MS = "#% increased Movement Speed";
+  // [name, slot, category, other mods, elemental resistances before]
   const SLOTS = [
-    ["Ring", "accessory.ring", [["# to maximum Life", 80]]], ["Amulet", "accessory.amulet", [["# to maximum Life", 80]]], ["Belt", "accessory.belt", [["# to maximum Life", 100]]],
-    ["Boots", "armour.boots", [["#% increased Movement Speed", 30], ["# to maximum Life", 100]]], ["Gloves", "armour.gloves", [["# to maximum Life", 100]]],
-    ["Helmet", "armour.helmet", [["# to maximum Life", 100]]], ["Body Armour", "armour.chest", [["# to maximum Life", 120]]],
+    ["Ring", "Ring", "accessory.ring", [[LIFE, 80]], 2], ["Belt", "Belt", "accessory.belt", [[LIFE, 100]], 2], ["Boots", "Boots", "armour.boots", [[MS, 30], [LIFE, 100]], 2],
+    ["Ring, three resistances", "Ring", "accessory.ring", [[LIFE, 80]], 3], ["Belt, three resistances", "Belt", "accessory.belt", [[LIFE, 100]], 3],
+    ["Boots, three resistances", "Boots", "armour.boots", [[MS, 30], [LIFE, 100]], 3], ["Boots, 35% speed", "Boots", "armour.boots", [[MS, 35], [LIFE, 120]], 2],
   ];
-  return SLOTS.map(([slot, category, core]) => {
+  return SLOTS.map(([name, slot, category, core, n]) => {
+    const N = n === 3 ? "three" : "two";
     const mods = core.map(([text, min]) => ({ text, min }));
     const coreTxt = core.map(([t, m]) => (t.startsWith("#%") ? `${m}%+ movement speed` : `${m}+ life`)).join(", ");
     return {
-      id: `p2-flux-${slot.toLowerCase().replace(/ /g, "-")}`, name: `${slot}: Void Flux elemental → chaos resistance`, category: slot, group: "Gear", tier: "$", phases: ["v1", "mid", "late"], scan: true,
+      id: `p2-flux-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, name: `${name}: Void Flux elemental → chaos resistance`, category: slot, group: "Gear", tier: "$", phases: ["v1", "mid", "late"], scan: true,
       source: "The owner's idea (26 Dec 2026); tiers from poe2wiki",
-      needs: [`Two of fire/cold/lightning resistance at 31%+, ${coreTxt}`],
+      needs: [`${n === 3 ? "Fire, cold and lightning" : "Two of fire/cold/lightning"} resistance at 31%+, ${coreTxt}`],
       summary: "Void Flux turns one random elemental resistance into chaos resistance: 31–40% becomes 20–23%, 41%+ becomes 24–27%.",
       steps: [
-        `Buy a rare ${slot.toLowerCase()} with two elemental resistances at 31%+ and no chaos resistance.`,
+        `Buy ${slot === "Boots" ? "rare" : "a rare"} ${slot.toLowerCase()} with ${N} elemental resistances at 31%+ and no chaos resistance.`,
         "Void Flux: one of them becomes 20–27% chaos resistance.",
         "Sell it. Better other mods make the gap bigger.",
       ],
-      sell: { category, rarity: "rare", mods: [...mods, { text: "#% to Chaos Resistance", min: 20 }], counts: [{ min: 1, mods: res(31) }] },
+      sell: { category, rarity: "rare", mods: [...mods, { text: "#% to Chaos Resistance", min: 20 }], counts: [{ min: n - 1, mods: res(31) }] },
       sellLow: true,
       methods: [{
-        id: "flux", name: "Buy two high resistances, Void Flux",
-        base: { trade: { category, rarity: "rare", fractured: false, mods, counts: [{ min: 2, mods: res(31) }], notMods: ["explicit.stat_2923486259"], notText: "No chaos resistance yet" }, note: `Rare ${slot.toLowerCase()}, ${coreTxt}, two elemental resistances at 31%+` },
+        id: "flux", name: `Buy ${N} high resistances, Void Flux`,
+        base: { trade: { category, rarity: "rare", fractured: false, mods, counts: [{ min: n, mods: res(31) }], notMods: ["explicit.stat_2923486259"], notText: "No chaos resistance yet" }, note: `Rare ${slot.toLowerCase()}, ${coreTxt}, ${N} elemental resistances at 31%+` },
         stages: [{ label: "Void Flux", cost: [["Void Flux", 1]], chance: 1 }],
       }],
     };

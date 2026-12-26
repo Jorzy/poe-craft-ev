@@ -437,7 +437,8 @@ function forge() {
 // items too. The Reforging Bench turns the mark into a random Bloodforged mod from the weapon's pool, and it is
 // FRACTURED; one Bloodmark per item (showgamer.com Bloodmark list, 14 Dec 2026). Wands and staves have 3:
 // Physical Spell Hits inflict Bleeding / Trigger Elemental Discharge when you Consume Ignite / Trigger Accelerated
-// Growth when you Drench – equal weights assumed (est), so Elemental Discharge is 1 in 3 (the owner's figure too).
+// Growth when you Drench – 1 in 3 if equal, but the owner got 1 hit in 11 on 26 Dec 2026 after a
+// feeling of ~1 in 4 before: 1 in 6 is used, a guess between the two until more tries are counted. Bought +levels wands break even at ~1 in 12.
 // Sold MAGIC, so the buyer can keep crafting (the owner): +levels prefix + the fractured Bloodforged suffix. They sell
 // slowly but they sell (the owner).
 // Perfect Orb of Augmentation: minimum modifier level 70 (poe2db). On a wand (Craft of Exile weights, class Wand) that
@@ -452,15 +453,15 @@ function bloodvial() {
     { text: "# to Level of all Spell Skills", min: 2, kinds: ["explicit"] },
     ...["Fire", "Cold", "Lightning"].map((e) => ({ text: `# to Level of all ${e} Spell Skills`, min: 3, kinds: ["explicit"] })),
   ] };
-  const KOMAKI = { label: "Bloodvial of Komaki + Reforging Bench: Elemental Discharge 1 in 3", cost: [["Bloodvial of Komaki", 1]], chance: 1 / 3, restart: true, est: true };
+  const KOMAKI = { label: "Bloodvial of Komaki + Reforging Bench: Elemental Discharge ~1 in 6", cost: [["Bloodvial of Komaki", 1]], chance: 1 / 6, restart: true, est: true };
   return [{
     id: "p2-blood-wand-ed", name: "Dueling Wand: +levels + Bloodforged Elemental Discharge (magic)", category: "Weapon", group: "Gear", tier: "$$", phases: ["mid", "late"],
     source: "The owner's idea (21 Dec 2026)",
-    summary: "Bloodvial of Komaki turns a suffix into Elemental Discharge 1 time in 3 (equal odds assumed). Sold magic; sells slowly.",
+    summary: "Bloodvial of Komaki turns a suffix into Elemental Discharge about 1 time in 6 (from the owner's tries). Sold magic; sells slowly.",
     steps: [
       "Buy a magic Dueling Wand with +levels and a suffix – or an item level 75–79 one with only a suffix, then Perfect Orb of Augmentation until +4 fire/cold/lightning (~32%).",
       "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
-      "Hit (1 in 3): sell it magic. Miss: start over.",
+      "Hit (~1 in 6): sell it magic. Miss: start over.",
     ],
     sell: { type: "Dueling Wand", rarity: "magic", counts: [{ min: 1, mods: [{ text: ED, kinds: ["fractured"] }] }, LEVELS] },
     sellLow: true,
@@ -503,7 +504,7 @@ function bloodforged() {
   const skill = (s) => [`Grants Skill: ${s}`, s];
   const MACE = [SPLASH, ["Impales # time on Hit with Slam Skills", "Slams Impale"], CRATER, STONE];
   const SWORD = [SPLASH, CHUNKS, BLADE];
-  const CASTER = [["Physical Spell Hits inflict Bleeding", "Physical Spells Bleed"], ["Trigger Elemental Discharge when you Consume Ignite", "Elemental Discharge"], ["Trigger Accelerated Growth when you Drench an enemy", "Accelerated Growth"]];
+  const CASTER = [["Physical Spell Hits inflict Bleeding", "Physical Spells Bleed"], ["Trigger Elemental Discharge when you Consume Ignite", "Elemental Discharge", , 1 / 6], ["Trigger Accelerated Growth when you Drench an enemy", "Accelerated Growth"]];
   // [name, slot, trade category, vial, pool size, mods]
   const POOLS = [
     ["Bow", "Bow", "weapon.bow", K, 4, [["#% chance to Poison on Hit with Attacks", "Always Poison", 100], ["#% chance to gain Nature's Archon when your Plants Overgrow", "Nature's Archon"], ["Repeatable Attacks have #% chance to Repeat an additional time", "Attacks Repeat"], PUSTULE]],
@@ -532,7 +533,7 @@ function bloodforged() {
   const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   return POOLS.flatMap(([label, category, cat, vial, n, mods]) => mods.map(([text, name, min, p]) => ({
     id: `p2-blood-${slug(label)}-${slug(name)}`, name: `${label} – fractured ${name} (Bloodforged)`, group: "Fractured", category, tier: "$$", phases: ["v1", "mid", "late"], scan: true,
-    summary: `${vial}, then the bench: ${p ? `about 1 in ${+(1 / p).toFixed(1)} (from a player's ~50 tries)` : `1 in ${n} if all are equal – not tested, the good ones may be rarer`}. Misses aren't counted.`,
+    summary: `${vial}, then the bench: ${p ? `about 1 in ${+(1 / p).toFixed(1)} (${p < 0.02 ? "a guess: none or one in a player's ~50 tries" : vial === K ? "from the owner's wands" : "from a player's ~50 tries"})` : `1 in ${n} if all are equal – not tested, the good ones may be rarer`}. Misses aren't counted.`,
     steps: [
       `Any magic ${label.toLowerCase()}, item level 65+, with a suffix. A good prefix makes it sell for more.`,
       `${vial} on the suffix, then the Reforging Bench.`,

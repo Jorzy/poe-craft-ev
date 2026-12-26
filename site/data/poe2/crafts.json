@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T19:41:04.554Z",
+ "generatedAt": "2026-12-26T19:45:31.492Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -1297,11 +1297,11 @@
     "late"
    ],
    "source": "The owner's idea (21 Dec 2026)",
-   "summary": "Bloodvial of Komaki turns a suffix into Elemental Discharge 1 time in 3 (equal odds assumed). Sold magic; sells slowly.",
+   "summary": "Bloodvial of Komaki turns a suffix into Elemental Discharge about 1 time in 6 (from the owner's tries). Sold magic; sells slowly.",
    "steps": [
     "Buy a magic Dueling Wand with +levels and a suffix – or an item level 75–79 one with only a suffix, then Perfect Orb of Augmentation until +4 fire/cold/lightning (~32%).",
     "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
-    "Hit (1 in 3): sell it magic. Miss: start over."
+    "Hit (~1 in 6): sell it magic. Miss: start over."
    ],
    "sell": {
     "type": "Dueling Wand",
@@ -1414,14 +1414,14 @@
      },
      "stages": [
       {
-       "label": "Bloodvial of Komaki + Reforging Bench: Elemental Discharge 1 in 3",
+       "label": "Bloodvial of Komaki + Reforging Bench: Elemental Discharge ~1 in 6",
        "cost": [
         [
          "Bloodvial of Komaki",
          1
         ]
        ],
-       "chance": 0.3333333333333333,
+       "chance": 0.16666666666666666,
        "restart": true,
        "est": true
       }
@@ -1467,14 +1467,14 @@
        "restart": true
       },
       {
-       "label": "Bloodvial of Komaki + Reforging Bench: Elemental Discharge 1 in 3",
+       "label": "Bloodvial of Komaki + Reforging Bench: Elemental Discharge ~1 in 6",
        "cost": [
         [
          "Bloodvial of Komaki",
          1
         ]
        ],
-       "chance": 0.3333333333333333,
+       "chance": 0.16666666666666666,
        "restart": true,
        "est": true
       }
@@ -23187,7 +23187,7 @@
     "late"
    ],
    "scan": true,
-   "summary": "Bloodvial of Komaki, then the bench: 1 in 3 if all are equal – not tested, the good ones may be rarer. Misses aren't counted.",
+   "summary": "Bloodvial of Komaki, then the bench: about 1 in 6 (from the owner's wands). Misses aren't counted.",
    "steps": [
     "Any magic wand, item level 65+, with a suffix. A good prefix makes it sell for more.",
     "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
@@ -23207,7 +23207,7 @@
    "methods": [
     {
      "id": "vial",
-     "name": "Bloodvial of Komaki (1 in 3)",
+     "name": "Bloodvial of Komaki (~1 in 6)",
      "base": {
       "chaos": 2,
       "note": "Any magic wand, item level 65+, with a suffix"
@@ -23221,7 +23221,7 @@
          1
         ]
        ],
-       "chance": 0.3333333333333333,
+       "chance": 0.16666666666666666,
        "restart": true,
        "est": true
       }
@@ -23349,7 +23349,7 @@
     "late"
    ],
    "scan": true,
-   "summary": "Bloodvial of Komaki, then the bench: 1 in 3 if all are equal – not tested, the good ones may be rarer. Misses aren't counted.",
+   "summary": "Bloodvial of Komaki, then the bench: about 1 in 6 (from the owner's wands). Misses aren't counted.",
    "steps": [
     "Any magic staff, item level 65+, with a suffix. A good prefix makes it sell for more.",
     "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
@@ -23369,7 +23369,7 @@
    "methods": [
     {
      "id": "vial",
-     "name": "Bloodvial of Komaki (1 in 3)",
+     "name": "Bloodvial of Komaki (~1 in 6)",
      "base": {
       "chaos": 2,
       "note": "Any magic staff, item level 65+, with a suffix"
@@ -23383,7 +23383,7 @@
          1
         ]
        ],
-       "chance": 0.3333333333333333,
+       "chance": 0.16666666666666666,
        "restart": true,
        "est": true
       }
@@ -24591,7 +24591,7 @@
     "late"
    ],
    "scan": true,
-   "summary": "Bloodvial of Rithva, then the bench: about 1 in 100 (from a player's ~50 tries). Misses aren't counted.",
+   "summary": "Bloodvial of Rithva, then the bench: about 1 in 100 (a guess: none or one in a player's ~50 tries). Misses aren't counted.",
    "steps": [
     "Any magic ring, item level 65+, with a suffix. A good prefix makes it sell for more.",
     "Bloodvial of Rithva on the suffix, then the Reforging Bench.",
@@ -25185,7 +25185,7 @@
     "late"
    ],
    "scan": true,
-   "summary": "Bloodvial of Sevira, then the bench: about 1 in 100 (from a player's ~50 tries). Misses aren't counted.",
+   "summary": "Bloodvial of Sevira, then the bench: about 1 in 100 (a guess: none or one in a player's ~50 tries). Misses aren't counted.",
    "steps": [
     "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
     "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
@@ -25239,7 +25239,7 @@
     "late"
    ],
    "scan": true,
-   "summary": "Bloodvial of Sevira, then the bench: about 1 in 100 (from a player's ~50 tries). Misses aren't counted.",
+   "summary": "Bloodvial of Sevira, then the bench: about 1 in 100 (a guess: none or one in a player's ~50 tries). Misses aren't counted.",
    "steps": [
     "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
     "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
@@ -25509,7 +25509,7 @@
     "late"
    ],
    "scan": true,
-   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (from a player's ~50 tries). Misses aren't counted.",
+   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (a guess: none or one in a player's ~50 tries). Misses aren't counted.",
    "steps": [
     "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
     "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
@@ -25563,7 +25563,7 @@
     "late"
    ],
    "scan": true,
-   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (from a player's ~50 tries). Misses aren't counted.",
+   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (a guess: none or one in a player's ~50 tries). Misses aren't counted.",
    "steps": [
     "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
     "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
@@ -25617,7 +25617,7 @@
     "late"
    ],
    "scan": true,
-   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (from a player's ~50 tries). Misses aren't counted.",
+   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (a guess: none or one in a player's ~50 tries). Misses aren't counted.",
    "steps": [
     "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
     "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
@@ -25671,7 +25671,7 @@
     "late"
    ],
    "scan": true,
-   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (from a player's ~50 tries). Misses aren't counted.",
+   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (a guess: none or one in a player's ~50 tries). Misses aren't counted.",
    "steps": [
     "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
     "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
@@ -25725,7 +25725,7 @@
     "late"
    ],
    "scan": true,
-   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (from a player's ~50 tries). Misses aren't counted.",
+   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (a guess: none or one in a player's ~50 tries). Misses aren't counted.",
    "steps": [
     "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
     "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
@@ -25779,7 +25779,7 @@
     "late"
    ],
    "scan": true,
-   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (from a player's ~50 tries). Misses aren't counted.",
+   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (a guess: none or one in a player's ~50 tries). Misses aren't counted.",
    "steps": [
     "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
     "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
@@ -25833,7 +25833,7 @@
     "late"
    ],
    "scan": true,
-   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (from a player's ~50 tries). Misses aren't counted.",
+   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (a guess: none or one in a player's ~50 tries). Misses aren't counted.",
    "steps": [
     "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
     "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
@@ -25887,7 +25887,7 @@
     "late"
    ],
    "scan": true,
-   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (from a player's ~50 tries). Misses aren't counted.",
+   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (a guess: none or one in a player's ~50 tries). Misses aren't counted.",
    "steps": [
     "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
     "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
@@ -25941,7 +25941,7 @@
     "late"
    ],
    "scan": true,
-   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (from a player's ~50 tries). Misses aren't counted.",
+   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (a guess: none or one in a player's ~50 tries). Misses aren't counted.",
    "steps": [
     "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
     "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
@@ -25995,7 +25995,7 @@
     "late"
    ],
    "scan": true,
-   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (from a player's ~50 tries). Misses aren't counted.",
+   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (a guess: none or one in a player's ~50 tries). Misses aren't counted.",
    "steps": [
     "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
     "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
@@ -26049,7 +26049,7 @@
     "late"
    ],
    "scan": true,
-   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (from a player's ~50 tries). Misses aren't counted.",
+   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (a guess: none or one in a player's ~50 tries). Misses aren't counted.",
    "steps": [
     "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
     "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
@@ -26103,7 +26103,7 @@
     "late"
    ],
    "scan": true,
-   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (from a player's ~50 tries). Misses aren't counted.",
+   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (a guess: none or one in a player's ~50 tries). Misses aren't counted.",
    "steps": [
     "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
     "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
@@ -26157,7 +26157,7 @@
     "late"
    ],
    "scan": true,
-   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (from a player's ~50 tries). Misses aren't counted.",
+   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (a guess: none or one in a player's ~50 tries). Misses aren't counted.",
    "steps": [
     "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
     "Bloodvial of Sevira on the suffix, then the Reforging Bench.",
@@ -26211,7 +26211,7 @@
     "late"
    ],
    "scan": true,
-   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (from a player's ~50 tries). Misses aren't counted.",
+   "summary": "Bloodvial of Sevira, then the bench: about 1 in 700 (a guess: none or one in a player's ~50 tries). Misses aren't counted.",
    "steps": [
     "Any magic belt, item level 65+, with a suffix. A good prefix makes it sell for more.",
     "Bloodvial of Sevira on the suffix, then the Reforging Bench.",

@@ -530,7 +530,7 @@ function bloodCombos() {
 // Bloodmarks only replace suffixes. Sanguine Iron: minimum modifier level 35, Sovereign Iron 50 (same sources).
 // Odds, Two Hand Mace weights (greatswords have none on Craft of Exile), two phys prefixes kept: Sanguine flat 2300 of 15680 =
 // 14.7 %; Sovereign 1300 of 9980 = 13.0 % and 6.6× dearer, so Sanguine. Crimson Iron (no minimum): any flat 17.7 %, level 46+ only
-// 6.5 %, ~1 ex; one site says it stops at item level 64, poe2db doesn't – not used until the owner has checked the tooltip.
+// 6.5 %, ~1 ex, but it has a maximum item level (64 per playera.com; the owner saw the line in game, 27 Dec 2026) – not for these swords.
 // What a flat roll adds with +245 % phys and 20 % quality: +93 (level 46) … +237 (level 75) pDPS, weighted ~125: 480 → ~600.
 // Open prefix: Greater Exalted Orb (minimum level 35) + Omen of Sinistral Exaltation has the same 14.7 % for ~20 ex; a miss is a bad
 // prefix, so Sanguine is a second try: 27 %. Attack speed on a marked suffix: 1300 of 30550 = 4 % (level 45+ 2.6 %), hence the

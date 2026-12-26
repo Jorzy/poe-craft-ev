@@ -340,7 +340,8 @@ export function buildQuery(spec) {
   }
 
   const query = { status: { option: TRADE_STATUS }, stats, filters: { misc_filters: { filters: misc } } };
-  if (spec.pdps) query.filters.weapon_filters = { filters: { pdps: { min: spec.pdps } } };
+  // PoE 2 has one "equipment_filters" group where PoE 1 has weapon and armour filters
+  if (spec.pdps) query.filters[P2 ? "equipment_filters" : "weapon_filters"] = { filters: { pdps: { min: spec.pdps } } };
   if (spec.es) query.filters.armour_filters = { filters: { es: { min: spec.es } } };
   if (spec.maxLinks != null) query.filters.socket_filters = { filters: { links: { max: spec.maxLinks } } };
   if (spec.priceMin != null || spec.priceMax != null) { // chaos equivalent

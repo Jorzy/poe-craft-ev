@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T22:39:36.837Z",
+ "generatedAt": "2026-12-26T23:20:47.019Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -1479,6 +1479,551 @@
        ],
        "chance": 0.16666666666666666,
        "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-staff-ed-levels",
+   "name": "Staff: +levels + Bloodforged Elemental Discharge (magic)",
+   "category": "Weapon",
+   "group": "Gear",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Staff: +5 fire/cold/lightning or +4 all spells"
+   ],
+   "summary": "As the Dueling Wand craft. About 1 in 6, a guess from the owner's wands. Few are listed.",
+   "steps": [
+    "Buy a magic staff with +5 fire/cold/lightning or +4 all spells and a suffix, item level 65+.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Hit: sell it magic. Miss: start over."
+   ],
+   "sell": {
+    "category": "weapon.staff",
+    "rarity": "nonunique",
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "Trigger Elemental Discharge when you Consume Ignite",
+        "kinds": [
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Level of all Spell Skills",
+        "min": 4,
+        "kinds": [
+         "explicit"
+        ]
+       },
+       {
+        "text": "# to Level of all Fire Spell Skills",
+        "min": 5,
+        "kinds": [
+         "explicit"
+        ]
+       },
+       {
+        "text": "# to Level of all Cold Spell Skills",
+        "min": 5,
+        "kinds": [
+         "explicit"
+        ]
+       },
+       {
+        "text": "# to Level of all Lightning Spell Skills",
+        "min": 5,
+        "kinds": [
+         "explicit"
+        ]
+       }
+      ]
+     }
+    ],
+    "maxMods": 4,
+    "anyKind": []
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Buy the prefix, then Komaki",
+     "base": {
+      "trade": {
+       "category": "weapon.staff",
+       "rarity": "magic",
+       "fractured": false,
+       "ilvl": [
+        65
+       ],
+       "counts": [
+        {
+         "min": 1,
+         "mods": [
+          {
+           "text": "# to Level of all Spell Skills",
+           "min": 4,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "# to Level of all Fire Spell Skills",
+           "min": 5,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "# to Level of all Cold Spell Skills",
+           "min": 5,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "# to Level of all Lightning Spell Skills",
+           "min": 5,
+           "kinds": [
+            "explicit"
+           ]
+          }
+         ]
+        }
+       ],
+       "mods": [
+        {
+         "id": "pseudo.pseudo_number_of_suffix_mods",
+         "text": "# suffix",
+         "min": 1
+        }
+       ]
+      },
+      "note": "Magic staff with +5 fire/cold/lightning or +4 all spells and a suffix (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench: Elemental Discharge ~1 in 6",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.16666666666666666,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-blood-sword-splash-phys",
+   "name": "One-Handed Sword: high % phys + Bloodforged Strikes Splash (magic)",
+   "category": "Weapon",
+   "group": "Gear",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "One-handed sword: 110%+ increased phys"
+   ],
+   "summary": "1 in 3 if the three mods are equal – not tested, it may be rarer. Very few are listed, so the price is uncertain.",
+   "steps": [
+    "Buy a magic one-handed sword with 110%+ increased phys and a suffix, item level 65+.",
+    "Bloodvial of Komaki on the suffix, then the Reforging Bench.",
+    "Hit: sell it magic. Miss: start over."
+   ],
+   "sell": {
+    "category": "weapon.onesword",
+    "rarity": "nonunique",
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "Strikes deal Splash Damage",
+        "kinds": [
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased Physical Damage",
+        "min": 110,
+        "kinds": [
+         "explicit"
+        ]
+       }
+      ]
+     }
+    ],
+    "maxMods": 4,
+    "anyKind": []
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vial",
+     "name": "Buy the prefix, then Komaki",
+     "base": {
+      "trade": {
+       "category": "weapon.onesword",
+       "rarity": "magic",
+       "fractured": false,
+       "ilvl": [
+        65
+       ],
+       "counts": [
+        {
+         "min": 1,
+         "mods": [
+          {
+           "text": "#% increased Physical Damage",
+           "min": 110,
+           "kinds": [
+            "explicit"
+           ]
+          }
+         ]
+        }
+       ],
+       "mods": [
+        {
+         "id": "pseudo.pseudo_number_of_suffix_mods",
+         "text": "# suffix",
+         "min": 1
+        }
+       ]
+      },
+      "note": "Magic one-handed sword with 110%+ increased phys and a suffix (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Bloodvial of Komaki + Reforging Bench: Strikes Splash 1 in 3 if equal",
+       "cost": [
+        [
+         "Bloodvial of Komaki",
+         1
+        ]
+       ],
+       "chance": 0.3333333333333333,
+       "restart": true,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-sword-third-phys-open",
+   "name": "Greatsword: exalt, then Forgemark for the third phys prefix (open prefix)",
+   "category": "Weapon",
+   "group": "Gear",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "480+ physical DPS, no flat phys",
+    "An open prefix"
+   ],
+   "summary": "Two tries at flat phys: ~27% to land one, worth ~125 physical DPS on average. The cheapest way in.",
+   "steps": [
+    "Buy a rare two-handed sword with an open prefix.",
+    "Omen of Sinistral Exaltation + Greater Exalted Orb: flat phys ~15%.",
+    "Miss: Sanguine Iron on the new prefix, ~15% again.",
+    "Reforging Bench. One try per item: the result is fractured."
+   ],
+   "sell": {
+    "category": "weapon.twosword",
+    "rarity": "rare",
+    "pdps": 600,
+    "anyKind": []
+   },
+   "floor": {
+    "category": "weapon.twosword",
+    "rarity": "rare",
+    "pdps": 480,
+    "fractured": true
+   },
+   "goodChance": 0.27,
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "mark",
+     "name": "Exalt, then Sanguine Iron on a miss",
+     "base": {
+      "trade": {
+       "category": "weapon.twosword",
+       "rarity": "rare",
+       "fractured": false,
+       "ilvl": [
+        75
+       ],
+       "pdps": 480,
+       "mods": [
+        {
+         "id": "pseudo.pseudo_number_of_empty_prefix_mods",
+         "text": "# open prefix",
+         "min": 1
+        }
+       ],
+       "notMods": [
+        "explicit.stat_1940865751",
+        "desecrated.stat_1940865751"
+       ]
+      },
+      "note": "Rare two-handed sword, 480+ physical DPS, open prefix, no flat phys (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Greater Exalted Orb + Omen of Sinistral Exaltation; Sanguine Iron on a miss",
+       "cost": [
+        [
+         "Greater Exalted Orb",
+         1
+        ],
+        [
+         "Omen of Sinistral Exaltation",
+         1
+        ],
+        [
+         "Sanguine Iron",
+         0.853
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-sword-third-phys-bad",
+   "name": "Greatsword: Forgemark a bad prefix for the third phys prefix",
+   "category": "Weapon",
+   "group": "Gear",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "480+ physical DPS, no flat phys",
+    "One elemental prefix"
+   ],
+   "summary": "~15% to land flat phys, worth ~125 physical DPS on average.",
+   "steps": [
+    "Buy a rare two-handed sword with one elemental prefix.",
+    "Sanguine Iron on that prefix.",
+    "Reforging Bench. One try per item: the result is fractured."
+   ],
+   "sell": {
+    "category": "weapon.twosword",
+    "rarity": "rare",
+    "pdps": 600,
+    "anyKind": []
+   },
+   "floor": {
+    "category": "weapon.twosword",
+    "rarity": "rare",
+    "pdps": 480,
+    "fractured": true
+   },
+   "goodChance": 0.147,
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "mark",
+     "name": "Sanguine Iron on the bad prefix",
+     "base": {
+      "trade": {
+       "category": "weapon.twosword",
+       "rarity": "rare",
+       "fractured": false,
+       "ilvl": [
+        75
+       ],
+       "pdps": 480,
+       "counts": [
+        {
+         "min": 1,
+         "mods": [
+          {
+           "text": "Adds # to # Fire Damage",
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "Adds # to # Cold Damage",
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "Adds # to # Lightning Damage",
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% increased Elemental Damage with Attacks",
+           "kinds": [
+            "explicit"
+           ]
+          }
+         ]
+        }
+       ],
+       "notMods": [
+        "explicit.stat_1940865751",
+        "desecrated.stat_1940865751"
+       ]
+      },
+      "note": "Rare two-handed sword, 480+ physical DPS, an elemental prefix, no flat phys (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Sanguine Iron + Reforging Bench",
+       "cost": [
+        [
+         "Sanguine Iron",
+         1
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-sword-third-phys-speed",
+   "name": "Greatsword: Forgemark a bad prefix and a bad suffix (flat phys or attack speed)",
+   "category": "Weapon",
+   "group": "Gear",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "480+ physical DPS, no flat phys",
+    "One elemental prefix",
+    "No attack speed"
+   ],
+   "summary": "Flat phys ~15%, attack speed ~4%. The second mark adds little for its price.",
+   "steps": [
+    "Buy a rare two-handed sword with one elemental prefix, a bad suffix and no attack speed.",
+    "Sanguine Iron on the prefix and on the bad suffix.",
+    "Reforging Bench. One try per item: the result is fractured."
+   ],
+   "sell": {
+    "category": "weapon.twosword",
+    "rarity": "rare",
+    "pdps": 600,
+    "anyKind": []
+   },
+   "floor": {
+    "category": "weapon.twosword",
+    "rarity": "rare",
+    "pdps": 480,
+    "fractured": true
+   },
+   "goodChance": 0.17,
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "mark",
+     "name": "Two Sanguine Irons",
+     "base": {
+      "trade": {
+       "category": "weapon.twosword",
+       "rarity": "rare",
+       "fractured": false,
+       "ilvl": [
+        75
+       ],
+       "pdps": 480,
+       "counts": [
+        {
+         "min": 1,
+         "mods": [
+          {
+           "text": "Adds # to # Fire Damage",
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "Adds # to # Cold Damage",
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "Adds # to # Lightning Damage",
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% increased Elemental Damage with Attacks",
+           "kinds": [
+            "explicit"
+           ]
+          }
+         ]
+        }
+       ],
+       "notMods": [
+        "explicit.stat_1940865751",
+        "desecrated.stat_1940865751",
+        "explicit.stat_210067635"
+       ]
+      },
+      "note": "Rare two-handed sword, 480+ physical DPS, an elemental prefix, no flat phys or attack speed (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "2× Sanguine Iron + Reforging Bench",
+       "cost": [
+        [
+         "Sanguine Iron",
+         2
+        ]
+       ],
+       "chance": 1,
        "est": true
       }
      ]

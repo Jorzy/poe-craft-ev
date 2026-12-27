@@ -205,8 +205,7 @@ function gems() {
   // are Runeforged league gems (the owner), trade can't leave them out of one search, the uncut sells for ~586 ex (~2.4 div)
   // and a normal level 20 gem is cut from one, so it rarely lists below that. Level 19: the uncut is only ~17 ex.
   // More sockets (the owner, 27 Dec 2026: "4-6 sockets"). Perfect Jeweller's Orb sets 5 (RePoE 1.0 text), also on a level 20 gem –
-  // no luck needed. A Vaal can add or remove a socket (poe2wiki, Mobalytics), but the sources disagree on 6: Mobalytics says "Max 5 sockets",
-  // others say 6 works. So the 6-socket rows are only on three popular skills: their trade search shows whether any exist.
+  // no luck needed. 5 is the maximum, also when corrupting (the owner, 27 Dec 2026; Mobalytics: "Max 5 sockets").
   // Sockets and +1 both stay when an uncut gem raises the level, so the Vaal step uses cheap level 18 gems.
   const prep5 = [["Uncut Skill Gem (Level 18)", 1], ["Gemcutter's Prism", PRISMS], ["Perfect Jeweller's Orb", 1], ["Vaal Orb", 1]];
   const UNCUT20 = (what) => ({ label: `Level 20 uncut on the ${what} gem`, cost: [["Uncut Skill Gem (Level 20)", 1]], chance: 1 });
@@ -229,16 +228,7 @@ function gems() {
     sellLow: true,
     methods: [{ id: "vaal", name: "Vaal 5-socket gems, then a level 20 uncut", stages: [{ label: "Cheap uncut (level 18), 20% quality, 5 sockets, Vaal – until +1 level", cost: prep5, chance: 0.125, est: true }, UNCUT20("+1")] }],
   }));
-  const six = ["Ice Shot", "Lightning Arrow", "Spark"].map((g) => ({
-    id: `p2-gem20s6-${slug(g)}`, name: `${g}: level 20 gem with 6 sockets (corrupted)`, group: "Gem", category: "Skill Gem", tier: "$$$", phases: ["mid", "late"], source: "The owner's idea (27 Dec 2026)",
-    needs: need(20, 6, true, g),
-    summary: "Not confirmed: sources disagree on whether a Vaal Orb can give a 6th socket. If none are listed, skip it.",
-    steps: [`Cut cheap uncuts (level 17–18) into ${g}.`, "20% quality and a Perfect Jeweller's Orb on each BEFORE the Vaal.", "Vaal them all; keep any with 6 sockets (~1 in 8 if it exists).", "Equip it and use a level 20 uncut on it."],
-    sell: { type: g, rarity: "any", corrupted: true, gemLevel: [20, 20], gemSockets: [6], quality: 20 },
-    sellLow: true,
-    methods: [{ id: "vaal", name: "Vaal 5-socket gems, then a level 20 uncut", stages: [{ label: "Cheap uncut (level 18), 20% quality, 5 sockets, Vaal – until +1 socket", cost: prep5, chance: 0.125, est: true }, UNCUT20("6-socket")] }],
-  }));
-  return [...hit, ...five, ...five21, ...six, ...SKILLS.map((g) => ({
+  return [...hit, ...five, ...five21, ...SKILLS.map((g) => ({
     id: `p2-gem21-${slug(g)}`, name: `${g}: level 21 gem (cheap gem +1 corrupt, then level 20 uncut)`, group: "Gem", category: "Skill Gem", tier: "$$", phases: ["mid", "late"],
     needs: needs(21, 90, REQ[SKILL_REQ[g]]),
     summary: "Vaal cheap gems until one gets +1, then raise it with a level 20 uncut – the +1 stays. +1 is ~1 in 8 (assumed).",

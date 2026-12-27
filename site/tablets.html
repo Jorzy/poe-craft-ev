@@ -42,8 +42,8 @@
     <div class="card">
       <strong>How</strong>
       <ol>
-        <li>Compare with the <strong>white</strong> price below: a tablet that sells well white is often better sold as it is.</li>
-        <li>Otherwise <strong>Orb of Transmutation</strong> + <strong>Orb of Augmentation</strong> (<span id="cost">…</span>).</li>
+        <li>Each type below says how often you must hit for rolling to beat selling it <strong>white</strong>.</li>
+        <li><strong>Orb of Transmutation</strong> + <strong>Orb of Augmentation</strong> (<span id="cost">…</span>).</li>
         <li>Paste the type's regex into the stash search: only tablets with a mod that pays light up.</li>
       </ol>
       <p class="note">Prices: 2nd cheapest magic tablet with the mod and all 10 uses, refreshed every few days. A mod pays when it sells for at least 25% and 10 ex more than a white one.</p>
@@ -82,6 +82,14 @@
     };
     const row = (t, m) => `<tr><td>${esc(m.text)}</td><td class="side">${esc(m.side)}</td><td class="side">${m.low != null ? `<strong>${ex(m.low)}</strong>` : "–"}</td><td class="go">${m.stat ? `<a href="${link(t.name, [m.stat])}" target="_blank" rel="noopener">Trade ↗</a>` : ""}</td></tr>`;
     const table = (t, list) => `<table><tr><th>Mod</th><th>Side</th><th>Price</th><th></th></tr>${list.map((m) => row(t, m)).join("")}</table>`;
+    // Rolling costs the white price: p × a paying mod + (1 − p) × a worthless one must beat it. The mods' odds aren't published.
+    function odds({ floor, pays, rest }) {
+      if (!floor.white || !rest.length) return "";
+      const avg = pays.reduce((a, m) => a + m.low, 0) / pays.length, junk = rest[Math.floor(rest.length / 2)].low;
+      if (junk >= floor.v) return "";
+      const n = (avg - junk) / (floor.v - junk);
+      return `<p>Rolling beats selling white if you hit ${pays.length > 1 ? "one of these" : "this"} at least <strong>1 in ${Math.floor(n)}</strong>. A miss sells for ~${ex(junk)}.</p>`;
+    }
     const regex = (list) => { const r = list.map((m) => m.re).filter(Boolean); return r.length ? `"${r.join("|")}"` : ""; };
     function render() {
       if (!DATA) return;
@@ -94,7 +102,7 @@
         // no prices yet (new league, new mods): the hand-picked ones
         if (!priced.length) { const best = mods.filter((m) => m.best); return `${head}<p class="note">Not priced yet – these are guesses.</p>${rx("Regex", regex(best))}${table(t, best)}`; }
         return `${head}
-        ${pays.length ? `${rx("Regex", regex(pays))}${table(t, pays)}` : `<p>No mod pays. Sell it white.</p>`}
+        ${pays.length ? `${odds({ floor, pays, rest })}${rx("Regex", regex(pays))}${table(t, pays)}` : `<p>${unseen.length ? "No mod pays so far." : "No mod pays. Sell it white."}</p>`}
         ${unseen.length ? `<details><summary class="note">${unseen.length} mods without a price (few or none listed cheap)</summary>${table(t, unseen)}</details>` : ""}
         ${rest.length ? `<details><summary class="note">${rest.length} mods that don't pay</summary>${table(t, rest)}</details>` : ""}`;
       }).join("");

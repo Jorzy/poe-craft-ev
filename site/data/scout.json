@@ -2,10 +2,64 @@
  "generatedAt": "2026-12-26T14:52:50.700Z",
  "status": {
   "youtube": "16/16 channels",
-  "reddit": "Claude's Google scan 2026-12-26 (4 new)",
+  "reddit": "Claude's Google scan 2026-12-27 (3 new)",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "reddit",
+   "who": "PathOfExile2",
+   "title": "100D+/H selling support gems on trade",
+   "text": "Cut an Uncut Support Gem into a popular support and list it: some buyers don't cut their own. An Uncut Support Gem (Level 5) costs ~6 ex; another thread says a streamer's supports went for 1 div each. Prices not checked.",
+   "url": "https://www.reddit.com/PathOfExile2/search/?q=%22100D%2B%2FH%20selling%20support%20gems%20on%20trade%22&restrict_sr=1",
+   "at": "2026-12-27T01:13:20.598Z",
+   "votes": null,
+   "comments": 160,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-27T08:13:20.598Z",
+   "via": "claude",
+   "hidden": false
+  },
+  {
+   "src": "reddit",
+   "who": "PathOfExile2",
+   "title": "Insane day of sales (1st league crafting!)",
+   "text": "~300 div in one day. Started by exalting an open prefix, then moved on to wands, mana-stacking rings and focuses. The exact recipe wasn't readable; the author answers questions in the thread.",
+   "url": "https://www.reddit.com/PathOfExile2/search/?q=%22Insane%20day%20of%20sales%20(1st%20league%20crafting!)%22&restrict_sr=1",
+   "at": "2026-12-26T23:13:20.598Z",
+   "votes": null,
+   "comments": 410,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-27T08:13:20.598Z",
+   "via": "claude",
+   "hidden": false
+  },
+  {
+   "src": "reddit",
+   "who": "PathOfExile2",
+   "title": "Just hit +4 Melee gloves, with no clue how to even price them",
+   "text": "+4 melee skills on gloves. Tip from another thread: leave a suffix open and desecrate it for + skills.",
+   "url": "https://www.reddit.com/PathOfExile2/search/?q=%22Just%20hit%20%2B4%20Melee%20gloves%2C%20with%20no%20clue%20how%20to%20even%20price%20them%22&restrict_sr=1",
+   "at": "2026-12-26T08:13:20.598Z",
+   "votes": null,
+   "comments": 70,
+   "relevance": 3,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-27T08:13:20.598Z",
+   "via": "claude",
+   "hidden": false
+  },
   {
    "src": "reddit",
    "who": "r/PathOfExile2",

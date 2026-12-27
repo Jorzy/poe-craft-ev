@@ -114,6 +114,7 @@ export function roughProfits({ skipLone = false, crafts, recipes = {}, fallbackP
 
 // "hot" | "warm" | "unknown" | "cold" for one trade entry: the hottest craft that reads it decides.
 export function heat(entry, profits) {
+  if (entry.uses?.length && entry.uses.every((u) => u.craft.startsWith("p2-tab-"))) return "cold"; // tablet mods: about daily is enough
   let unknown = false, warm = false;
   for (const u of entry.uses || []) {
     const r = profits[u.craft];

@@ -15,10 +15,8 @@
     .guide th { color: var(--muted); font-weight: 500; }
     .guide td.go, .guide td.side { white-space: nowrap; width: 1%; }
     .guide td.side { color: var(--muted); }
-    .guide tr.gen td:first-child { opacity: .85; }
-    .guide .star { color: var(--accent); }
     .guide .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
-    .guide .combo { background: var(--panel); border-left: 3px solid var(--accent); padding: 6px 10px; margin: 6px 0 8px; font-size: 13px; line-height: 1.5; }
+    .guide summary { cursor: pointer; margin: 4px 0; }
     .rx { display: flex; gap: 8px; align-items: center; margin: 4px 0; flex-wrap: wrap; }
     .rx .lbl { color: var(--muted); font-size: 12px; min-width: 76px; }
     .rx code { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; font-size: 13px; color: var(--text); word-break: break-all; flex: 1; min-width: 200px; }
@@ -31,7 +29,7 @@
   <header class="top">
     <div class="brand">
       <h1><a href="./?game=poe2" style="color: inherit">PoE Craft EV</a> · Tablet rolling</h1>
-      <p class="sub">PoE 2: roll the tablets you pick up anyway and sell the ones with mods mappers pay for. No automatic trade searches – each link below is one search on your own trade limit, when you click it.</p>
+      <p class="sub">PoE 2: roll the tablets you pick up and sell the ones with a mod that pays.</p>
       <nav class="navlinks" aria-label="Pages">
         <a id="navCrafts" class="navbtn" href="./?game=poe2" title="Expected cost, risk and profit per craft">📋 Crafts</a>
         <a id="navScout" class="navbtn" href="scout.html?game=poe2" title="New videos and Reddit posts about money making and crafting, found every night">🔭 Scout: new ideas</a>
@@ -44,23 +42,13 @@
     <div class="card">
       <strong>How</strong>
       <ol>
-        <li>Pick up every tablet while mapping (they drop in maps, item level 65+; each has 10 uses). Dump them in one stash tab, sorted by type.</li>
-        <li>After the session: <strong>Orb of Transmutation</strong>, then <strong>Orb of Augmentation</strong> on each normal tablet – a magic tablet with one prefix and one suffix. Cost per tablet right now: <strong id="cost">…</strong>.</li>
-        <li>Paste the tablet type's regex below into the stash search (Ctrl+F): the tablets with a mod worth keeping light up. "Best" lights up only the top mods (★), "All" every mod in the list.</li>
-        <li>The big money is <strong>two good mechanic suffixes on one tablet</strong> (see "Best combo"). A magic tablet holds only one, so try a Regal Orb and Exalted Orbs on one with a top suffix (not checked in 1.0 – test a cheap one). The Atlas "+1 tablet mod" passives help too.</li>
-        <li>Price check the keepers with the matching link or an overlay such as Exiled Exchange 2, and list a little below the cheapest comparable one.</li>
+        <li>Compare with the <strong>white</strong> price below: a tablet that sells well white is often better sold as it is.</li>
+        <li>Otherwise <strong>Orb of Transmutation</strong> + <strong>Orb of Augmentation</strong> (<span id="cost">…</span>).</li>
+        <li>Paste the type's regex into the stash search: only tablets with a mod that pays light up.</li>
       </ol>
-      <p class="note">Mods from the 1.0 game data (RePoE). Combos and prices are from 0.5.5 guides – check trade.</p>
+      <p class="note">Prices: 2nd cheapest magic tablet with the mod and all 10 uses, refreshed every few days. A mod pays when it sells for at least 25% and 10 ex more than a white one.</p>
     </div>
-    <div class="card">
-      <strong>What sells, in short</strong>
-      <ul>
-        <li><strong>Any tablet:</strong> "Map has 1 additional random Modifier" is the floor – a few exalts on any type (0.5.5: ~7–8 ex).</li>
-        <li><strong>Expedition</strong> is the jackpot: Verisium Remnant + Duplicate Runic Monsters, plus Item Rarity or Rare Monsters (0.5.5: 150–300 div).</li>
-        <li><strong>Ritual</strong>: extra rerolls + Omen chance (0.5.5: 50+ div; rerolls alone ~25 div).</li>
-        <li>The other types: the mechanic's loot mod (Wombgifts, Desecrated Currency, Simulacrum Splinters, boss loot, Crystals) with Item Rarity or Rare Monsters. Unpriced – check trade.</li>
-      </ul>
-    </div>
+    <div id="top"></div>
     <div id="lists"><p class="note">Loading…</p></div>
     <p class="note" id="league"></p>
   </main>
@@ -73,18 +61,42 @@
       return `https://www.pathofexile.com/trade2/search/poe2/${encodeURIComponent(league)}?q=${encodeURIComponent(JSON.stringify(q))}`;
     };
     const rx = (label, s) => `<div class="rx"><span class="lbl">${label}</span><code>${esc(s)}</code><button type="button" data-copy="${esc(s)}">Copy</button></div>`;
+    let PRICES = null, BYMOD = {};
+    const ex = (v) => { const d = PRICES?.divine; return d && v >= d * 0.95 ? `${(v / d).toFixed(1)} div` : `${v >= 10 ? Math.round(v) : +v.toFixed(1)} ex`; };
+    // A white tablet is what the roll has to beat. poe.ninja's white price, unless almost none are listed – then the
+    // type's own cheapest mods (lower quartile) are the floor.
+    function floorOf(t, priced) {
+      const w = PRICES?.tablets?.normal?.find((x) => x.b === t.name);
+      if (w && w.v >= 50) return { v: w.c, white: true };
+      const v = priced.map((m) => m.low).sort((a, b) => a - b);
+      return v.length ? { v: v[Math.floor(v.length / 4)], white: false } : null;
+    }
+    // general mods without their own search on this type (only priced on the Irradiated Tablet) don't exist here
+    const view = (t) => {
+      const mods = t.mods.map((m) => { const e = BYMOD[`p2-tab-${t.name.split(" ")[0].toLowerCase()}-${m.id}`]; return { ...m, low: e?.updatedAt ? e.low : null, n: e?.total ?? e?.totalMin, more: e?.total == null, looked: !!(e?.updatedAt || (e?.attemptedAt && !e.error)) }; });
+      const priced = mods.filter((m) => m.low != null), floor = floorOf(t, priced);
+      const pays = floor ? priced.filter((m) => m.low >= floor.v * 1.25 && m.low >= floor.v + 10).sort((a, b) => b.low - a.low) : [];
+      // looked at, but none among the cheapest: rare or dear, so worth a look on trade
+      const unseen = mods.filter((m) => m.low == null);
+      return { t, mods, priced, floor, pays, unseen, rest: priced.filter((m) => !pays.includes(m)).sort((a, b) => b.low - a.low) };
+    };
+    const row = (t, m) => `<tr><td>${esc(m.text)}</td><td class="side">${esc(m.side)}</td><td class="side">${m.low != null ? `<strong>${ex(m.low)}</strong>` : "–"}</td><td class="go">${m.stat ? `<a href="${link(t.name, [m.stat])}" target="_blank" rel="noopener">Trade ↗</a>` : ""}</td></tr>`;
+    const table = (t, list) => `<table><tr><th>Mod</th><th>Side</th><th>Price</th><th></th></tr>${list.map((m) => row(t, m)).join("")}</table>`;
+    const regex = (list) => { const r = list.map((m) => m.re).filter(Boolean); return r.length ? `"${r.join("|")}"` : ""; };
     function render() {
       if (!DATA) return;
-      document.getElementById("lists").innerHTML = DATA.tablets.map((t) => {
-        const comboIds = t.mods.filter((m) => !m.generic && m.best && m.stat).slice(0, 2).map((m) => m.stat);
-        return `
-        <h2>${esc(t.name)}${t.line ? ` <span class="note">– ${esc(t.line)}</span>` : ""}</h2>
-        <div class="combo"><strong>Best combo:</strong> ${esc(t.combo)}${comboIds.length === 2 ? ` <a href="${link(t.name, comboIds)}" target="_blank" rel="noopener">Price the two suffixes together ↗</a>` : ""}</div>
-        ${rx("Regex: best", t.regexBest)}
-        ${rx("Regex: all", t.regexAll)}
-        <table><tr><th>Keep if it has</th><th>Side</th><th>Why</th><th></th></tr>
-        ${t.mods.map((m) => `<tr class="${m.generic ? "gen" : ""}"><td>${m.best ? '<span class="star" title="in the Best regex">★</span> ' : ""}${esc(m.text)}</td><td class="side">${esc(m.side)}</td><td class="note">${esc(m.note || (m.generic ? "general mod – rolls on every tablet" : ""))}</td><td class="go">${m.stat ? `<a href="${link(t.name, [m.stat])}" target="_blank" rel="noopener">Price on trade ↗</a>` : ""}</td></tr>`).join("")}
-        </table>`;
+      const views = DATA.tablets.map(view);
+      const top = views.flatMap((v) => v.pays.map((m) => ({ t: v.t, m, gain: m.low - v.floor.v }))).sort((a, b) => b.gain - a.gain).slice(0, 8);
+      document.getElementById("top").innerHTML = top.length ? `<div class="card"><strong>Best mods right now</strong><table><tr><th>Mod</th><th>Tablet</th><th>Price</th><th>Over white</th></tr>${top.map(({ t, m, gain }) => `<tr><td><a href="${link(t.name, [m.stat])}" target="_blank" rel="noopener">${esc(m.text)}</a></td><td class="side">${esc(t.name.replace(" Tablet", ""))}</td><td class="side"><strong>${ex(m.low)}</strong></td><td class="side">+${ex(gain)}</td></tr>`).join("")}</table></div>` : "";
+      document.getElementById("lists").innerHTML = views.map(({ t, mods, priced, floor, pays, unseen, rest }) => {
+        const white = PRICES?.tablets?.normal?.find((x) => x.b === t.name);
+        const head = `<h2>${esc(t.name)} <span class="note">– ${floor?.white ? `white: ${ex(floor.v)}` : white ? `white: only ${white.v} listed` : "white: no price"}</span></h2>`;
+        // no prices yet (new league, new mods): the hand-picked ones
+        if (!priced.length) { const best = mods.filter((m) => m.best); return `${head}<p class="note">Not priced yet – these are guesses.</p>${rx("Regex", regex(best))}${table(t, best)}`; }
+        return `${head}
+        ${pays.length ? `${rx("Regex", regex(pays))}${table(t, pays)}` : `<p>No mod pays. Sell it white.</p>`}
+        ${unseen.length ? `<details><summary class="note">${unseen.length} mods without a price (few or none listed cheap)</summary>${table(t, unseen)}</details>` : ""}
+        ${rest.length ? `<details><summary class="note">${rest.length} mods that don't pay</summary>${table(t, rest)}</details>` : ""}`;
       }).join("");
     }
     document.addEventListener("click", (e) => {
@@ -106,10 +118,15 @@
     });
     fetch("data/poe2/tablets.json").then((r) => r.json()).then((d) => { DATA = d; render(); })
       .catch(() => { document.getElementById("lists").innerHTML = '<p class="note">Could not load the tablet list.</p>'; });
+    // the mod prices are trade searches the GitHub runs make (scripts/update.mjs, tabletSpecs)
+    fetch("data/poe2/trade.json").then((r) => r.json()).then((d) => {
+      for (const e of Object.values(d.entries || {})) for (const u of e.uses || []) if (u.craft.startsWith("p2-tab-")) BYMOD[u.craft] = e;
+      render();
+    }).catch(() => {});
     fetch("data/poe2/prices.json").then((r) => r.json()).then((p) => {
-      league = p.league || league;
+      league = p.league || league; PRICES = p;
       const t = p.prices?.["Orb of Transmutation"]?.c, a = p.prices?.["Orb of Augmentation"]?.c;
-      document.getElementById("cost").textContent = t != null && a != null ? `${(t + a).toFixed(2)} ex (Transmutation ${t} + Augmentation ${a}, poe.ninja)` : "a fraction of an exalt";
+      document.getElementById("cost").textContent = t != null && a != null ? `${(t + a).toFixed(2)} ex` : "a fraction of an exalt";
       document.getElementById("league").textContent = `League: ${league}. Prices from poe.ninja, updated ${new Date(p.updatedAt).toLocaleString()}.`;
       render();
     }).catch(() => { document.getElementById("cost").textContent = "a fraction of an exalt"; });

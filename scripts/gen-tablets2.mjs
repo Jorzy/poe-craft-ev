@@ -115,6 +115,15 @@ const tradeKey = (t) => t.toLowerCase().replace(/\s*\([^)]*\)\s*$/, "").replace(
 const tradeByKey = new Map();
 for (const e of explicit) if (!tradeByKey.has(tradeKey(e.text))) tradeByKey.set(tradeKey(e.text), e.id);
 
+// trade words these differently (reduced = a negative "increased", singular for 1); without a value the filter finds both
+const ALIAS = {
+  "The first # unearthed Runic Monsters will be Rare Monsters in Map": "explicit.stat_3963944561",
+  "Expeditions contain # buried Strongboxes in Map": "explicit.stat_181823691",
+  "Rerolling Favours at Ritual Altars in Map costs #% reduced Tribute": "explicit.stat_2282052746",
+  "Deferring Favours at Ritual Altars in Map costs #% reduced Tribute": "explicit.stat_1345835998",
+  "Delirium Fog in Map dissipates #% slower": "explicit.stat_3350944114",
+};
+
 // a regex piece that works on the shown text whatever the roll: letters, spaces and ' only
 const pieces = (t) => norm(t).toLowerCase().split(/[^a-z' ]+/).map((s) => s.trim()).filter((s) => s.length >= 3);
 // 5+ letters: shorter pieces ("d r") also hit text the game adds that is not in the data (rare names, flavour)
@@ -146,6 +155,10 @@ function shortestUnique(text, others) {
   return cands.sort((x, y) => x.length - y.length)[0] || null;
 }
 
+// mods that roll on all tablet types: what the Irradiated Tablet (no mechanic of its own) can roll
+const irr = new Set(Object.values(bases).find((b) => b.name === "Irradiated Tablet" && b.release_state !== "unreleased").tags);
+const anyTablet = new Set(Object.entries(mods).filter(([, m]) => m.domain === "tablet" && ["prefix", "suffix"].includes(m.generation_type) && ((m.spawn_weights || []).find((s) => irr.has(s.tag))?.weight > 0)).map(([id]) => id));
+
 const out = { generatedAt: new Date().toISOString(), source: "RePoE PoE 2 + trade2 stat list", tablets: [] };
 for (const [name, line, combo, own] of TABLETS) {
   const base = Object.values(bases).find((b) => b.name === name && b.release_state !== "unreleased");
@@ -161,7 +174,11 @@ for (const [name, line, combo, own] of TABLETS) {
   const lines = [name, ...(base.implicits || []).map((i) => mods[i]?.text), ...affixNames, "uses remaining", "precursor tablet",
     "rarity: normal", "rarity: magic", "rarity: rare", "item level", "requires level", "corrupted", "tablet",
     "can be used in a personal map device to add modifiers to a map", "right click to use"].map((t) => norm(t).toLowerCase());
-  const want = [...own, ...GENERIC];
+  // every mechanic mod of the tablet, so the live prices decide what is worth keeping (27 Dec 2026, the owner: too many mods,
+  // several worth nothing). The general mods roll on every type: all of them are priced on the Irradiated Tablet only.
+  const listed = new Set([...own, ...GENERIC].map((o) => o[0]));
+  const rest = rollable.map(([id]) => id).filter((id) => !listed.has(id) && (name === "Irradiated Tablet" || !anyTablet.has(id))).map((id) => [id, "", false]);
+  const want = [...own, ...GENERIC, ...rest];
   const rows = [];
   for (const [id, note, best] of want) {
     const m = byId.get(id);
@@ -169,12 +186,12 @@ for (const [name, line, combo, own] of TABLETS) {
     const text = clean(m.text);
     const others = [...rollable.filter(([oid]) => oid !== id).map(([, o]) => norm(o.text).toLowerCase()), ...lines];
     const re = shortestUnique(m.text, others);
-    if (!re) throw new Error(`${name}: no unique regex piece for ${id}`);
-    const stat = tradeByKey.get(tradeKey(norm(m.text)));
+    if (!re) console.warn(`${name}: no unique regex piece for ${id} – never in the regex`);
+    const stat = tradeByKey.get(tradeKey(norm(m.text))) || ALIAS[norm(m.text)];
     if (!stat) console.warn(`${name}: no trade stat for "${norm(m.text)}"`);
-    rows.push({ id, side: m.generation_type, text, stat: stat || null, note, best, re, generic: !own.some((o) => o[0] === id) });
+    rows.push({ id, side: m.generation_type, text, stat: stat || null, note, best, re, generic: anyTablet.has(id) });
   }
-  const q = (rs) => `"${rs.map((r) => r.re).join("|")}"`;
+  const q = (rs) => `"${rs.map((r) => r.re).filter(Boolean).join("|")}"`;
   out.tablets.push({ name, line, combo, mods: rows, regexBest: q(rows.filter((r) => r.best)), regexAll: q(rows), rollable: rollable.length });
 }
 for (const t of out.tablets) console.log(`${t.name}: ${t.mods.length} mods of ${t.rollable} | best ${t.regexBest.length} ch ${t.regexBest} | all ${t.regexAll.length} ch`);

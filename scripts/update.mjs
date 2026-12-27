@@ -219,6 +219,18 @@ async function ninjaTablets(league) {
   return { unique, normal };
 }
 
+// One search spec per tablet mod (site/data/poe2/tablets.json): magic tablets with all 10 uses left, so the price is the mod's own.
+// Scan searches: same tablet type = one group. The tablet guide (site/tablets.html) shows only the mods that beat a white tablet.
+async function tabletSpecs() {
+  try {
+    const { tablets } = JSON.parse(await readFile(path.join(SITE_DATA, "tablets.json"), "utf8"));
+    return tablets.flatMap((t) => t.mods.filter((m) => m.stat).map((m) => ({
+      id: `p2-tab-${t.name.split(" ")[0].toLowerCase()}-${m.id}`, scan: true, methods: [],
+      sell: { type: t.name, rarity: "magic", mods: [{ id: m.stat }, { id: "pseudo.pseudo_number_of_uses_remaining", min: 10 }] },
+    })));
+  } catch (e) { log(`tablets.json: ${e.message}`); return []; }
+}
+
 function cheapestReliable(rows) {
   if (!rows.length) return null;
   const ok = rows.filter((r) => (r.listingCount || r.count || 0) >= 5);
@@ -856,7 +868,7 @@ async function main() {
   const entries = STATS ? {} : { ...prevEntries };
   const errors = [];
   const failed = new Set(); // craft|role whose search couldn't be built this run
-  for (const c of STATS ? crafts : []) {
+  for (const c of STATS ? [...crafts, ...(P2 ? await tabletSpecs() : [])] : []) {
     const specs = [];
     if (c.sell) specs.push(["sell", c.sell]);
     if (c.floor) specs.push(["floor", c.floor]); // what a miss sells for (see goodChance in crafts.src.mjs)

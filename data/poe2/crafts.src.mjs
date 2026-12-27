@@ -603,19 +603,26 @@ function thirdPhys() {
     // The essence adds a suffix, so it only removes a suffix: no Omen of Dextral Crystallisation (~66 ex) needed, open suffix or not
     // (the owner, 27 Dec 2026). A year-old Reddit comment ("What's the point of crystallization omens?") says that only holds with
     // three suffixes. Not tested, so an optional step fills an open suffix first (~1 ex; the prefixes are full, so it can't miss).
+    // One crafted mod per item (Mobalytics, ConquestCapped, RankedBoost), and an essence's mod is crafted: a sword whose phys came from
+    // an essence can't take this one. The first prices (27 Dec: 11 div in, 26 out) didn't leave those out. The rune Astrid's
+    // Creativity allows one more (Mobalytics' caster staff guide; Reddit: the same for Perfect Essence of Battle).
     // Mobalytics: a Perfect Essence can't go on an item with the same kind of mod, so the base has no +levels.
     {
       id: "p2-sword-attack-levels", name: "Greatsword 700+ physical DPS: add +3 Attack Skills with a Perfect Essence", category: "Weapon", group: "Gear", tier: "$$", phases: ["mid", "late"],
       source: "The owner's request (27 Dec 2026), poe2db",
-      needs: ["700+ physical DPS", "Three prefixes", "No +levels yet", "A suffix you can lose"],
+      needs: ["700+ physical DPS", "Three prefixes", "No +levels yet", "No crafted mod yet", "A suffix you can lose"],
       summary: "Perfect Essence of Battle always gives +3 to Level of all Attack Skills. It removes a suffix, so no omen is needed.",
-      steps: ["Buy a rare Greatsword with 700+ physical DPS and no +levels, uncorrupted.", "Perfect Essence of Battle: a random suffix becomes +3 Attack Skills.", "To be safe: fill an open suffix with an Exalted Orb first (~1 ex)."],
+      steps: ["Buy a rare Greatsword with 700+ physical DPS and no +levels and no crafted mod, uncorrupted.", "Perfect Essence of Battle: a random suffix becomes +3 Attack Skills.", "Already a crafted mod? Socket Astrid's Creativity first: it allows one more. It takes a rune's place, so some physical DPS goes.", "To be safe: fill an open suffix with an Exalted Orb first (~1 ex)."],
       sell: { type: "Greatsword", rarity: "rare", pdps: 700, counts: [{ min: 1, mods: ["# to Level of all Attack Skills", "# to Level of all Melee Skills"].map((text) => ({ text, min: 3, kinds: ["explicit", "fractured", "desecrated", "crafted"] })) }] },
       sellLow: true,
       methods: [{
-        id: "essence", name: "Perfect Essence of Battle",
-        base: { trade: { type: "Greatsword", rarity: "rare", pdps: 700, notMods: LEVELS, mods: [{ id: "pseudo.pseudo_number_of_prefix_mods", text: "# prefix", min: 3 }] }, note: "Rare Greatsword, 700+ physical DPS, three prefixes, no +levels (trade, 2nd cheapest)" },
+        id: "essence", name: "No crafted mod: Perfect Essence of Battle",
+        base: { trade: { type: "Greatsword", rarity: "rare", pdps: 700, notMods: [...LEVELS, "pseudo.pseudo_number_of_crafted_mods"], mods: [{ id: "pseudo.pseudo_number_of_prefix_mods", text: "# prefix", min: 3 }] }, note: "Rare Greatsword, 700+ physical DPS, three prefixes, no +levels, no crafted mod (trade, 2nd cheapest)" },
         stages: [{ label: "Perfect Essence of Battle", cost: [["Perfect Essence of Battle", 1]], chance: 1 }],
+      }, {
+        id: "astrid", name: "Has a crafted mod: Astrid's Creativity first",
+        base: { trade: { type: "Greatsword", rarity: "rare", pdps: 700, notMods: LEVELS, mods: [{ id: "pseudo.pseudo_number_of_prefix_mods", text: "# prefix", min: 3 }, { id: "pseudo.pseudo_number_of_crafted_mods", text: "# crafted mod", min: 1 }] }, note: "Rare Greatsword, 700+ physical DPS, three prefixes, one crafted mod, no +levels (trade, 2nd cheapest)" },
+        stages: [{ label: "Astrid's Creativity in a socket, then Perfect Essence of Battle", cost: [["Astrid's Creativity", 1], ["Perfect Essence of Battle", 1]], chance: 1 }],
       }],
     },
   ];

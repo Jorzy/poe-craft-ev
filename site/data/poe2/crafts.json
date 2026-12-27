@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T08:58:57.834Z",
+ "generatedAt": "2026-12-27T09:05:53.899Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -2045,12 +2045,14 @@
     "700+ physical DPS",
     "Three prefixes",
     "No +levels yet",
+    "No crafted mod yet",
     "A suffix you can lose"
    ],
    "summary": "Perfect Essence of Battle always gives +3 to Level of all Attack Skills. It removes a suffix, so no omen is needed.",
    "steps": [
-    "Buy a rare Greatsword with 700+ physical DPS and no +levels, uncorrupted.",
+    "Buy a rare Greatsword with 700+ physical DPS and no +levels and no crafted mod, uncorrupted.",
     "Perfect Essence of Battle: a random suffix becomes +3 Attack Skills.",
+    "Already a crafted mod? Socket Astrid's Creativity first: it allows one more. It takes a rune's place, so some physical DPS goes.",
     "To be safe: fill an open suffix with an Exalted Orb first (~1 ex)."
    ],
    "sell": {
@@ -2090,7 +2092,47 @@
    "methods": [
     {
      "id": "essence",
-     "name": "Perfect Essence of Battle",
+     "name": "No crafted mod: Perfect Essence of Battle",
+     "base": {
+      "trade": {
+       "type": "Greatsword",
+       "rarity": "rare",
+       "pdps": 700,
+       "notMods": [
+        "explicit.stat_9187492",
+        "fractured.stat_9187492",
+        "desecrated.stat_9187492",
+        "explicit.stat_3035140377",
+        "fractured.stat_3035140377",
+        "crafted.stat_3035140377",
+        "pseudo.pseudo_number_of_crafted_mods"
+       ],
+       "mods": [
+        {
+         "id": "pseudo.pseudo_number_of_prefix_mods",
+         "text": "# prefix",
+         "min": 3
+        }
+       ]
+      },
+      "note": "Rare Greatsword, 700+ physical DPS, three prefixes, no +levels, no crafted mod (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Perfect Essence of Battle",
+       "cost": [
+        [
+         "Perfect Essence of Battle",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    },
+    {
+     "id": "astrid",
+     "name": "Has a crafted mod: Astrid's Creativity first",
      "base": {
       "trade": {
        "type": "Greatsword",
@@ -2109,15 +2151,24 @@
          "id": "pseudo.pseudo_number_of_prefix_mods",
          "text": "# prefix",
          "min": 3
+        },
+        {
+         "id": "pseudo.pseudo_number_of_crafted_mods",
+         "text": "# crafted mod",
+         "min": 1
         }
        ]
       },
-      "note": "Rare Greatsword, 700+ physical DPS, three prefixes, no +levels (trade, 2nd cheapest)"
+      "note": "Rare Greatsword, 700+ physical DPS, three prefixes, one crafted mod, no +levels (trade, 2nd cheapest)"
      },
      "stages": [
       {
-       "label": "Perfect Essence of Battle",
+       "label": "Astrid's Creativity in a socket, then Perfect Essence of Battle",
        "cost": [
+        [
+         "Astrid's Creativity",
+         1
+        ],
         [
          "Perfect Essence of Battle",
          1

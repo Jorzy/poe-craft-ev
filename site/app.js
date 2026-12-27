@@ -317,6 +317,15 @@ function evalMethod(ctx, craft, m) {
 // Not the sold median: the search also matches finished items, and the dear ones that vanish (sold or
 // delisted) made a 9 div base look like 124.
 const fracMin = (c) => c.group === "Fractured";
+// One new listing at less than half of the rest is a mispriced item that is gone soon, so the next one sets the price. If it has been
+// up for more than 6 hours nobody wanted it at that price either: then it counts (the owner, 27 Dec 2026).
+// PoE 2 only so far. Same rule as scripts/priority.mjs.
+function loneLow(vals, indexed, at) {
+  if (!(vals?.length >= 5) || !indexed?.[0] || !at) return false;
+  const hours = (Date.parse(at) - Date.parse(indexed[0])) / 36e5;
+  return hours <= 6 && vals[0] < vals[1] / 2 && vals[2] <= vals[1] * 1.5;
+}
+const skipLow = (t) => P2 && !!t?.entry && loneLow(t.vals, t.entry.indexed, t.entry.updatedAt);
 
 function evalCraft(ctx, c) {
   const methods = c.methods.map((m) => evalMethod(ctx, c, m));
@@ -326,7 +335,7 @@ function evalCraft(ctx, c) {
   // sellNinja: what the craft makes is priced on poe.ninja (bulk items, e.g. the PoE 2 Reforging Bench)
   // sellNinjaAvg: a random outcome among these, each equally likely – the average poe.ninja price
   const avgOf = (names) => { const v = names.map((n) => ctx.prices[n]).filter((x) => x != null); return v.length >= names.length * 0.8 ? v.reduce((a, x) => a + x, 0) / v.length : null; };
-  const asking = c.sellNinjaAvg ? avgOf(c.sellNinjaAvg) : c.sellNinja ? ctx.prices[c.sellNinja] ?? null : fracMin(c) ? t?.min ?? t?.low : c.group === "Fractured" || c.sellLow ? t?.low : t?.sell;
+  const asking = c.sellNinjaAvg ? avgOf(c.sellNinjaAvg) : c.sellNinja ? ctx.prices[c.sellNinja] ?? null : fracMin(c) ? (skipLow(t) ? t.vals[1] : t?.min ?? t?.low) : c.group === "Fractured" || c.sellLow ? t?.low : t?.sell;
   // With enough estimated sales, price from what actually sold instead of what is listed (not for sellLow:
   // what sold from its search includes the better items)
   const useSold = ctx.live && SETTINGS.useSold && !c.sellLow && !fracMin(c) && t?.sales?.n >= MIN_SALES && t.sales.median != null;
@@ -918,7 +927,7 @@ function detailHtml(r) {
   const sellUrl = tradeUrl(tradeBody(c.id, "sell")), baseUrl = r.cur.best.base.url || ninjaBaseUrl(r.cur.best.m.base);
   const recent = r.t?.usedFresh ? ` listed in the last ${SETTINGS.maxAge} days` : "";
   const soldNote = r.sellSrc === "sold" ? `<p class="small">Using the median <strong>sold</strong> price (${r.t.sales.n} estimated sales); listed price ${money(c.group === "Fractured" || c.sellLow ? r.t.low : r.t.sell)}.</p>` : "";
-  const sellNote = r.cur.mix ? `average: a good result ${money(r.cur.mix.good)} (${chanceTxt(r.cur.mix.p)}, estimate), otherwise the floor ${money(r.cur.mix.floor)}; good ones` : c.sellLow ? `2nd cheapest${recent}` : fracMin(c) ? `cheapest${recent}` : c.group === "Fractured" ? `2nd cheapest${recent}` : `${(r.t?.vals?.length ?? 0) >= 8 ? "lower quartile" : "2nd cheapest"} of the cheapest listings${recent}`;
+  const sellNote = r.cur.mix ? `average: a good result ${money(r.cur.mix.good)} (${chanceTxt(r.cur.mix.p)}, estimate), otherwise the floor ${money(r.cur.mix.floor)}; good ones` : c.sellLow ? `2nd cheapest${recent}` : fracMin(c) ? (skipLow(r.t) ? `2nd cheapest, a lone new one at ${money(r.t.vals[0])} left out` : `cheapest${recent}`) : c.group === "Fractured" ? `2nd cheapest${recent}` : `${(r.t?.vals?.length ?? 0) >= 8 ? "lower quartile" : "2nd cheapest"} of the cheapest listings${recent}`;
   return `
   <tr class="detail"><td colspan="11">
     <div class="dact">

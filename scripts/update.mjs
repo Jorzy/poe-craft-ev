@@ -921,7 +921,7 @@ async function main() {
     const roleKeys = {};
     for (const [key, e] of Object.entries(entries)) for (const u of e.uses) roleKeys[`${u.craft}|${u.role}`] = key;
     const ninjaKeyOf = (b) => (b.ninjaBase ? baseKey(b.ninjaBase) : b.ninjaCluster ? clusterKey(b.ninjaCluster) : b.ninjaUnique ? uniqueKey(b.ninjaUnique) : null);
-    const profits = profitsAll = roughProfits({ crafts, recipes: craftsJson.recipes, fallbackPrices: craftsJson.fallbackPrices, prices, bases, entries, roleKey: (id, role) => roleKeys[`${id}|${role}`], ninjaKeyOf });
+    const profits = profitsAll = roughProfits({ skipLone: P2, crafts, recipes: craftsJson.recipes, fallbackPrices: craftsJson.fallbackPrices, prices, bases, entries, roleKey: (id, role) => roleKeys[`${id}|${role}`], ninjaKeyOf });
     const tNow = Date.now();
     const kind = new Map(Object.values(entries).map((e) => [e, heat(e, profits)]));
     // Stretch the target ages to what GGG's limit allows (see priority.mjs): searches a day the targets ask for

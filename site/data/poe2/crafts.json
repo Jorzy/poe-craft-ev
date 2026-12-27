@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T23:20:47.019Z",
+ "generatedAt": "2026-12-27T08:26:03.793Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -1749,7 +1749,7 @@
    ],
    "source": "The owner's idea (27 Dec 2026)",
    "needs": [
-    "480+ physical DPS, no flat phys",
+    "600+ physical DPS, no flat phys",
     "An open prefix"
    ],
    "summary": "Two tries at flat phys: ~27% to land one, worth ~125 physical DPS on average. The cheapest way in.",
@@ -1762,13 +1762,13 @@
    "sell": {
     "category": "weapon.twosword",
     "rarity": "rare",
-    "pdps": 600,
+    "pdps": 700,
     "anyKind": []
    },
    "floor": {
     "category": "weapon.twosword",
     "rarity": "rare",
-    "pdps": 480,
+    "pdps": 600,
     "fractured": true
    },
    "goodChance": 0.27,
@@ -1785,7 +1785,7 @@
        "ilvl": [
         75
        ],
-       "pdps": 480,
+       "pdps": 600,
        "mods": [
         {
          "id": "pseudo.pseudo_number_of_empty_prefix_mods",
@@ -1798,7 +1798,7 @@
         "desecrated.stat_1940865751"
        ]
       },
-      "note": "Rare two-handed sword, 480+ physical DPS, open prefix, no flat phys (trade, 2nd cheapest)"
+      "note": "Rare two-handed sword, 600+ physical DPS, open prefix, no flat phys (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -1836,7 +1836,7 @@
    ],
    "source": "The owner's idea (27 Dec 2026)",
    "needs": [
-    "480+ physical DPS, no flat phys",
+    "600+ physical DPS, no flat phys",
     "One elemental prefix"
    ],
    "summary": "~15% to land flat phys, worth ~125 physical DPS on average.",
@@ -1848,13 +1848,13 @@
    "sell": {
     "category": "weapon.twosword",
     "rarity": "rare",
-    "pdps": 600,
+    "pdps": 700,
     "anyKind": []
    },
    "floor": {
     "category": "weapon.twosword",
     "rarity": "rare",
-    "pdps": 480,
+    "pdps": 600,
     "fractured": true
    },
    "goodChance": 0.147,
@@ -1871,7 +1871,7 @@
        "ilvl": [
         75
        ],
-       "pdps": 480,
+       "pdps": 600,
        "counts": [
         {
          "min": 1,
@@ -1908,7 +1908,7 @@
         "desecrated.stat_1940865751"
        ]
       },
-      "note": "Rare two-handed sword, 480+ physical DPS, an elemental prefix, no flat phys (trade, 2nd cheapest)"
+      "note": "Rare two-handed sword, 600+ physical DPS, an elemental prefix, no flat phys (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -1938,7 +1938,7 @@
    ],
    "source": "The owner's idea (27 Dec 2026)",
    "needs": [
-    "480+ physical DPS, no flat phys",
+    "600+ physical DPS, no flat phys",
     "One elemental prefix",
     "No attack speed"
    ],
@@ -1951,13 +1951,13 @@
    "sell": {
     "category": "weapon.twosword",
     "rarity": "rare",
-    "pdps": 600,
+    "pdps": 700,
     "anyKind": []
    },
    "floor": {
     "category": "weapon.twosword",
     "rarity": "rare",
-    "pdps": 480,
+    "pdps": 600,
     "fractured": true
    },
    "goodChance": 0.17,
@@ -1974,7 +1974,7 @@
        "ilvl": [
         75
        ],
-       "pdps": 480,
+       "pdps": 600,
        "counts": [
         {
          "min": 1,
@@ -2012,7 +2012,7 @@
         "explicit.stat_210067635"
        ]
       },
-      "note": "Rare two-handed sword, 480+ physical DPS, an elemental prefix, no flat phys or attack speed (trade, 2nd cheapest)"
+      "note": "Rare two-handed sword, 600+ physical DPS, an elemental prefix, no flat phys or attack speed (trade, 2nd cheapest)"
      },
      "stages": [
       {

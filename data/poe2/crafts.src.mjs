@@ -525,28 +525,30 @@ function bloodCombos() {
 }
 
 // ---------------- Greatsword: the third phys prefix with a Forgemark (the owner, 27 Dec 2026) ----------------
-// Buy ~500 pDPS with % phys + hybrid, no flat phys and one bad or open prefix; a Forgemark on the bad one can become flat phys.
+// Buy 600+ pDPS with % phys + hybrid, no flat phys and one bad or open prefix; a Forgemark on the bad one can become flat phys.
 // Forgemarks keep the side (prefix/suffix), only work on rares without a fracture, and an item is reforged once (poe2crafting.com, vhpg.com).
 // Bloodmarks only replace suffixes. Sanguine Iron: minimum modifier level 35, Sovereign Iron 50 (same sources).
 // Odds, Two Hand Mace weights (greatswords have none on Craft of Exile), two phys prefixes kept: Sanguine flat 2300 of 15680 =
 // 14.7 %; Sovereign 1300 of 9980 = 13.0 % and 6.6× dearer, so Sanguine. Crimson Iron (no minimum): any flat 17.7 %, level 46+ only
 // 6.5 %, ~1 ex, but it has a maximum item level (64 per playera.com; the owner saw the line in game, 27 Dec 2026) – not for these swords.
-// What a flat roll adds with +245 % phys and 20 % quality: +93 (level 46) … +237 (level 75) pDPS, weighted ~125: 480 → ~600.
+// What a flat roll adds with +245 % phys and 20 % quality: +93 (level 46) … +237 (level 75) pDPS, weighted ~125: 600 → ~725.
 // Open prefix: Greater Exalted Orb (minimum level 35) + Omen of Sinistral Exaltation has the same 14.7 % for ~20 ex; a miss is a bad
 // prefix, so Sanguine is a second try: 27 %. Attack speed on a marked suffix: 1300 of 30550 = 4 % (level 45+ 2.6 %), hence the
 // third row's 17 %: one more Sanguine buys little.
-// Priced as good result (600+ pDPS) and floor (480+ with a fracture: a miss is still the sword you bought).
+// First version (the owner: "around 500 pDPS"): 480+ in, 600+ out. Prices of 27 Dec: 600+ only 1–2 div, a miss ~0.1 div, so every
+// row lost ~0.5 div. The owner agreed to try 600+ in, 700+ out (the lowest flat tier Sanguine gives already adds ~93).
+// Priced as good result (700+ pDPS) and floor (600+ with a fracture: a miss is still the sword you bought).
 // Trade can't tell the hybrid from % phys + accuracy, so "bad prefix" = elemental damage only.
 function thirdPhys() {
   const FLAT = ["explicit.stat_1940865751", "desecrated.stat_1940865751"], AS = "explicit.stat_210067635";
   const BAD = { min: 1, mods: ["Adds # to # Fire Damage", "Adds # to # Cold Damage", "Adds # to # Lightning Damage", "#% increased Elemental Damage with Attacks"].map((text) => ({ text, kinds: ["explicit"] })) };
   const OPEN = { id: "pseudo.pseudo_number_of_empty_prefix_mods", text: "# open prefix", min: 1 };
-  const base = { category: "weapon.twosword", rarity: "rare", fractured: false, ilvl: [75], pdps: 480 };
+  const base = { category: "weapon.twosword", rarity: "rare", fractured: false, ilvl: [75], pdps: 600 };
   const row = (o) => ({
     id: o.id, name: o.name, category: "Weapon", group: "Gear", tier: "$$$", phases: ["mid", "late"], source: "The owner's idea (27 Dec 2026)",
-    needs: ["480+ physical DPS, no flat phys", ...o.needs], summary: o.summary, steps: o.steps,
-    sell: { category: "weapon.twosword", rarity: "rare", pdps: 600 },
-    floor: { category: "weapon.twosword", rarity: "rare", pdps: 480, fractured: true },
+    needs: ["600+ physical DPS, no flat phys", ...o.needs], summary: o.summary, steps: o.steps,
+    sell: { category: "weapon.twosword", rarity: "rare", pdps: 700 },
+    floor: { category: "weapon.twosword", rarity: "rare", pdps: 600, fractured: true },
     goodChance: o.p, sellLow: true,
     methods: [{ id: "mark", name: o.method, base: { trade: o.base, note: `${o.note} (trade, 2nd cheapest)` }, stages: o.stages }],
   });
@@ -556,21 +558,21 @@ function thirdPhys() {
       id: "p2-sword-third-phys-open", name: "Greatsword: exalt, then Forgemark for the third phys prefix (open prefix)", p: 0.27, needs: ["An open prefix"],
       summary: "Two tries at flat phys: ~27% to land one, worth ~125 physical DPS on average. The cheapest way in.",
       steps: ["Buy a rare two-handed sword with an open prefix.", "Omen of Sinistral Exaltation + Greater Exalted Orb: flat phys ~15%.", "Miss: Sanguine Iron on the new prefix, ~15% again.", ONCE],
-      method: "Exalt, then Sanguine Iron on a miss", base: { ...base, mods: [OPEN], notMods: FLAT }, note: "Rare two-handed sword, 480+ physical DPS, open prefix, no flat phys",
+      method: "Exalt, then Sanguine Iron on a miss", base: { ...base, mods: [OPEN], notMods: FLAT }, note: "Rare two-handed sword, 600+ physical DPS, open prefix, no flat phys",
       stages: [{ label: "Greater Exalted Orb + Omen of Sinistral Exaltation; Sanguine Iron on a miss", cost: [["Greater Exalted Orb", 1], ["Omen of Sinistral Exaltation", 1], ["Sanguine Iron", 0.853]], chance: 1, est: true }],
     }),
     row({
       id: "p2-sword-third-phys-bad", name: "Greatsword: Forgemark a bad prefix for the third phys prefix", p: 0.147, needs: ["One elemental prefix"],
       summary: "~15% to land flat phys, worth ~125 physical DPS on average.",
       steps: ["Buy a rare two-handed sword with one elemental prefix.", "Sanguine Iron on that prefix.", ONCE],
-      method: "Sanguine Iron on the bad prefix", base: { ...base, counts: [BAD], notMods: FLAT }, note: "Rare two-handed sword, 480+ physical DPS, an elemental prefix, no flat phys",
+      method: "Sanguine Iron on the bad prefix", base: { ...base, counts: [BAD], notMods: FLAT }, note: "Rare two-handed sword, 600+ physical DPS, an elemental prefix, no flat phys",
       stages: [{ label: "Sanguine Iron + Reforging Bench", cost: [["Sanguine Iron", 1]], chance: 1, est: true }],
     }),
     row({
       id: "p2-sword-third-phys-speed", name: "Greatsword: Forgemark a bad prefix and a bad suffix (flat phys or attack speed)", p: 0.17, needs: ["One elemental prefix", "No attack speed"],
       summary: "Flat phys ~15%, attack speed ~4%. The second mark adds little for its price.",
       steps: ["Buy a rare two-handed sword with one elemental prefix, a bad suffix and no attack speed.", "Sanguine Iron on the prefix and on the bad suffix.", ONCE],
-      method: "Two Sanguine Irons", base: { ...base, counts: [BAD], notMods: [...FLAT, AS] }, note: "Rare two-handed sword, 480+ physical DPS, an elemental prefix, no flat phys or attack speed",
+      method: "Two Sanguine Irons", base: { ...base, counts: [BAD], notMods: [...FLAT, AS] }, note: "Rare two-handed sword, 600+ physical DPS, an elemental prefix, no flat phys or attack speed",
       stages: [{ label: "2× Sanguine Iron + Reforging Bench", cost: [["Sanguine Iron", 2]], chance: 1, est: true }],
     }),
   ];

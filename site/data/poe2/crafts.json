@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T09:15:25.499Z",
+ "generatedAt": "2026-12-27T09:17:55.497Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -11092,6 +11092,1286 @@
    ]
   },
   {
+   "id": "p2-gem19s5-engage",
+   "name": "Engage: ready-made level 19 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 19, 20% quality, 5 sockets, not corrupted",
+    "You: character level 84 (probably)"
+   ],
+   "summary": "For buyers who don't want to do it themselves. No luck needed – make one at a time.",
+   "steps": [
+    "Cut a level 19 uncut into Engage.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Perfect Jeweller's Orb: 5 sockets.",
+    "List it just under the cheapest. Make another when it sells."
+   ],
+   "sell": {
+    "type": "Engage",
+    "rarity": "any",
+    "gemLevel": [
+     19,
+     19
+    ],
+    "gemSockets": [
+     5,
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 19 uncut + Perfect Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 19 uncut, 20% quality, Perfect Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem19s5-eviscerate",
+   "name": "Eviscerate: ready-made level 19 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 19, 20% quality, 5 sockets, not corrupted",
+    "You: character level 84 (probably)"
+   ],
+   "summary": "For buyers who don't want to do it themselves. No luck needed – make one at a time.",
+   "steps": [
+    "Cut a level 19 uncut into Eviscerate.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Perfect Jeweller's Orb: 5 sockets.",
+    "List it just under the cheapest. Make another when it sells."
+   ],
+   "sell": {
+    "type": "Eviscerate",
+    "rarity": "any",
+    "gemLevel": [
+     19,
+     19
+    ],
+    "gemSockets": [
+     5,
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 19 uncut + Perfect Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 19 uncut, 20% quality, Perfect Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem19s5-sandblast",
+   "name": "Sandblast: ready-made level 19 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 19, 20% quality, 5 sockets, not corrupted",
+    "You: character level 84 (probably)"
+   ],
+   "summary": "For buyers who don't want to do it themselves. No luck needed – make one at a time.",
+   "steps": [
+    "Cut a level 19 uncut into Sandblast.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Perfect Jeweller's Orb: 5 sockets.",
+    "List it just under the cheapest. Make another when it sells."
+   ],
+   "sell": {
+    "type": "Sandblast",
+    "rarity": "any",
+    "gemLevel": [
+     19,
+     19
+    ],
+    "gemSockets": [
+     5,
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 19 uncut + Perfect Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 19 uncut, 20% quality, Perfect Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem19s5-infernal-cry",
+   "name": "Infernal Cry: ready-made level 19 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 19, 20% quality, 5 sockets, not corrupted",
+    "You: character level 84 (probably)"
+   ],
+   "summary": "For buyers who don't want to do it themselves. No luck needed – make one at a time.",
+   "steps": [
+    "Cut a level 19 uncut into Infernal Cry.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Perfect Jeweller's Orb: 5 sockets.",
+    "List it just under the cheapest. Make another when it sells."
+   ],
+   "sell": {
+    "type": "Infernal Cry",
+    "rarity": "any",
+    "gemLevel": [
+     19,
+     19
+    ],
+    "gemSockets": [
+     5,
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 19 uncut + Perfect Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 19 uncut, 20% quality, Perfect Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem19s5-elemental-weakness",
+   "name": "Elemental Weakness: ready-made level 19 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 19, 20% quality, 5 sockets, not corrupted",
+    "You: character level 84 (probably)"
+   ],
+   "summary": "For buyers who don't want to do it themselves. No luck needed – make one at a time.",
+   "steps": [
+    "Cut a level 19 uncut into Elemental Weakness.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Perfect Jeweller's Orb: 5 sockets.",
+    "List it just under the cheapest. Make another when it sells."
+   ],
+   "sell": {
+    "type": "Elemental Weakness",
+    "rarity": "any",
+    "gemLevel": [
+     19,
+     19
+    ],
+    "gemSockets": [
+     5,
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 19 uncut + Perfect Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 19 uncut, 20% quality, Perfect Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem19s5-blazing-vortex",
+   "name": "Blazing Vortex: ready-made level 19 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 19, 20% quality, 5 sockets, not corrupted",
+    "You: character level 84 (probably)"
+   ],
+   "summary": "For buyers who don't want to do it themselves. No luck needed – make one at a time.",
+   "steps": [
+    "Cut a level 19 uncut into Blazing Vortex.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Perfect Jeweller's Orb: 5 sockets.",
+    "List it just under the cheapest. Make another when it sells."
+   ],
+   "sell": {
+    "type": "Blazing Vortex",
+    "rarity": "any",
+    "gemLevel": [
+     19,
+     19
+    ],
+    "gemSockets": [
+     5,
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 19 uncut + Perfect Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 19 uncut, 20% quality, Perfect Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem19s5-frost-bomb",
+   "name": "Frost Bomb: ready-made level 19 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 19, 20% quality, 5 sockets, not corrupted",
+    "You: character level 84 (probably)"
+   ],
+   "summary": "For buyers who don't want to do it themselves. No luck needed – make one at a time.",
+   "steps": [
+    "Cut a level 19 uncut into Frost Bomb.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Perfect Jeweller's Orb: 5 sockets.",
+    "List it just under the cheapest. Make another when it sells."
+   ],
+   "sell": {
+    "type": "Frost Bomb",
+    "rarity": "any",
+    "gemLevel": [
+     19,
+     19
+    ],
+    "gemSockets": [
+     5,
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 19 uncut + Perfect Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 19 uncut, 20% quality, Perfect Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem19s5-ice-shot",
+   "name": "Ice Shot: ready-made level 19 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 19, 20% quality, 5 sockets, not corrupted",
+    "You: character level 84 (probably)"
+   ],
+   "summary": "For buyers who don't want to do it themselves. No luck needed – make one at a time.",
+   "steps": [
+    "Cut a level 19 uncut into Ice Shot.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Perfect Jeweller's Orb: 5 sockets.",
+    "List it just under the cheapest. Make another when it sells."
+   ],
+   "sell": {
+    "type": "Ice Shot",
+    "rarity": "any",
+    "gemLevel": [
+     19,
+     19
+    ],
+    "gemSockets": [
+     5,
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 19 uncut + Perfect Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 19 uncut, 20% quality, Perfect Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem19s5-lightning-arrow",
+   "name": "Lightning Arrow: ready-made level 19 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 19, 20% quality, 5 sockets, not corrupted",
+    "You: character level 84 (probably)"
+   ],
+   "summary": "For buyers who don't want to do it themselves. No luck needed – make one at a time.",
+   "steps": [
+    "Cut a level 19 uncut into Lightning Arrow.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Perfect Jeweller's Orb: 5 sockets.",
+    "List it just under the cheapest. Make another when it sells."
+   ],
+   "sell": {
+    "type": "Lightning Arrow",
+    "rarity": "any",
+    "gemLevel": [
+     19,
+     19
+    ],
+    "gemSockets": [
+     5,
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 19 uncut + Perfect Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 19 uncut, 20% quality, Perfect Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem19s5-spark",
+   "name": "Spark: ready-made level 19 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 19, 20% quality, 5 sockets, not corrupted",
+    "You: character level 84 (probably)"
+   ],
+   "summary": "For buyers who don't want to do it themselves. No luck needed – make one at a time.",
+   "steps": [
+    "Cut a level 19 uncut into Spark.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Perfect Jeweller's Orb: 5 sockets.",
+    "List it just under the cheapest. Make another when it sells."
+   ],
+   "sell": {
+    "type": "Spark",
+    "rarity": "any",
+    "gemLevel": [
+     19,
+     19
+    ],
+    "gemSockets": [
+     5,
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 19 uncut + Perfect Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 19 uncut, 20% quality, Perfect Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem19s4-engage",
+   "name": "Engage: ready-made level 19 gem with 4 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 19, 20% quality, 4 sockets, not corrupted",
+    "You: character level 84 (probably)"
+   ],
+   "summary": "For buyers who don't want to do it themselves. No luck needed – make one at a time.",
+   "steps": [
+    "Cut a level 19 uncut into Engage.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Greater Jeweller's Orb: 4 sockets.",
+    "List it just under the cheapest. Make another when it sells."
+   ],
+   "sell": {
+    "type": "Engage",
+    "rarity": "any",
+    "gemLevel": [
+     19,
+     19
+    ],
+    "gemSockets": [
+     4,
+     4
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 19 uncut + Greater Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 19 uncut, 20% quality, Greater Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem19s4-eviscerate",
+   "name": "Eviscerate: ready-made level 19 gem with 4 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 19, 20% quality, 4 sockets, not corrupted",
+    "You: character level 84 (probably)"
+   ],
+   "summary": "For buyers who don't want to do it themselves. No luck needed – make one at a time.",
+   "steps": [
+    "Cut a level 19 uncut into Eviscerate.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Greater Jeweller's Orb: 4 sockets.",
+    "List it just under the cheapest. Make another when it sells."
+   ],
+   "sell": {
+    "type": "Eviscerate",
+    "rarity": "any",
+    "gemLevel": [
+     19,
+     19
+    ],
+    "gemSockets": [
+     4,
+     4
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 19 uncut + Greater Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 19 uncut, 20% quality, Greater Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem19s4-sandblast",
+   "name": "Sandblast: ready-made level 19 gem with 4 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 19, 20% quality, 4 sockets, not corrupted",
+    "You: character level 84 (probably)"
+   ],
+   "summary": "For buyers who don't want to do it themselves. No luck needed – make one at a time.",
+   "steps": [
+    "Cut a level 19 uncut into Sandblast.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Greater Jeweller's Orb: 4 sockets.",
+    "List it just under the cheapest. Make another when it sells."
+   ],
+   "sell": {
+    "type": "Sandblast",
+    "rarity": "any",
+    "gemLevel": [
+     19,
+     19
+    ],
+    "gemSockets": [
+     4,
+     4
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 19 uncut + Greater Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 19 uncut, 20% quality, Greater Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem19s4-infernal-cry",
+   "name": "Infernal Cry: ready-made level 19 gem with 4 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 19, 20% quality, 4 sockets, not corrupted",
+    "You: character level 84 (probably)"
+   ],
+   "summary": "For buyers who don't want to do it themselves. No luck needed – make one at a time.",
+   "steps": [
+    "Cut a level 19 uncut into Infernal Cry.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Greater Jeweller's Orb: 4 sockets.",
+    "List it just under the cheapest. Make another when it sells."
+   ],
+   "sell": {
+    "type": "Infernal Cry",
+    "rarity": "any",
+    "gemLevel": [
+     19,
+     19
+    ],
+    "gemSockets": [
+     4,
+     4
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 19 uncut + Greater Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 19 uncut, 20% quality, Greater Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem19s4-elemental-weakness",
+   "name": "Elemental Weakness: ready-made level 19 gem with 4 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 19, 20% quality, 4 sockets, not corrupted",
+    "You: character level 84 (probably)"
+   ],
+   "summary": "For buyers who don't want to do it themselves. No luck needed – make one at a time.",
+   "steps": [
+    "Cut a level 19 uncut into Elemental Weakness.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Greater Jeweller's Orb: 4 sockets.",
+    "List it just under the cheapest. Make another when it sells."
+   ],
+   "sell": {
+    "type": "Elemental Weakness",
+    "rarity": "any",
+    "gemLevel": [
+     19,
+     19
+    ],
+    "gemSockets": [
+     4,
+     4
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 19 uncut + Greater Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 19 uncut, 20% quality, Greater Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem19s4-blazing-vortex",
+   "name": "Blazing Vortex: ready-made level 19 gem with 4 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 19, 20% quality, 4 sockets, not corrupted",
+    "You: character level 84 (probably)"
+   ],
+   "summary": "For buyers who don't want to do it themselves. No luck needed – make one at a time.",
+   "steps": [
+    "Cut a level 19 uncut into Blazing Vortex.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Greater Jeweller's Orb: 4 sockets.",
+    "List it just under the cheapest. Make another when it sells."
+   ],
+   "sell": {
+    "type": "Blazing Vortex",
+    "rarity": "any",
+    "gemLevel": [
+     19,
+     19
+    ],
+    "gemSockets": [
+     4,
+     4
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 19 uncut + Greater Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 19 uncut, 20% quality, Greater Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem19s4-frost-bomb",
+   "name": "Frost Bomb: ready-made level 19 gem with 4 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 19, 20% quality, 4 sockets, not corrupted",
+    "You: character level 84 (probably)"
+   ],
+   "summary": "For buyers who don't want to do it themselves. No luck needed – make one at a time.",
+   "steps": [
+    "Cut a level 19 uncut into Frost Bomb.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Greater Jeweller's Orb: 4 sockets.",
+    "List it just under the cheapest. Make another when it sells."
+   ],
+   "sell": {
+    "type": "Frost Bomb",
+    "rarity": "any",
+    "gemLevel": [
+     19,
+     19
+    ],
+    "gemSockets": [
+     4,
+     4
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 19 uncut + Greater Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 19 uncut, 20% quality, Greater Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem19s4-ice-shot",
+   "name": "Ice Shot: ready-made level 19 gem with 4 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 19, 20% quality, 4 sockets, not corrupted",
+    "You: character level 84 (probably)"
+   ],
+   "summary": "For buyers who don't want to do it themselves. No luck needed – make one at a time.",
+   "steps": [
+    "Cut a level 19 uncut into Ice Shot.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Greater Jeweller's Orb: 4 sockets.",
+    "List it just under the cheapest. Make another when it sells."
+   ],
+   "sell": {
+    "type": "Ice Shot",
+    "rarity": "any",
+    "gemLevel": [
+     19,
+     19
+    ],
+    "gemSockets": [
+     4,
+     4
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 19 uncut + Greater Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 19 uncut, 20% quality, Greater Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem19s4-lightning-arrow",
+   "name": "Lightning Arrow: ready-made level 19 gem with 4 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 19, 20% quality, 4 sockets, not corrupted",
+    "You: character level 84 (probably)"
+   ],
+   "summary": "For buyers who don't want to do it themselves. No luck needed – make one at a time.",
+   "steps": [
+    "Cut a level 19 uncut into Lightning Arrow.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Greater Jeweller's Orb: 4 sockets.",
+    "List it just under the cheapest. Make another when it sells."
+   ],
+   "sell": {
+    "type": "Lightning Arrow",
+    "rarity": "any",
+    "gemLevel": [
+     19,
+     19
+    ],
+    "gemSockets": [
+     4,
+     4
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 19 uncut + Greater Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 19 uncut, 20% quality, Greater Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem19s4-spark",
+   "name": "Spark: ready-made level 19 gem with 4 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 19, 20% quality, 4 sockets, not corrupted",
+    "You: character level 84 (probably)"
+   ],
+   "summary": "For buyers who don't want to do it themselves. No luck needed – make one at a time.",
+   "steps": [
+    "Cut a level 19 uncut into Spark.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Greater Jeweller's Orb: 4 sockets.",
+    "List it just under the cheapest. Make another when it sells."
+   ],
+   "sell": {
+    "type": "Spark",
+    "rarity": "any",
+    "gemLevel": [
+     19,
+     19
+    ],
+    "gemSockets": [
+     4,
+     4
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 19 uncut + Greater Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 19 uncut, 20% quality, Greater Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 19)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Greater Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "p2-gem20s5-eviscerate",
    "name": "Eviscerate: level 20 gem with 5 sockets",
    "group": "Gem",
@@ -11102,6 +12382,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "source": "The owner's idea (27 Dec 2026)",
    "needs": [
     "Gem: level 20, 20% quality, 5 sockets, not corrupted",
@@ -11166,6 +12447,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "source": "The owner's idea (27 Dec 2026)",
    "needs": [
     "Gem: level 20, 20% quality, 5 sockets, not corrupted",
@@ -11230,6 +12512,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "source": "The owner's idea (27 Dec 2026)",
    "needs": [
     "Gem: level 20, 20% quality, 5 sockets, not corrupted",
@@ -11294,6 +12577,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "source": "The owner's idea (27 Dec 2026)",
    "needs": [
     "Gem: level 20, 20% quality, 5 sockets, not corrupted",
@@ -11358,6 +12642,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "source": "The owner's idea (27 Dec 2026)",
    "needs": [
     "Gem: level 20, 20% quality, 5 sockets, not corrupted",
@@ -11422,6 +12707,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "source": "The owner's idea (27 Dec 2026)",
    "needs": [
     "Gem: level 20, 20% quality, 5 sockets, not corrupted",
@@ -11486,6 +12772,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "source": "The owner's idea (27 Dec 2026)",
    "needs": [
     "Gem: level 20, 20% quality, 5 sockets, not corrupted",
@@ -11550,6 +12837,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "source": "The owner's idea (27 Dec 2026)",
    "needs": [
     "Gem: level 20, 20% quality, 5 sockets, not corrupted",
@@ -11613,6 +12901,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "source": "The owner's idea (27 Dec 2026)",
    "needs": [
     "Gem: level 21, 20% quality, 5 sockets, corrupted",
@@ -11691,6 +12980,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "source": "The owner's idea (27 Dec 2026)",
    "needs": [
     "Gem: level 21, 20% quality, 5 sockets, corrupted",
@@ -11769,6 +13059,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "source": "The owner's idea (27 Dec 2026)",
    "needs": [
     "Gem: level 21, 20% quality, 5 sockets, corrupted",
@@ -11847,6 +13138,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "source": "The owner's idea (27 Dec 2026)",
    "needs": [
     "Gem: level 21, 20% quality, 5 sockets, corrupted",
@@ -11925,6 +13217,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "source": "The owner's idea (27 Dec 2026)",
    "needs": [
     "Gem: level 21, 20% quality, 5 sockets, corrupted",
@@ -12003,6 +13296,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "source": "The owner's idea (27 Dec 2026)",
    "needs": [
     "Gem: level 21, 20% quality, 5 sockets, corrupted",
@@ -12081,6 +13375,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "source": "The owner's idea (27 Dec 2026)",
    "needs": [
     "Gem: level 21, 20% quality, 5 sockets, corrupted",
@@ -12159,6 +13454,7 @@
     "mid",
     "late"
    ],
+   "scan": true,
    "source": "The owner's idea (27 Dec 2026)",
    "needs": [
     "Gem: level 21, 20% quality, 5 sockets, corrupted",

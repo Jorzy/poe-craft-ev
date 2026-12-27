@@ -211,7 +211,7 @@ function gems() {
   const UNCUT20 = (what) => ({ label: `Level 20 uncut on the ${what} gem`, cost: [["Uncut Skill Gem (Level 20)", 1]], chance: 1 });
   const need = (level, sockets, corrupted, g) => [`Gem: level ${level}, 20% quality, ${sockets} sockets${corrupted ? ", corrupted" : ", not corrupted"}`, `You: character level 90, ${REQ[SKILL_REQ[g]]}`];
   const five = SKILLS.map((g) => ({
-    id: `p2-gem20s5-${slug(g)}`, name: `${g}: level 20 gem with 5 sockets`, group: "Gem", category: "Skill Gem", tier: "$$", phases: ["v1", "mid", "late"], source: "The owner's idea (27 Dec 2026)",
+    id: `p2-gem20s5-${slug(g)}`, name: `${g}: level 20 gem with 5 sockets`, group: "Gem", category: "Skill Gem", tier: "$$", phases: ["v1", "mid", "late"], scan: true, source: "The owner's idea (27 Dec 2026)",
     needs: need(20, 5, false, g),
     summary: "No luck needed: cut it, add quality and 5 sockets, sell it.",
     steps: [`Cut a level 20 uncut into ${g}.`, "Gemcutter's Prisms to 20% quality.", "Perfect Jeweller's Orb: 5 sockets.", "Sell it uncorrupted."],
@@ -220,7 +220,7 @@ function gems() {
     methods: [{ id: "orb", name: "Level 20 uncut + Perfect Jeweller's Orb", stages: [{ label: "Level 20 uncut, 20% quality, Perfect Jeweller's Orb", cost: [["Uncut Skill Gem (Level 20)", 1], ["Gemcutter's Prism", PRISMS], ["Perfect Jeweller's Orb", 1]], chance: 1 }] }],
   }));
   const five21 = SKILLS.map((g) => ({
-    id: `p2-gem21s5-${slug(g)}`, name: `${g}: level 21 gem with 5 sockets`, group: "Gem", category: "Skill Gem", tier: "$$$", phases: ["mid", "late"], source: "The owner's idea (27 Dec 2026)",
+    id: `p2-gem21s5-${slug(g)}`, name: `${g}: level 21 gem with 5 sockets`, group: "Gem", category: "Skill Gem", tier: "$$$", phases: ["mid", "late"], scan: true, source: "The owner's idea (27 Dec 2026)",
     needs: need(21, 5, true, g),
     summary: "As the level 21 craft, but every gem gets 5 sockets before the Vaal. +1 is ~1 in 8 (assumed).",
     steps: [`Cut cheap uncuts (level 17–18) into ${g}.`, "20% quality and a Perfect Jeweller's Orb on each BEFORE the Vaal.", "Vaal them all; keep the +1 level ones (~1 in 8).", "Equip a +1 gem and use a level 20 uncut on it: level 21."],
@@ -228,7 +228,20 @@ function gems() {
     sellLow: true,
     methods: [{ id: "vaal", name: "Vaal 5-socket gems, then a level 20 uncut", stages: [{ label: "Cheap uncut (level 18), 20% quality, 5 sockets, Vaal – until +1 level", cost: prep5, chance: 0.125, est: true }, UNCUT20("+1")] }],
   }));
-  return [...hit, ...five, ...five21, ...SKILLS.map((g) => ({
+  // Cheap ready-made gems for buyers who don't want to do it themselves (the owner, 27 Dec 2026): a level 19 uncut costs ~12 ex, a level 20
+  // one ~1,180. The most used skills on poe.ninja builds that day (124,047 characters; main skills: Engage 27 %, Eviscerate 23 %,
+  // Sandblast 22 %, Infernal Cry 16 %, Elemental Weakness 15 %, Blazing Vortex 13 %, Frost Bomb 13 %) plus the three bow/spell skills above.
+  const POPULAR = ["Engage", "Eviscerate", "Sandblast", "Infernal Cry", "Elemental Weakness", "Blazing Vortex", "Frost Bomb", "Ice Shot", "Lightning Arrow", "Spark"];
+  const lazy = [[5, "Perfect Jeweller's Orb"], [4, "Greater Jeweller's Orb"]].flatMap(([n, orb]) => POPULAR.map((g) => ({
+    id: `p2-gem19s${n}-${slug(g)}`, name: `${g}: ready-made level 19 gem with ${n} sockets`, group: "Gem", category: "Skill Gem", tier: "$", phases: ["v1", "mid", "late"], source: "The owner's idea (27 Dec 2026)",
+    needs: [`Gem: level 19, 20% quality, ${n} sockets, not corrupted`, "You: character level 84 (probably)"],
+    summary: "For buyers who don't want to do it themselves. No luck needed – make one at a time.",
+    steps: [`Cut a level 19 uncut into ${g}.`, "Gemcutter's Prisms to 20% quality.", `${orb}: ${n} sockets.`, "List it just under the cheapest. Make another when it sells."],
+    sell: { type: g, rarity: "any", gemLevel: [19, 19], gemSockets: [n, n], quality: 20 },
+    sellLow: true,
+    methods: [{ id: "orb", name: `Level 19 uncut + ${orb}`, stages: [{ label: `Level 19 uncut, 20% quality, ${orb}`, cost: [["Uncut Skill Gem (Level 19)", 1], ["Gemcutter's Prism", PRISMS], [orb, 1]], chance: 1 }] }],
+  })));
+  return [...hit, ...lazy, ...five, ...five21, ...SKILLS.map((g) => ({
     id: `p2-gem21-${slug(g)}`, name: `${g}: level 21 gem (cheap gem +1 corrupt, then level 20 uncut)`, group: "Gem", category: "Skill Gem", tier: "$$", phases: ["mid", "late"],
     needs: needs(21, 90, REQ[SKILL_REQ[g]]),
     summary: "Vaal cheap gems until one gets +1, then raise it with a level 20 uncut – the +1 stays. +1 is ~1 in 8 (assumed).",

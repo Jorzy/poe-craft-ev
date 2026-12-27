@@ -25,7 +25,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 let DATA = null;
 let ROWS = [];
 let BY_ID = {};
-const state = { tab: "crafts", sort: "profit", asc: false, open: new Set(), openGroups: new Set(), openSlots: new Set(), page: 1, view: "", before: null };
+const state = { tab: "crafts", sort: "profit", asc: false, open: new Set(), openGroups: new Set(), openSlots: new Set(), page: 1, view: "", before: null, minp: {} };
 const PAGE_SIZES = [25, 50, 100, 0]; // 0 = all
 
 // ---------- settings (saved in this browser) ----------
@@ -39,7 +39,10 @@ let SETTINGS = { ...DEFAULTS, ui: {} };
 try { SETTINGS = { ...SETTINGS, ...JSON.parse(localStorage.getItem(STORE) || "{}") }; } catch {}
 const saveSettings = () => localStorage.setItem(STORE, JSON.stringify(SETTINGS));
 // What the filters start as; anything else counts as "changed" (the number on the filter button, "Reset filters")
-const DEF_FILTERS = { q: "", maxcost: "", minlist: "0", minsales: "0", minprofit: "0.5", hidenosell: true, groupmods: true, unit: "div" };
+const DEF_FILTERS = { q: "", maxcost: "", minlist: "0", minsales: "0", get minprofit() { return state.tab === "gems" ? "0" : "0.5"; }, hidenosell: true, groupmods: true, unit: "div" };
+// Gems earn little each, so their tab has its own Min profit (state.minp: tab kind → the value set there)
+const minpKind = () => (state.tab === "gems" ? "gems" : "main");
+const loadMinp = () => { $("minprofit").value = state.minp[minpKind()] ?? DEF_FILTERS.minprofit; };
 const MAIN_FILTERS = ["group", "category", "maxcost", "minprofit"]; // in the first row, folded on phones
 const filterValue = (f) => (MULTI.includes(f) ? picked(f) : $(f).type === "checkbox" ? $(f).checked : $(f).value);
 const isChanged = (f) => (MULTI.includes(f) ? picked(f).length > 0 : f in DEF_FILTERS && filterValue(f) !== DEF_FILTERS[f]);
@@ -58,12 +61,14 @@ const showAll = () => { setFilters({ maxcost: "", minlist: 0, minsales: 0, minpr
 
 function saveUi() {
   if (state.before) return; // filters cleared to show one craft: keep the user's own as the saved ones
-  SETTINGS.ui = { tab: state.tab, sort: state.sort, asc: state.asc, view: state.view, more: SETTINGS.ui?.more, statusOpen: SETTINGS.ui?.statusOpen, pageSize: pageSize(), filters: allFilters() };
+  state.minp[minpKind()] = $("minprofit").value;
+  SETTINGS.ui = { tab: state.tab, minp: state.minp, sort: state.sort, asc: state.asc, view: state.view, more: SETTINGS.ui?.more, statusOpen: SETTINGS.ui?.statusOpen, pageSize: pageSize(), filters: allFilters() };
   saveSettings();
 }
 function restoreUi() {
   const ui = SETTINGS.ui || {};
-  if (location.hash === "#fractured") state.tab = "fractured";
+  state.minp = { ...ui.minp };
+  if (location.hash === "#fractured" || location.hash === "#gems") state.tab = location.hash.slice(1);
   else if (ui.tab) state.tab = ui.tab;
   if (ui.sort) { state.sort = ui.sort; state.asc = !!ui.asc; }
   if (VIEWS[ui.view]) state.view = ui.view;
@@ -72,6 +77,7 @@ function restoreUi() {
     if (MULTI.includes(f)) MultiSelect.set($(f), v); // older saves hold one value as a string
     else if ($(f).type === "checkbox") $(f).checked = !!v; else $(f).value = v;
   }
+  if ((ui.tab === "gems") !== (state.tab === "gems")) loadMinp();
 }
 
 // ---------- data ----------
@@ -540,11 +546,11 @@ function describeItem(c) {
   const s = c.sell || {};
   const lines = [];
   const header = [s.name, s.type].filter(Boolean).join(" ") || CATEGORY_NAMES[s.category] || c.category;
-  const rarity = s.gemLevel ? (s.corrupted ? "Skill gem, corrupted" : "Skill gem") : c.group === "Fractured" ? "Fractured base" : s.rarity === "unique" ? (s.corrupted ? "Unique, corrupted" : "Unique") : s.rarity === "magic" ? "Magic" : "Rare";
+  const rarity = s.gemLevel ? (s.corrupted ? "Skill gem, corrupted" : "Skill gem") : c.category === "Support Gem" ? "Support gem" : c.group === "Fractured" ? "Fractured base" : s.rarity === "unique" ? (s.corrupted ? "Unique, corrupted" : "Unique") : s.rarity === "magic" ? "Magic" : "Rare";
   if (s.influences?.length) lines.push([s.influences.map((x) => x[0].toUpperCase() + x.slice(1)).join(" + ") + " influenced", "searched"]);
   if (s.enchant) lines.push([`Adds ${s.passives?.[0]} Passive Skills`, "enchant"], [`Added Small Passive Skills grant: ${s.enchant}`, "enchant"]);
   if (s.gemLevel) lines.push([`Level ${s.gemLevel[0]}${s.gemLevel[1] === s.gemLevel[0] ? "" : "+"}`, "searched"]);
-  if (s.gemSockets) lines.push([`${s.gemSockets[0]}+ support sockets`, "searched"]);
+  if (s.gemSockets) lines.push([`${s.gemSockets[0]}${s.gemSockets[1] === s.gemSockets[0] ? "" : "+"} support sockets`, "searched"]);
   if (s.pdps) lines.push([`Physical DPS ${s.pdps}+`, "searched"]);
   if (s.es) lines.push([`Energy Shield ${s.es}+`, "searched"]);
   for (const m of s.anyKind || []) lines.push([modLine(m), "either", hasMin(m)]);
@@ -624,22 +630,25 @@ function renderStatus() {
     ${custom.length ? `<div class="warnline">Your settings: ${esc(custom.join(", "))}</div>` : ""}`;
 }
 
-const inTab = (r) => (state.tab === "fractured" ? r.c.group === "Fractured" : r.c.group !== "Fractured");
+const tabOf = (c) => (c.group === "Fractured" ? "fractured" : c.group === "Gem" ? "gems" : "crafts");
+const inTab = (r) => tabOf(r.c) === state.tab;
 
 function renderTabChrome() {
   // a tab with nothing in it (PoE 2 before its fractured bases are added) is hidden
-  const hasFr = ROWS.some((r) => r.c.group === "Fractured");
-  document.querySelector('.tabs button[data-tab="fractured"]').hidden = !hasFr;
-  if (!hasFr && state.tab === "fractured") state.tab = "crafts";
+  for (const t of ["fractured", "gems"]) {
+    const has = ROWS.some((r) => tabOf(r.c) === t);
+    document.querySelector(`.tabs button[data-tab="${t}"]`).hidden = !has;
+    if (!has && state.tab === t) { state.tab = "crafts"; if (t === "gems") loadMinp(); }
+  }
   const fr = state.tab === "fractured";
   document.querySelectorAll(".tabs button[data-tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
-  $("groupWrap").hidden = fr;
+  $("groupWrap").hidden = state.tab !== "crafts";
   $("sourceWrap").hidden = !fr;
   $("defenceWrap").hidden = !fr;
   $("tabnote").hidden = !fr || P2;
   $("tabnote2").hidden = !fr || !P2;
   $("groupmodsWrap").hidden = !fr;
-  ($("colName").querySelector("button") || $("colName")).textContent = fr ? "Fractured base" : "Craft";
+  ($("colName").querySelector("button") || $("colName")).textContent = fr ? "Fractured base" : state.tab === "gems" ? "Gem" : "Craft";
   const cats = [...new Set(ROWS.filter(inTab).map((r) => r.c.category))].sort();
   const was = picked("category"), saved = SETTINGS.ui?.filters?.category;
   const cur = new Set(was.length ? was : Array.isArray(saved) ? saved : saved ? [saved] : []);
@@ -699,7 +708,7 @@ function filterRows() {
 // "15 of 70 crafts · hidden: 41 under 0.5 div profit, 14 without a price [Show all]"
 function renderSummary(shown) {
   const hidden = Object.entries(HIDDEN).sort((a, b) => b[1] - a[1]), nHidden = hidden.reduce((a, [, n]) => a + n, 0);
-  const what = state.tab === "fractured" ? "bases" : "crafts", q = $("q").value.trim();
+  const what = { fractured: "bases", gems: "gem crafts" }[state.tab] || "crafts", q = $("q").value.trim();
   const changed = state.view || FILTERS.some((f) => f !== "unit" && f !== "groupmods" && isChanged(f));
   $("summary").innerHTML = state.before
     ? `Filters cleared to show this craft. <button type="button" class="linkbtn" data-act="back">← Back to my list</button>`
@@ -1067,9 +1076,11 @@ function noCraftsHtml() {
 }
 
 function setTab(tab) {
+  const was = minpKind();
   state.tab = tab;
+  if (minpKind() !== was) loadMinp();
   state.page = 1;
-  history.replaceState(null, "", (tab === "fractured" ? "#fractured" : location.pathname + location.search));
+  history.replaceState(null, "", (tab !== "crafts" ? `#${tab}` : location.pathname + location.search));
   MultiSelect.set($("category"), []);
   renderTabChrome();
   render();
@@ -1078,7 +1089,7 @@ function setTab(tab) {
 function goTo(id) {
   const r = BY_ID[id];
   if (!r) return;
-  const tab = r.c.group === "Fractured" ? "fractured" : "crafts";
+  const tab = tabOf(r.c);
   const before = state.before || { tab: state.tab, view: state.view, page: state.page, filters: allFilters() };
   state.before = before; // first: setTab renders, and that would save the cleared filters
   if (tab !== state.tab) setTab(tab);

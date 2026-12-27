@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T09:08:10.677Z",
+ "generatedAt": "2026-12-27T09:13:10.923Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -11086,6 +11086,1376 @@
        ],
        "chance": 0.125,
        "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem20s5-eviscerate",
+   "name": "Eviscerate: level 20 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 20, 20% quality, 5 sockets, not corrupted",
+    "You: character level 90, 86 Str + 86 Dex"
+   ],
+   "summary": "No luck needed: cut it, add quality and 5 sockets, sell it.",
+   "steps": [
+    "Cut a level 20 uncut into Eviscerate.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Perfect Jeweller's Orb: 5 sockets.",
+    "Sell it uncorrupted."
+   ],
+   "sell": {
+    "type": "Eviscerate",
+    "rarity": "any",
+    "gemLevel": [
+     20,
+     20
+    ],
+    "gemSockets": [
+     5,
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 20 uncut + Perfect Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 20 uncut, 20% quality, Perfect Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem20s5-sandblast",
+   "name": "Sandblast: level 20 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 20, 20% quality, 5 sockets, not corrupted",
+    "You: character level 90, 86 Str + 86 Dex"
+   ],
+   "summary": "No luck needed: cut it, add quality and 5 sockets, sell it.",
+   "steps": [
+    "Cut a level 20 uncut into Sandblast.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Perfect Jeweller's Orb: 5 sockets.",
+    "Sell it uncorrupted."
+   ],
+   "sell": {
+    "type": "Sandblast",
+    "rarity": "any",
+    "gemLevel": [
+     20,
+     20
+    ],
+    "gemSockets": [
+     5,
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 20 uncut + Perfect Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 20 uncut, 20% quality, Perfect Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem20s5-snipe",
+   "name": "Snipe: level 20 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 20, 20% quality, 5 sockets, not corrupted",
+    "You: character level 90, 157 Dex"
+   ],
+   "summary": "No luck needed: cut it, add quality and 5 sockets, sell it.",
+   "steps": [
+    "Cut a level 20 uncut into Snipe.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Perfect Jeweller's Orb: 5 sockets.",
+    "Sell it uncorrupted."
+   ],
+   "sell": {
+    "type": "Snipe",
+    "rarity": "any",
+    "gemLevel": [
+     20,
+     20
+    ],
+    "gemSockets": [
+     5,
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 20 uncut + Perfect Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 20 uncut, 20% quality, Perfect Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem20s5-ice-shot",
+   "name": "Ice Shot: level 20 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 20, 20% quality, 5 sockets, not corrupted",
+    "You: character level 90, 157 Dex"
+   ],
+   "summary": "No luck needed: cut it, add quality and 5 sockets, sell it.",
+   "steps": [
+    "Cut a level 20 uncut into Ice Shot.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Perfect Jeweller's Orb: 5 sockets.",
+    "Sell it uncorrupted."
+   ],
+   "sell": {
+    "type": "Ice Shot",
+    "rarity": "any",
+    "gemLevel": [
+     20,
+     20
+    ],
+    "gemSockets": [
+     5,
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 20 uncut + Perfect Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 20 uncut, 20% quality, Perfect Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem20s5-frost-bomb",
+   "name": "Frost Bomb: level 20 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 20, 20% quality, 5 sockets, not corrupted",
+    "You: character level 90, 157 Int"
+   ],
+   "summary": "No luck needed: cut it, add quality and 5 sockets, sell it.",
+   "steps": [
+    "Cut a level 20 uncut into Frost Bomb.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Perfect Jeweller's Orb: 5 sockets.",
+    "Sell it uncorrupted."
+   ],
+   "sell": {
+    "type": "Frost Bomb",
+    "rarity": "any",
+    "gemLevel": [
+     20,
+     20
+    ],
+    "gemSockets": [
+     5,
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 20 uncut + Perfect Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 20 uncut, 20% quality, Perfect Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem20s5-lightning-arrow",
+   "name": "Lightning Arrow: level 20 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 20, 20% quality, 5 sockets, not corrupted",
+    "You: character level 90, 157 Dex"
+   ],
+   "summary": "No luck needed: cut it, add quality and 5 sockets, sell it.",
+   "steps": [
+    "Cut a level 20 uncut into Lightning Arrow.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Perfect Jeweller's Orb: 5 sockets.",
+    "Sell it uncorrupted."
+   ],
+   "sell": {
+    "type": "Lightning Arrow",
+    "rarity": "any",
+    "gemLevel": [
+     20,
+     20
+    ],
+    "gemSockets": [
+     5,
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 20 uncut + Perfect Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 20 uncut, 20% quality, Perfect Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem20s5-spark",
+   "name": "Spark: level 20 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 20, 20% quality, 5 sockets, not corrupted",
+    "You: character level 90, 157 Int"
+   ],
+   "summary": "No luck needed: cut it, add quality and 5 sockets, sell it.",
+   "steps": [
+    "Cut a level 20 uncut into Spark.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Perfect Jeweller's Orb: 5 sockets.",
+    "Sell it uncorrupted."
+   ],
+   "sell": {
+    "type": "Spark",
+    "rarity": "any",
+    "gemLevel": [
+     20,
+     20
+    ],
+    "gemSockets": [
+     5,
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 20 uncut + Perfect Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 20 uncut, 20% quality, Perfect Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem20s5-ember-fusillade",
+   "name": "Ember Fusillade: level 20 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 20, 20% quality, 5 sockets, not corrupted",
+    "You: character level 90, 157 Int"
+   ],
+   "summary": "No luck needed: cut it, add quality and 5 sockets, sell it.",
+   "steps": [
+    "Cut a level 20 uncut into Ember Fusillade.",
+    "Gemcutter's Prisms to 20% quality.",
+    "Perfect Jeweller's Orb: 5 sockets.",
+    "Sell it uncorrupted."
+   ],
+   "sell": {
+    "type": "Ember Fusillade",
+    "rarity": "any",
+    "gemLevel": [
+     20,
+     20
+    ],
+    "gemSockets": [
+     5,
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "orb",
+     "name": "Level 20 uncut + Perfect Jeweller's Orb",
+     "stages": [
+      {
+       "label": "Level 20 uncut, 20% quality, Perfect Jeweller's Orb",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem21s5-eviscerate",
+   "name": "Eviscerate: level 21 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 21, 20% quality, 5 sockets, corrupted",
+    "You: character level 90, 86 Str + 86 Dex"
+   ],
+   "summary": "As the level 21 craft, but every gem gets 5 sockets before the Vaal. +1 is ~1 in 8 (assumed).",
+   "steps": [
+    "Cut cheap uncuts (level 17–18) into Eviscerate.",
+    "20% quality and a Perfect Jeweller's Orb on each BEFORE the Vaal.",
+    "Vaal them all; keep the +1 level ones (~1 in 8).",
+    "Equip a +1 gem and use a level 20 uncut on it: level 21."
+   ],
+   "sell": {
+    "type": "Eviscerate",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     21,
+     21
+    ],
+    "gemSockets": [
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal 5-socket gems, then a level 20 uncut",
+     "stages": [
+      {
+       "label": "Cheap uncut (level 18), 20% quality, 5 sockets, Vaal – until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 18)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      },
+      {
+       "label": "Level 20 uncut on the +1 gem",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem21s5-sandblast",
+   "name": "Sandblast: level 21 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 21, 20% quality, 5 sockets, corrupted",
+    "You: character level 90, 86 Str + 86 Dex"
+   ],
+   "summary": "As the level 21 craft, but every gem gets 5 sockets before the Vaal. +1 is ~1 in 8 (assumed).",
+   "steps": [
+    "Cut cheap uncuts (level 17–18) into Sandblast.",
+    "20% quality and a Perfect Jeweller's Orb on each BEFORE the Vaal.",
+    "Vaal them all; keep the +1 level ones (~1 in 8).",
+    "Equip a +1 gem and use a level 20 uncut on it: level 21."
+   ],
+   "sell": {
+    "type": "Sandblast",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     21,
+     21
+    ],
+    "gemSockets": [
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal 5-socket gems, then a level 20 uncut",
+     "stages": [
+      {
+       "label": "Cheap uncut (level 18), 20% quality, 5 sockets, Vaal – until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 18)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      },
+      {
+       "label": "Level 20 uncut on the +1 gem",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem21s5-snipe",
+   "name": "Snipe: level 21 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 21, 20% quality, 5 sockets, corrupted",
+    "You: character level 90, 157 Dex"
+   ],
+   "summary": "As the level 21 craft, but every gem gets 5 sockets before the Vaal. +1 is ~1 in 8 (assumed).",
+   "steps": [
+    "Cut cheap uncuts (level 17–18) into Snipe.",
+    "20% quality and a Perfect Jeweller's Orb on each BEFORE the Vaal.",
+    "Vaal them all; keep the +1 level ones (~1 in 8).",
+    "Equip a +1 gem and use a level 20 uncut on it: level 21."
+   ],
+   "sell": {
+    "type": "Snipe",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     21,
+     21
+    ],
+    "gemSockets": [
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal 5-socket gems, then a level 20 uncut",
+     "stages": [
+      {
+       "label": "Cheap uncut (level 18), 20% quality, 5 sockets, Vaal – until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 18)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      },
+      {
+       "label": "Level 20 uncut on the +1 gem",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem21s5-ice-shot",
+   "name": "Ice Shot: level 21 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 21, 20% quality, 5 sockets, corrupted",
+    "You: character level 90, 157 Dex"
+   ],
+   "summary": "As the level 21 craft, but every gem gets 5 sockets before the Vaal. +1 is ~1 in 8 (assumed).",
+   "steps": [
+    "Cut cheap uncuts (level 17–18) into Ice Shot.",
+    "20% quality and a Perfect Jeweller's Orb on each BEFORE the Vaal.",
+    "Vaal them all; keep the +1 level ones (~1 in 8).",
+    "Equip a +1 gem and use a level 20 uncut on it: level 21."
+   ],
+   "sell": {
+    "type": "Ice Shot",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     21,
+     21
+    ],
+    "gemSockets": [
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal 5-socket gems, then a level 20 uncut",
+     "stages": [
+      {
+       "label": "Cheap uncut (level 18), 20% quality, 5 sockets, Vaal – until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 18)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      },
+      {
+       "label": "Level 20 uncut on the +1 gem",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem21s5-frost-bomb",
+   "name": "Frost Bomb: level 21 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 21, 20% quality, 5 sockets, corrupted",
+    "You: character level 90, 157 Int"
+   ],
+   "summary": "As the level 21 craft, but every gem gets 5 sockets before the Vaal. +1 is ~1 in 8 (assumed).",
+   "steps": [
+    "Cut cheap uncuts (level 17–18) into Frost Bomb.",
+    "20% quality and a Perfect Jeweller's Orb on each BEFORE the Vaal.",
+    "Vaal them all; keep the +1 level ones (~1 in 8).",
+    "Equip a +1 gem and use a level 20 uncut on it: level 21."
+   ],
+   "sell": {
+    "type": "Frost Bomb",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     21,
+     21
+    ],
+    "gemSockets": [
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal 5-socket gems, then a level 20 uncut",
+     "stages": [
+      {
+       "label": "Cheap uncut (level 18), 20% quality, 5 sockets, Vaal – until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 18)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      },
+      {
+       "label": "Level 20 uncut on the +1 gem",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem21s5-lightning-arrow",
+   "name": "Lightning Arrow: level 21 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 21, 20% quality, 5 sockets, corrupted",
+    "You: character level 90, 157 Dex"
+   ],
+   "summary": "As the level 21 craft, but every gem gets 5 sockets before the Vaal. +1 is ~1 in 8 (assumed).",
+   "steps": [
+    "Cut cheap uncuts (level 17–18) into Lightning Arrow.",
+    "20% quality and a Perfect Jeweller's Orb on each BEFORE the Vaal.",
+    "Vaal them all; keep the +1 level ones (~1 in 8).",
+    "Equip a +1 gem and use a level 20 uncut on it: level 21."
+   ],
+   "sell": {
+    "type": "Lightning Arrow",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     21,
+     21
+    ],
+    "gemSockets": [
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal 5-socket gems, then a level 20 uncut",
+     "stages": [
+      {
+       "label": "Cheap uncut (level 18), 20% quality, 5 sockets, Vaal – until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 18)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      },
+      {
+       "label": "Level 20 uncut on the +1 gem",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem21s5-spark",
+   "name": "Spark: level 21 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 21, 20% quality, 5 sockets, corrupted",
+    "You: character level 90, 157 Int"
+   ],
+   "summary": "As the level 21 craft, but every gem gets 5 sockets before the Vaal. +1 is ~1 in 8 (assumed).",
+   "steps": [
+    "Cut cheap uncuts (level 17–18) into Spark.",
+    "20% quality and a Perfect Jeweller's Orb on each BEFORE the Vaal.",
+    "Vaal them all; keep the +1 level ones (~1 in 8).",
+    "Equip a +1 gem and use a level 20 uncut on it: level 21."
+   ],
+   "sell": {
+    "type": "Spark",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     21,
+     21
+    ],
+    "gemSockets": [
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal 5-socket gems, then a level 20 uncut",
+     "stages": [
+      {
+       "label": "Cheap uncut (level 18), 20% quality, 5 sockets, Vaal – until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 18)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      },
+      {
+       "label": "Level 20 uncut on the +1 gem",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem21s5-ember-fusillade",
+   "name": "Ember Fusillade: level 21 gem with 5 sockets",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 21, 20% quality, 5 sockets, corrupted",
+    "You: character level 90, 157 Int"
+   ],
+   "summary": "As the level 21 craft, but every gem gets 5 sockets before the Vaal. +1 is ~1 in 8 (assumed).",
+   "steps": [
+    "Cut cheap uncuts (level 17–18) into Ember Fusillade.",
+    "20% quality and a Perfect Jeweller's Orb on each BEFORE the Vaal.",
+    "Vaal them all; keep the +1 level ones (~1 in 8).",
+    "Equip a +1 gem and use a level 20 uncut on it: level 21."
+   ],
+   "sell": {
+    "type": "Ember Fusillade",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     21,
+     21
+    ],
+    "gemSockets": [
+     5
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal 5-socket gems, then a level 20 uncut",
+     "stages": [
+      {
+       "label": "Cheap uncut (level 18), 20% quality, 5 sockets, Vaal – until +1 level",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 18)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      },
+      {
+       "label": "Level 20 uncut on the +1 gem",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem20s6-ice-shot",
+   "name": "Ice Shot: level 20 gem with 6 sockets (corrupted)",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 20, 20% quality, 6 sockets, corrupted",
+    "You: character level 90, 157 Dex"
+   ],
+   "summary": "Not confirmed: sources disagree on whether a Vaal Orb can give a 6th socket. If none are listed, skip it.",
+   "steps": [
+    "Cut cheap uncuts (level 17–18) into Ice Shot.",
+    "20% quality and a Perfect Jeweller's Orb on each BEFORE the Vaal.",
+    "Vaal them all; keep any with 6 sockets (~1 in 8 if it exists).",
+    "Equip it and use a level 20 uncut on it."
+   ],
+   "sell": {
+    "type": "Ice Shot",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     20,
+     20
+    ],
+    "gemSockets": [
+     6
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal 5-socket gems, then a level 20 uncut",
+     "stages": [
+      {
+       "label": "Cheap uncut (level 18), 20% quality, 5 sockets, Vaal – until +1 socket",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 18)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      },
+      {
+       "label": "Level 20 uncut on the 6-socket gem",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem20s6-lightning-arrow",
+   "name": "Lightning Arrow: level 20 gem with 6 sockets (corrupted)",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 20, 20% quality, 6 sockets, corrupted",
+    "You: character level 90, 157 Dex"
+   ],
+   "summary": "Not confirmed: sources disagree on whether a Vaal Orb can give a 6th socket. If none are listed, skip it.",
+   "steps": [
+    "Cut cheap uncuts (level 17–18) into Lightning Arrow.",
+    "20% quality and a Perfect Jeweller's Orb on each BEFORE the Vaal.",
+    "Vaal them all; keep any with 6 sockets (~1 in 8 if it exists).",
+    "Equip it and use a level 20 uncut on it."
+   ],
+   "sell": {
+    "type": "Lightning Arrow",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     20,
+     20
+    ],
+    "gemSockets": [
+     6
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal 5-socket gems, then a level 20 uncut",
+     "stages": [
+      {
+       "label": "Cheap uncut (level 18), 20% quality, 5 sockets, Vaal – until +1 socket",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 18)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      },
+      {
+       "label": "Level 20 uncut on the 6-socket gem",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-gem20s6-spark",
+   "name": "Spark: level 20 gem with 6 sockets (corrupted)",
+   "group": "Gem",
+   "category": "Skill Gem",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "The owner's idea (27 Dec 2026)",
+   "needs": [
+    "Gem: level 20, 20% quality, 6 sockets, corrupted",
+    "You: character level 90, 157 Int"
+   ],
+   "summary": "Not confirmed: sources disagree on whether a Vaal Orb can give a 6th socket. If none are listed, skip it.",
+   "steps": [
+    "Cut cheap uncuts (level 17–18) into Spark.",
+    "20% quality and a Perfect Jeweller's Orb on each BEFORE the Vaal.",
+    "Vaal them all; keep any with 6 sockets (~1 in 8 if it exists).",
+    "Equip it and use a level 20 uncut on it."
+   ],
+   "sell": {
+    "type": "Spark",
+    "rarity": "any",
+    "corrupted": true,
+    "gemLevel": [
+     20,
+     20
+    ],
+    "gemSockets": [
+     6
+    ],
+    "quality": 20
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "vaal",
+     "name": "Vaal 5-socket gems, then a level 20 uncut",
+     "stages": [
+      {
+       "label": "Cheap uncut (level 18), 20% quality, 5 sockets, Vaal – until +1 socket",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 18)",
+         1
+        ],
+        [
+         "Gemcutter's Prism",
+         4
+        ],
+        [
+         "Perfect Jeweller's Orb",
+         1
+        ],
+        [
+         "Vaal Orb",
+         1
+        ]
+       ],
+       "chance": 0.125,
+       "est": true
+      },
+      {
+       "label": "Level 20 uncut on the 6-socket gem",
+       "cost": [
+        [
+         "Uncut Skill Gem (Level 20)",
+         1
+        ]
+       ],
+       "chance": 1
       }
      ]
     }

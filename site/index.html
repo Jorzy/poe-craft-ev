@@ -43,6 +43,7 @@
     <div role="tablist">
       <button role="tab" data-tab="crafts" aria-selected="true">Crafts</button>
       <button role="tab" data-tab="fractured" aria-selected="false">Fractured Bases</button>
+      <button role="tab" data-tab="gems" aria-selected="false" hidden>Gems</button>
     </div>
     <button id="openSettings" class="settingsbtn" type="button">⚙ Settings</button>
   </nav>
@@ -51,7 +52,7 @@
     <div class="mainbar">
       <input id="q" type="search" placeholder="Search craft, notable or base…" aria-label="Search">
       <label id="groupWrap" class="fold">Group
-        <select id="group"><option value="">All</option><option>Gear</option><option>Cluster</option><option value="Vaal">Vaal (uniques)</option><option>Flask</option><option>Bench</option><option>Combine</option><option>Gem</option></select>
+        <select id="group"><option value="">All</option><option>Gear</option><option>Cluster</option><option value="Vaal">Vaal (uniques)</option><option>Flask</option><option>Bench</option><option>Combine</option></select>
       </label>
       <label class="fold">Slot
         <select id="category"><option value="">All</option></select>
@@ -192,6 +193,6 @@
   </footer>
 
   <script src="multiselect.js?v=2"></script>
-  <script src="app.js?v=4" type="module"></script>
+  <script src="app.js?v=5" type="module"></script>
 </body>
 </html>

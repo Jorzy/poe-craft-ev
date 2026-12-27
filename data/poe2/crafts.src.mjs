@@ -172,7 +172,9 @@ function gems() {
   const SKILL_REQ = { Eviscerate: "str_dex", Sandblast: "str_dex", Snipe: "dex", "Ice Shot": "dex", "Frost Bomb": "int", "Lightning Arrow": "dex", Spark: "int", "Ember Fusillade": "int" };
   const REQ19 = { str_dex: "80 Str + 80 Dex", dex: "147 Dex", int: "147 Int" };
   // shown in bold on the row and first in the details (the owner, 23 Dec 2026: the minimum requirements were hard to find)
-  const needs = (level, char, attrs) => [`Gem: level ${level}, 20% quality, 4+ sockets, corrupted`, `You: character level ${char}, ${attrs}`];
+  const needs = (level, char, attrs) => [`Gem: level ${level}, 20% quality, 4 sockets, corrupted`, `You: character level ${char}, ${attrs}`];
+  // The sell search asked for 4+ sockets until 27 Dec 2026. Nearly every level 21 gem for sale has 5 (Lightning Arrow 24 of 26, Eviscerate
+  // ~234 of 241), so the 4-socket cost was set against 5-socket prices. Now exactly 4; the 5-socket gems have their own rows.
   const SKILLS = Object.keys(SKILL_REQ);
   const slug = (x) => x.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   // The owner's method (16 Dec 2026): the corruption's +1 stays whatever the base level, so the level 21 gem can start
@@ -196,7 +198,7 @@ function gems() {
       "Vaal Orb. Repeat until one gets +1 (~1 in 8).",
       "Sell it, or keep it for a level 21.",
     ],
-    sell: { type: g, rarity: "any", corrupted: true, gemLevel: [20, 20], gemSockets: [4], quality: 20 },
+    sell: { type: g, rarity: "any", corrupted: true, gemLevel: [20, 20], gemSockets: [4, 4], quality: 20 },
     sellLow: true,
     methods: [{ id: "vaal", name: "Vaal level 19 gems", stages: [STAGE19] }],
   }));
@@ -242,7 +244,7 @@ function gems() {
     methods: [{ id: "orb", name: `Level 19 uncut + ${orb}`, stages: [{ label: `Level 19 uncut, 20% quality, ${orb}`, cost: [["Uncut Skill Gem (Level 19)", 1], ["Gemcutter's Prism", PRISMS], [orb, 1]], chance: 1 }] }],
   })));
   return [...hit, ...lazy, ...five, ...five21, ...SKILLS.map((g) => ({
-    id: `p2-gem21-${slug(g)}`, name: `${g}: level 21 gem (cheap gem +1 corrupt, then level 20 uncut)`, group: "Gem", category: "Skill Gem", tier: "$$", phases: ["mid", "late"],
+    id: `p2-gem21-${slug(g)}`, name: `${g}: level 21 gem with 4 sockets (cheap gem +1 corrupt, then level 20 uncut)`, group: "Gem", category: "Skill Gem", tier: "$$", phases: ["mid", "late"],
     needs: needs(21, 90, REQ[SKILL_REQ[g]]),
     summary: "Vaal cheap gems until one gets +1, then raise it with a level 20 uncut – the +1 stays. +1 is ~1 in 8 (assumed).",
     steps: [
@@ -251,7 +253,7 @@ function gems() {
       "Vaal them all; keep the +1 ones (~1 in 8).",
       "Equip a +1 gem and use a level 20 uncut on it: level 21.",
     ],
-    sell: { type: g, rarity: "any", corrupted: true, gemLevel: [21, 21], gemSockets: [4], quality: 20 },
+    sell: { type: g, rarity: "any", corrupted: true, gemLevel: [21, 21], gemSockets: [4, 4], quality: 20 },
     sellLow: true,
     methods: [{
       id: "vaal", name: "Vaal cheap gems, then a level 20 uncut",

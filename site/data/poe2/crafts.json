@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T08:56:41.293Z",
+ "generatedAt": "2026-12-27T08:58:57.834Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -2043,14 +2043,15 @@
    "source": "The owner's request (27 Dec 2026), poe2db",
    "needs": [
     "700+ physical DPS",
+    "Three prefixes",
     "No +levels yet",
     "A suffix you can lose"
    ],
-   "summary": "Perfect Essence of Battle always gives +3 to Level of all Attack Skills. The omen makes it remove a suffix, never a phys prefix.",
+   "summary": "Perfect Essence of Battle always gives +3 to Level of all Attack Skills. It removes a suffix, so no omen is needed.",
    "steps": [
     "Buy a rare Greatsword with 700+ physical DPS and no +levels, uncorrupted.",
-    "Best: only bad suffixes. One of them is removed at random.",
-    "Omen of Dextral Crystallisation + Perfect Essence of Battle: +3 Attack Skills."
+    "Perfect Essence of Battle: a random suffix becomes +3 Attack Skills.",
+    "To be safe: fill an open suffix with an Exalted Orb first (~1 ex)."
    ],
    "sell": {
     "type": "Greatsword",
@@ -2105,22 +2106,18 @@
        ],
        "mods": [
         {
-         "id": "pseudo.pseudo_number_of_suffix_mods",
-         "text": "# suffix",
-         "min": 1
+         "id": "pseudo.pseudo_number_of_prefix_mods",
+         "text": "# prefix",
+         "min": 3
         }
        ]
       },
-      "note": "Rare Greatsword, 700+ physical DPS, no +levels, a suffix (trade, 2nd cheapest)"
+      "note": "Rare Greatsword, 700+ physical DPS, three prefixes, no +levels (trade, 2nd cheapest)"
      },
      "stages": [
       {
-       "label": "Omen of Dextral Crystallisation + Perfect Essence of Battle",
+       "label": "Perfect Essence of Battle",
        "cost": [
-        [
-         "Omen of Dextral Crystallisation",
-         1
-        ],
         [
          "Perfect Essence of Battle",
          1

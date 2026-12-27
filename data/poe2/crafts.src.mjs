@@ -600,20 +600,22 @@ function thirdPhys() {
     }),
     // Prices with any two-handed sword (27 Dec): 700+ from 8 div, 3683 listed. The owner needs the Greatsword base, best with
     // melee levels, else levels crafted on. Perfect Essence of Battle: "+3 to Level of all Attack Skills" on two-handed swords, a suffix;
-    // Omen of Dextral Crystallisation: the essence removes only a suffix (both poe2db). Whether it can sit next to
-    // "+# to Level of all Melee Skills" isn't stated, so the base has neither.
+    // The essence adds a suffix, so it only removes a suffix: no Omen of Dextral Crystallisation (~66 ex) needed, open suffix or not
+    // (the owner, 27 Dec 2026). A year-old Reddit comment ("What's the point of crystallization omens?") says that only holds with
+    // three suffixes. Not tested, so an optional step fills an open suffix first (~1 ex; the prefixes are full, so it can't miss).
+    // Mobalytics: a Perfect Essence can't go on an item with the same kind of mod, so the base has no +levels.
     {
       id: "p2-sword-attack-levels", name: "Greatsword 700+ physical DPS: add +3 Attack Skills with a Perfect Essence", category: "Weapon", group: "Gear", tier: "$$", phases: ["mid", "late"],
       source: "The owner's request (27 Dec 2026), poe2db",
-      needs: ["700+ physical DPS", "No +levels yet", "A suffix you can lose"],
-      summary: "Perfect Essence of Battle always gives +3 to Level of all Attack Skills. The omen makes it remove a suffix, never a phys prefix.",
-      steps: ["Buy a rare Greatsword with 700+ physical DPS and no +levels, uncorrupted.", "Best: only bad suffixes. One of them is removed at random.", "Omen of Dextral Crystallisation + Perfect Essence of Battle: +3 Attack Skills."],
+      needs: ["700+ physical DPS", "Three prefixes", "No +levels yet", "A suffix you can lose"],
+      summary: "Perfect Essence of Battle always gives +3 to Level of all Attack Skills. It removes a suffix, so no omen is needed.",
+      steps: ["Buy a rare Greatsword with 700+ physical DPS and no +levels, uncorrupted.", "Perfect Essence of Battle: a random suffix becomes +3 Attack Skills.", "To be safe: fill an open suffix with an Exalted Orb first (~1 ex)."],
       sell: { type: "Greatsword", rarity: "rare", pdps: 700, counts: [{ min: 1, mods: ["# to Level of all Attack Skills", "# to Level of all Melee Skills"].map((text) => ({ text, min: 3, kinds: ["explicit", "fractured", "desecrated", "crafted"] })) }] },
       sellLow: true,
       methods: [{
         id: "essence", name: "Perfect Essence of Battle",
-        base: { trade: { type: "Greatsword", rarity: "rare", pdps: 700, notMods: LEVELS, mods: [{ id: "pseudo.pseudo_number_of_suffix_mods", text: "# suffix", min: 1 }] }, note: "Rare Greatsword, 700+ physical DPS, no +levels, a suffix (trade, 2nd cheapest)" },
-        stages: [{ label: "Omen of Dextral Crystallisation + Perfect Essence of Battle", cost: [["Omen of Dextral Crystallisation", 1], ["Perfect Essence of Battle", 1]], chance: 1 }],
+        base: { trade: { type: "Greatsword", rarity: "rare", pdps: 700, notMods: LEVELS, mods: [{ id: "pseudo.pseudo_number_of_prefix_mods", text: "# prefix", min: 3 }] }, note: "Rare Greatsword, 700+ physical DPS, three prefixes, no +levels (trade, 2nd cheapest)" },
+        stages: [{ label: "Perfect Essence of Battle", cost: [["Perfect Essence of Battle", 1]], chance: 1 }],
       }],
     },
   ];

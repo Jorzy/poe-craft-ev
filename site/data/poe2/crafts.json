@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T08:30:49.507Z",
+ "generatedAt": "2026-12-27T08:56:41.293Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -1754,19 +1754,19 @@
    ],
    "summary": "Two tries at flat phys: ~27% to land one, worth ~125 physical DPS on average. The cheapest way in.",
    "steps": [
-    "Buy a rare two-handed sword with an open prefix.",
+    "Buy a rare Greatsword with an open prefix.",
     "Omen of Sinistral Exaltation + Greater Exalted Orb: flat phys ~15%.",
     "Miss: Sanguine Iron on the new prefix, ~15% again.",
     "Reforging Bench. One try per item: the result is fractured."
    ],
    "sell": {
-    "category": "weapon.twosword",
+    "type": "Greatsword",
     "rarity": "rare",
     "pdps": 700,
     "anyKind": []
    },
    "floor": {
-    "category": "weapon.twosword",
+    "type": "Greatsword",
     "rarity": "rare",
     "pdps": 600,
     "fractured": true
@@ -1779,7 +1779,7 @@
      "name": "Exalt, then Sanguine Iron on a miss",
      "base": {
       "trade": {
-       "category": "weapon.twosword",
+       "type": "Greatsword",
        "rarity": "rare",
        "fractured": false,
        "ilvl": [
@@ -1798,7 +1798,7 @@
         "desecrated.stat_1940865751"
        ]
       },
-      "note": "Rare two-handed sword, 600+ physical DPS, open prefix, no flat phys (trade, 2nd cheapest)"
+      "note": "Rare Greatsword, 600+ physical DPS, open prefix, no flat phys (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -1841,18 +1841,18 @@
    ],
    "summary": "~15% to land flat phys, worth ~125 physical DPS on average.",
    "steps": [
-    "Buy a rare two-handed sword with one elemental prefix.",
+    "Buy a rare Greatsword with one elemental prefix.",
     "Sanguine Iron on that prefix.",
     "Reforging Bench. One try per item: the result is fractured."
    ],
    "sell": {
-    "category": "weapon.twosword",
+    "type": "Greatsword",
     "rarity": "rare",
     "pdps": 700,
     "anyKind": []
    },
    "floor": {
-    "category": "weapon.twosword",
+    "type": "Greatsword",
     "rarity": "rare",
     "pdps": 600,
     "fractured": true
@@ -1865,7 +1865,7 @@
      "name": "Sanguine Iron on the bad prefix",
      "base": {
       "trade": {
-       "category": "weapon.twosword",
+       "type": "Greatsword",
        "rarity": "rare",
        "fractured": false,
        "ilvl": [
@@ -1908,7 +1908,7 @@
         "desecrated.stat_1940865751"
        ]
       },
-      "note": "Rare two-handed sword, 600+ physical DPS, an elemental prefix, no flat phys (trade, 2nd cheapest)"
+      "note": "Rare Greatsword, 600+ physical DPS, an elemental prefix, no flat phys (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -1944,18 +1944,18 @@
    ],
    "summary": "Flat phys ~15%, attack speed ~4%. The second mark adds little for its price.",
    "steps": [
-    "Buy a rare two-handed sword with one elemental prefix, a bad suffix and no attack speed.",
+    "Buy a rare Greatsword with one elemental prefix, a bad suffix and no attack speed.",
     "Sanguine Iron on the prefix and on the bad suffix.",
     "Reforging Bench. One try per item: the result is fractured."
    ],
    "sell": {
-    "category": "weapon.twosword",
+    "type": "Greatsword",
     "rarity": "rare",
     "pdps": 700,
     "anyKind": []
    },
    "floor": {
-    "category": "weapon.twosword",
+    "type": "Greatsword",
     "rarity": "rare",
     "pdps": 600,
     "fractured": true
@@ -1968,7 +1968,7 @@
      "name": "Two Sanguine Irons",
      "base": {
       "trade": {
-       "category": "weapon.twosword",
+       "type": "Greatsword",
        "rarity": "rare",
        "fractured": false,
        "ilvl": [
@@ -2012,7 +2012,7 @@
         "explicit.stat_210067635"
        ]
       },
-      "note": "Rare two-handed sword, 600+ physical DPS, an elemental prefix, no flat phys or attack speed (trade, 2nd cheapest)"
+      "note": "Rare Greatsword, 600+ physical DPS, an elemental prefix, no flat phys or attack speed (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -2025,6 +2025,108 @@
        ],
        "chance": 1,
        "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-sword-attack-levels",
+   "name": "Greatsword 700+ physical DPS: add +3 Attack Skills with a Perfect Essence",
+   "category": "Weapon",
+   "group": "Gear",
+   "tier": "$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "source": "The owner's request (27 Dec 2026), poe2db",
+   "needs": [
+    "700+ physical DPS",
+    "No +levels yet",
+    "A suffix you can lose"
+   ],
+   "summary": "Perfect Essence of Battle always gives +3 to Level of all Attack Skills. The omen makes it remove a suffix, never a phys prefix.",
+   "steps": [
+    "Buy a rare Greatsword with 700+ physical DPS and no +levels, uncorrupted.",
+    "Best: only bad suffixes. One of them is removed at random.",
+    "Omen of Dextral Crystallisation + Perfect Essence of Battle: +3 Attack Skills."
+   ],
+   "sell": {
+    "type": "Greatsword",
+    "rarity": "rare",
+    "pdps": 700,
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Level of all Attack Skills",
+        "min": 3,
+        "kinds": [
+         "explicit",
+         "fractured",
+         "desecrated",
+         "crafted"
+        ]
+       },
+       {
+        "text": "# to Level of all Melee Skills",
+        "min": 3,
+        "kinds": [
+         "explicit",
+         "fractured",
+         "desecrated",
+         "crafted"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "essence",
+     "name": "Perfect Essence of Battle",
+     "base": {
+      "trade": {
+       "type": "Greatsword",
+       "rarity": "rare",
+       "pdps": 700,
+       "notMods": [
+        "explicit.stat_9187492",
+        "fractured.stat_9187492",
+        "desecrated.stat_9187492",
+        "explicit.stat_3035140377",
+        "fractured.stat_3035140377",
+        "crafted.stat_3035140377"
+       ],
+       "mods": [
+        {
+         "id": "pseudo.pseudo_number_of_suffix_mods",
+         "text": "# suffix",
+         "min": 1
+        }
+       ]
+      },
+      "note": "Rare Greatsword, 700+ physical DPS, no +levels, a suffix (trade, 2nd cheapest)"
+     },
+     "stages": [
+      {
+       "label": "Omen of Dextral Crystallisation + Perfect Essence of Battle",
+       "cost": [
+        [
+         "Omen of Dextral Crystallisation",
+         1
+        ],
+        [
+         "Perfect Essence of Battle",
+         1
+        ]
+       ],
+       "chance": 1
       }
      ]
     }

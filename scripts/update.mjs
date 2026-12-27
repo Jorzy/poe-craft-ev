@@ -206,6 +206,19 @@ async function ninjaBases(league, crafts) {
   return bases;
 }
 
+// PoE 2 unique tablets and plain white tablets (the page's Chance tab, the owner's idea 27 Dec 2026). Prices in UNIT.
+async function ninjaTablets(league) {
+  const get = async (type) => {
+    const { json } = await getJson(`${NINJA}/economy/stash/current/item/overview?league=${encodeURIComponent(league)}&type=${type}`);
+    const per = json.core?.primary === UNIT.id ? 1 : json.core?.rates?.[UNIT.id];
+    if (!per) throw new Error(`no ${UNIT.id} rate`);
+    return (json.lines || []).filter((l) => typeof l.primaryValue === "number").map((l) => ({ n: l.name, b: l.baseType, variant: l.variant, c: round(l.primaryValue * per), v: l.listingCount || 0 }));
+  };
+  const unique = (await get("UniqueTablets")).map(({ variant, ...l }) => l);
+  const normal = (await get("PrecursorTablets")).filter((l) => l.variant === "Normal").map(({ b, c, v }) => ({ b, c, v }));
+  return { unique, normal };
+}
+
 function cheapestReliable(rows) {
   if (!rows.length) return null;
   const ok = rows.filter((r) => (r.listingCount || r.count || 0) >= 5);
@@ -811,12 +824,17 @@ async function main() {
   log(`poe.ninja: ${Object.keys(prices).length} prices, 1 div = ${divine} ${UNIT.id}`);
   const bases = await ninjaBases(league, crafts);
   log(`poe.ninja: ${Object.keys(bases).length} bases`);
+  let tablets;
+  if (P2) {
+    try { tablets = await ninjaTablets(league); log(`poe.ninja: ${tablets.unique.length} unique tablets, ${tablets.normal.length} white`); }
+    catch (e) { log(`poe.ninja tablets: ${e.message}`); } // only the Chance tab needs them
+  }
 
   const now = new Date().toISOString();
   await mkdir(SITE_DATA, { recursive: true });
   await writeFile(
     path.join(SITE_DATA, "prices.json"),
-    JSON.stringify({ game: GAME, unit: UNIT.id, league, leagueSlug: leagueObj.url, updatedAt: now, divine, prices, bases }),
+    JSON.stringify({ game: GAME, unit: UNIT.id, league, leagueSlug: leagueObj.url, updatedAt: now, divine, prices, bases, ...(tablets ? { tablets } : {}) }),
   );
 
   // Trade searches. Identical searches (e.g. a fractured base and the craft that starts from it)

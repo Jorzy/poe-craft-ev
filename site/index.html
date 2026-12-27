@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PoE Craft EV – what is worth crafting right now</title>
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <header class="top">
@@ -44,6 +44,7 @@
       <button role="tab" data-tab="crafts" aria-selected="true">Crafts</button>
       <button role="tab" data-tab="fractured" aria-selected="false">Fractured Bases</button>
       <button role="tab" data-tab="gems" aria-selected="false" hidden>Gems</button>
+      <button role="tab" data-tab="chance" aria-selected="false" hidden>Chance</button>
     </div>
     <button id="openSettings" class="settingsbtn" type="button">⚙ Settings</button>
   </nav>
@@ -115,6 +116,7 @@
   </details>
 
   <main>
+    <section id="chance" class="chance" hidden></section>
     <div class="listbar">
       <div id="summary" class="summary" aria-live="polite"></div>
       <label class="sortsel">Sort by
@@ -193,6 +195,6 @@
   </footer>
 
   <script src="multiselect.js?v=2"></script>
-  <script src="app.js?v=5" type="module"></script>
+  <script src="app.js?v=6" type="module"></script>
 </body>
 </html>

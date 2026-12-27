@@ -68,7 +68,7 @@ function saveUi() {
 function restoreUi() {
   const ui = SETTINGS.ui || {};
   state.minp = { ...ui.minp };
-  if (location.hash === "#fractured" || location.hash === "#gems") state.tab = location.hash.slice(1);
+  if (["#fractured", "#gems", "#chance"].includes(location.hash)) state.tab = location.hash.slice(1);
   else if (ui.tab) state.tab = ui.tab;
   if (ui.sort) { state.sort = ui.sort; state.asc = !!ui.asc; }
   if (VIEWS[ui.view]) state.view = ui.view;
@@ -635,8 +635,8 @@ const inTab = (r) => tabOf(r.c) === state.tab;
 
 function renderTabChrome() {
   // a tab with nothing in it (PoE 2 before its fractured bases are added) is hidden
-  for (const t of ["fractured", "gems"]) {
-    const has = ROWS.some((r) => tabOf(r.c) === t);
+  for (const t of ["fractured", "gems", "chance"]) {
+    const has = t === "chance" ? !!chanceData() : ROWS.some((r) => tabOf(r.c) === t);
     document.querySelector(`.tabs button[data-tab="${t}"]`).hidden = !has;
     if (!has && state.tab === t) { state.tab = "crafts"; if (t === "gems") loadMinp(); }
   }
@@ -1032,7 +1032,52 @@ function slotRowHtml(s) {
   ${open ? s.mods.map((g) => modGroupHtml(g, 1)).join("") : ""}`;
 }
 
+// ---------- Chance tab: Orb of Chance + Omen of the Ancients on a white tablet (the owner's idea, 27 Dec 2026) ----------
+// The omen guarantees a unique of the same item class, any that can drop, whatever the base (poe2wiki) – so the cheapest white tablet
+// does. The odds per unique aren't published: the page shows the cost, the live prices and what the user's own tries gave
+// (SETTINGS.chance: name → hits, this browser only).
+function chanceData() {
+  const t = P2 && DATA.prices.tablets, p = DATA.prices.prices;
+  const orb = p["Orb of Chance"]?.c, omen = p["Omen of the Ancients"]?.c;
+  const white = (t?.normal || []).filter((x) => x.v >= 50).sort((a, b) => a.c - b.c)[0]; // a few listings only = no real price
+  if (!t?.unique?.length || !white || orb == null || omen == null) return null;
+  return { list: [...t.unique].sort((a, b) => b.c - a.c), white, orb, omen, cost: orb + omen + white.c };
+}
+function renderChance() {
+  const d = chanceData(), hits = SETTINGS.chance || {}, n = (x) => hits[x.n] || 0;
+  const tries = d.list.reduce((a, x) => a + n(x), 0), got = d.list.reduce((a, x) => a + n(x) * x.c, 0);
+  const listed = d.list.reduce((a, x) => a + x.v, 0), guess = d.list.reduce((a, x) => a + x.v * x.c, 0) / listed;
+  const best = d.list[0], profit = got - tries * d.cost;
+  const link = (q) => `https://www.pathofexile.com/trade2/search/poe2/${encodeURIComponent(DATA.prices.league)}?q=${encodeURIComponent(JSON.stringify({ query: { status: { option: "securable" }, stats: [{ type: "and", filters: [] }], ...q }, sort: { price: "asc" } }))}`;
+  $("chance").innerHTML = `
+    <h2>Unique tablets with Orb of Chance</h2>
+    <p><strong>Cost per try: ${money(d.cost)}</strong> <span class="muted">= Orb of Chance ${money(d.orb)} + Omen of the Ancients ${money(d.omen)} + white ${esc(d.white.b)} ${money(d.white.c)}</span></p>
+    <ol>
+      <li>Buy <a href="${esc(link({ type: d.white.b, filters: { type_filters: { filters: { rarity: { option: "normal" } } } } }))}" target="_blank" rel="noopener">white ${esc(d.white.b)}s ↗</a>. With the omen any tablet can become any of these, so the cheapest will do.</li>
+      <li>Right-click <strong>Omen of the Ancients</strong> so it is active – one per try. Without it the orb can destroy the tablet.</li>
+      <li>Use the <strong>Orb of Chance</strong>: always a unique tablet, a random one.</li>
+    </ol>
+    <p><strong>Break-even: ${esc(best.n)} once in ${Math.floor(best.c / d.cost)} tries</strong> <span class="muted">– the odds aren't published. Guess from how many are listed: ${money(guess)} per try.</span></p>
+    <div class="chancewrap"><table class="pricelist"><thead><tr><th>Unique</th><th class="num">Price</th><th class="num listed">Listed</th><th>My hits</th><th></th></tr></thead><tbody>
+    ${d.list.map((x) => `<tr><td><strong>${esc(x.n)}</strong><div class="small muted">${esc(x.b)}</div></td>
+      <td class="num ${x.c > d.cost ? "pos" : "neg"}">${money(x.c)}</td><td class="num listed">${x.v >= 10000 ? "10,000+" : x.v.toLocaleString("en-US")}</td>
+      <td class="hits"><button type="button" class="settingsbtn" data-hit="-1" data-name="${esc(x.n)}" aria-label="One ${esc(x.n)} less"${n(x) ? "" : " disabled"}>−</button><span>${n(x)}</span><button type="button" class="settingsbtn" data-hit="1" data-name="${esc(x.n)}" aria-label="One more ${esc(x.n)}">+</button></td>
+      <td><a href="${esc(link({ name: x.n, type: x.b }))}" target="_blank" rel="noopener">Trade ↗</a></td></tr>`).join("")}
+    </tbody></table></div>
+    <p>${tries ? `<strong>My tries: ${tries}</strong> · worth ${money(got / tries)} per try · total <span class="${profit >= 0 ? "pos" : "neg"}">${money(profit, true)}</span> at today's prices <button type="button" class="linkbtn" data-hit="0">Reset</button>` : '<span class="muted">Click + for each tablet you get: this shows your real average per try.</span>'}</p>`;
+}
+
 function render() {
+  const chance = state.tab === "chance";
+  $("chance").hidden = !chance;
+  document.querySelector(".listbar").hidden = chance;
+  for (const id of ["pagerTop", "pagerBottom"]) $(id).hidden = chance;
+  if (chance) {
+    for (const el of [$("tbl"), $("empty"), document.querySelector(".controls")]) el.hidden = true;
+    renderChance();
+    saveUi();
+    return;
+  }
   const sorted = sortRows(filterRows());
   const mods = groupRows(sorted);
   const all = grouped() ? slotGroups(mods) : mods;
@@ -1334,6 +1379,16 @@ function init() {
     state.page = 1; state.before = null;
     render();
     $("views").querySelector(`[data-view="${b.dataset.view}"]`)?.focus();
+  });
+  $("chance").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button[data-hit]");
+    if (!b) return;
+    const by = Number(b.dataset.hit), name = b.dataset.name;
+    if (!by) { if (!confirm("Remove all your hits?")) return; SETTINGS.chance = {}; }
+    else SETTINGS.chance = { ...SETTINGS.chance, [name]: Math.max(0, (SETTINGS.chance?.[name] || 0) + by) };
+    saveSettings();
+    renderChance();
+    if (by) $("chance").querySelector(`[data-hit="${b.dataset.hit}"][data-name="${CSS.escape(name)}"]`)?.focus();
   });
   document.querySelector("main").addEventListener("click", (ev) => {
     const act = ev.target.closest("button[data-act]")?.dataset.act;

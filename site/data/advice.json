@@ -1,6 +1,6 @@
 {
   "note": "General advice page (site/advice.html). Edit by hand: add an item to a section. game: poe1, poe2 or null (both). prices: poe.ninja names shown live. status: tested (owner did it), guide (from a guide, not tried), unverified (not checked in the current patch).",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sections": [
     {
       "id": "methods",
@@ -366,6 +366,24 @@
           "status": "tested",
           "text": "Low volume is normal early in a league, but thin markets swing hard. Look at several listings and sales, not only the cheapest.",
           "source": "the site's own price history (Dec 2026)"
+        },
+        {
+          "game": "poe2",
+          "title": "Sell cut support gems",
+          "status": "unverified",
+          "steps": [
+            "Find a support with few listings at a high price (PoE Overlay lists support gem prices).",
+            "Cut it from an uncut support gem (~1–6 ex) and list it just under the cheapest.",
+            "Cut 2–3 at a time; more only when they sell."
+          ],
+          "text": "Some buyers don't cut their own. Anyone can make them, so a high price rarely lasts.",
+          "prices": [
+            "Uncut Support Gem (Level 5)",
+            "Uncut Support Gem (Level 4)",
+            "Uncut Support Gem (Level 3)",
+            "Uncut Support Gem (Level 2)"
+          ],
+          "source": "Reddit (26 Dec 2026), PoE Overlay"
         }
       ]
     },

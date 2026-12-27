@@ -137,6 +137,7 @@ export const crafts = [
   ...bloodCombos(),
   ...thirdPhys(),
   ...voidFlux(),
+  ...supportGems(),
   ...amulets(),
   ...bench(),
   ...combine(),
@@ -487,6 +488,27 @@ function bloodvial() {
       },
     ],
   }];
+}
+
+// ---------------- Cut support gems (Reddit, 26 Dec 2026: "100D+/H selling support gems on trade") ----------------
+// Cut an uncut support gem into one that few people list and sell it: some buyers don't cut their own. The gems are the 12 dearest
+// non-lineage supports on PoE Overlay, 27 Dec 2026 (25th percentile of 10–43 listings): Atmospheric Mana, Fire Exposure and Raging
+// Cry ~1 div, the rest 9–21 chaos. The top three rose 12–27× in 2–3 days (from ~15–31 ex), right as the thread came up: asking
+// prices, perhaps copycats or a price fix – hence our own 2nd cheapest listing and sales tracking before trusting it.
+// Uncut level per gem: the number poe2db shows after the name (read as the uncut level; the page doesn't say so).
+function supportGems() {
+  const GEMS = [["Atmospheric Mana", 5], ["Fire Exposure", 4], ["Raging Cry", 2], ["Beguiling Shades", 3], ["Ancestral Inferno", 4], ["Ice Bite II", 3],
+    ["Stun II", 4], ["Impale", 4], ["Excision", 3], ["Inner Rage", 5], ["Defy II", 5], ["Eternal Flame II", 3]];
+  return GEMS.map(([g, n]) => ({
+    id: `p2-support-${g.toLowerCase().replace(/ /g, "-")}`, name: `${g}: cut a support gem and sell it`, group: "Gem", category: "Support Gem", tier: "$", phases: ["v1", "mid", "late"], scan: true,
+    source: "Reddit (26 Dec 2026), PoE Overlay prices",
+    needs: [`Uncut Support Gem (Level ${n})`],
+    summary: "Some buyers don't cut their own. Prices jump from day to day – cut a few at a time.",
+    steps: ["Check the cheapest listings first.", `Cut an Uncut Support Gem (Level ${n}) into ${g}.`, "List it just under the cheapest. Cut more when it sells."],
+    sell: { type: g, rarity: "any" },
+    sellLow: true,
+    methods: [{ id: "cut", name: "Cut it", stages: [{ label: `Uncut Support Gem (Level ${n})`, cost: [[`Uncut Support Gem (Level ${n})`, 1]], chance: 1 }] }],
+  }));
 }
 
 // ---------------- Bloodvial on a good staff or one-handed sword (the owner, 27 Dec 2026: "add staff and sword too") ----------------

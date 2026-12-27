@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T08:26:03.793Z",
+ "generatedAt": "2026-12-27T08:30:49.507Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -2962,6 +2962,558 @@
        "cost": [
         [
          "Void Flux",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-support-atmospheric-mana",
+   "name": "Atmospheric Mana: cut a support gem and sell it",
+   "group": "Gem",
+   "category": "Support Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "source": "Reddit (26 Dec 2026), PoE Overlay prices",
+   "needs": [
+    "Uncut Support Gem (Level 5)"
+   ],
+   "summary": "Some buyers don't cut their own. Prices jump from day to day – cut a few at a time.",
+   "steps": [
+    "Check the cheapest listings first.",
+    "Cut an Uncut Support Gem (Level 5) into Atmospheric Mana.",
+    "List it just under the cheapest. Cut more when it sells."
+   ],
+   "sell": {
+    "type": "Atmospheric Mana",
+    "rarity": "any"
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "cut",
+     "name": "Cut it",
+     "stages": [
+      {
+       "label": "Uncut Support Gem (Level 5)",
+       "cost": [
+        [
+         "Uncut Support Gem (Level 5)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-support-fire-exposure",
+   "name": "Fire Exposure: cut a support gem and sell it",
+   "group": "Gem",
+   "category": "Support Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "source": "Reddit (26 Dec 2026), PoE Overlay prices",
+   "needs": [
+    "Uncut Support Gem (Level 4)"
+   ],
+   "summary": "Some buyers don't cut their own. Prices jump from day to day – cut a few at a time.",
+   "steps": [
+    "Check the cheapest listings first.",
+    "Cut an Uncut Support Gem (Level 4) into Fire Exposure.",
+    "List it just under the cheapest. Cut more when it sells."
+   ],
+   "sell": {
+    "type": "Fire Exposure",
+    "rarity": "any"
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "cut",
+     "name": "Cut it",
+     "stages": [
+      {
+       "label": "Uncut Support Gem (Level 4)",
+       "cost": [
+        [
+         "Uncut Support Gem (Level 4)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-support-raging-cry",
+   "name": "Raging Cry: cut a support gem and sell it",
+   "group": "Gem",
+   "category": "Support Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "source": "Reddit (26 Dec 2026), PoE Overlay prices",
+   "needs": [
+    "Uncut Support Gem (Level 2)"
+   ],
+   "summary": "Some buyers don't cut their own. Prices jump from day to day – cut a few at a time.",
+   "steps": [
+    "Check the cheapest listings first.",
+    "Cut an Uncut Support Gem (Level 2) into Raging Cry.",
+    "List it just under the cheapest. Cut more when it sells."
+   ],
+   "sell": {
+    "type": "Raging Cry",
+    "rarity": "any"
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "cut",
+     "name": "Cut it",
+     "stages": [
+      {
+       "label": "Uncut Support Gem (Level 2)",
+       "cost": [
+        [
+         "Uncut Support Gem (Level 2)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-support-beguiling-shades",
+   "name": "Beguiling Shades: cut a support gem and sell it",
+   "group": "Gem",
+   "category": "Support Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "source": "Reddit (26 Dec 2026), PoE Overlay prices",
+   "needs": [
+    "Uncut Support Gem (Level 3)"
+   ],
+   "summary": "Some buyers don't cut their own. Prices jump from day to day – cut a few at a time.",
+   "steps": [
+    "Check the cheapest listings first.",
+    "Cut an Uncut Support Gem (Level 3) into Beguiling Shades.",
+    "List it just under the cheapest. Cut more when it sells."
+   ],
+   "sell": {
+    "type": "Beguiling Shades",
+    "rarity": "any"
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "cut",
+     "name": "Cut it",
+     "stages": [
+      {
+       "label": "Uncut Support Gem (Level 3)",
+       "cost": [
+        [
+         "Uncut Support Gem (Level 3)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-support-ancestral-inferno",
+   "name": "Ancestral Inferno: cut a support gem and sell it",
+   "group": "Gem",
+   "category": "Support Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "source": "Reddit (26 Dec 2026), PoE Overlay prices",
+   "needs": [
+    "Uncut Support Gem (Level 4)"
+   ],
+   "summary": "Some buyers don't cut their own. Prices jump from day to day – cut a few at a time.",
+   "steps": [
+    "Check the cheapest listings first.",
+    "Cut an Uncut Support Gem (Level 4) into Ancestral Inferno.",
+    "List it just under the cheapest. Cut more when it sells."
+   ],
+   "sell": {
+    "type": "Ancestral Inferno",
+    "rarity": "any"
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "cut",
+     "name": "Cut it",
+     "stages": [
+      {
+       "label": "Uncut Support Gem (Level 4)",
+       "cost": [
+        [
+         "Uncut Support Gem (Level 4)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-support-ice-bite-ii",
+   "name": "Ice Bite II: cut a support gem and sell it",
+   "group": "Gem",
+   "category": "Support Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "source": "Reddit (26 Dec 2026), PoE Overlay prices",
+   "needs": [
+    "Uncut Support Gem (Level 3)"
+   ],
+   "summary": "Some buyers don't cut their own. Prices jump from day to day – cut a few at a time.",
+   "steps": [
+    "Check the cheapest listings first.",
+    "Cut an Uncut Support Gem (Level 3) into Ice Bite II.",
+    "List it just under the cheapest. Cut more when it sells."
+   ],
+   "sell": {
+    "type": "Ice Bite II",
+    "rarity": "any"
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "cut",
+     "name": "Cut it",
+     "stages": [
+      {
+       "label": "Uncut Support Gem (Level 3)",
+       "cost": [
+        [
+         "Uncut Support Gem (Level 3)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-support-stun-ii",
+   "name": "Stun II: cut a support gem and sell it",
+   "group": "Gem",
+   "category": "Support Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "source": "Reddit (26 Dec 2026), PoE Overlay prices",
+   "needs": [
+    "Uncut Support Gem (Level 4)"
+   ],
+   "summary": "Some buyers don't cut their own. Prices jump from day to day – cut a few at a time.",
+   "steps": [
+    "Check the cheapest listings first.",
+    "Cut an Uncut Support Gem (Level 4) into Stun II.",
+    "List it just under the cheapest. Cut more when it sells."
+   ],
+   "sell": {
+    "type": "Stun II",
+    "rarity": "any"
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "cut",
+     "name": "Cut it",
+     "stages": [
+      {
+       "label": "Uncut Support Gem (Level 4)",
+       "cost": [
+        [
+         "Uncut Support Gem (Level 4)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-support-impale",
+   "name": "Impale: cut a support gem and sell it",
+   "group": "Gem",
+   "category": "Support Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "source": "Reddit (26 Dec 2026), PoE Overlay prices",
+   "needs": [
+    "Uncut Support Gem (Level 4)"
+   ],
+   "summary": "Some buyers don't cut their own. Prices jump from day to day – cut a few at a time.",
+   "steps": [
+    "Check the cheapest listings first.",
+    "Cut an Uncut Support Gem (Level 4) into Impale.",
+    "List it just under the cheapest. Cut more when it sells."
+   ],
+   "sell": {
+    "type": "Impale",
+    "rarity": "any"
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "cut",
+     "name": "Cut it",
+     "stages": [
+      {
+       "label": "Uncut Support Gem (Level 4)",
+       "cost": [
+        [
+         "Uncut Support Gem (Level 4)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-support-excision",
+   "name": "Excision: cut a support gem and sell it",
+   "group": "Gem",
+   "category": "Support Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "source": "Reddit (26 Dec 2026), PoE Overlay prices",
+   "needs": [
+    "Uncut Support Gem (Level 3)"
+   ],
+   "summary": "Some buyers don't cut their own. Prices jump from day to day – cut a few at a time.",
+   "steps": [
+    "Check the cheapest listings first.",
+    "Cut an Uncut Support Gem (Level 3) into Excision.",
+    "List it just under the cheapest. Cut more when it sells."
+   ],
+   "sell": {
+    "type": "Excision",
+    "rarity": "any"
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "cut",
+     "name": "Cut it",
+     "stages": [
+      {
+       "label": "Uncut Support Gem (Level 3)",
+       "cost": [
+        [
+         "Uncut Support Gem (Level 3)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-support-inner-rage",
+   "name": "Inner Rage: cut a support gem and sell it",
+   "group": "Gem",
+   "category": "Support Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "source": "Reddit (26 Dec 2026), PoE Overlay prices",
+   "needs": [
+    "Uncut Support Gem (Level 5)"
+   ],
+   "summary": "Some buyers don't cut their own. Prices jump from day to day – cut a few at a time.",
+   "steps": [
+    "Check the cheapest listings first.",
+    "Cut an Uncut Support Gem (Level 5) into Inner Rage.",
+    "List it just under the cheapest. Cut more when it sells."
+   ],
+   "sell": {
+    "type": "Inner Rage",
+    "rarity": "any"
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "cut",
+     "name": "Cut it",
+     "stages": [
+      {
+       "label": "Uncut Support Gem (Level 5)",
+       "cost": [
+        [
+         "Uncut Support Gem (Level 5)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-support-defy-ii",
+   "name": "Defy II: cut a support gem and sell it",
+   "group": "Gem",
+   "category": "Support Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "source": "Reddit (26 Dec 2026), PoE Overlay prices",
+   "needs": [
+    "Uncut Support Gem (Level 5)"
+   ],
+   "summary": "Some buyers don't cut their own. Prices jump from day to day – cut a few at a time.",
+   "steps": [
+    "Check the cheapest listings first.",
+    "Cut an Uncut Support Gem (Level 5) into Defy II.",
+    "List it just under the cheapest. Cut more when it sells."
+   ],
+   "sell": {
+    "type": "Defy II",
+    "rarity": "any"
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "cut",
+     "name": "Cut it",
+     "stages": [
+      {
+       "label": "Uncut Support Gem (Level 5)",
+       "cost": [
+        [
+         "Uncut Support Gem (Level 5)",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-support-eternal-flame-ii",
+   "name": "Eternal Flame II: cut a support gem and sell it",
+   "group": "Gem",
+   "category": "Support Gem",
+   "tier": "$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "source": "Reddit (26 Dec 2026), PoE Overlay prices",
+   "needs": [
+    "Uncut Support Gem (Level 3)"
+   ],
+   "summary": "Some buyers don't cut their own. Prices jump from day to day – cut a few at a time.",
+   "steps": [
+    "Check the cheapest listings first.",
+    "Cut an Uncut Support Gem (Level 3) into Eternal Flame II.",
+    "List it just under the cheapest. Cut more when it sells."
+   ],
+   "sell": {
+    "type": "Eternal Flame II",
+    "rarity": "any"
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "cut",
+     "name": "Cut it",
+     "stages": [
+      {
+       "label": "Uncut Support Gem (Level 3)",
+       "cost": [
+        [
+         "Uncut Support Gem (Level 3)",
          1
         ]
        ],

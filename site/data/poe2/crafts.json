@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T09:30:00.058Z",
+ "generatedAt": "2026-12-27T20:38:00.518Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -2045,12 +2045,13 @@
     "700+ physical DPS (735+ with Astrid's Creativity)",
     "Three prefixes",
     "No +levels yet",
+    "Not fractured",
     "No crafted mod, or Astrid's Creativity",
     "A suffix you can lose"
    ],
    "summary": "Perfect Essence of Battle always gives +3 to Level of all Attack Skills. It removes a suffix, so no omen is needed.",
    "steps": [
-    "Buy a rare Greatsword with 700+ physical DPS and no +levels, uncorrupted.",
+    "Buy a rare Greatsword with 700+ physical DPS and no +levels, uncorrupted. Not fractured, so a Forgemark still works on it.",
     "Perfect Essence of Battle: a random suffix becomes +3 Attack Skills.",
     "Already a crafted mod? Socket Astrid's Creativity first: it allows one more, but stays in its socket (~5% less physical DPS).",
     "To be safe: fill an open suffix with an Exalted Orb first (~1 ex)."
@@ -2097,6 +2098,7 @@
       "trade": {
        "type": "Greatsword",
        "rarity": "rare",
+       "fractured": false,
        "pdps": 700,
        "notMods": [
         "explicit.stat_9187492",
@@ -2115,7 +2117,7 @@
         }
        ]
       },
-      "note": "Rare Greatsword, 700+ physical DPS, three prefixes, no +levels, no crafted mod (trade, 2nd cheapest)"
+      "note": "Rare Greatsword, 700+ physical DPS, three prefixes, no +levels, no crafted mod, not fractured (trade, 2nd cheapest)"
      },
      "stages": [
       {
@@ -2137,6 +2139,7 @@
       "trade": {
        "type": "Greatsword",
        "rarity": "rare",
+       "fractured": false,
        "pdps": 735,
        "notMods": [
         "explicit.stat_9187492",
@@ -2159,7 +2162,7 @@
         }
        ]
       },
-      "note": "Rare Greatsword, 735+ physical DPS, three prefixes, one crafted mod, no +levels (trade, 2nd cheapest)"
+      "note": "Rare Greatsword, 735+ physical DPS, three prefixes, one crafted mod, no +levels, not fractured (trade, 2nd cheapest)"
      },
      "stages": [
       {

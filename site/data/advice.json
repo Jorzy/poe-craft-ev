@@ -1,5 +1,5 @@
 {
-  "note": "General advice page (site/advice.html). Edit by hand: add an item to a section (= tab). game: poe1, poe2 or null (both). for (methods only): any, weapon, armour, jewellery, gem, tablet; the first one is the heading it is listed under. targets: {prefixes, suffixes}. link/linkText: usually the row on the Crafts page (./?game=poe2#craft=<id>). prices: poe.ninja names shown live. status: tested (owner did it), guide (from a guide, not tried), unverified (not checked in the current patch).",
+  "note": "General advice page (site/advice.html). Edit by hand: add an item to a section (= tab). game: poe1, poe2 or null (both). for (methods only): any, weapon, armour, jewellery, gem, tablet; the first one is the heading it is listed under. targets: {prefixes, suffixes}. link/linkText: usually the row on the Crafts page (./?game=poe2#craft=<id>). prices: poe.ninja names shown live. url: the guide or thread itself. status: tested (owner did it), guide (from a guide, not tried), unverified (not checked in the current patch).",
   "updated": "2026-12-28",
   "sections": [
     {
@@ -200,7 +200,7 @@
             "Uncut Skill Gem (Level 20)",
             "Vaal Orb"
           ],
-          "source": "Reddit guide (0.4/0.5) + the owner's tests (Dec 2026)",
+          "source": "Reddit guide (0.4/0.5) + the owner's tests (Dec 2026); Reddit: Low to not-so-high investment profit crafting (0.4)",
           "for": [
             "gem"
           ],
@@ -534,6 +534,448 @@
           "source": "Reddit: Crafting crash course (28 Dec 2026)",
           "link": "./?game=poe2#craft=p2-cc-body-evasion",
           "linkText": "Odds and live prices on the Crafts page"
+        },
+        {
+          "game": "poe2",
+          "status": "guide",
+          "for": [
+            "weapon"
+          ],
+          "title": "Endgame sword: +5 melee skills and high physical",
+          "targets": {
+            "prefixes": "flat physical, % physical, % physical + accuracy",
+            "suffixes": "+5 melee skills, then anything useful"
+          },
+          "steps": [
+            "Magic two-handed sword, item level 82, +5 to Level of all Melee Skills. Annul the prefix if it has one.",
+            "Greater Essence of Abrasion (flat physical).",
+            "Ancient Jawbone + Omen of Sinistral Necromancy on a prefix. Don't reveal it yet.",
+            "Greater Exalted Orbs until it is full.",
+            "Sanguine Iron on the mods you don't want, then the Reforging Bench.",
+            "Reveal the desecrated mod last: take % physical."
+          ],
+          "text": "Pure luck on % physical. The author spent 100+ div on Omens of Light for more tries, so decide when to stop. +4 is the most on one-handed swords.",
+          "prices": [
+            "Greater Essence of Abrasion",
+            "Ancient Jawbone",
+            "Omen of Sinistral Necromancy",
+            "Greater Exalted Orb",
+            "Sanguine Iron",
+            "Omen of Light"
+          ],
+          "source": "Reddit: One sword done, one to go! (16 Dec 2026)",
+          "url": "https://www.reddit.com/r/PathOfExile2/comments/1ymfkch/one_sword_done_one_to_go/"
+        },
+        {
+          "game": "poe2",
+          "status": "unverified",
+          "for": [
+            "weapon"
+          ],
+          "title": "Greatsword: Forgemark for the third physical prefix",
+          "steps": [
+            "Rare Greatsword with 600+ physical DPS, no flat physical, not fractured.",
+            "Open prefix: Greater Exalted Orb + Omen of Sinistral Exaltation first (flat physical ~15%).",
+            "Sanguine Iron on the bad prefix, then the Reforging Bench (~15%). One try per sword."
+          ],
+          "text": "Often cheaper to buy the finished sword: compare on the Crafts page first.",
+          "prices": [
+            "Sanguine Iron",
+            "Greater Exalted Orb",
+            "Omen of Sinistral Exaltation"
+          ],
+          "source": "The owner's idea (27 Dec 2026)",
+          "link": "./?game=poe2#craft=p2-sword-third-phys-open",
+          "linkText": "Odds and live prices on the Crafts page"
+        },
+        {
+          "game": "poe2",
+          "status": "unverified",
+          "for": [
+            "weapon"
+          ],
+          "title": "Greatsword: +3 attack skills with a Perfect Essence",
+          "steps": [
+            "Rare Greatsword with 700+ physical DPS, no +levels and no crafted mod.",
+            "Perfect Essence of Battle: a random suffix becomes +3 to Level of all Attack Skills. No omen needed."
+          ],
+          "text": "Already has a crafted mod: socket Astrid's Creativity first.",
+          "prices": [
+            "Perfect Essence of Battle",
+            "Astrid's Creativity"
+          ],
+          "source": "The owner's idea (27 Dec 2026), poe2db",
+          "link": "./?game=poe2#craft=p2-sword-attack-levels",
+          "linkText": "Odds and live prices on the Crafts page"
+        },
+        {
+          "game": "poe2",
+          "status": "guide",
+          "for": [
+            "weapon"
+          ],
+          "title": "Physical dagger: essence, desecrate and a Bloodvial",
+          "targets": {
+            "prefixes": "% physical, flat physical, % physical + accuracy",
+            "suffixes": "attack speed, a Bloodforged mod"
+          },
+          "steps": [
+            "Magic Plate Piercer with 120%+ increased physical and any suffix.",
+            "Greater Essence of Abrasion.",
+            "Preserved Jawbone + Omen of Dextral Necromancy: look for attack speed.",
+            "Miss: Bloodvial of Komaki on that suffix, desecrate again. Already Bloodmarked: Sanguine Iron on the miss instead.",
+            "Suffixes full: Greater or Perfect Exalted Orb for the last prefix. Bad prefix: Sanguine Iron on it.",
+            "Reforging Bench, 20% quality, Greater Iron Rune."
+          ],
+          "text": "The guide ended at 552 physical DPS, on the lucky side. Check finished daggers on trade first.",
+          "prices": [
+            "Greater Essence of Abrasion",
+            "Preserved Jawbone",
+            "Omen of Dextral Necromancy",
+            "Bloodvial of Komaki",
+            "Sanguine Iron",
+            "Greater Exalted Orb"
+          ],
+          "source": "Lolcohol: Mid-Tier Dagger Crafting Guide (21 Dec 2026)",
+          "url": "https://mobalytics.gg/poe-2/profile/lolcohol/guides/mid-tier-dagger-crafting-guide"
+        },
+        {
+          "game": "poe2",
+          "status": "guide",
+          "for": [
+            "weapon"
+          ],
+          "title": "Caster staff: +4 spells, more damage and cast speed",
+          "targets": {
+            "prefixes": "+4 all spell skills, more spell damage, damage as extra element",
+            "suffixes": "cast speed + extra cold (alloy), then anything useful"
+          },
+          "steps": [
+            "Magic staff with +4 to Level of all Spell Skills. No suffix: Perfect Orb of Augmentation.",
+            "Greater Essence of Sorcery (67–76% more spell damage).",
+            "Perfect Exalted Orb with Omens of Dextral and Greater Exaltation: fills the suffixes.",
+            "Astrid's Creativity in a socket, then a Transcendent Alloy (39–47% cast speed + extra cold). All three suffixes must be full, or you can lose a prefix.",
+            "Preserved Jawbone in the last prefix: damage as extra fire, cold or lightning.",
+            "Optional: Sanguine Iron on a bad suffix, then the Reforging Bench."
+          ],
+          "text": "Readers paid 20+ div; one priced theirs at 75. The mirror version starts from fractured T1 more spell damage and Chaos Orbs until +4: about 1 in 1,700–2,100.",
+          "prices": [
+            "Greater Essence of Sorcery",
+            "Perfect Exalted Orb",
+            "Omen of Dextral Exaltation",
+            "Omen of Greater Exaltation",
+            "Astrid's Creativity",
+            "Transcendent Alloy",
+            "Preserved Jawbone"
+          ],
+          "source": "animeprincess: Caster Staff Crafting Guide (17 Dec 2026)",
+          "url": "https://mobalytics.gg/poe-2/guides/caster-staff-crafting-guide"
+        },
+        {
+          "game": "poe2",
+          "status": "guide",
+          "for": [
+            "weapon"
+          ],
+          "title": "Budget physical spell wand: Chaos for levels, then a Bloodvial",
+          "steps": [
+            "Buy many exceptional bone wands and fill each to four mods.",
+            "One Chaos Orb each, again and again, until T1 physical spell levels.",
+            "Bloodvial of Komaki on a suffix, then the Reforging Bench."
+          ],
+          "text": "On wands most Bloodvial results are Physical Spells Bleed, which is what this one wants.",
+          "prices": [
+            "Chaos Orb",
+            "Exalted Orb",
+            "Bloodvial of Komaki"
+          ],
+          "source": "Reddit: Completed my Exsanguinate Wand on a budget (28 Dec 2026), only the summary read",
+          "link": "./?game=poe2#craft=p2-blood-wand-physical-spells-bleed",
+          "linkText": "Bloodforged wand on the Crafts page"
+        },
+        {
+          "game": "poe2",
+          "status": "guide",
+          "for": [
+            "armour"
+          ],
+          "title": "Fill up nearly finished armour",
+          "steps": [
+            "Search rares that lack one or two mods. Boots: 30%+ speed, 75+ total resistance, an open suffix. Body: high armour, evasion or energy shield, open suffixes.",
+            "Preserved Rib + Omen of Dextral Necromancy: a resistance, or armour-to-elemental on armour bases.",
+            "Exalt open prefixes when the item is worth it.",
+            "Rune: Iron on pure bases with high defence, a resistance rune on hybrids. Price check."
+          ],
+          "text": "Works for boots, gloves, helmets and bodies. Buy without runes, they raise the price. The video skips rings and amulets: prices swing too much. Another player's ~300 div day also started with exalting open prefixes.",
+          "prices": [
+            "Preserved Rib",
+            "Omen of Dextral Necromancy",
+            "Exalted Orb",
+            "Greater Exalted Orb",
+            "Greater Iron Rune"
+          ],
+          "source": "Daviddav: Crafting for Profit (18 Dec 2026); Reddit: Insane day of sales (26 Dec)",
+          "url": "https://www.youtube.com/watch?v=qcHPlPUTYik"
+        },
+        {
+          "game": "poe2",
+          "status": "guide",
+          "for": [
+            "armour"
+          ],
+          "title": "+2 projectile gloves: fracture, then Chaos",
+          "targets": {
+            "prefixes": "Spark: energy shield. Bow: flat cold/lightning",
+            "suffixes": "+2 projectile skills, crit chance, attack or cast speed, resistances"
+          },
+          "steps": [
+            "Two-socket gloves, item level 75+ (65 is the minimum). Socket Kolr's Hunt: it unlocks the projectile mods.",
+            "Perfect Transmutation, Augmentation and Regal, Exalt to four mods, then Chaos Orbs until +2 projectile skills.",
+            "Fracturing Orb: 1 in 4. Or buy the +2 already fractured.",
+            "Chaos Orbs until the other mods are good. Price check good misses.",
+            "Exalt the rest, but keep one slot for an Ancient Rib + Omen of Abyssal Echoes.",
+            "Spark: Swift Alloy + Omen of Dextral Crystallisation forces cast speed."
+          ],
+          "text": "A reader bought gloves with the prefixes done for ~8 div and paid ~33 in all.",
+          "prices": [
+            "Kolr's Hunt",
+            "Fracturing Orb",
+            "Chaos Orb",
+            "Perfect Exalted Orb",
+            "Ancient Rib",
+            "Omen of Abyssal Echoes",
+            "Swift Alloy"
+          ],
+          "source": "animeprincess: +2 Projectile Gloves (21 Dec 2026)",
+          "url": "https://mobalytics.gg/poe-2/guides/2-projectile-gloves-crafting-guide-spark-ice-shot-and-lightning-arrow"
+        },
+        {
+          "game": "poe2",
+          "status": "guide",
+          "for": [
+            "armour"
+          ],
+          "title": "Energy shield body with spirit and Heart of Ice",
+          "targets": {
+            "prefixes": "spirit, % energy shield, flat energy shield",
+            "suffixes": "Heart of Ice (Bloodforged), resistances"
+          },
+          "steps": [
+            "Several magic Vile Robes with spirit, item level 75+. Cheaper: white ones, Transmute + Augment for spirit.",
+            "Greater Essence of Enhancement (68–79% energy shield).",
+            "Greater Exalted Orb with Omens of Greater and Dextral Exaltation: fills the suffixes.",
+            "Bloodvial of Eldra on the worst suffix, then the Reforging Bench. Miss: next robe.",
+            "Hit: Ancient Rib + Omen of Abyssal Echoes for flat energy shield.",
+            "20% quality and two Iron Runes. Don't runeforge it: that removes the skill."
+          ],
+          "text": "Heart of Ice is rare: readers report 0 of 25 and 0 of 8. Save the Rib for a hit.",
+          "prices": [
+            "Greater Essence of Enhancement",
+            "Greater Exalted Orb",
+            "Bloodvial of Eldra",
+            "Ancient Rib",
+            "Omen of Abyssal Echoes"
+          ],
+          "source": "animeprincess: Heart of Ice Crafting Guide (22 Dec 2026)",
+          "url": "https://mobalytics.gg/poe-2/guides/cold-spellcaster-es-body-armour-heart-of-ice-crafting-guide",
+          "link": "./?game=poe2#craft=p2-blood-body-armour-heart-of-ice",
+          "linkText": "Odds and live prices on the Crafts page"
+        },
+        {
+          "game": "poe2",
+          "status": "guide",
+          "for": [
+            "armour",
+            "jewellery"
+          ],
+          "title": "Bloodvial on a bad suffix: boots, belts and rings",
+          "steps": [
+            "Magic or rare item, item level 65+, with a suffix you can lose.",
+            "Bloodvial of Eldra for armour, Rithva for rings and amulets, Sevira for belts and amulets. Then the Reforging Bench."
+          ],
+          "text": "Boots: Immune to Chill, Cannot be Frozen or Decompose. Belts: ~50 tries were nearly all Purity of Fire/Ice; a Mageblood Legacy is very rare. Rings: 45 tries gave 0 reservation efficiency.",
+          "prices": [
+            "Bloodvial of Eldra",
+            "Bloodvial of Rithva",
+            "Bloodvial of Sevira"
+          ],
+          "source": "Reddit, five threads (16–21 Dec 2026)",
+          "link": "./?game=poe2#fractured",
+          "linkText": "Every Bloodforged mod: Fractured Bases tab"
+        },
+        {
+          "game": "poe2",
+          "status": "guide",
+          "for": [
+            "jewellery"
+          ],
+          "title": "Minion rings and belts",
+          "steps": [
+            "Ring: rare with an open prefix. Omen of the Liege + Omen of Sinistral Necromancy + Preserved Collarbone: almost always the minion damage mod.",
+            "Belt: grow it in the Genesis Tree from belt Wombgifts. Take the nodes for minion mods (two of them) and one special node only.",
+            "Best belt results: minion splash, reservation efficiency, +levels of minion skills (very rare)."
+          ],
+          "text": "Run Breach tablets for the Wombgifts.",
+          "prices": [
+            "Preserved Collarbone",
+            "Omen of the Liege",
+            "Omen of Sinistral Necromancy"
+          ],
+          "source": "GhazzyTV: Why BREACH is OP for Minion Crafting (15 Dec 2026)",
+          "url": "https://www.youtube.com/watch?v=KUCjr02v9jI"
+        },
+        {
+          "game": "poe2",
+          "status": "unverified",
+          "for": [
+            "jewellery"
+          ],
+          "title": "Jewels with Omen of Putrefaction",
+          "steps": [
+            "Cheap Emerald or Sapphire, normal or Time-Lost.",
+            "Omen of Putrefaction and desecrate: all mods are replaced and the jewel is corrupted.",
+            "Emerald: attack, projectile, elemental damage, crit. Sapphire: spell damage, energy shield, cast speed, crit."
+          ],
+          "text": "Needs about four wanted mods to sell. Jewels are cheaper this league, so test a few first.",
+          "prices": [
+            "Omen of Putrefaction",
+            "Preserved Cranium",
+            "Omen of Abyssal Echoes"
+          ],
+          "source": "Reddit: Low to not-so-high investment profit crafting (0.4) + Jewel crafting thread (14 Dec 2026)"
+        },
+        {
+          "game": "poe2",
+          "status": "unverified",
+          "for": [
+            "gem"
+          ],
+          "title": "Ready-made level 19 gems with 5 sockets",
+          "steps": [
+            "Cut a level 19 uncut gem into a popular skill.",
+            "20% quality and a Perfect Jeweller's Orb (5 sockets).",
+            "List it just under the cheapest. Make another when it sells."
+          ],
+          "text": "For buyers who don't want to do it themselves. No luck needed.",
+          "prices": [
+            "Uncut Skill Gem (Level 19)",
+            "Perfect Jeweller's Orb",
+            "Gemcutter's Prism"
+          ],
+          "source": "The owner's idea (27 Dec 2026)",
+          "link": "./?game=poe2#gems",
+          "linkText": "Gems tab"
+        },
+        {
+          "game": "poe2",
+          "status": "unverified",
+          "for": [
+            "tablet"
+          ],
+          "title": "Chance for unique tablets",
+          "steps": [
+            "White tablet, Omen of the Ancients active.",
+            "Orb of Chance: always a unique tablet, a random one."
+          ],
+          "text": "The Chance tab compares the cost per try with what each unique sells for.",
+          "prices": [
+            "Orb of Chance",
+            "Omen of the Ancients"
+          ],
+          "source": "The owner's idea (27 Dec 2026)",
+          "link": "./?game=poe2#chance",
+          "linkText": "Chance tab"
+        },
+        {
+          "game": "poe2",
+          "status": "unverified",
+          "for": [
+            "tablet"
+          ],
+          "title": "Waystones with high rarity",
+          "steps": [
+            "Tier 15+ waystone with five mods and high item rarity.",
+            "Desecrate the last mod: take rarity, rare monsters or the Abyss overrun mod.",
+            "Vaal Orb. Bricked: use it yourself."
+          ],
+          "text": "Method from 0.4: check what such waystones sell for now before you make more than one.",
+          "prices": [
+            "Vaal Orb"
+          ],
+          "source": "Reddit: Low to not-so-high investment profit crafting (0.4)"
+        }
+      ]
+    },
+    {
+      "id": "farming",
+      "title": "Farming",
+      "items": [
+        {
+          "game": "poe2",
+          "status": "guide",
+          "title": "New in maps: fortress first",
+          "steps": [
+            "Do the fortress questline on the Atlas; its maps seem to drop more currency.",
+            "Take the tablet and waystone nodes early, then the first +1 tablet mod.",
+            "Clear a corrupted tower area for Doryani (+1 revive).",
+            "Then pick one mechanic and its Atlas tree."
+          ],
+          "source": "Reddit: Just hit maps (15 Dec 2026); poe2wiki SSF guide"
+        },
+        {
+          "game": "poe2",
+          "status": "guide",
+          "title": "Expedition: cheap to start, can be scaled",
+          "steps": [
+            "Start: normal maps with Expedition and little investment.",
+            "Scale up: four Expedition Tablets with an extra Verisium Remnant in one city map with 200% delirium."
+          ],
+          "text": "A thread found the cheap version beats expensive Abyss, Breach and Ritual setups. Price the tablets in the Tablet guide.",
+          "link": "tablets.html?game=poe2",
+          "linkText": "Tablet guide",
+          "source": "Reddit (16 and 24 Dec 2026)"
+        },
+        {
+          "game": "poe2",
+          "status": "guide",
+          "title": "Delirium + Abyss",
+          "steps": [
+            "Never turn back in a map.",
+            "Big budget: three Delirium tablets with a chance for uniques. The Omniphobia and Kosis bosses drop 15+ shards and sometimes expensive emotions.",
+            "Cheap version: roll your own tablets (monster effectiveness, Abyss, Delirium) and rush across the Atlas."
+          ],
+          "source": "Reddit: Deli Abyss Currency Farm Strat (20 Dec 2026); YouTube: Juiced Atlas rushing (20 Dec)",
+          "url": "https://www.youtube.com/watch?v=w0Pw2ftZ3N0"
+        },
+        {
+          "game": "poe2",
+          "status": "guide",
+          "title": "Lazy farm: magic maps and Abysses",
+          "text": "Magic tier 15 maps. Look for Abysses with 6+ remnants, reroll small ones, open every currency chest.",
+          "source": "Reddit: Lazy farming strats (20 Dec 2026)"
+        },
+        {
+          "game": "poe2",
+          "status": "unverified",
+          "title": "Expedition Logbooks",
+          "text": "Aim the explosives at splinter markers first, then currency chests. Logbooks with extra treasure markers or doubled chests cost more. From 0.4.",
+          "source": "Reddit: Low to not-so-high investment profit crafting (0.4)"
+        },
+        {
+          "game": "poe2",
+          "title": "Where the crafting materials come from",
+          "status": "guide",
+          "steps": [
+            "Fracturing Orbs: cleansed maps and summoning circles (tablets with extra summoning circles help).",
+            "Omens (Greater Exaltation, Dextral Exaltation, Whittling…): Ritual.",
+            "Preserved bones: Abyss. Fluxes, Alloys, Greater Exalted Orbs, exceptional bases: Expedition.",
+            "Vaal Orbs, Ancient Infusers, double corruption: Temple. Chaos Orbs: Trial of Chaos.",
+            "Biomes: swamp for chaos/exalts, desert for regals/alchs, grass for perfect currency, mountain for tablets/runes.",
+            "Mirror Lake (unique map): amulets and rings with -1 prefix / +1 suffix.",
+            "Gold: gamble for +3 amulets at Ange."
+          ],
+          "text": "Useful for knowing what will get cheaper as more players farm it – and what to farm yourself when a craft needs a lot of one thing.",
+          "source": "poe2wiki Solo Self Found Guide (16 Dec 2026)"
         }
       ]
     },
@@ -651,27 +1093,32 @@
           "source": "the owner (Dec 2026)"
         },
         {
-          "game": "poe2",
-          "title": "Where the crafting materials come from",
-          "status": "guide",
-          "steps": [
-            "Fracturing Orbs: cleansed maps and summoning circles (tablets with extra summoning circles help).",
-            "Omens (Greater Exaltation, Dextral Exaltation, Whittling…): Ritual.",
-            "Preserved bones: Abyss. Fluxes, Alloys, Greater Exalted Orbs, exceptional bases: Expedition.",
-            "Vaal Orbs, Ancient Infusers, double corruption: Temple. Chaos Orbs: Trial of Chaos.",
-            "Biomes: swamp for chaos/exalts, desert for regals/alchs, grass for perfect currency, mountain for tablets/runes.",
-            "Mirror Lake (unique map): amulets and rings with -1 prefix / +1 suffix.",
-            "Gold: gamble for +3 amulets at Ange."
-          ],
-          "text": "Useful for knowing what will get cheaper as more players farm it – and what to farm yourself when a craft needs a lot of one thing.",
-          "source": "poe2wiki Solo Self Found Guide (16 Dec 2026)"
-        },
-        {
           "game": "poe1",
           "title": "The recombinator is heavily nerfed",
           "status": "tested",
           "text": "Results that used to hit about 22% of the time now hit about 5% – roughly a quarter of the old odds. Recombinator methods from earlier leagues and old guides need their odds redone before you spend on them; most of them no longer pay.",
           "source": "the owner (Dec 2026)"
+        },
+        {
+          "game": "poe2",
+          "status": "tested",
+          "title": "Keep savings in Divines",
+          "text": "1 div was 121 ex on 14 Dec and 345 on 28 Dec. Hold Exalted Orbs only for what you are about to buy. Listings in Chaos tend to sell faster and are easier to lower.",
+          "source": "poe.ninja history on this site; Reddit (14 and 16 Dec 2026); Daviddav"
+        },
+        {
+          "game": "poe2",
+          "status": "guide",
+          "title": "Gold runs out when you trade a lot",
+          "text": "A unique costs about 4–5k gold to buy, a currency trade about 2k. Pick up rares and small items that vendor well while mapping, and sell them to a vendor.",
+          "source": "Reddit (14–15 Dec 2026)"
+        },
+        {
+          "game": "poe2",
+          "status": "guide",
+          "title": "Check the trade window before you accept",
+          "text": "A video shows sellers changing the price during the trade.",
+          "source": "Reddit (15 Dec 2026)"
         }
       ]
     }

@@ -49,7 +49,7 @@
           <button type="button" data-game="poe2" aria-pressed="false">PoE 2</button>
         </div>
       </div>
-      <p class="sub">Crafting methods by item, selling, and good things to know.</p>
+      <p class="sub">Crafting methods by item, farming, selling, and good things to know.</p>
       <nav class="navlinks" aria-label="Pages">
         <a id="navCrafts" class="navbtn" href="./" title="Expected cost, risk and profit per craft">📋 Crafts</a>
         <a id="navScout" class="navbtn" href="scout.html" title="New videos and Reddit posts about money making and crafting, found every night">🔭 Scout: new ideas</a>
@@ -74,8 +74,8 @@
     let GAME = (new URLSearchParams(location.search).get("game") || localStorage.getItem(GAME_KEY)) === "poe2" ? "poe2" : "poe1";
     let DATA = null;
     // one tab per section; the methods tab is also split by item (28 Dec 2026, the owner: too much to find anything)
-    const TABS = [["methods", "🛠️", "Crafting methods"], ["selling", "💰", "Selling"], ["lessons", "💡", "Good to know"]];
-    const ITEMS = [["any", "Any item"], ["weapon", "Weapons"], ["armour", "Armour"], ["jewellery", "Jewellery"], ["gem", "Gems"], ["tablet", "Tablets"]];
+    const TABS = [["methods", "🛠️", "Crafting methods"], ["farming", "🗺️", "Farming"], ["selling", "💰", "Selling"], ["lessons", "💡", "Good to know"]];
+    const ITEMS = [["any", "Any item"], ["weapon", "Weapons"], ["armour", "Armour"], ["jewellery", "Jewellery & jewels"], ["gem", "Gems"], ["tablet", "Tablets & maps"]];
     const tabFromUrl = () => TABS.find(([id]) => id === location.hash.slice(1))?.[0] || "methods";
     let TAB = tabFromUrl(), ITEM = "all";
     const OPEN = new Set(); // titles of opened cards, kept when the list is drawn again
@@ -105,7 +105,7 @@
           ${x.text ? `<p>${esc(x.text)}</p>` : ""}
           ${x.link ? `<p><a href="${esc(x.link)}">${esc(x.linkText || "Open")} →</a></p>` : ""}
           ${priceLine(x.prices)}
-          ${x.source ? `<div class="meta">Source: ${esc(x.source)}</div>` : ""}
+          ${x.source ? `<div class="meta">Source: ${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)} ↗</a>` : esc(x.source)}</div>` : ""}
         </div>
       </details>`;
     const syncToggle = () => {
@@ -115,7 +115,10 @@
     };
     function render() {
       if (!DATA) return;
-      $("tabs").innerHTML = TABS.map(([id, icon, name]) => `<button type="button" role="tab" data-tab="${id}" aria-selected="${id === TAB}">${icon} ${name} <span class="n">${itemsOf(id).length}</span></button>`).join("");
+      // a tab with nothing for this game is left out (PoE 1 has no farming yet)
+      const tabs = TABS.filter(([id]) => DATA.sections.find((s) => s.id === id)?.items.some((x) => !x.game || x.game === GAME));
+      if (!tabs.some(([id]) => id === TAB)) TAB = "methods";
+      $("tabs").innerHTML = tabs.map(([id, icon, name]) => `<button type="button" role="tab" data-tab="${id}" aria-selected="${id === TAB}">${icon} ${name} <span class="n">${itemsOf(id).length}</span></button>`).join("");
       const items = itemsOf(TAB), methods = TAB === "methods";
       const has = (k) => items.filter((x) => x.for?.includes(k));
       $("chips").hidden = !methods;

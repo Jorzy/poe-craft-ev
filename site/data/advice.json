@@ -283,11 +283,11 @@
         },
         {
           "game": "poe2",
-          "title": "+2 skill amulet from a +1 base: item level 32–35 and Sanguar Oil",
+          "title": "+2 skill amulet from a +1 base: item level 33–35 and Sanguar Oil",
           "status": "tested",
           "steps": [
-            "Buy a magic amulet with +1 spell, melee or projectile skills, item level 32–35 (33+ makes spirit easier). Or gamble for one (1 in 50–100 at the act 2 vendor).",
-            "Greater Essence of the Body (life) for melee and projectile, of the Mind (mana) for spell. Not Opulence.",
+            "Buy a magic amulet with +1 spell, melee, projectile or minion skills, item level 33–35 (33 is needed for 38–42 spirit). Or gamble for one (1 in 50–100 at the act 2 vendor).",
+            "Greater Essence of the Body (life) for melee, projectile and minion, of the Mind (mana) for spell. Not Opulence.",
             "Gnawed Collarbone and Exalted Orbs until it is full.",
             "Sanguar Oil on every good mod. No spirit yet: leave one bad prefix without Oil.",
             "Reforging Bench: the oiled mods go up a tier and are fractured. +1 becomes +2, 100–119 life becomes 120–139.",
@@ -307,10 +307,10 @@
           ],
           "targets": {
             "prefixes": "spirit, life or mana",
-            "suffixes": "+2 spell, melee or projectile skills, resistances"
+            "suffixes": "+2 spell, melee, projectile or minion skills, resistances"
           },
           "link": "./?game=poe2#craft=p2-oil-amulet-melee",
-          "linkText": "Melee, projectile and spell on the Crafts page"
+          "linkText": "Melee, projectile, minion and spell on the Crafts page"
         },
         {
           "game": "poe2",

@@ -151,8 +151,7 @@ export const crafts = [
 // ---------------- +2 skill amulets from a low-level base (Sanguar Oil) ----------------
 // The owner's best seller besides fractures (28 Dec 2026; the route is from r/Poe2BudgetCraftGuide). Sanguar Oil raises a
 // mod one tier at the bench and fractures it, on amulets up to item level 35 (poe2db): +1 levels → +2, the Greater
-// Essence's 100–119 life → 120–139, 90–104 mana → 105–124. Item level 33 is where the 38–42 spirit tier starts; the owner
-// also buys 32 (28 Dec: 33–35 alone gave 2, 3, 5 div for melee, he saw 1, 1, 2, 2, 3).
+// Essence's 100–119 life → 120–139, 90–104 mana → 105–124. Item level 33 is where the 38–42 spirit tier starts, so not lower (the owner).
 // Priced on what every finished one has (the owner: levels, 120+ life, 34+ spirit; mana for spell). His sold for 23 div
 // (+2 melee, 42 spirit, 26% armour, 5% life, 13% crit) and 6 div (+2 projectile, 137 life, 34 spirit, 19% fire).
 // Spirit: with the other five mods fractured only one prefix is loose. Craft of Exile weights at level 35: a Chaos Orb gives
@@ -163,16 +162,16 @@ function oilAmulets() {
     const LV = `# to Level of all ${kind} Skills`;
     return {
       id: `p2-oil-amulet-${kind.toLowerCase()}`, name: `Amulet: +2 ${kind}, ${min}+ ${short}, 34+ spirit (Sanguar Oil)`, category: "Amulet", group: "Gear", tier: "$$", phases: ["v1", "mid", "late"],
-      needs: [`Magic amulet, +1 ${kind} Skills`, "Item level 32–35"],
+      needs: [`Magic amulet, +1 ${kind} Skills`, "Item level 33–35"],
       source: "The owner's method (28 Dec 2026); r/Poe2BudgetCraftGuide",
       summary: "The price only counts the levels, spirit and " + short + " that every finished one has. Good extra mods sell for much more: the owner got 23 and 6 div.",
       steps: [
-        `Buy a magic amulet with +1 to Level of all ${kind} Skills, item level 32–35.`,
+        `Buy a magic amulet with +1 to Level of all ${kind} Skills, item level 33–35.`,
         `${essence} (${given} ${short}).`,
         "Gnawed Collarbone and Exalted Orbs until it is full.",
         "Sanguar Oil on everything except one bad prefix. Spirit already there: oil it too.",
         `Reforging Bench: +1 becomes +2, ${short} becomes ${min}+, and the oiled mods are fractured.`,
-        "No spirit yet: Chaos Orb, then Gnawed Collarbone, until 34+ (about 7 rounds, 10 at item level 32).",
+        "No spirit yet: Chaos Orb, then Gnawed Collarbone, until 34+ (about 7 rounds).",
       ],
       sell: { category: "accessory.amulet", rarity: "rare", counts: [
         { min: 1, mods: [{ text: LV, min: 2, max: 2, kinds: both }] },
@@ -182,7 +181,7 @@ function oilAmulets() {
       sellLow: true,
       methods: [{
         id: "oil", name: "Essence, fill, Sanguar Oil",
-        base: { trade: { category: "accessory.amulet", rarity: "magic", ilvl: [32, 35], mods: [{ text: LV, min: 1 }] }, note: `Magic amulet, ilvl 32–35, +1 ${kind}` },
+        base: { trade: { category: "accessory.amulet", rarity: "magic", ilvl: [33, 35], mods: [{ text: LV, min: 1 }] }, note: `Magic amulet, ilvl 33–35, +1 ${kind}` },
         stages: [
           { label: essence, cost: [[essence, 1]], chance: 1 },
           { label: "Fill the last three or four mods", cost: [["Gnawed Collarbone", 2], ["Exalted Orb", 2]], chance: 1, est: true },
@@ -194,7 +193,7 @@ function oilAmulets() {
   };
   const LIFE = ["# to maximum Life", "life", 120, "Greater Essence of the Body", "100–119"];
   return [
-    row(["Melee", ...LIFE]), row(["Projectile", ...LIFE]),
+    row(["Melee", ...LIFE]), row(["Projectile", ...LIFE]), row(["Minion", ...LIFE]),
     // spell builds stack mana / energy shield, so the owner uses the mana essence there
     row(["Spell", "# to maximum Mana", "mana", 105, "Greater Essence of the Mind", "90–104"]),
   ];

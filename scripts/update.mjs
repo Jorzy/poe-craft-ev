@@ -29,7 +29,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { roughProfits, heat, overdue, TARGET_HOURS, setTargetScale, targetScale } from "./priority.mjs";
+import { buyPrice, roughProfits, heat, overdue, TARGET_HOURS, setTargetScale, targetScale } from "./priority.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GAME = process.env.GAME === "poe2" ? "poe2" : "poe1";
@@ -402,7 +402,7 @@ async function tradeCurrencyMap(chaosOf) {
 // Sell price: what a seller can expect, so a low listed price rather than the median. With few
 // listings the median is set by a couple of hopeful asks (7 listed from 3 to 300 div gave a "sell price"
 // of 220 div). 8+ listings: the lower quartile; fewer: the 2nd cheapest (the cheapest is often a fixer).
-// Base price ("low"): 2nd cheapest – the search also matches finished items on that base.
+// "low": 2nd cheapest – the search also matches finished items on that base. Bases to buy ignore the age: buyPrice in priority.mjs.
 // The page repeats this logic (site/app.js, listingStats) so the age limit can be changed there.
 export const sellFrom = (v) => (v.length >= 8 ? v[Math.floor(v.length / 4)] : v.length >= 3 ? v[1] : v[0]);
 export function listingStats(vals, indexed, maxAgeDays = MAX_LISTING_AGE_DAYS, now = Date.now()) {
@@ -808,7 +808,7 @@ async function writeHistory({ league, now, divine, prices, bases, entries, craft
     divine,
     prices: Object.fromEntries([...items].filter((n) => prices[n]).map((n) => [n, prices[n].c])),
     bases: Object.fromEntries(Object.entries(bases).filter(([, v]) => v).map(([k, v]) => [k, v.c])),
-    trade: Object.fromEntries(Object.entries(entries).filter(([, e]) => e.chaos != null || e.low != null).map(([k, e]) => [k, [e.chaos, e.low]])),
+    trade: Object.fromEntries(Object.entries(entries).filter(([, e]) => e.chaos != null || e.low != null).map(([k, e]) => [k, buyPrice(e) === e.low ? [e.chaos, e.low] : [e.chaos, e.low, buyPrice(e)]])),
   };
   const kept = days.filter((d) => d.date !== snap.date).concat(snap).slice(-HISTORY_DAYS);
   await writeFile(file, JSON.stringify({ league, days: kept }));

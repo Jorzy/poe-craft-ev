@@ -48,6 +48,13 @@ export function loneLow(vals, indexed, at) {
 // 2026: the cheapest crossbow of any kind is 0.04 div, but the ones that sell are Siege Crossbows and those cost 2 div).
 // The type most of the fractured listings have; its cheapest listing and its 2nd cheapest base. No such base among the
 // cheapest we saw: it costs at least as much as the dearest of them (atLeast). Same rule as site/app.js.
+// What a base costs to buy: the 2nd cheapest listing whatever its age – with instant buyout an old listing can be
+// bought like a new one (the owner, 28 Dec 2026). The age limit is only for what finished items sell for.
+export function buyPrice(e) {
+  const v = e?.vals;
+  return v?.length ? (v.length >= 3 ? v[1] : v[0]) : e?.low ?? null;
+}
+
 export function mainBase(sell, base) {
   if (!sell?.types?.length || sell.types.length !== sell.vals?.length) return null;
   const n = {};
@@ -89,7 +96,7 @@ export function roughProfits({ skipLone = false, crafts, recipes = {}, fallbackP
     if (nk) return bases[nk]?.c ?? null;
     if (b.trade) {
       const be = entries[roleKey(craft.id, `base:${m.id}`)], main = craft.group === "Fractured" ? mainBase(entries[roleKey(craft.id, "sell")], be) : null;
-      const bought = main && be?.types ? main.base : be?.low ?? null;
+      const bought = main && be?.types ? main.base : buyPrice(be);
       // a base you can fracture yourself: the cheaper of the two (same rule as the page)
       const self = b.fracturedFrom != null ? selfCost[b.fracturedFrom] ?? null : null;
       return self != null && (bought == null || self < bought) ? self : bought;

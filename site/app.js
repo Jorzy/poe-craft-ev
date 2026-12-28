@@ -149,6 +149,8 @@ function entryVals(e) {
 const MIN_FRESH = 3;
 // Sell price: a low listed price, not the median – see sellFrom in scripts/update.mjs
 const sellFrom = (v) => (v.length >= 8 ? v[Math.floor(v.length / 4)] : v.length >= 3 ? v[1] : v[0]);
+// A base costs its 2nd cheapest listing whatever its age: instant buyout (buyPrice in scripts/priority.mjs)
+const buyFrom = (v) => (v.length >= 3 ? v[1] : v[0]);
 const ageDays = (iso) => (iso ? (Date.now() - Date.parse(iso)) / 864e5 : null);
 function listingStats(vals, indexed, maxAge) {
   const hasAge = maxAge > 0 && indexed?.length === vals.length;
@@ -179,12 +181,13 @@ function liveContext() {
     trade[key] = st
       ? { sell: st.sell, low: st.low, min: st.min, entry: e, vals, fresh: st.fresh, usedFresh: st.usedFresh, fetched: vals.length }
       : { sell: e.chaos, low: e.low ?? (vals.length >= 3 ? vals[1] : vals[0] ?? e.chaos), min: vals[0] ?? e.low ?? e.chaos, entry: e, vals };
+    trade[key].buy = vals.length ? buyFrom(vals) : trade[key].low;
     trade[key].sales = salesStats(e);
   }
   return { prices: Object.fromEntries(Object.entries(DATA.prices.prices).map(([k, v]) => [k, v.c])), bases: Object.fromEntries(Object.entries(DATA.prices.bases || {}).map(([k, v]) => [k, v?.c ?? null])), trade, live: true };
 }
 function dayContext(day) {
-  const trade = Object.fromEntries(Object.entries(day.trade || {}).map(([k, [sell, low]]) => [k, { sell, low: low ?? sell }]));
+  const trade = Object.fromEntries(Object.entries(day.trade || {}).map(([k, [sell, low, buy]]) => [k, { sell, low: low ?? sell, buy: buy ?? low ?? sell }]));
   return withSelfFrac({ prices: day.prices || {}, bases: day.bases || {}, trade, live: false });
 }
 // Fractured bases' own expected cost in a context, so crafts that start from one can use the cheaper of buying it
@@ -295,8 +298,8 @@ function basePrice(ctx, craft, m) {
     // buying one – or none is listed – the craft's cost uses it (owner, 17 Dec 2026: the craft showed 116 div with
     // the bought base while fracturing it yourself was 37 div expected).
     const self = b.fracturedFrom != null ? ctx.selfFrac?.[b.fracturedFrom] : null;
-    if (self != null && (t?.low == null || self < t.low)) {
-      return { c: self, flags: new Set(), src: "fractured yourself, expected – buying costs more", self: true, bought: t?.low ?? null, listings: t?.entry?.total, url: tradeUrl(tradeBody(craft.id, `base:${m.id}`)) };
+    if (self != null && (t?.buy == null || self < t.buy)) {
+      return { c: self, flags: new Set(), src: "fractured yourself, expected – buying costs more", self: true, bought: t?.buy ?? null, listings: t?.entry?.total, url: tradeUrl(tradeBody(craft.id, `base:${m.id}`)) };
     }
     const main = t?.entry?.types ? mainOf(ctx, craft, m) : null;
     if (main) {
@@ -304,8 +307,8 @@ function basePrice(ctx, craft, m) {
         ? { c: main.base, flags: new Set(main.atLeast ? [`${main.type} costs more than the cheapest bases`] : []), src: `trade, ${main.atLeast ? "at least – no" : "2nd cheapest"} ${main.type}${main.atLeast ? " among the cheapest" : ""}`, listings: t.entry.total, url: tradeUrl(tradeBody(craft.id, `base:${m.id}`)) }
         : { c: null, flags: new Set([`no ${main.type} base listed`]), src: "trade", url: tradeUrl(tradeBody(craft.id, `base:${m.id}`)) };
     }
-    return t?.low != null
-      ? { c: t.low, flags: new Set(), src: "trade, 2nd cheapest", listings: t.entry?.total, url: tradeUrl(tradeBody(craft.id, `base:${m.id}`)) }
+    return t?.buy != null
+      ? { c: t.buy, flags: new Set(), src: "trade, 2nd cheapest", listings: t.entry?.total, url: tradeUrl(tradeBody(craft.id, `base:${m.id}`)) }
       : { c: null, flags: new Set(["base price from trade not fetched yet"]), src: "trade", url: tradeUrl(tradeBody(craft.id, `base:${m.id}`)) };
   }
   return { c: 0, flags: new Set(), src: "-" };

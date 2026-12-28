@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T09:55:38.053Z",
+ "generatedAt": "2026-12-28T10:23:35.958Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -7284,13 +7284,13 @@
     "mid",
     "late"
    ],
-   "sellLow": true,
    "source": "Reddit, 28 Dec 2026: Crafting crash course",
    "id": "p2-cc-ring",
    "name": "Ring: T1 flat phys, life, rarity, resistances (cheap)",
    "category": "Ring",
-   "summary": "Good result about 1 in 23, but each ring is cheap; the rest sell for the floor. Make many.",
-   "goodChance": 0.04366812227074236,
+   "summary": "Decent ring about 1 in 20, a really good one 1 in 77, but each try is cheap. Make many.",
+   "goodChance": 0.013,
+   "midChance": 0.05,
    "needs": [
     "Magic ring with T1 flat physical (17+ average) and 36%+ resistance"
    ],
@@ -7301,6 +7301,52 @@
     "Nearly perfect ring (T1 phys, life, 70+ res): Auric Gold on the dead mods, then the Reforging Bench."
    ],
    "sell": {
+    "category": "accessory.ring",
+    "rarity": "rare",
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 70
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "Adds # to # Physical Damage to Attacks",
+        "min": 17
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to maximum Life",
+        "min": 120
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased Rarity of Items found",
+        "min": 15,
+        "kinds": [
+         "explicit",
+         "crafted",
+         "desecrated"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "mid": {
     "category": "accessory.ring",
     "rarity": "rare",
     "mods": [
@@ -7325,7 +7371,7 @@
       "mods": [
        {
         "text": "# to maximum Life",
-        "min": 100
+        "min": 80
        }
       ]
      },
@@ -7343,8 +7389,7 @@
        }
       ]
      }
-    ],
-    "anyKind": []
+    ]
    },
    "floor": {
     "category": "accessory.ring",
@@ -7457,13 +7502,13 @@
     "mid",
     "late"
    ],
-   "sellLow": true,
    "source": "Reddit, 28 Dec 2026: Crafting crash course",
    "id": "p2-cc-ring-catalyst",
    "name": "Ring: T1 flat phys, life, rarity, resistances (catalysts)",
    "category": "Ring",
-   "summary": "Good result about 1 in 5; the rest sell for the floor. Only for dear bases: the catalysts cost more than the odds gain.",
-   "goodChance": 0.2127659574468085,
+   "summary": "Decent ring about 1 in 5, a really good one 1 in 16. The catalysts are most of the cost.",
+   "goodChance": 0.063,
+   "midChance": 0.21,
    "needs": [
     "Magic ring with T1 flat physical (17+ average) and 36%+ resistance"
    ],
@@ -7476,6 +7521,52 @@
     "Nearly perfect ring (T1 phys, life, 70+ res): Auric Gold on the dead mods, then the Reforging Bench."
    ],
    "sell": {
+    "category": "accessory.ring",
+    "rarity": "rare",
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 70
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "Adds # to # Physical Damage to Attacks",
+        "min": 17
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to maximum Life",
+        "min": 120
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased Rarity of Items found",
+        "min": 15,
+        "kinds": [
+         "explicit",
+         "crafted",
+         "desecrated"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "mid": {
     "category": "accessory.ring",
     "rarity": "rare",
     "mods": [
@@ -7500,7 +7591,7 @@
       "mods": [
        {
         "text": "# to maximum Life",
-        "min": 100
+        "min": 80
        }
       ]
      },
@@ -7518,8 +7609,7 @@
        }
       ]
      }
-    ],
-    "anyKind": []
+    ]
    },
    "floor": {
     "category": "accessory.ring",
@@ -7668,7 +7758,6 @@
     "mid",
     "late"
    ],
-   "sellLow": true,
    "source": "Reddit, 28 Dec 2026: Crafting crash course",
    "id": "p2-cc-helmet-es",
    "name": "Ancestral Tiara: % + flat energy shield, rarity, resistances",
@@ -7677,7 +7766,7 @@
     "Magic Ancestral Tiara, item level 75+",
     "80%+ energy shield and 36%+ resistance"
    ],
-   "summary": "Good result about 1 in 7; the rest sell for the floor. Cheap per try, so make many.",
+   "summary": "425+ energy shield about 1 in 32, 350+ about 1 in 10. Cheap per try, so make many.",
    "steps": [
     "Buy a magic Ancestral Tiara with 80%+ energy shield and a 36%+ resistance.",
     "Greater Essence of Opulence (rarity suffix).",
@@ -7689,6 +7778,7 @@
    "sell": {
     "type": "Ancestral Tiara",
     "rarity": "rare",
+    "es": 425,
     "mods": [
      {
       "id": "pseudo.pseudo_total_elemental_resistance",
@@ -7697,24 +7787,6 @@
      }
     ],
     "counts": [
-     {
-      "min": 1,
-      "mods": [
-       {
-        "text": "#% increased Energy Shield",
-        "min": 68
-       }
-      ]
-     },
-     {
-      "min": 1,
-      "mods": [
-       {
-        "text": "# to maximum Energy Shield (Local)",
-        "min": 42
-       }
-      ]
-     },
      {
       "min": 1,
       "mods": [
@@ -7731,6 +7803,34 @@
      }
     ],
     "anyKind": []
+   },
+   "mid": {
+    "type": "Ancestral Tiara",
+    "rarity": "rare",
+    "es": 350,
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased Rarity of Items found",
+        "min": 15,
+        "kinds": [
+         "explicit",
+         "crafted",
+         "desecrated"
+        ]
+       }
+      ]
+     }
+    ]
    },
    "floor": {
     "type": "Ancestral Tiara",
@@ -7761,7 +7861,8 @@
      }
     ]
    },
-   "goodChance": 0.13513513513513511,
+   "goodChance": 0.031,
+   "midChance": 0.102,
    "methods": [
     {
      "id": "ess",
@@ -7861,17 +7962,16 @@
     "mid",
     "late"
    ],
-   "sellLow": true,
    "source": "Reddit, 28 Dec 2026: Crafting crash course",
    "id": "p2-cc-body-evasion",
    "name": "Slipstrike Vest: % + flat evasion, deflection, resistances",
    "category": "Body Armour",
    "needs": [
-    "Magic Slipstrike Vest, item level 75+",
+    "Magic Slipstrike Vest, item level 81+",
     "92%+ evasion",
     "21%+ deflection"
    ],
-   "summary": "Good result about 1 in 7; the rest sell for the floor. Work on 5 or more at a time.",
+   "summary": "2,000+ evasion about 1 in 14, 1,700+ about 1 in 9. Work on 5 or more at a time.",
    "steps": [
     "Buy a magic Slipstrike Vest with 92%+ evasion and 21%+ deflection.",
     "Greater resistance Essence.",
@@ -7883,6 +7983,7 @@
    "sell": {
     "type": "Slipstrike Vest",
     "rarity": "rare",
+    "ev": 2000,
     "mods": [
      {
       "id": "pseudo.pseudo_total_elemental_resistance",
@@ -7895,20 +7996,26 @@
       "min": 1,
       "mods": [
        {
-        "text": "#% increased Evasion Rating (Local)",
-        "min": 92
+        "text": "Gain Deflection Rating equal to #% of Evasion Rating",
+        "min": 21
        }
       ]
-     },
+     }
+    ],
+    "anyKind": []
+   },
+   "mid": {
+    "type": "Slipstrike Vest",
+    "rarity": "rare",
+    "ev": 1700,
+    "mods": [
      {
-      "min": 1,
-      "mods": [
-       {
-        "text": "# to Evasion Rating (Local)",
-        "min": 208
-       }
-      ]
-     },
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
      {
       "min": 1,
       "mods": [
@@ -7918,8 +8025,7 @@
        }
       ]
      }
-    ],
-    "anyKind": []
+    ]
    },
    "floor": {
     "type": "Slipstrike Vest",
@@ -7945,7 +8051,8 @@
      }
     ]
    },
-   "goodChance": 0.14925373134328357,
+   "goodChance": 0.072,
+   "midChance": 0.112,
    "methods": [
     {
      "id": "ess",
@@ -7955,7 +8062,7 @@
        "type": "Slipstrike Vest",
        "rarity": "magic",
        "ilvl": [
-        75
+        81
        ],
        "mods": [
         {
@@ -7968,7 +8075,7 @@
         }
        ]
       },
-      "note": "Magic Slipstrike Vest, ilvl 75+, 92%+ evasion, 21%+ deflection"
+      "note": "Magic Slipstrike Vest, ilvl 81+, 92%+ evasion, 21%+ deflection"
      },
      "stages": [
       {
@@ -8032,17 +8139,16 @@
     "mid",
     "late"
    ],
-   "sellLow": true,
    "source": "Reddit, 28 Dec 2026: Crafting crash course",
    "id": "p2-cc-body-armour",
    "name": "Warlord Cuirass: % + flat armour, armour-to-elemental, resistances",
    "category": "Body Armour",
    "needs": [
-    "Magic Warlord Cuirass, item level 75+",
+    "Magic Warlord Cuirass, item level 81+",
     "92%+ armour",
     "38%+ armour-to-elemental"
    ],
-   "summary": "Good result about 1 in 7; the rest sell for the floor. Work on 5 or more at a time.",
+   "summary": "2,000+ armour about 1 in 14, 1,700+ about 1 in 9. Work on 5 or more at a time.",
    "steps": [
     "Buy a magic Warlord Cuirass with 92%+ armour and 38%+ armour-to-elemental.",
     "Greater resistance Essence.",
@@ -8054,6 +8160,7 @@
    "sell": {
     "type": "Warlord Cuirass",
     "rarity": "rare",
+    "ar": 2000,
     "mods": [
      {
       "id": "pseudo.pseudo_total_elemental_resistance",
@@ -8066,20 +8173,26 @@
       "min": 1,
       "mods": [
        {
-        "text": "#% increased Armour (Local)",
-        "min": 92
+        "text": "#% of Armour also applies to Elemental Damage",
+        "min": 38
        }
       ]
-     },
+     }
+    ],
+    "anyKind": []
+   },
+   "mid": {
+    "type": "Warlord Cuirass",
+    "rarity": "rare",
+    "ar": 1700,
+    "mods": [
      {
-      "min": 1,
-      "mods": [
-       {
-        "text": "# to Armour (Local)",
-        "min": 222
-       }
-      ]
-     },
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
      {
       "min": 1,
       "mods": [
@@ -8089,8 +8202,7 @@
        }
       ]
      }
-    ],
-    "anyKind": []
+    ]
    },
    "floor": {
     "type": "Warlord Cuirass",
@@ -8116,7 +8228,8 @@
      }
     ]
    },
-   "goodChance": 0.14925373134328357,
+   "goodChance": 0.072,
+   "midChance": 0.112,
    "methods": [
     {
      "id": "ess",
@@ -8126,7 +8239,7 @@
        "type": "Warlord Cuirass",
        "rarity": "magic",
        "ilvl": [
-        75
+        81
        ],
        "mods": [
         {
@@ -8139,7 +8252,7 @@
         }
        ]
       },
-      "note": "Magic Warlord Cuirass, ilvl 75+, 92%+ armour, 38%+ armour-to-elemental"
+      "note": "Magic Warlord Cuirass, ilvl 81+, 92%+ armour, 38%+ armour-to-elemental"
      },
      "stages": [
       {

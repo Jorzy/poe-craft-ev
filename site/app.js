@@ -370,8 +370,10 @@ function evalCraft(ctx, c) {
   let mix = null;
   if (c.floor) {
     const floor = tradeOf(ctx, c.id, "floor")?.low ?? null, k = SETTINGS.sellPct / 100;
-    if (floor != null && raw != null) mix = { good: raw * k, floor: floor * k, p: c.goodChance };
-    raw = floor == null ? null : raw == null ? floor : c.goodChance * raw + (1 - c.goodChance) * floor;
+    // mid + midChance: a decent result between the two; not priced yet counts as the floor
+    const pm = c.midChance || 0, mid = c.mid ? tradeOf(ctx, c.id, "mid")?.sell ?? null : null;
+    if (floor != null && raw != null) mix = { good: raw * k, floor: floor * k, p: c.goodChance, pm, mid: (mid ?? floor) * k, midKnown: mid != null };
+    raw = floor == null ? null : c.goodChance * (raw ?? mid ?? floor) + pm * (mid ?? floor) + (1 - c.goodChance - pm) * floor;
   }
   const sellC = raw != null ? raw * (SETTINGS.sellPct / 100) : null;
   const profit = sellC != null && best.complete ? sellC - best.total : null;
@@ -400,7 +402,7 @@ function simulate(best, sellC, mix = null) {
   const q = (x) => totals[Math.min(SIMS - 1, Math.floor(x * SIMS))];
   let loss = null;
   const over = (x) => { let n = 0; for (const t of totals) if (t > x) n++; return n / SIMS; };
-  if (sellC != null) loss = mix ? mix.p * over(mix.good) + (1 - mix.p) * over(mix.floor) : over(sellC);
+  if (sellC != null) loss = mix ? mix.p * over(mix.good) + mix.pm * over(mix.mid) + (1 - mix.p - mix.pm) * over(mix.floor) : over(sellC);
   return { p10: q(0.1), p50: q(0.5), p90: q(0.9), loss };
 }
 
@@ -588,6 +590,8 @@ function describeItem(c) {
   if (s.gemSockets) lines.push([`${s.gemSockets[0]}${s.gemSockets[1] === s.gemSockets[0] ? "" : "+"} support sockets`, "searched"]);
   if (s.pdps) lines.push([`Physical DPS ${s.pdps}+`, "searched"]);
   if (s.es) lines.push([`Energy Shield ${s.es}+`, "searched"]);
+  if (s.ev) lines.push([`Evasion Rating ${s.ev}+`, "searched"]);
+  if (s.ar) lines.push([`Armour ${s.ar}+`, "searched"]);
   for (const m of s.anyKind || []) lines.push([modLine(m), "either", hasMin(m)]);
   for (const m of s.mods || []) lines.push([modLine(m) + (m.kind === "crafted" ? " (crafted)" : m.kind === "implicit" ? " (corrupted implicit)" : ""), m.kind === "fractured" ? "fractured" : "searched", hasMin(m)]);
   // counts: at least N of these mods, each normal, fractured or desecrated
@@ -953,7 +957,7 @@ function detailHtml(r) {
   const sellUrl = tradeUrl(tradeBody(c.id, "sell")), baseUrl = r.cur.best.base.url || ninjaBaseUrl(r.cur.best.m.base);
   const recent = r.t?.usedFresh ? ` listed in the last ${SETTINGS.maxAge} days` : "";
   const soldNote = r.sellSrc === "sold" ? `<p class="small">Using the median <strong>sold</strong> price (${r.t.sales.n} estimated sales); listed price ${money(c.group === "Fractured" || c.sellLow ? r.t.low : r.t.sell)}.</p>` : "";
-  const sellNote = r.cur.mix ? `average: a good result ${money(r.cur.mix.good)} (${chanceTxt(r.cur.mix.p)}, estimate), otherwise the floor ${money(r.cur.mix.floor)}; good ones` : c.sellLow ? `2nd cheapest${recent}` : mainBase(e) ? `cheapest ${mainBase(e).type} (${mainBase(e).n} of ${e.types.length} listed)` : fracMin(c) ? (skipLow(r.t) ? `2nd cheapest, a lone new one at ${money(r.t.vals[0])} left out` : `cheapest${recent}`) : c.group === "Fractured" ? `2nd cheapest${recent}` : `${(r.t?.vals?.length ?? 0) >= 8 ? "lower quartile" : "2nd cheapest"} of the cheapest listings${recent}`;
+  const sellNote = r.cur.mix ? `average: a good result ${money(r.cur.mix.good)} (${chanceTxt(r.cur.mix.p)}, estimate)${r.cur.mix.pm ? `, a decent one ${r.cur.mix.midKnown ? money(r.cur.mix.mid) : "not priced yet"} (${chanceTxt(r.cur.mix.pm)})` : ""}, otherwise the floor ${money(r.cur.mix.floor)}; good ones` : c.sellLow ? `2nd cheapest${recent}` : mainBase(e) ? `cheapest ${mainBase(e).type} (${mainBase(e).n} of ${e.types.length} listed)` : fracMin(c) ? (skipLow(r.t) ? `2nd cheapest, a lone new one at ${money(r.t.vals[0])} left out` : `cheapest${recent}`) : c.group === "Fractured" ? `2nd cheapest${recent}` : `${(r.t?.vals?.length ?? 0) >= 8 ? "lower quartile" : "2nd cheapest"} of the cheapest listings${recent}`;
   return `
   <tr class="detail"><td colspan="11">
     <div class="dact">
@@ -983,7 +987,7 @@ function detailHtml(r) {
           : c.sellNinja
           ? `<p>${money(r.sellC)} – poe.ninja price of ${esc(c.sellNinja)}${SETTINGS.sellPct !== 100 ? `, at your ${SETTINGS.sellPct}%` : ""} (volume ${r.listings ?? "?"}). Updated ${ago(DATA.prices.updatedAt)}.</p>`
           : c.floor && r.sellC != null && !r.cur.mix
-          ? `<p>${money(r.sellC)} – floor price; no good result priced yet.</p>`
+          ? `<p>${money(r.sellC)} – no good result priced yet, only the lower ones.</p>`
           : r.sellC == null && !(e?.total > 0)
           ? `<p class="muted">${e?.updatedAt ? `None listed on trade when last searched (${ago(e.updatedAt)}).` : e?.error ? "No price yet." : "Not searched yet – a later run fills it in."}</p>`
           : `<p>${money(r.sellC)} – ${r.sellSrc === "sold" ? "median estimated sold price" : sellNote}${SETTINGS.sellPct !== 100 ? `, at your ${SETTINGS.sellPct}%` : ""}, ${r.listings ?? "?"} listed. Updated ${ago(e?.updatedAt)}.</p>`}

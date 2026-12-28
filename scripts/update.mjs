@@ -367,7 +367,9 @@ export function buildQuery(spec) {
   const query = { status: { option: TRADE_STATUS }, stats, filters: { misc_filters: { filters: misc } } };
   // PoE 2 has one "equipment_filters" group where PoE 1 has weapon and armour filters
   if (spec.pdps) query.filters[P2 ? "equipment_filters" : "weapon_filters"] = { filters: { pdps: { min: spec.pdps } } };
-  if (spec.es) query.filters.armour_filters = { filters: { es: { min: spec.es } } };
+  // total defences of the item (base, local mods, maximum quality)
+  const def = Object.fromEntries(["ar", "ev", "es"].filter((k) => spec[k]).map((k) => [k, { min: spec[k] }]));
+  if (Object.keys(def).length) { const g = P2 ? "equipment_filters" : "armour_filters"; query.filters[g] = { filters: { ...query.filters[g]?.filters, ...def } }; }
   if (spec.maxLinks != null) query.filters.socket_filters = { filters: { links: { max: spec.maxLinks } } };
   if (spec.priceMin != null || spec.priceMax != null) { // chaos equivalent
     query.filters.trade_filters = { filters: { price: { ...(spec.priceMin != null ? { min: spec.priceMin } : {}), ...(spec.priceMax != null ? { max: spec.priceMax } : {}) } } };
@@ -873,6 +875,7 @@ async function main() {
   for (const c of STATS ? [...crafts, ...(P2 ? await tabletSpecs() : [])] : []) {
     const specs = [];
     if (c.sell) specs.push(["sell", c.sell]);
+    if (c.mid) specs.push(["mid", c.mid]); // a decent result, between the good one and the floor (midChance)
     if (c.floor) specs.push(["floor", c.floor]); // what a miss sells for (see goodChance in crafts.src.mjs)
     for (const m of c.methods) if (m.base?.trade) specs.push([`base:${m.id}`, m.base.trade]);
     for (const [role, spec] of specs) {

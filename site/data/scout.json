@@ -2,10 +2,64 @@
  "generatedAt": "2026-12-28T07:11:22.108Z",
  "status": {
   "youtube": "0/16 channels",
-  "reddit": "off – add REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET secrets",
+  "reddit": "Claude's Google scan 2026-12-28 (3 new)",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Crafting crash course with targets, steps and notes. Literally.",
+   "text": "Step-by-step crafting guide with targets: keep the base cheap, fill open suffixes with catalyst + exalt or desecrate, quality and rune, then price check. The comments mention rings in batches of ten and tablets as low-budget crafts.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Crafting%20crash%20course%20with%20targets%2C%20steps%20and%20notes.%20Literally.%22&restrict_sr=1",
+   "at": "2026-12-28T08:58:37.040Z",
+   "votes": null,
+   "comments": 90,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-28T08:58:37.040Z",
+   "via": "claude",
+   "hidden": false
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Completed my Exsanguinate Wand on a budget (Extremely",
+   "text": "Buy many exceptional bone wands, exalt to four mods, Chaos each until T1 physical spell levels, then Bloodvial of Komaki on a suffix. Close to the Bloodvial wand rows on the Crafts page.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Completed%20my%20Exsanguinate%20Wand%20on%20a%20budget%20(Extremely%22&restrict_sr=1",
+   "at": "2026-12-28T08:58:37.040Z",
+   "votes": null,
+   "comments": 2,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-28T08:58:37.040Z",
+   "via": "claude",
+   "hidden": true
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "I've been stacking 4 Expedition Tablets in 200% Delirious",
+   "text": "Runs four Expedition Tablets with the extra Verisium Remnant mod in one city map. Explains who buys that mod – one of the two Expedition mods that pay on the Tablet guide.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22I've%20been%20stacking%204%20Expedition%20Tablets%20in%20200%25%20Delirious%22&restrict_sr=1",
+   "at": "2026-12-24T08:58:37.040Z",
+   "votes": null,
+   "comments": 30,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-28T08:58:37.040Z",
+   "via": "claude",
+   "hidden": false
+  },
   {
    "src": "youtube",
    "who": "Lolcohol",

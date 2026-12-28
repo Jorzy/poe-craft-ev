@@ -936,12 +936,16 @@ async function main() {
     const profits = profitsAll = roughProfits({ skipLone: P2, crafts, recipes: craftsJson.recipes, fallbackPrices: craftsJson.fallbackPrices, prices, bases, entries, roleKey: (id, role) => roleKeys[`${id}|${role}`], ninjaKeyOf });
     const tNow = Date.now();
     const kind = new Map(Object.values(entries).map((e) => [e, heat(e, profits)]));
+    // What a run really gets through before GGG's 429: the median of the recent runs. The budget (50) is only a ceiling –
+    // on 27–28 Dec 2026 runs stopped after ~24, the craft searches' half of 50 used all of it and the scan got nothing all night.
+    const past = (prev?.healthLog || []).filter((h) => h.done > 0 && h.budget === (TRADE_BUDGET || h.budget)).map((h) => h.done).slice(-24).sort((a, b) => a - b);
+    const perRun = past.length >= 5 ? past[Math.floor(past.length / 2)] : TRADE_BUDGET * 0.85;
     // Stretch the target ages to what GGG's limit allows (see priority.mjs): searches a day the targets ask for
     // – craft searches one each, scan groups ~1.5 each (one search prices a group, sometimes a round more) –
     // against the run budget × runs a day, half for each side (the queue splits a run about that way).
     {
       const runsPerDay = Number(process.env.RUNS_PER_DAY || 48);
-      const half = (TRADE_BUDGET * runsPerDay * 0.85) / 2;
+      const half = (perRun * runsPerDay) / 2;
       const tgt = (e) => TARGET_HOURS[e.scan ? "scan" : "guide"][kind.get(e)];
       const guideDemand = Object.values(entries).filter((e) => !e.scan).reduce((a, e) => a + 24 / tgt(e), 0);
       const scanGroups = new Map();
@@ -988,6 +992,7 @@ async function main() {
     const neverQ = never.filter(([, e]) => !e.scan).slice(0, budget);
     const isNew = new Set(neverQ.map(([k]) => k));
     const left = budget - neverQ.length;
+    const plan = fill ? left : Math.min(left, Math.round(perRun)); // the part of it GGG will let through
     const groups = new Map();
     for (const [k, e] of all) {
       if (!e.scan) continue;
@@ -1006,13 +1011,13 @@ async function main() {
     // (13–15 Dec 2026: PoE 1 had 8 searches a run and a scan quota of 20, so its crafts got none for two days);
     // what the crafts leave still goes to the scan below.
     // with FOCUS_CRAFTS the scan may take its whole SCAN_BUDGET (3/4 of a PoE 2 run), not just half
-    const scanCap = fill && neverScan ? Math.max(SCAN_BUDGET, Math.floor(left / 2)) : Math.min(SCAN_BUDGET, focusPrefixes.length ? left : Math.ceil(left / 2));
+    const scanCap = fill && neverScan ? Math.max(SCAN_BUDGET, Math.floor(left / 2)) : Math.min(SCAN_BUDGET, focusPrefixes.length ? plan : Math.ceil(plan / 2));
     const scanReserve = Math.max(0, Math.min(left, 2 * dueGroups.length, scanCap));
     // Guide searches that are due (age ≥ target) go before the scan; ones not yet due only fill what the
     // scan leaves (15 Dec 2026: PoE 2's 28 guide searches were refreshed every run at a quarter of their
     // target age while the essence scan, last in line, got nothing for a day)
     const guideAll = all.filter(([k, e]) => !e.scan && !isNew.has(k)).sort(byDue);
-    const mainQ = guideAll.filter(([, e]) => due.get(e) >= 1).slice(0, Math.max(0, left - scanReserve));
+    const mainQ = guideAll.filter(([, e]) => due.get(e) >= 1).slice(0, Math.max(0, plan - scanReserve));
     const queue = [...neverQ, ...mainQ];
     const inMain = new Set(mainQ);
     const extraQ = guideAll.filter((x) => !inMain.has(x) && due.get(x[1]) >= 0.5);

@@ -414,15 +414,15 @@ export function listingStats(vals, indexed, maxAgeDays = MAX_LISTING_AGE_DAYS, n
 
 function priceFromListings(listings, curMap) {
   const rows = listings
-    .map((l) => ({ p: l?.listing?.price, t: l?.listing?.indexed || null, id: (l?.item?.id || l?.id || "").slice(0, 16) }))
+    .map((l) => ({ p: l?.listing?.price, t: l?.listing?.indexed || null, b: l?.item?.baseType || l?.item?.typeLine || "?", id: (l?.item?.id || l?.id || "").slice(0, 16) }))
     .filter(({ p }) => p && p.amount > 0 && curMap[p.currency] != null)
-    .map(({ p, t, id }) => ({ c: p.amount * curMap[p.currency], t, id, amount: p.amount, cur: p.currency }))
+    .map(({ p, t, b, id }) => ({ c: p.amount * curMap[p.currency], t, b, id, amount: p.amount, cur: p.currency }))
     .sort((a, b) => a.c - b.c);
   const vals = rows.map((r) => round(r.c));
   const indexed = rows.map((r) => r.t);
   const st = listingStats(vals, indexed);
   // items: the listed items we saw (short item id, price) – the next run compares them to spot sales
-  return { chaos: st.chaos, low: st.low, vals, indexed, fresh: st.fresh, usedFresh: st.usedFresh, items: rows.map((r) => [r.id, round(r.c), r.amount, r.cur]) };
+  return { chaos: st.chaos, low: st.low, vals, indexed, fresh: st.fresh, usedFresh: st.usedFresh, items: rows.map((r) => [r.id, round(r.c), r.amount, r.cur]), types: rows.map((r) => r.b) };
 }
 
 // Sales are not public, so they are estimated: an item that was among the cheapest listings last time
@@ -694,6 +694,8 @@ export async function runGroupSearch(league, list, curMap, take) {
     if (rows[i] == null || (open.has(i) && !rows[i].length)) return null; // not searched, or still unseen: keep the old price
     const r = priceFromListings(rows[i], curMap);
     // not all seen: at least this many are listed (shown as "≥N" instead of nothing)
+    // base type per price, for the fractured bases searched on a whole class (mainBase in priority.mjs)
+    if (!P2 || base.query.type || !/^weapon|^armour|^accessory/.test(base.query.filters?.type_filters?.filters?.category?.option || "")) delete r.types;
     return { ...r, sample: sampleOf(rows[i]), total: sawAll[i] ? rows[i].length : null, totalMin: sawAll[i] ? null : rows[i].length, grouped: true,
       // base types of the cheapest listings: a class search takes every base, and a weak one is worth far less
       ...(want[i].max != null ? { seenBases: rows[i].slice(0, 20).map((l) => l.item?.baseType || l.item?.typeLine || "?") } : {}),
@@ -889,6 +891,7 @@ async function main() {
             updatedAt: legacy ? null : old?.updatedAt ?? null, error: old?.error ?? null, attemptedAt: legacy ? null : old?.attemptedAt ?? null,
             items: legacy ? [] : old?.items ?? [], sales: legacy ? [] : old?.sales ?? [], observedSince: legacy ? null : old?.observedSince ?? null,
             // what the cheapest listings were (runGroupSearch) – without this the next run threw it away (24–25 Dec 2026)
+            ...(old?.types ? { types: old.types } : {}),
             ...(old?.seenBases ? { seenBases: old.seenBases, seenMods: old.seenMods, rejectedMods: old.rejectedMods, dropped: old.dropped } : {}),
           };
         }

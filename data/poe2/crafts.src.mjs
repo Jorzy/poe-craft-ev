@@ -284,7 +284,14 @@ function fracture() {
   // out and search the exact T1 range (the owner, 23 Dec 2026). In the finished item's and the base's search.
   // Item level 82+: T1 can't be on a lower one. The run also reads the listings' mods and drops any with accuracy.
   const NO_ACC = { ilvl: [82], notMods: ["explicit", "fractured", "desecrated", "crafted"].flatMap((k) => [`${k}.stat_691932474`, `${k}.stat_803737631`]), notText: "No accuracy (a hybrid would fake the tier)" };
-  return C.map(([id, label, slot, base, m]) => {
+  // One row per base type that the fractured mod sells on, where that is known (scripts/gen-fracture-bases.mjs): item and
+  // base are both searched on that type. The rest are searched on the whole class; the page then takes the base type most
+  // of the fractured listings have (mainBase in site/app.js).
+  const { types } = JSON.parse(readFileSync(new URL("./fracture-bases.json", import.meta.url), "utf8"));
+  const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const T = C.flatMap(([id, label, slot, base, m]) => (types[id] ? types[id].map((t) => [`${id}-${slug(t)}`, t, slot, { ...base, type: t }, m, t]) : [[id, label, slot, base, m, null]]));
+  return T.map(([id, label, slot, base, m, type]) => {
+    const what = type || label.toLowerCase();
     const mod = { text: m.text, min: m.min, ...(m.max != null ? { max: m.max } : {}) };
     // Mods with a hybrid (they have a max): the run reads each listing's mod tiers and only counts a real T1 (genuineTier
     // in update.mjs). Magic-only bases were tried on 23 Dec 2026 – safe, but dearer (the owner).
@@ -292,15 +299,16 @@ function fracture() {
     return {
       id: `p2-frac-${id}`, name: `${label} – fractured ${m.label}`, group: "Fractured", category: slot, tier: "$$$", phases: ["v1", "mid", "late"], scan: true,
       summary: "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+      ...(type ? { needs: [`${type}${noHybrid.ilvl ? `, item level ${noHybrid.ilvl[0]}+` : ""}`, "At most 4 mods, not fractured"] } : {}),
       steps: [
-        `Buy a magic or rare ${label.toLowerCase()} with the mod and at most 4 mods.${m.max != null ? " Check that it is one mod, not a lower tier + a hybrid." : ""}`,
+        `Buy a magic or rare ${what} with the mod and at most 4 mods.${type ? "" : " The base type matters: buy one that others sell fractured."}${m.max != null ? " Check that it is one mod, not a lower tier + a hybrid." : ""}`,
         "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
         "Fracturing Orb. Hit: sell the base. Miss: new base.",
       ],
       sell: { ...base, rarity: "rare", mods: [{ kind: "fractured", ...mod }], ...noHybrid },
       methods: [{
         id: "frac4", name: "Fill to 4 mods, Fracturing Orb (1/4)",
-        base: { trade: { ...base, rarity: "nonunique", fractured: false, ...noHybrid, mods: [mod, { id: "pseudo.pseudo_number_of_affix_mods", max: 4 }] }, note: `Magic or rare ${label.toLowerCase()}, ${m.label}, at most 4 mods` },
+        base: { trade: { ...base, rarity: "nonunique", fractured: false, ...noHybrid, mods: [mod, { id: "pseudo.pseudo_number_of_affix_mods", max: 4 }] }, note: `Magic or rare ${what}, ${m.label}, at most 4 mods` },
         stages: [{ label: "Fill to 4 mods + Fracturing Orb (1 in 4)", cost: [["Orb of Augmentation", 1], ["Regal Orb", 1], ["Exalted Orb", 1], ["Fracturing Orb", 1]], chance: 1 / 4, restart: true }],
       }],
     };

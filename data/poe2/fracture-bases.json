@@ -1,0 +1,55 @@
+{
+ "types": {
+  "bow-pct-phys": [
+   "Warbow",
+   "Obliterator Bow",
+   "Chieftain Bow"
+  ],
+  "crossbow-pct-phys": [
+   "Siege Crossbow",
+   "Elegant Crossbow",
+   "Infernal Crossbow"
+  ],
+  "quarterstaff-pct-phys": [
+   "Sinister Quarterstaff",
+   "Skullcrusher Quarterstaff",
+   "Bolting Quarterstaff"
+  ],
+  "spear-pct-phys": [
+   "Soaring Spear",
+   "Guardian Spear",
+   "Spiked Spear"
+  ],
+  "one-handed-mace-pct-phys": [
+   "Marauding Mace",
+   "Flanged Mace",
+   "Akoyan Club"
+  ],
+  "two-handed-mace-pct-phys": [
+   "Massive Greathammer",
+   "Fanatic Greathammer",
+   "Sacred Maul"
+  ],
+  "one-handed-sword-pct-phys": [
+   "Messer",
+   "Dark Blade",
+   "Molten Shortsword"
+  ],
+  "two-handed-sword-pct-phys": [
+   "Tyrant Blade",
+   "Khanda",
+   "Ancestral Sword"
+  ],
+  "talisman-pct-phys": [
+   "Jade Talisman",
+   "Alpha Talisman",
+   "Ashbark Talisman"
+  ],
+  "dagger-pct-phys": [
+   "Cinquedea",
+   "Spectral Kris",
+   "Storm Dagger"
+  ]
+ },
+ "generatedAt": "2026-12-28T09:55:37.058Z"
+}

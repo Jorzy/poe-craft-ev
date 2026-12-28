@@ -44,6 +44,24 @@ export function loneLow(vals, indexed, at) {
   return hours <= 6 && vals[0] < vals[1] / 2 && vals[2] <= vals[1] * 1.5;
 }
 
+// Fractured bases searched on a whole class: the finished item and the base must be the same base type (the owner, 28 Dec
+// 2026: the cheapest crossbow of any kind is 0.04 div, but the ones that sell are Siege Crossbows and those cost 2 div).
+// The type most of the fractured listings have; its cheapest listing and its 2nd cheapest base. No such base among the
+// cheapest we saw: it costs at least as much as the dearest of them (atLeast). Same rule as site/app.js.
+export function mainBase(sell, base) {
+  if (!sell?.types?.length || sell.types.length !== sell.vals?.length) return null;
+  const n = {};
+  for (const t of sell.types) n[t] = (n[t] || 0) + 1;
+  const type = sell.types.reduce((a, t) => (n[t] > n[a] ? t : a), sell.types[0]);
+  const out = { type, n: n[type], sell: sell.vals[sell.types.indexOf(type)], base: null, atLeast: false };
+  if (base?.types?.length && base.types.length === base.vals?.length) {
+    const b = base.vals.filter((_, i) => base.types[i] === type);
+    out.atLeast = !b.length && base.total == null;
+    out.base = b.length ? b[Math.min(1, b.length - 1)] : base.total == null ? base.vals[base.vals.length - 1] : null;
+  }
+  return out;
+}
+
 export function roughProfits({ skipLone = false, crafts, recipes = {}, fallbackPrices = {}, prices, bases, entries, roleKey, ninjaKeyOf }) {
   const priceOf = (name, seen = new Set()) => {
     if (recipes[name] && !seen.has(name)) {
@@ -70,7 +88,8 @@ export function roughProfits({ skipLone = false, crafts, recipes = {}, fallbackP
     const nk = ninjaKeyOf(b);
     if (nk) return bases[nk]?.c ?? null;
     if (b.trade) {
-      const bought = entries[roleKey(craft.id, `base:${m.id}`)]?.low ?? null;
+      const be = entries[roleKey(craft.id, `base:${m.id}`)], main = craft.group === "Fractured" ? mainBase(entries[roleKey(craft.id, "sell")], be) : null;
+      const bought = main && be?.types ? main.base : be?.low ?? null;
       // a base you can fracture yourself: the cheaper of the two (same rule as the page)
       const self = b.fracturedFrom != null ? selfCost[b.fracturedFrom] ?? null : null;
       return self != null && (bought == null || self < bought) ? self : bought;
@@ -102,7 +121,7 @@ export function roughProfits({ skipLone = false, crafts, recipes = {}, fallbackP
     }
     const t = entries[roleKey(c.id, "sell")];
     const avg = (names) => { const v = names.map((n) => prices[n]?.c).filter((x) => x != null); return v.length ? v.reduce((a, x) => a + x, 0) / v.length : null; };
-    let sell = c.sellNinjaAvg ? avg(c.sellNinjaAvg) : c.sellNinja ? prices[c.sellNinja]?.c ?? null : c.group === "Fractured" ? (skipLone && loneLow(t?.vals, t?.indexed, t?.updatedAt) ? t.vals[1] : t?.vals?.[0] ?? t?.low) : c.sellLow ? t?.low : t?.chaos; // fractured: cheapest listing, as on the page
+    let sell = c.sellNinjaAvg ? avg(c.sellNinjaAvg) : c.sellNinja ? prices[c.sellNinja]?.c ?? null : c.group === "Fractured" && mainBase(t) ? mainBase(t).sell : c.group === "Fractured" ? (skipLone && loneLow(t?.vals, t?.indexed, t?.updatedAt) ? t.vals[1] : t?.vals?.[0] ?? t?.low) : c.sellLow ? t?.low : t?.chaos; // fractured: cheapest listing, as on the page
     // floor + goodChance: the average of the good result and the floor, as on the page
     if (c.floor) { const f = entries[roleKey(c.id, "floor")]?.low ?? null; sell = f == null ? null : sell == null ? f : c.goodChance * sell + (1 - c.goodChance) * f; }
     const profit = sell != null && best != null ? sell - best : null;

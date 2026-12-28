@@ -261,6 +261,26 @@ function tradeUrl(body) {
   return `https://www.pathofexile.com/${where}/${encodeURIComponent(DATA.prices.league)}?q=${encodeURIComponent(JSON.stringify(body))}`;
 }
 
+// Fractured bases searched on a whole class: item and base must be the same base type (the owner, 28 Dec 2026). Same rule
+// as mainBase in scripts/priority.mjs; `types` only exists in PoE 2's data.
+function mainBase(sell, base) {
+  if (!sell?.types?.length || sell.types.length !== sell.vals?.length) return null;
+  const n = {};
+  for (const t of sell.types) n[t] = (n[t] || 0) + 1;
+  const type = sell.types.reduce((a, t) => (n[t] > n[a] ? t : a), sell.types[0]);
+  const out = { type, n: n[type], sell: sell.vals[sell.types.indexOf(type)], base: null, atLeast: false };
+  if (base?.types?.length && base.types.length === base.vals?.length) {
+    const b = base.vals.filter((_, i) => base.types[i] === type);
+    out.atLeast = !b.length && base.total == null;
+    out.base = b.length ? b[Math.min(1, b.length - 1)] : base.total == null ? base.vals[base.vals.length - 1] : null;
+  }
+  return out;
+}
+const mainOf = (ctx, c, m) => (c.group === "Fractured" && ctx.live ? mainBase(tradeOf(ctx, c.id, "sell")?.entry, m && tradeOf(ctx, c.id, `base:${m.id}`)?.entry) : null);
+
+// minimum requirements: the row's own, or the base type a fractured mod sells on
+const needsOf = (c) => { if (c.needs) return c.needs; const k = c.group === "Fractured" && DATA.useKey?.[`${c.id}|sell`], m = k && mainBase(DATA.trade.entries[k]); return m ? [`${m.type} (most sold type)`] : null; };
+
 function basePrice(ctx, craft, m) {
   const b = m.base || {};
   if (b.chaos != null) return { c: b.chaos, flags: new Set(["estimated base price"]), src: "manual" };
@@ -277,6 +297,12 @@ function basePrice(ctx, craft, m) {
     const self = b.fracturedFrom != null ? ctx.selfFrac?.[b.fracturedFrom] : null;
     if (self != null && (t?.low == null || self < t.low)) {
       return { c: self, flags: new Set(), src: "fractured yourself, expected – buying costs more", self: true, bought: t?.low ?? null, listings: t?.entry?.total, url: tradeUrl(tradeBody(craft.id, `base:${m.id}`)) };
+    }
+    const main = t?.entry?.types ? mainOf(ctx, craft, m) : null;
+    if (main) {
+      return main.base != null
+        ? { c: main.base, flags: new Set(main.atLeast ? [`${main.type} costs more than the cheapest bases`] : []), src: `trade, ${main.atLeast ? "at least – no" : "2nd cheapest"} ${main.type}${main.atLeast ? " among the cheapest" : ""}`, listings: t.entry.total, url: tradeUrl(tradeBody(craft.id, `base:${m.id}`)) }
+        : { c: null, flags: new Set([`no ${main.type} base listed`]), src: "trade", url: tradeUrl(tradeBody(craft.id, `base:${m.id}`)) };
     }
     return t?.low != null
       ? { c: t.low, flags: new Set(), src: "trade, 2nd cheapest", listings: t.entry?.total, url: tradeUrl(tradeBody(craft.id, `base:${m.id}`)) }
@@ -335,7 +361,7 @@ function evalCraft(ctx, c) {
   // sellNinja: what the craft makes is priced on poe.ninja (bulk items, e.g. the PoE 2 Reforging Bench)
   // sellNinjaAvg: a random outcome among these, each equally likely – the average poe.ninja price
   const avgOf = (names) => { const v = names.map((n) => ctx.prices[n]).filter((x) => x != null); return v.length >= names.length * 0.8 ? v.reduce((a, x) => a + x, 0) / v.length : null; };
-  const asking = c.sellNinjaAvg ? avgOf(c.sellNinjaAvg) : c.sellNinja ? ctx.prices[c.sellNinja] ?? null : fracMin(c) ? (skipLow(t) ? t.vals[1] : t?.min ?? t?.low) : c.group === "Fractured" || c.sellLow ? t?.low : t?.sell;
+  const asking = c.sellNinjaAvg ? avgOf(c.sellNinjaAvg) : c.sellNinja ? ctx.prices[c.sellNinja] ?? null : mainOf(ctx, c) ? mainOf(ctx, c).sell : fracMin(c) ? (skipLow(t) ? t.vals[1] : t?.min ?? t?.low) : c.group === "Fractured" || c.sellLow ? t?.low : t?.sell;
   // With enough estimated sales, price from what actually sold instead of what is listed (not for sellLow:
   // what sold from its search includes the better items)
   const useSold = ctx.live && SETTINGS.useSold && !c.sellLow && !fracMin(c) && t?.sales?.n >= MIN_SALES && t.sales.median != null;
@@ -757,7 +783,7 @@ function sortRows(rows) {
 }
 
 // Minimum requirements in bold, on the row and first in the details (gems; the owner, 23 Dec 2026)
-const needsHtml = (c) => (c.needs || []).map((n) => `<div class="needs">${esc(n)}</div>`).join("");
+const needsHtml = (c) => (needsOf(c) || []).map((n) => `<div class="needs">${esc(n)}</div>`).join("");
 
 function rowHtml(r, group = null, level = 0) {
   const c = r.c, best = r.cur.best;
@@ -927,7 +953,7 @@ function detailHtml(r) {
   const sellUrl = tradeUrl(tradeBody(c.id, "sell")), baseUrl = r.cur.best.base.url || ninjaBaseUrl(r.cur.best.m.base);
   const recent = r.t?.usedFresh ? ` listed in the last ${SETTINGS.maxAge} days` : "";
   const soldNote = r.sellSrc === "sold" ? `<p class="small">Using the median <strong>sold</strong> price (${r.t.sales.n} estimated sales); listed price ${money(c.group === "Fractured" || c.sellLow ? r.t.low : r.t.sell)}.</p>` : "";
-  const sellNote = r.cur.mix ? `average: a good result ${money(r.cur.mix.good)} (${chanceTxt(r.cur.mix.p)}, estimate), otherwise the floor ${money(r.cur.mix.floor)}; good ones` : c.sellLow ? `2nd cheapest${recent}` : fracMin(c) ? (skipLow(r.t) ? `2nd cheapest, a lone new one at ${money(r.t.vals[0])} left out` : `cheapest${recent}`) : c.group === "Fractured" ? `2nd cheapest${recent}` : `${(r.t?.vals?.length ?? 0) >= 8 ? "lower quartile" : "2nd cheapest"} of the cheapest listings${recent}`;
+  const sellNote = r.cur.mix ? `average: a good result ${money(r.cur.mix.good)} (${chanceTxt(r.cur.mix.p)}, estimate), otherwise the floor ${money(r.cur.mix.floor)}; good ones` : c.sellLow ? `2nd cheapest${recent}` : mainBase(e) ? `cheapest ${mainBase(e).type} (${mainBase(e).n} of ${e.types.length} listed)` : fracMin(c) ? (skipLow(r.t) ? `2nd cheapest, a lone new one at ${money(r.t.vals[0])} left out` : `cheapest${recent}`) : c.group === "Fractured" ? `2nd cheapest${recent}` : `${(r.t?.vals?.length ?? 0) >= 8 ? "lower quartile" : "2nd cheapest"} of the cheapest listings${recent}`;
   return `
   <tr class="detail"><td colspan="11">
     <div class="dact">
@@ -937,7 +963,7 @@ function detailHtml(r) {
     </div>
     <div class="detail-grid detail">
       <div>
-        ${c.needs?.length ? `<h3>Minimum requirements</h3>${needsHtml(c)}` : ""}
+        ${needsOf(c)?.length ? `<h3>Minimum requirements</h3>${needsHtml(c)}` : ""}
         <h3>Steps</h3>
         <p>${esc(c.summary)}</p>
         <ol>${c.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>

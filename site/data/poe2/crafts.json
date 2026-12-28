@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T09:28:20.048Z",
+ "generatedAt": "2026-12-28T09:55:38.053Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -15078,8 +15078,8 @@
    ]
   },
   {
-   "id": "p2-frac-bow-pct-phys",
-   "name": "Bow – fractured T1 % phys (170–179, ilvl 82)",
+   "id": "p2-frac-bow-pct-phys-warbow",
+   "name": "Warbow – fractured T1 % phys (170–179, ilvl 82)",
    "group": "Fractured",
    "category": "Bow",
    "tier": "$$$",
@@ -15090,13 +15090,18 @@
    ],
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Warbow, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
    "steps": [
-    "Buy a magic or rare bow with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare Warbow with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
    "sell": {
     "category": "weapon.bow",
+    "type": "Warbow",
     "rarity": "rare",
     "mods": [
      {
@@ -15129,6 +15134,7 @@
      "base": {
       "trade": {
        "category": "weapon.bow",
+       "type": "Warbow",
        "rarity": "nonunique",
        "fractured": false,
        "ilvl": [
@@ -15157,7 +15163,239 @@
         }
        ]
       },
-      "note": "Magic or rare bow, T1 % phys (170–179, ilvl 82), at most 4 mods"
+      "note": "Magic or rare Warbow, T1 % phys (170–179, ilvl 82), at most 4 mods"
+     },
+     "stages": [
+      {
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
+       "cost": [
+        [
+         "Orb of Augmentation",
+         1
+        ],
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Exalted Orb",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-bow-pct-phys-obliterator-bow",
+   "name": "Obliterator Bow – fractured T1 % phys (170–179, ilvl 82)",
+   "group": "Fractured",
+   "category": "Bow",
+   "tier": "$$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Obliterator Bow, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
+   "steps": [
+    "Buy a magic or rare Obliterator Bow with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
+    "Fracturing Orb. Hit: sell the base. Miss: new base."
+   ],
+   "sell": {
+    "category": "weapon.bow",
+    "type": "Obliterator Bow",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170,
+      "max": 179
+     }
+    ],
+    "ilvl": [
+     82
+    ],
+    "notMods": [
+     "explicit.stat_691932474",
+     "explicit.stat_803737631",
+     "fractured.stat_691932474",
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
+    ],
+    "notText": "No accuracy (a hybrid would fake the tier)",
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "frac4",
+     "name": "Fill to 4 mods, Fracturing Orb (1/4)",
+     "base": {
+      "trade": {
+       "category": "weapon.bow",
+       "type": "Obliterator Bow",
+       "rarity": "nonunique",
+       "fractured": false,
+       "ilvl": [
+        82
+       ],
+       "notMods": [
+        "explicit.stat_691932474",
+        "explicit.stat_803737631",
+        "fractured.stat_691932474",
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
+       ],
+       "notText": "No accuracy (a hybrid would fake the tier)",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170,
+         "max": 179
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "max": 4
+        }
+       ]
+      },
+      "note": "Magic or rare Obliterator Bow, T1 % phys (170–179, ilvl 82), at most 4 mods"
+     },
+     "stages": [
+      {
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
+       "cost": [
+        [
+         "Orb of Augmentation",
+         1
+        ],
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Exalted Orb",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-bow-pct-phys-chieftain-bow",
+   "name": "Chieftain Bow – fractured T1 % phys (170–179, ilvl 82)",
+   "group": "Fractured",
+   "category": "Bow",
+   "tier": "$$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Chieftain Bow, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
+   "steps": [
+    "Buy a magic or rare Chieftain Bow with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
+    "Fracturing Orb. Hit: sell the base. Miss: new base."
+   ],
+   "sell": {
+    "category": "weapon.bow",
+    "type": "Chieftain Bow",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170,
+      "max": 179
+     }
+    ],
+    "ilvl": [
+     82
+    ],
+    "notMods": [
+     "explicit.stat_691932474",
+     "explicit.stat_803737631",
+     "fractured.stat_691932474",
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
+    ],
+    "notText": "No accuracy (a hybrid would fake the tier)",
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "frac4",
+     "name": "Fill to 4 mods, Fracturing Orb (1/4)",
+     "base": {
+      "trade": {
+       "category": "weapon.bow",
+       "type": "Chieftain Bow",
+       "rarity": "nonunique",
+       "fractured": false,
+       "ilvl": [
+        82
+       ],
+       "notMods": [
+        "explicit.stat_691932474",
+        "explicit.stat_803737631",
+        "fractured.stat_691932474",
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
+       ],
+       "notText": "No accuracy (a hybrid would fake the tier)",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170,
+         "max": 179
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "max": 4
+        }
+       ]
+      },
+      "note": "Magic or rare Chieftain Bow, T1 % phys (170–179, ilvl 82), at most 4 mods"
      },
      "stages": [
       {
@@ -15201,7 +15439,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare bow with the mod and at most 4 mods.",
+    "Buy a magic or rare bow with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -15281,7 +15519,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare bow with the mod and at most 4 mods.",
+    "Buy a magic or rare bow with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -15361,7 +15599,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare bow with the mod and at most 4 mods.",
+    "Buy a magic or rare bow with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -15441,7 +15679,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare bow with the mod and at most 4 mods.",
+    "Buy a magic or rare bow with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -15521,7 +15759,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare bow with the mod and at most 4 mods.",
+    "Buy a magic or rare bow with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -15588,8 +15826,8 @@
    ]
   },
   {
-   "id": "p2-frac-crossbow-pct-phys",
-   "name": "Crossbow – fractured T1 % phys (170–179, ilvl 82)",
+   "id": "p2-frac-crossbow-pct-phys-siege-crossbow",
+   "name": "Siege Crossbow – fractured T1 % phys (170–179, ilvl 82)",
    "group": "Fractured",
    "category": "Crossbow",
    "tier": "$$$",
@@ -15600,13 +15838,18 @@
    ],
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Siege Crossbow, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
    "steps": [
-    "Buy a magic or rare crossbow with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare Siege Crossbow with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
    "sell": {
     "category": "weapon.crossbow",
+    "type": "Siege Crossbow",
     "rarity": "rare",
     "mods": [
      {
@@ -15639,6 +15882,7 @@
      "base": {
       "trade": {
        "category": "weapon.crossbow",
+       "type": "Siege Crossbow",
        "rarity": "nonunique",
        "fractured": false,
        "ilvl": [
@@ -15667,7 +15911,239 @@
         }
        ]
       },
-      "note": "Magic or rare crossbow, T1 % phys (170–179, ilvl 82), at most 4 mods"
+      "note": "Magic or rare Siege Crossbow, T1 % phys (170–179, ilvl 82), at most 4 mods"
+     },
+     "stages": [
+      {
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
+       "cost": [
+        [
+         "Orb of Augmentation",
+         1
+        ],
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Exalted Orb",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-crossbow-pct-phys-elegant-crossbow",
+   "name": "Elegant Crossbow – fractured T1 % phys (170–179, ilvl 82)",
+   "group": "Fractured",
+   "category": "Crossbow",
+   "tier": "$$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Elegant Crossbow, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
+   "steps": [
+    "Buy a magic or rare Elegant Crossbow with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
+    "Fracturing Orb. Hit: sell the base. Miss: new base."
+   ],
+   "sell": {
+    "category": "weapon.crossbow",
+    "type": "Elegant Crossbow",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170,
+      "max": 179
+     }
+    ],
+    "ilvl": [
+     82
+    ],
+    "notMods": [
+     "explicit.stat_691932474",
+     "explicit.stat_803737631",
+     "fractured.stat_691932474",
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
+    ],
+    "notText": "No accuracy (a hybrid would fake the tier)",
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "frac4",
+     "name": "Fill to 4 mods, Fracturing Orb (1/4)",
+     "base": {
+      "trade": {
+       "category": "weapon.crossbow",
+       "type": "Elegant Crossbow",
+       "rarity": "nonunique",
+       "fractured": false,
+       "ilvl": [
+        82
+       ],
+       "notMods": [
+        "explicit.stat_691932474",
+        "explicit.stat_803737631",
+        "fractured.stat_691932474",
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
+       ],
+       "notText": "No accuracy (a hybrid would fake the tier)",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170,
+         "max": 179
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "max": 4
+        }
+       ]
+      },
+      "note": "Magic or rare Elegant Crossbow, T1 % phys (170–179, ilvl 82), at most 4 mods"
+     },
+     "stages": [
+      {
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
+       "cost": [
+        [
+         "Orb of Augmentation",
+         1
+        ],
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Exalted Orb",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-crossbow-pct-phys-infernal-crossbow",
+   "name": "Infernal Crossbow – fractured T1 % phys (170–179, ilvl 82)",
+   "group": "Fractured",
+   "category": "Crossbow",
+   "tier": "$$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Infernal Crossbow, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
+   "steps": [
+    "Buy a magic or rare Infernal Crossbow with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
+    "Fracturing Orb. Hit: sell the base. Miss: new base."
+   ],
+   "sell": {
+    "category": "weapon.crossbow",
+    "type": "Infernal Crossbow",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170,
+      "max": 179
+     }
+    ],
+    "ilvl": [
+     82
+    ],
+    "notMods": [
+     "explicit.stat_691932474",
+     "explicit.stat_803737631",
+     "fractured.stat_691932474",
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
+    ],
+    "notText": "No accuracy (a hybrid would fake the tier)",
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "frac4",
+     "name": "Fill to 4 mods, Fracturing Orb (1/4)",
+     "base": {
+      "trade": {
+       "category": "weapon.crossbow",
+       "type": "Infernal Crossbow",
+       "rarity": "nonunique",
+       "fractured": false,
+       "ilvl": [
+        82
+       ],
+       "notMods": [
+        "explicit.stat_691932474",
+        "explicit.stat_803737631",
+        "fractured.stat_691932474",
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
+       ],
+       "notText": "No accuracy (a hybrid would fake the tier)",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170,
+         "max": 179
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "max": 4
+        }
+       ]
+      },
+      "note": "Magic or rare Infernal Crossbow, T1 % phys (170–179, ilvl 82), at most 4 mods"
      },
      "stages": [
       {
@@ -15711,7 +16187,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare crossbow with the mod and at most 4 mods.",
+    "Buy a magic or rare crossbow with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -15791,7 +16267,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare crossbow with the mod and at most 4 mods.",
+    "Buy a magic or rare crossbow with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -15871,7 +16347,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare crossbow with the mod and at most 4 mods.",
+    "Buy a magic or rare crossbow with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -15951,7 +16427,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare crossbow with the mod and at most 4 mods.",
+    "Buy a magic or rare crossbow with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -16031,7 +16507,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare crossbow with the mod and at most 4 mods.",
+    "Buy a magic or rare crossbow with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -16098,8 +16574,8 @@
    ]
   },
   {
-   "id": "p2-frac-quarterstaff-pct-phys",
-   "name": "Quarterstaff – fractured T1 % phys (170–179, ilvl 82)",
+   "id": "p2-frac-quarterstaff-pct-phys-sinister-quarterstaff",
+   "name": "Sinister Quarterstaff – fractured T1 % phys (170–179, ilvl 82)",
    "group": "Fractured",
    "category": "Quarterstaff",
    "tier": "$$$",
@@ -16110,13 +16586,18 @@
    ],
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Sinister Quarterstaff, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
    "steps": [
-    "Buy a magic or rare quarterstaff with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare Sinister Quarterstaff with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
    "sell": {
     "category": "weapon.warstaff",
+    "type": "Sinister Quarterstaff",
     "rarity": "rare",
     "mods": [
      {
@@ -16149,6 +16630,7 @@
      "base": {
       "trade": {
        "category": "weapon.warstaff",
+       "type": "Sinister Quarterstaff",
        "rarity": "nonunique",
        "fractured": false,
        "ilvl": [
@@ -16177,7 +16659,239 @@
         }
        ]
       },
-      "note": "Magic or rare quarterstaff, T1 % phys (170–179, ilvl 82), at most 4 mods"
+      "note": "Magic or rare Sinister Quarterstaff, T1 % phys (170–179, ilvl 82), at most 4 mods"
+     },
+     "stages": [
+      {
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
+       "cost": [
+        [
+         "Orb of Augmentation",
+         1
+        ],
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Exalted Orb",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-quarterstaff-pct-phys-skullcrusher-quarterstaff",
+   "name": "Skullcrusher Quarterstaff – fractured T1 % phys (170–179, ilvl 82)",
+   "group": "Fractured",
+   "category": "Quarterstaff",
+   "tier": "$$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Skullcrusher Quarterstaff, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
+   "steps": [
+    "Buy a magic or rare Skullcrusher Quarterstaff with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
+    "Fracturing Orb. Hit: sell the base. Miss: new base."
+   ],
+   "sell": {
+    "category": "weapon.warstaff",
+    "type": "Skullcrusher Quarterstaff",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170,
+      "max": 179
+     }
+    ],
+    "ilvl": [
+     82
+    ],
+    "notMods": [
+     "explicit.stat_691932474",
+     "explicit.stat_803737631",
+     "fractured.stat_691932474",
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
+    ],
+    "notText": "No accuracy (a hybrid would fake the tier)",
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "frac4",
+     "name": "Fill to 4 mods, Fracturing Orb (1/4)",
+     "base": {
+      "trade": {
+       "category": "weapon.warstaff",
+       "type": "Skullcrusher Quarterstaff",
+       "rarity": "nonunique",
+       "fractured": false,
+       "ilvl": [
+        82
+       ],
+       "notMods": [
+        "explicit.stat_691932474",
+        "explicit.stat_803737631",
+        "fractured.stat_691932474",
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
+       ],
+       "notText": "No accuracy (a hybrid would fake the tier)",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170,
+         "max": 179
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "max": 4
+        }
+       ]
+      },
+      "note": "Magic or rare Skullcrusher Quarterstaff, T1 % phys (170–179, ilvl 82), at most 4 mods"
+     },
+     "stages": [
+      {
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
+       "cost": [
+        [
+         "Orb of Augmentation",
+         1
+        ],
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Exalted Orb",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-quarterstaff-pct-phys-bolting-quarterstaff",
+   "name": "Bolting Quarterstaff – fractured T1 % phys (170–179, ilvl 82)",
+   "group": "Fractured",
+   "category": "Quarterstaff",
+   "tier": "$$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Bolting Quarterstaff, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
+   "steps": [
+    "Buy a magic or rare Bolting Quarterstaff with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
+    "Fracturing Orb. Hit: sell the base. Miss: new base."
+   ],
+   "sell": {
+    "category": "weapon.warstaff",
+    "type": "Bolting Quarterstaff",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170,
+      "max": 179
+     }
+    ],
+    "ilvl": [
+     82
+    ],
+    "notMods": [
+     "explicit.stat_691932474",
+     "explicit.stat_803737631",
+     "fractured.stat_691932474",
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
+    ],
+    "notText": "No accuracy (a hybrid would fake the tier)",
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "frac4",
+     "name": "Fill to 4 mods, Fracturing Orb (1/4)",
+     "base": {
+      "trade": {
+       "category": "weapon.warstaff",
+       "type": "Bolting Quarterstaff",
+       "rarity": "nonunique",
+       "fractured": false,
+       "ilvl": [
+        82
+       ],
+       "notMods": [
+        "explicit.stat_691932474",
+        "explicit.stat_803737631",
+        "fractured.stat_691932474",
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
+       ],
+       "notText": "No accuracy (a hybrid would fake the tier)",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170,
+         "max": 179
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "max": 4
+        }
+       ]
+      },
+      "note": "Magic or rare Bolting Quarterstaff, T1 % phys (170–179, ilvl 82), at most 4 mods"
      },
      "stages": [
       {
@@ -16221,7 +16935,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare quarterstaff with the mod and at most 4 mods.",
+    "Buy a magic or rare quarterstaff with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -16301,7 +17015,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare quarterstaff with the mod and at most 4 mods.",
+    "Buy a magic or rare quarterstaff with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -16381,7 +17095,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare quarterstaff with the mod and at most 4 mods.",
+    "Buy a magic or rare quarterstaff with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -16461,7 +17175,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare quarterstaff with the mod and at most 4 mods.",
+    "Buy a magic or rare quarterstaff with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -16541,7 +17255,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare quarterstaff with the mod and at most 4 mods.",
+    "Buy a magic or rare quarterstaff with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -16608,8 +17322,8 @@
    ]
   },
   {
-   "id": "p2-frac-spear-pct-phys",
-   "name": "Spear – fractured T1 % phys (170–179, ilvl 82)",
+   "id": "p2-frac-spear-pct-phys-soaring-spear",
+   "name": "Soaring Spear – fractured T1 % phys (170–179, ilvl 82)",
    "group": "Fractured",
    "category": "Spear",
    "tier": "$$$",
@@ -16620,13 +17334,18 @@
    ],
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Soaring Spear, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
    "steps": [
-    "Buy a magic or rare spear with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare Soaring Spear with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
    "sell": {
     "category": "weapon.spear",
+    "type": "Soaring Spear",
     "rarity": "rare",
     "mods": [
      {
@@ -16659,6 +17378,7 @@
      "base": {
       "trade": {
        "category": "weapon.spear",
+       "type": "Soaring Spear",
        "rarity": "nonunique",
        "fractured": false,
        "ilvl": [
@@ -16687,7 +17407,239 @@
         }
        ]
       },
-      "note": "Magic or rare spear, T1 % phys (170–179, ilvl 82), at most 4 mods"
+      "note": "Magic or rare Soaring Spear, T1 % phys (170–179, ilvl 82), at most 4 mods"
+     },
+     "stages": [
+      {
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
+       "cost": [
+        [
+         "Orb of Augmentation",
+         1
+        ],
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Exalted Orb",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-spear-pct-phys-guardian-spear",
+   "name": "Guardian Spear – fractured T1 % phys (170–179, ilvl 82)",
+   "group": "Fractured",
+   "category": "Spear",
+   "tier": "$$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Guardian Spear, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
+   "steps": [
+    "Buy a magic or rare Guardian Spear with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
+    "Fracturing Orb. Hit: sell the base. Miss: new base."
+   ],
+   "sell": {
+    "category": "weapon.spear",
+    "type": "Guardian Spear",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170,
+      "max": 179
+     }
+    ],
+    "ilvl": [
+     82
+    ],
+    "notMods": [
+     "explicit.stat_691932474",
+     "explicit.stat_803737631",
+     "fractured.stat_691932474",
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
+    ],
+    "notText": "No accuracy (a hybrid would fake the tier)",
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "frac4",
+     "name": "Fill to 4 mods, Fracturing Orb (1/4)",
+     "base": {
+      "trade": {
+       "category": "weapon.spear",
+       "type": "Guardian Spear",
+       "rarity": "nonunique",
+       "fractured": false,
+       "ilvl": [
+        82
+       ],
+       "notMods": [
+        "explicit.stat_691932474",
+        "explicit.stat_803737631",
+        "fractured.stat_691932474",
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
+       ],
+       "notText": "No accuracy (a hybrid would fake the tier)",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170,
+         "max": 179
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "max": 4
+        }
+       ]
+      },
+      "note": "Magic or rare Guardian Spear, T1 % phys (170–179, ilvl 82), at most 4 mods"
+     },
+     "stages": [
+      {
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
+       "cost": [
+        [
+         "Orb of Augmentation",
+         1
+        ],
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Exalted Orb",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-spear-pct-phys-spiked-spear",
+   "name": "Spiked Spear – fractured T1 % phys (170–179, ilvl 82)",
+   "group": "Fractured",
+   "category": "Spear",
+   "tier": "$$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Spiked Spear, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
+   "steps": [
+    "Buy a magic or rare Spiked Spear with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
+    "Fracturing Orb. Hit: sell the base. Miss: new base."
+   ],
+   "sell": {
+    "category": "weapon.spear",
+    "type": "Spiked Spear",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170,
+      "max": 179
+     }
+    ],
+    "ilvl": [
+     82
+    ],
+    "notMods": [
+     "explicit.stat_691932474",
+     "explicit.stat_803737631",
+     "fractured.stat_691932474",
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
+    ],
+    "notText": "No accuracy (a hybrid would fake the tier)",
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "frac4",
+     "name": "Fill to 4 mods, Fracturing Orb (1/4)",
+     "base": {
+      "trade": {
+       "category": "weapon.spear",
+       "type": "Spiked Spear",
+       "rarity": "nonunique",
+       "fractured": false,
+       "ilvl": [
+        82
+       ],
+       "notMods": [
+        "explicit.stat_691932474",
+        "explicit.stat_803737631",
+        "fractured.stat_691932474",
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
+       ],
+       "notText": "No accuracy (a hybrid would fake the tier)",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170,
+         "max": 179
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "max": 4
+        }
+       ]
+      },
+      "note": "Magic or rare Spiked Spear, T1 % phys (170–179, ilvl 82), at most 4 mods"
      },
      "stages": [
       {
@@ -16731,7 +17683,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare spear with the mod and at most 4 mods.",
+    "Buy a magic or rare spear with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -16811,7 +17763,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare spear with the mod and at most 4 mods.",
+    "Buy a magic or rare spear with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -16891,7 +17843,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare spear with the mod and at most 4 mods.",
+    "Buy a magic or rare spear with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -16971,7 +17923,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare spear with the mod and at most 4 mods.",
+    "Buy a magic or rare spear with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -17051,7 +18003,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare spear with the mod and at most 4 mods.",
+    "Buy a magic or rare spear with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -17131,7 +18083,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare spear with the mod and at most 4 mods.",
+    "Buy a magic or rare spear with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -17198,8 +18150,8 @@
    ]
   },
   {
-   "id": "p2-frac-one-handed-mace-pct-phys",
-   "name": "One-Handed Mace – fractured T1 % phys (170–179, ilvl 82)",
+   "id": "p2-frac-one-handed-mace-pct-phys-marauding-mace",
+   "name": "Marauding Mace – fractured T1 % phys (170–179, ilvl 82)",
    "group": "Fractured",
    "category": "One-Handed Mace",
    "tier": "$$$",
@@ -17210,13 +18162,18 @@
    ],
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Marauding Mace, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
    "steps": [
-    "Buy a magic or rare one-handed mace with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare Marauding Mace with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
    "sell": {
     "category": "weapon.onemace",
+    "type": "Marauding Mace",
     "rarity": "rare",
     "mods": [
      {
@@ -17249,6 +18206,7 @@
      "base": {
       "trade": {
        "category": "weapon.onemace",
+       "type": "Marauding Mace",
        "rarity": "nonunique",
        "fractured": false,
        "ilvl": [
@@ -17277,7 +18235,239 @@
         }
        ]
       },
-      "note": "Magic or rare one-handed mace, T1 % phys (170–179, ilvl 82), at most 4 mods"
+      "note": "Magic or rare Marauding Mace, T1 % phys (170–179, ilvl 82), at most 4 mods"
+     },
+     "stages": [
+      {
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
+       "cost": [
+        [
+         "Orb of Augmentation",
+         1
+        ],
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Exalted Orb",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-one-handed-mace-pct-phys-flanged-mace",
+   "name": "Flanged Mace – fractured T1 % phys (170–179, ilvl 82)",
+   "group": "Fractured",
+   "category": "One-Handed Mace",
+   "tier": "$$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Flanged Mace, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
+   "steps": [
+    "Buy a magic or rare Flanged Mace with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
+    "Fracturing Orb. Hit: sell the base. Miss: new base."
+   ],
+   "sell": {
+    "category": "weapon.onemace",
+    "type": "Flanged Mace",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170,
+      "max": 179
+     }
+    ],
+    "ilvl": [
+     82
+    ],
+    "notMods": [
+     "explicit.stat_691932474",
+     "explicit.stat_803737631",
+     "fractured.stat_691932474",
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
+    ],
+    "notText": "No accuracy (a hybrid would fake the tier)",
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "frac4",
+     "name": "Fill to 4 mods, Fracturing Orb (1/4)",
+     "base": {
+      "trade": {
+       "category": "weapon.onemace",
+       "type": "Flanged Mace",
+       "rarity": "nonunique",
+       "fractured": false,
+       "ilvl": [
+        82
+       ],
+       "notMods": [
+        "explicit.stat_691932474",
+        "explicit.stat_803737631",
+        "fractured.stat_691932474",
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
+       ],
+       "notText": "No accuracy (a hybrid would fake the tier)",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170,
+         "max": 179
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "max": 4
+        }
+       ]
+      },
+      "note": "Magic or rare Flanged Mace, T1 % phys (170–179, ilvl 82), at most 4 mods"
+     },
+     "stages": [
+      {
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
+       "cost": [
+        [
+         "Orb of Augmentation",
+         1
+        ],
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Exalted Orb",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-one-handed-mace-pct-phys-akoyan-club",
+   "name": "Akoyan Club – fractured T1 % phys (170–179, ilvl 82)",
+   "group": "Fractured",
+   "category": "One-Handed Mace",
+   "tier": "$$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Akoyan Club, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
+   "steps": [
+    "Buy a magic or rare Akoyan Club with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
+    "Fracturing Orb. Hit: sell the base. Miss: new base."
+   ],
+   "sell": {
+    "category": "weapon.onemace",
+    "type": "Akoyan Club",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170,
+      "max": 179
+     }
+    ],
+    "ilvl": [
+     82
+    ],
+    "notMods": [
+     "explicit.stat_691932474",
+     "explicit.stat_803737631",
+     "fractured.stat_691932474",
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
+    ],
+    "notText": "No accuracy (a hybrid would fake the tier)",
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "frac4",
+     "name": "Fill to 4 mods, Fracturing Orb (1/4)",
+     "base": {
+      "trade": {
+       "category": "weapon.onemace",
+       "type": "Akoyan Club",
+       "rarity": "nonunique",
+       "fractured": false,
+       "ilvl": [
+        82
+       ],
+       "notMods": [
+        "explicit.stat_691932474",
+        "explicit.stat_803737631",
+        "fractured.stat_691932474",
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
+       ],
+       "notText": "No accuracy (a hybrid would fake the tier)",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170,
+         "max": 179
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "max": 4
+        }
+       ]
+      },
+      "note": "Magic or rare Akoyan Club, T1 % phys (170–179, ilvl 82), at most 4 mods"
      },
      "stages": [
       {
@@ -17321,7 +18511,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare one-handed mace with the mod and at most 4 mods.",
+    "Buy a magic or rare one-handed mace with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -17401,7 +18591,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare one-handed mace with the mod and at most 4 mods.",
+    "Buy a magic or rare one-handed mace with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -17481,7 +18671,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare one-handed mace with the mod and at most 4 mods.",
+    "Buy a magic or rare one-handed mace with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -17561,7 +18751,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare one-handed mace with the mod and at most 4 mods.",
+    "Buy a magic or rare one-handed mace with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -17641,7 +18831,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare one-handed mace with the mod and at most 4 mods.",
+    "Buy a magic or rare one-handed mace with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -17708,8 +18898,8 @@
    ]
   },
   {
-   "id": "p2-frac-two-handed-mace-pct-phys",
-   "name": "Two-Handed Mace – fractured T1 % phys (170–179, ilvl 82)",
+   "id": "p2-frac-two-handed-mace-pct-phys-massive-greathammer",
+   "name": "Massive Greathammer – fractured T1 % phys (170–179, ilvl 82)",
    "group": "Fractured",
    "category": "Two-Handed Mace",
    "tier": "$$$",
@@ -17720,13 +18910,18 @@
    ],
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Massive Greathammer, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
    "steps": [
-    "Buy a magic or rare two-handed mace with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare Massive Greathammer with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
    "sell": {
     "category": "weapon.twomace",
+    "type": "Massive Greathammer",
     "rarity": "rare",
     "mods": [
      {
@@ -17759,6 +18954,7 @@
      "base": {
       "trade": {
        "category": "weapon.twomace",
+       "type": "Massive Greathammer",
        "rarity": "nonunique",
        "fractured": false,
        "ilvl": [
@@ -17787,7 +18983,239 @@
         }
        ]
       },
-      "note": "Magic or rare two-handed mace, T1 % phys (170–179, ilvl 82), at most 4 mods"
+      "note": "Magic or rare Massive Greathammer, T1 % phys (170–179, ilvl 82), at most 4 mods"
+     },
+     "stages": [
+      {
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
+       "cost": [
+        [
+         "Orb of Augmentation",
+         1
+        ],
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Exalted Orb",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-two-handed-mace-pct-phys-fanatic-greathammer",
+   "name": "Fanatic Greathammer – fractured T1 % phys (170–179, ilvl 82)",
+   "group": "Fractured",
+   "category": "Two-Handed Mace",
+   "tier": "$$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Fanatic Greathammer, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
+   "steps": [
+    "Buy a magic or rare Fanatic Greathammer with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
+    "Fracturing Orb. Hit: sell the base. Miss: new base."
+   ],
+   "sell": {
+    "category": "weapon.twomace",
+    "type": "Fanatic Greathammer",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170,
+      "max": 179
+     }
+    ],
+    "ilvl": [
+     82
+    ],
+    "notMods": [
+     "explicit.stat_691932474",
+     "explicit.stat_803737631",
+     "fractured.stat_691932474",
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
+    ],
+    "notText": "No accuracy (a hybrid would fake the tier)",
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "frac4",
+     "name": "Fill to 4 mods, Fracturing Orb (1/4)",
+     "base": {
+      "trade": {
+       "category": "weapon.twomace",
+       "type": "Fanatic Greathammer",
+       "rarity": "nonunique",
+       "fractured": false,
+       "ilvl": [
+        82
+       ],
+       "notMods": [
+        "explicit.stat_691932474",
+        "explicit.stat_803737631",
+        "fractured.stat_691932474",
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
+       ],
+       "notText": "No accuracy (a hybrid would fake the tier)",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170,
+         "max": 179
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "max": 4
+        }
+       ]
+      },
+      "note": "Magic or rare Fanatic Greathammer, T1 % phys (170–179, ilvl 82), at most 4 mods"
+     },
+     "stages": [
+      {
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
+       "cost": [
+        [
+         "Orb of Augmentation",
+         1
+        ],
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Exalted Orb",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-two-handed-mace-pct-phys-sacred-maul",
+   "name": "Sacred Maul – fractured T1 % phys (170–179, ilvl 82)",
+   "group": "Fractured",
+   "category": "Two-Handed Mace",
+   "tier": "$$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Sacred Maul, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
+   "steps": [
+    "Buy a magic or rare Sacred Maul with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
+    "Fracturing Orb. Hit: sell the base. Miss: new base."
+   ],
+   "sell": {
+    "category": "weapon.twomace",
+    "type": "Sacred Maul",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170,
+      "max": 179
+     }
+    ],
+    "ilvl": [
+     82
+    ],
+    "notMods": [
+     "explicit.stat_691932474",
+     "explicit.stat_803737631",
+     "fractured.stat_691932474",
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
+    ],
+    "notText": "No accuracy (a hybrid would fake the tier)",
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "frac4",
+     "name": "Fill to 4 mods, Fracturing Orb (1/4)",
+     "base": {
+      "trade": {
+       "category": "weapon.twomace",
+       "type": "Sacred Maul",
+       "rarity": "nonunique",
+       "fractured": false,
+       "ilvl": [
+        82
+       ],
+       "notMods": [
+        "explicit.stat_691932474",
+        "explicit.stat_803737631",
+        "fractured.stat_691932474",
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
+       ],
+       "notText": "No accuracy (a hybrid would fake the tier)",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170,
+         "max": 179
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "max": 4
+        }
+       ]
+      },
+      "note": "Magic or rare Sacred Maul, T1 % phys (170–179, ilvl 82), at most 4 mods"
      },
      "stages": [
       {
@@ -17831,7 +19259,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare two-handed mace with the mod and at most 4 mods.",
+    "Buy a magic or rare two-handed mace with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -17911,7 +19339,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare two-handed mace with the mod and at most 4 mods.",
+    "Buy a magic or rare two-handed mace with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -17991,7 +19419,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare two-handed mace with the mod and at most 4 mods.",
+    "Buy a magic or rare two-handed mace with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -18071,7 +19499,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare two-handed mace with the mod and at most 4 mods.",
+    "Buy a magic or rare two-handed mace with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -18151,7 +19579,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare two-handed mace with the mod and at most 4 mods.",
+    "Buy a magic or rare two-handed mace with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -18218,8 +19646,8 @@
    ]
   },
   {
-   "id": "p2-frac-one-handed-sword-pct-phys",
-   "name": "One-Handed Sword – fractured T1 % phys (170–179, ilvl 82)",
+   "id": "p2-frac-one-handed-sword-pct-phys-messer",
+   "name": "Messer – fractured T1 % phys (170–179, ilvl 82)",
    "group": "Fractured",
    "category": "One-Handed Sword",
    "tier": "$$$",
@@ -18230,13 +19658,18 @@
    ],
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Messer, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
    "steps": [
-    "Buy a magic or rare one-handed sword with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare Messer with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
    "sell": {
     "category": "weapon.onesword",
+    "type": "Messer",
     "rarity": "rare",
     "mods": [
      {
@@ -18269,6 +19702,7 @@
      "base": {
       "trade": {
        "category": "weapon.onesword",
+       "type": "Messer",
        "rarity": "nonunique",
        "fractured": false,
        "ilvl": [
@@ -18297,7 +19731,239 @@
         }
        ]
       },
-      "note": "Magic or rare one-handed sword, T1 % phys (170–179, ilvl 82), at most 4 mods"
+      "note": "Magic or rare Messer, T1 % phys (170–179, ilvl 82), at most 4 mods"
+     },
+     "stages": [
+      {
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
+       "cost": [
+        [
+         "Orb of Augmentation",
+         1
+        ],
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Exalted Orb",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-one-handed-sword-pct-phys-dark-blade",
+   "name": "Dark Blade – fractured T1 % phys (170–179, ilvl 82)",
+   "group": "Fractured",
+   "category": "One-Handed Sword",
+   "tier": "$$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Dark Blade, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
+   "steps": [
+    "Buy a magic or rare Dark Blade with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
+    "Fracturing Orb. Hit: sell the base. Miss: new base."
+   ],
+   "sell": {
+    "category": "weapon.onesword",
+    "type": "Dark Blade",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170,
+      "max": 179
+     }
+    ],
+    "ilvl": [
+     82
+    ],
+    "notMods": [
+     "explicit.stat_691932474",
+     "explicit.stat_803737631",
+     "fractured.stat_691932474",
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
+    ],
+    "notText": "No accuracy (a hybrid would fake the tier)",
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "frac4",
+     "name": "Fill to 4 mods, Fracturing Orb (1/4)",
+     "base": {
+      "trade": {
+       "category": "weapon.onesword",
+       "type": "Dark Blade",
+       "rarity": "nonunique",
+       "fractured": false,
+       "ilvl": [
+        82
+       ],
+       "notMods": [
+        "explicit.stat_691932474",
+        "explicit.stat_803737631",
+        "fractured.stat_691932474",
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
+       ],
+       "notText": "No accuracy (a hybrid would fake the tier)",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170,
+         "max": 179
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "max": 4
+        }
+       ]
+      },
+      "note": "Magic or rare Dark Blade, T1 % phys (170–179, ilvl 82), at most 4 mods"
+     },
+     "stages": [
+      {
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
+       "cost": [
+        [
+         "Orb of Augmentation",
+         1
+        ],
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Exalted Orb",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-one-handed-sword-pct-phys-molten-shortsword",
+   "name": "Molten Shortsword – fractured T1 % phys (170–179, ilvl 82)",
+   "group": "Fractured",
+   "category": "One-Handed Sword",
+   "tier": "$$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Molten Shortsword, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
+   "steps": [
+    "Buy a magic or rare Molten Shortsword with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
+    "Fracturing Orb. Hit: sell the base. Miss: new base."
+   ],
+   "sell": {
+    "category": "weapon.onesword",
+    "type": "Molten Shortsword",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170,
+      "max": 179
+     }
+    ],
+    "ilvl": [
+     82
+    ],
+    "notMods": [
+     "explicit.stat_691932474",
+     "explicit.stat_803737631",
+     "fractured.stat_691932474",
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
+    ],
+    "notText": "No accuracy (a hybrid would fake the tier)",
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "frac4",
+     "name": "Fill to 4 mods, Fracturing Orb (1/4)",
+     "base": {
+      "trade": {
+       "category": "weapon.onesword",
+       "type": "Molten Shortsword",
+       "rarity": "nonunique",
+       "fractured": false,
+       "ilvl": [
+        82
+       ],
+       "notMods": [
+        "explicit.stat_691932474",
+        "explicit.stat_803737631",
+        "fractured.stat_691932474",
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
+       ],
+       "notText": "No accuracy (a hybrid would fake the tier)",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170,
+         "max": 179
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "max": 4
+        }
+       ]
+      },
+      "note": "Magic or rare Molten Shortsword, T1 % phys (170–179, ilvl 82), at most 4 mods"
      },
      "stages": [
       {
@@ -18341,7 +20007,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare one-handed sword with the mod and at most 4 mods.",
+    "Buy a magic or rare one-handed sword with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -18421,7 +20087,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare one-handed sword with the mod and at most 4 mods.",
+    "Buy a magic or rare one-handed sword with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -18501,7 +20167,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare one-handed sword with the mod and at most 4 mods.",
+    "Buy a magic or rare one-handed sword with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -18581,7 +20247,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare one-handed sword with the mod and at most 4 mods.",
+    "Buy a magic or rare one-handed sword with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -18661,7 +20327,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare one-handed sword with the mod and at most 4 mods.",
+    "Buy a magic or rare one-handed sword with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -18728,8 +20394,8 @@
    ]
   },
   {
-   "id": "p2-frac-two-handed-sword-pct-phys",
-   "name": "Two-Handed Sword – fractured T1 % phys (170–179, ilvl 82)",
+   "id": "p2-frac-two-handed-sword-pct-phys-tyrant-blade",
+   "name": "Tyrant Blade – fractured T1 % phys (170–179, ilvl 82)",
    "group": "Fractured",
    "category": "Two-Handed Sword",
    "tier": "$$$",
@@ -18740,13 +20406,18 @@
    ],
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Tyrant Blade, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
    "steps": [
-    "Buy a magic or rare two-handed sword with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare Tyrant Blade with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
    "sell": {
     "category": "weapon.twosword",
+    "type": "Tyrant Blade",
     "rarity": "rare",
     "mods": [
      {
@@ -18779,6 +20450,7 @@
      "base": {
       "trade": {
        "category": "weapon.twosword",
+       "type": "Tyrant Blade",
        "rarity": "nonunique",
        "fractured": false,
        "ilvl": [
@@ -18807,7 +20479,239 @@
         }
        ]
       },
-      "note": "Magic or rare two-handed sword, T1 % phys (170–179, ilvl 82), at most 4 mods"
+      "note": "Magic or rare Tyrant Blade, T1 % phys (170–179, ilvl 82), at most 4 mods"
+     },
+     "stages": [
+      {
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
+       "cost": [
+        [
+         "Orb of Augmentation",
+         1
+        ],
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Exalted Orb",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-two-handed-sword-pct-phys-khanda",
+   "name": "Khanda – fractured T1 % phys (170–179, ilvl 82)",
+   "group": "Fractured",
+   "category": "Two-Handed Sword",
+   "tier": "$$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Khanda, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
+   "steps": [
+    "Buy a magic or rare Khanda with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
+    "Fracturing Orb. Hit: sell the base. Miss: new base."
+   ],
+   "sell": {
+    "category": "weapon.twosword",
+    "type": "Khanda",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170,
+      "max": 179
+     }
+    ],
+    "ilvl": [
+     82
+    ],
+    "notMods": [
+     "explicit.stat_691932474",
+     "explicit.stat_803737631",
+     "fractured.stat_691932474",
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
+    ],
+    "notText": "No accuracy (a hybrid would fake the tier)",
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "frac4",
+     "name": "Fill to 4 mods, Fracturing Orb (1/4)",
+     "base": {
+      "trade": {
+       "category": "weapon.twosword",
+       "type": "Khanda",
+       "rarity": "nonunique",
+       "fractured": false,
+       "ilvl": [
+        82
+       ],
+       "notMods": [
+        "explicit.stat_691932474",
+        "explicit.stat_803737631",
+        "fractured.stat_691932474",
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
+       ],
+       "notText": "No accuracy (a hybrid would fake the tier)",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170,
+         "max": 179
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "max": 4
+        }
+       ]
+      },
+      "note": "Magic or rare Khanda, T1 % phys (170–179, ilvl 82), at most 4 mods"
+     },
+     "stages": [
+      {
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
+       "cost": [
+        [
+         "Orb of Augmentation",
+         1
+        ],
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Exalted Orb",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-two-handed-sword-pct-phys-ancestral-sword",
+   "name": "Ancestral Sword – fractured T1 % phys (170–179, ilvl 82)",
+   "group": "Fractured",
+   "category": "Two-Handed Sword",
+   "tier": "$$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Ancestral Sword, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
+   "steps": [
+    "Buy a magic or rare Ancestral Sword with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
+    "Fracturing Orb. Hit: sell the base. Miss: new base."
+   ],
+   "sell": {
+    "category": "weapon.twosword",
+    "type": "Ancestral Sword",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170,
+      "max": 179
+     }
+    ],
+    "ilvl": [
+     82
+    ],
+    "notMods": [
+     "explicit.stat_691932474",
+     "explicit.stat_803737631",
+     "fractured.stat_691932474",
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
+    ],
+    "notText": "No accuracy (a hybrid would fake the tier)",
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "frac4",
+     "name": "Fill to 4 mods, Fracturing Orb (1/4)",
+     "base": {
+      "trade": {
+       "category": "weapon.twosword",
+       "type": "Ancestral Sword",
+       "rarity": "nonunique",
+       "fractured": false,
+       "ilvl": [
+        82
+       ],
+       "notMods": [
+        "explicit.stat_691932474",
+        "explicit.stat_803737631",
+        "fractured.stat_691932474",
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
+       ],
+       "notText": "No accuracy (a hybrid would fake the tier)",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170,
+         "max": 179
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "max": 4
+        }
+       ]
+      },
+      "note": "Magic or rare Ancestral Sword, T1 % phys (170–179, ilvl 82), at most 4 mods"
      },
      "stages": [
       {
@@ -18851,7 +20755,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare two-handed sword with the mod and at most 4 mods.",
+    "Buy a magic or rare two-handed sword with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -18931,7 +20835,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare two-handed sword with the mod and at most 4 mods.",
+    "Buy a magic or rare two-handed sword with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -19011,7 +20915,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare two-handed sword with the mod and at most 4 mods.",
+    "Buy a magic or rare two-handed sword with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -19091,7 +20995,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare two-handed sword with the mod and at most 4 mods.",
+    "Buy a magic or rare two-handed sword with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -19171,7 +21075,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare two-handed sword with the mod and at most 4 mods.",
+    "Buy a magic or rare two-handed sword with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -19251,7 +21155,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare one-handed axe with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare one-handed axe with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -19361,7 +21265,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare one-handed axe with the mod and at most 4 mods.",
+    "Buy a magic or rare one-handed axe with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -19441,7 +21345,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare one-handed axe with the mod and at most 4 mods.",
+    "Buy a magic or rare one-handed axe with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -19521,7 +21425,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare one-handed axe with the mod and at most 4 mods.",
+    "Buy a magic or rare one-handed axe with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -19601,7 +21505,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare one-handed axe with the mod and at most 4 mods.",
+    "Buy a magic or rare one-handed axe with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -19681,7 +21585,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare one-handed axe with the mod and at most 4 mods.",
+    "Buy a magic or rare one-handed axe with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -19761,7 +21665,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare two-handed axe with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare two-handed axe with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -19871,7 +21775,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare two-handed axe with the mod and at most 4 mods.",
+    "Buy a magic or rare two-handed axe with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -19951,7 +21855,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare two-handed axe with the mod and at most 4 mods.",
+    "Buy a magic or rare two-handed axe with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -20031,7 +21935,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare two-handed axe with the mod and at most 4 mods.",
+    "Buy a magic or rare two-handed axe with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -20111,7 +22015,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare two-handed axe with the mod and at most 4 mods.",
+    "Buy a magic or rare two-handed axe with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -20191,7 +22095,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare two-handed axe with the mod and at most 4 mods.",
+    "Buy a magic or rare two-handed axe with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -20271,7 +22175,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare flail with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare flail with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -20381,7 +22285,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare flail with the mod and at most 4 mods.",
+    "Buy a magic or rare flail with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -20461,7 +22365,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare flail with the mod and at most 4 mods.",
+    "Buy a magic or rare flail with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -20541,7 +22445,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare flail with the mod and at most 4 mods.",
+    "Buy a magic or rare flail with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -20621,7 +22525,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare flail with the mod and at most 4 mods.",
+    "Buy a magic or rare flail with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -20701,7 +22605,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare flail with the mod and at most 4 mods.",
+    "Buy a magic or rare flail with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -20768,8 +22672,8 @@
    ]
   },
   {
-   "id": "p2-frac-talisman-pct-phys",
-   "name": "Talisman – fractured T1 % phys (170–179, ilvl 82)",
+   "id": "p2-frac-talisman-pct-phys-jade-talisman",
+   "name": "Jade Talisman – fractured T1 % phys (170–179, ilvl 82)",
    "group": "Fractured",
    "category": "Talisman",
    "tier": "$$$",
@@ -20780,13 +22684,18 @@
    ],
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Jade Talisman, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
    "steps": [
-    "Buy a magic or rare talisman with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare Jade Talisman with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
    "sell": {
     "category": "weapon.talisman",
+    "type": "Jade Talisman",
     "rarity": "rare",
     "mods": [
      {
@@ -20819,6 +22728,7 @@
      "base": {
       "trade": {
        "category": "weapon.talisman",
+       "type": "Jade Talisman",
        "rarity": "nonunique",
        "fractured": false,
        "ilvl": [
@@ -20847,7 +22757,239 @@
         }
        ]
       },
-      "note": "Magic or rare talisman, T1 % phys (170–179, ilvl 82), at most 4 mods"
+      "note": "Magic or rare Jade Talisman, T1 % phys (170–179, ilvl 82), at most 4 mods"
+     },
+     "stages": [
+      {
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
+       "cost": [
+        [
+         "Orb of Augmentation",
+         1
+        ],
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Exalted Orb",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-talisman-pct-phys-alpha-talisman",
+   "name": "Alpha Talisman – fractured T1 % phys (170–179, ilvl 82)",
+   "group": "Fractured",
+   "category": "Talisman",
+   "tier": "$$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Alpha Talisman, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
+   "steps": [
+    "Buy a magic or rare Alpha Talisman with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
+    "Fracturing Orb. Hit: sell the base. Miss: new base."
+   ],
+   "sell": {
+    "category": "weapon.talisman",
+    "type": "Alpha Talisman",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170,
+      "max": 179
+     }
+    ],
+    "ilvl": [
+     82
+    ],
+    "notMods": [
+     "explicit.stat_691932474",
+     "explicit.stat_803737631",
+     "fractured.stat_691932474",
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
+    ],
+    "notText": "No accuracy (a hybrid would fake the tier)",
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "frac4",
+     "name": "Fill to 4 mods, Fracturing Orb (1/4)",
+     "base": {
+      "trade": {
+       "category": "weapon.talisman",
+       "type": "Alpha Talisman",
+       "rarity": "nonunique",
+       "fractured": false,
+       "ilvl": [
+        82
+       ],
+       "notMods": [
+        "explicit.stat_691932474",
+        "explicit.stat_803737631",
+        "fractured.stat_691932474",
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
+       ],
+       "notText": "No accuracy (a hybrid would fake the tier)",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170,
+         "max": 179
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "max": 4
+        }
+       ]
+      },
+      "note": "Magic or rare Alpha Talisman, T1 % phys (170–179, ilvl 82), at most 4 mods"
+     },
+     "stages": [
+      {
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
+       "cost": [
+        [
+         "Orb of Augmentation",
+         1
+        ],
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Exalted Orb",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-talisman-pct-phys-ashbark-talisman",
+   "name": "Ashbark Talisman – fractured T1 % phys (170–179, ilvl 82)",
+   "group": "Fractured",
+   "category": "Talisman",
+   "tier": "$$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Ashbark Talisman, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
+   "steps": [
+    "Buy a magic or rare Ashbark Talisman with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
+    "Fracturing Orb. Hit: sell the base. Miss: new base."
+   ],
+   "sell": {
+    "category": "weapon.talisman",
+    "type": "Ashbark Talisman",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170,
+      "max": 179
+     }
+    ],
+    "ilvl": [
+     82
+    ],
+    "notMods": [
+     "explicit.stat_691932474",
+     "explicit.stat_803737631",
+     "fractured.stat_691932474",
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
+    ],
+    "notText": "No accuracy (a hybrid would fake the tier)",
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "frac4",
+     "name": "Fill to 4 mods, Fracturing Orb (1/4)",
+     "base": {
+      "trade": {
+       "category": "weapon.talisman",
+       "type": "Ashbark Talisman",
+       "rarity": "nonunique",
+       "fractured": false,
+       "ilvl": [
+        82
+       ],
+       "notMods": [
+        "explicit.stat_691932474",
+        "explicit.stat_803737631",
+        "fractured.stat_691932474",
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
+       ],
+       "notText": "No accuracy (a hybrid would fake the tier)",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170,
+         "max": 179
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "max": 4
+        }
+       ]
+      },
+      "note": "Magic or rare Ashbark Talisman, T1 % phys (170–179, ilvl 82), at most 4 mods"
      },
      "stages": [
       {
@@ -20891,7 +23033,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare talisman with the mod and at most 4 mods.",
+    "Buy a magic or rare talisman with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -20971,7 +23113,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare talisman with the mod and at most 4 mods.",
+    "Buy a magic or rare talisman with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -21051,7 +23193,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare talisman with the mod and at most 4 mods.",
+    "Buy a magic or rare talisman with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -21131,7 +23273,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare talisman with the mod and at most 4 mods.",
+    "Buy a magic or rare talisman with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -21211,7 +23353,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare talisman with the mod and at most 4 mods.",
+    "Buy a magic or rare talisman with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -21278,8 +23420,8 @@
    ]
   },
   {
-   "id": "p2-frac-dagger-pct-phys",
-   "name": "Dagger – fractured T1 % phys (170–179, ilvl 82)",
+   "id": "p2-frac-dagger-pct-phys-cinquedea",
+   "name": "Cinquedea – fractured T1 % phys (170–179, ilvl 82)",
    "group": "Fractured",
    "category": "Dagger",
    "tier": "$$$",
@@ -21290,13 +23432,18 @@
    ],
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Cinquedea, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
    "steps": [
-    "Buy a magic or rare dagger with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare Cinquedea with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
    "sell": {
     "category": "weapon.dagger",
+    "type": "Cinquedea",
     "rarity": "rare",
     "mods": [
      {
@@ -21329,6 +23476,7 @@
      "base": {
       "trade": {
        "category": "weapon.dagger",
+       "type": "Cinquedea",
        "rarity": "nonunique",
        "fractured": false,
        "ilvl": [
@@ -21357,7 +23505,239 @@
         }
        ]
       },
-      "note": "Magic or rare dagger, T1 % phys (170–179, ilvl 82), at most 4 mods"
+      "note": "Magic or rare Cinquedea, T1 % phys (170–179, ilvl 82), at most 4 mods"
+     },
+     "stages": [
+      {
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
+       "cost": [
+        [
+         "Orb of Augmentation",
+         1
+        ],
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Exalted Orb",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-dagger-pct-phys-spectral-kris",
+   "name": "Spectral Kris – fractured T1 % phys (170–179, ilvl 82)",
+   "group": "Fractured",
+   "category": "Dagger",
+   "tier": "$$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Spectral Kris, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
+   "steps": [
+    "Buy a magic or rare Spectral Kris with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
+    "Fracturing Orb. Hit: sell the base. Miss: new base."
+   ],
+   "sell": {
+    "category": "weapon.dagger",
+    "type": "Spectral Kris",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170,
+      "max": 179
+     }
+    ],
+    "ilvl": [
+     82
+    ],
+    "notMods": [
+     "explicit.stat_691932474",
+     "explicit.stat_803737631",
+     "fractured.stat_691932474",
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
+    ],
+    "notText": "No accuracy (a hybrid would fake the tier)",
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "frac4",
+     "name": "Fill to 4 mods, Fracturing Orb (1/4)",
+     "base": {
+      "trade": {
+       "category": "weapon.dagger",
+       "type": "Spectral Kris",
+       "rarity": "nonunique",
+       "fractured": false,
+       "ilvl": [
+        82
+       ],
+       "notMods": [
+        "explicit.stat_691932474",
+        "explicit.stat_803737631",
+        "fractured.stat_691932474",
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
+       ],
+       "notText": "No accuracy (a hybrid would fake the tier)",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170,
+         "max": 179
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "max": 4
+        }
+       ]
+      },
+      "note": "Magic or rare Spectral Kris, T1 % phys (170–179, ilvl 82), at most 4 mods"
+     },
+     "stages": [
+      {
+       "label": "Fill to 4 mods + Fracturing Orb (1 in 4)",
+       "cost": [
+        [
+         "Orb of Augmentation",
+         1
+        ],
+        [
+         "Regal Orb",
+         1
+        ],
+        [
+         "Exalted Orb",
+         1
+        ],
+        [
+         "Fracturing Orb",
+         1
+        ]
+       ],
+       "chance": 0.25,
+       "restart": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-frac-dagger-pct-phys-storm-dagger",
+   "name": "Storm Dagger – fractured T1 % phys (170–179, ilvl 82)",
+   "group": "Fractured",
+   "category": "Dagger",
+   "tier": "$$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "scan": true,
+   "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
+   "needs": [
+    "Storm Dagger, item level 82+",
+    "At most 4 mods, not fractured"
+   ],
+   "steps": [
+    "Buy a magic or rare Storm Dagger with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
+    "Fracturing Orb. Hit: sell the base. Miss: new base."
+   ],
+   "sell": {
+    "category": "weapon.dagger",
+    "type": "Storm Dagger",
+    "rarity": "rare",
+    "mods": [
+     {
+      "kind": "fractured",
+      "text": "#% increased Physical Damage",
+      "min": 170,
+      "max": 179
+     }
+    ],
+    "ilvl": [
+     82
+    ],
+    "notMods": [
+     "explicit.stat_691932474",
+     "explicit.stat_803737631",
+     "fractured.stat_691932474",
+     "fractured.stat_803737631",
+     "desecrated.stat_691932474",
+     "desecrated.stat_803737631",
+     "crafted.stat_691932474",
+     "crafted.stat_803737631"
+    ],
+    "notText": "No accuracy (a hybrid would fake the tier)",
+    "maxMods": 4
+   },
+   "methods": [
+    {
+     "id": "frac4",
+     "name": "Fill to 4 mods, Fracturing Orb (1/4)",
+     "base": {
+      "trade": {
+       "category": "weapon.dagger",
+       "type": "Storm Dagger",
+       "rarity": "nonunique",
+       "fractured": false,
+       "ilvl": [
+        82
+       ],
+       "notMods": [
+        "explicit.stat_691932474",
+        "explicit.stat_803737631",
+        "fractured.stat_691932474",
+        "fractured.stat_803737631",
+        "desecrated.stat_691932474",
+        "desecrated.stat_803737631",
+        "crafted.stat_691932474",
+        "crafted.stat_803737631"
+       ],
+       "notText": "No accuracy (a hybrid would fake the tier)",
+       "mods": [
+        {
+         "text": "#% increased Physical Damage",
+         "min": 170,
+         "max": 179
+        },
+        {
+         "id": "pseudo.pseudo_number_of_affix_mods",
+         "max": 4
+        }
+       ]
+      },
+      "note": "Magic or rare Storm Dagger, T1 % phys (170–179, ilvl 82), at most 4 mods"
      },
      "stages": [
       {
@@ -21401,7 +23781,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare dagger with the mod and at most 4 mods.",
+    "Buy a magic or rare dagger with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -21481,7 +23861,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare dagger with the mod and at most 4 mods.",
+    "Buy a magic or rare dagger with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -21561,7 +23941,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare dagger with the mod and at most 4 mods.",
+    "Buy a magic or rare dagger with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -21641,7 +24021,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare dagger with the mod and at most 4 mods.",
+    "Buy a magic or rare dagger with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -21721,7 +24101,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare dagger with the mod and at most 4 mods.",
+    "Buy a magic or rare dagger with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -21801,7 +24181,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare wand with the mod and at most 4 mods.",
+    "Buy a magic or rare wand with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -21881,7 +24261,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare wand with the mod and at most 4 mods.",
+    "Buy a magic or rare wand with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -21961,7 +24341,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare wand with the mod and at most 4 mods.",
+    "Buy a magic or rare wand with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -22041,7 +24421,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare wand with the mod and at most 4 mods.",
+    "Buy a magic or rare wand with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -22121,7 +24501,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare wand with the mod and at most 4 mods.",
+    "Buy a magic or rare wand with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -22201,7 +24581,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare wand with the mod and at most 4 mods.",
+    "Buy a magic or rare wand with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -22281,7 +24661,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare wand with the mod and at most 4 mods.",
+    "Buy a magic or rare wand with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -22361,7 +24741,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare wand with the mod and at most 4 mods.",
+    "Buy a magic or rare wand with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -22441,7 +24821,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare wand with the mod and at most 4 mods.",
+    "Buy a magic or rare wand with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -22521,7 +24901,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare wand with the mod and at most 4 mods.",
+    "Buy a magic or rare wand with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -22601,7 +24981,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare wand with the mod and at most 4 mods.",
+    "Buy a magic or rare wand with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -22681,7 +25061,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare staff with the mod and at most 4 mods.",
+    "Buy a magic or rare staff with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -22761,7 +25141,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare staff with the mod and at most 4 mods.",
+    "Buy a magic or rare staff with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -22841,7 +25221,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare staff with the mod and at most 4 mods.",
+    "Buy a magic or rare staff with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -22921,7 +25301,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare staff with the mod and at most 4 mods.",
+    "Buy a magic or rare staff with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -23001,7 +25381,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare staff with the mod and at most 4 mods.",
+    "Buy a magic or rare staff with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -23081,7 +25461,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare staff with the mod and at most 4 mods.",
+    "Buy a magic or rare staff with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -23161,7 +25541,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare staff with the mod and at most 4 mods.",
+    "Buy a magic or rare staff with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -23241,7 +25621,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare staff with the mod and at most 4 mods.",
+    "Buy a magic or rare staff with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -23321,7 +25701,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare staff with the mod and at most 4 mods.",
+    "Buy a magic or rare staff with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -23401,7 +25781,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare staff with the mod and at most 4 mods.",
+    "Buy a magic or rare staff with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -23481,7 +25861,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare staff with the mod and at most 4 mods.",
+    "Buy a magic or rare staff with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -23561,7 +25941,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare sceptre with the mod and at most 4 mods.",
+    "Buy a magic or rare sceptre with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -23641,7 +26021,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare body armour with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare body armour with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -23723,7 +26103,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare body armour with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare body armour with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -23805,7 +26185,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare body armour with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare body armour with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -23887,7 +26267,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare body armour with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare body armour with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -23969,7 +26349,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare body armour with the mod and at most 4 mods.",
+    "Buy a magic or rare body armour with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -24049,7 +26429,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare helmet with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare helmet with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -24131,7 +26511,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare helmet with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare helmet with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -24213,7 +26593,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare helmet with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare helmet with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -24295,7 +26675,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare helmet with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare helmet with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -24377,7 +26757,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare helmet with the mod and at most 4 mods.",
+    "Buy a magic or rare helmet with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -24457,7 +26837,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare gloves with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare gloves with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -24539,7 +26919,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare gloves with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare gloves with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -24621,7 +27001,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare gloves with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare gloves with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -24703,7 +27083,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare gloves with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare gloves with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -24785,7 +27165,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare gloves with the mod and at most 4 mods.",
+    "Buy a magic or rare gloves with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -24865,7 +27245,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare gloves with the mod and at most 4 mods.",
+    "Buy a magic or rare gloves with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -24945,7 +27325,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare boots with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare boots with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -25027,7 +27407,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare boots with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare boots with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -25109,7 +27489,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare boots with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare boots with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -25191,7 +27571,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare boots with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare boots with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -25273,7 +27653,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare boots with the mod and at most 4 mods.",
+    "Buy a magic or rare boots with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -25353,7 +27733,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare focus with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare focus with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -25435,7 +27815,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare focus with the mod and at most 4 mods.",
+    "Buy a magic or rare focus with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -25515,7 +27895,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare focus with the mod and at most 4 mods.",
+    "Buy a magic or rare focus with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -25595,7 +27975,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare amulet with the mod and at most 4 mods.",
+    "Buy a magic or rare amulet with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -25675,7 +28055,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare amulet with the mod and at most 4 mods.",
+    "Buy a magic or rare amulet with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -25755,7 +28135,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare amulet with the mod and at most 4 mods.",
+    "Buy a magic or rare amulet with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -25835,7 +28215,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare amulet with the mod and at most 4 mods.",
+    "Buy a magic or rare amulet with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -25915,7 +28295,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare amulet with the mod and at most 4 mods.",
+    "Buy a magic or rare amulet with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -25995,7 +28375,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare amulet with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare amulet with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -26077,7 +28457,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare amulet with the mod and at most 4 mods.",
+    "Buy a magic or rare amulet with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -26157,7 +28537,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare ring with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare ring with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -26239,7 +28619,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare ring with the mod and at most 4 mods.",
+    "Buy a magic or rare ring with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -26319,7 +28699,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare ring with the mod and at most 4 mods.",
+    "Buy a magic or rare ring with the mod and at most 4 mods. The base type matters: buy one that others sell fractured.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],
@@ -26399,7 +28779,7 @@
    "scan": true,
    "summary": "Buy one with the mod, fill it to exactly 4 mods, Fracturing Orb: 1 in 4. A miss needs a new base.",
    "steps": [
-    "Buy a magic or rare belt with the mod and at most 4 mods. Check that it is one mod, not a lower tier + a hybrid.",
+    "Buy a magic or rare belt with the mod and at most 4 mods. The base type matters: buy one that others sell fractured. Check that it is one mod, not a lower tier + a hybrid.",
     "Fill to exactly 4 (Augmentation / Regal / Exalt). Desecrated mods don't count.",
     "Fracturing Orb. Hit: sell the base. Miss: new base."
    ],

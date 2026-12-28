@@ -1,6 +1,6 @@
 {
   "note": "General advice page (site/advice.html). Edit by hand: add an item to a section. game: poe1, poe2 or null (both). prices: poe.ninja names shown live. status: tested (owner did it), guide (from a guide, not tried), unverified (not checked in the current patch).",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "sections": [
     {
       "id": "methods",
@@ -336,6 +336,13 @@
       "id": "selling",
       "title": "Finding a market and selling",
       "items": [
+        {
+          "game": null,
+          "title": "Finished items sell on totals, fractured ones on the mod",
+          "status": "tested",
+          "text": "Price a finished item by its totals: DPS, energy shield, evasion, armour, life, resistances. Search those on trade, not the single mods. Fractured bases are the exception: there it is the exact mod, on the right base type.",
+          "source": "the owner (28 Dec 2026)"
+        },
         {
           "game": null,
           "title": "Pick the market",

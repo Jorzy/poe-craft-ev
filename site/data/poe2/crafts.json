@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T10:23:35.958Z",
+ "generatedAt": "2026-12-28T10:33:31.932Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -26,16 +26,7 @@
    "sell": {
     "type": "Razor Quarterstaff",
     "rarity": "rare",
-    "mods": [
-     {
-      "text": "#% increased Physical Damage",
-      "min": 155
-     },
-     {
-      "text": "Adds # to # Physical Damage",
-      "min": 28
-     }
-    ],
+    "pdps": 460,
     "anyKind": []
    },
    "sellLow": true,
@@ -92,16 +83,7 @@
    "sell": {
     "type": "Gemini Crossbow",
     "rarity": "rare",
-    "mods": [
-     {
-      "text": "#% increased Physical Damage",
-      "min": 155
-     },
-     {
-      "text": "Adds # to # Physical Damage",
-      "min": 28
-     }
-    ],
+    "pdps": 480,
     "anyKind": []
    },
    "sellLow": true,
@@ -158,16 +140,7 @@
    "sell": {
     "type": "Warmonger Bow",
     "rarity": "rare",
-    "mods": [
-     {
-      "text": "#% increased Physical Damage",
-      "min": 155
-     },
-     {
-      "text": "Adds # to # Physical Damage",
-      "min": 22
-     }
-    ],
+    "pdps": 335,
     "anyKind": []
    },
    "sellLow": true,
@@ -224,16 +197,7 @@
    "sell": {
     "type": "Stalking Spear",
     "rarity": "rare",
-    "mods": [
-     {
-      "text": "#% increased Physical Damage",
-      "min": 155
-     },
-     {
-      "text": "#% increased Attack Speed (Local)",
-      "min": 23
-     }
-    ],
+    "pdps": 365,
     "anyKind": []
    },
    "sellLow": true,

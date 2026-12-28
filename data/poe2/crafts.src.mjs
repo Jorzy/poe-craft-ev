@@ -33,7 +33,9 @@ const essence = (o) => ({
   id: o.id, name: o.name, group: "Gear", category: o.category, tier: o.tier || "$$", phases: ["start", "v1", "mid", "late"],
   summary: o.summary,
   steps: [`Buy a magic ${o.baseLabel} with ${o.buyLabel}.`, `${o.essence}: rare with ${o.addLabel} – no chance involved.`, "Optionally exalt the open slots before selling."],
-  sell: { ...(o.type ? { type: o.type } : { category: o.tradeCategory }), rarity: "rare", mods: [o.buy, o.add] },
+  // finished items sell on their totals, not on single mods (the owner, 28 Dec 2026): weapons are searched on physical DPS
+  // = the lowest rolls with 20% quality, from RePoE's base values
+  sell: { ...(o.type ? { type: o.type } : { category: o.tradeCategory }), rarity: "rare", ...(o.pdps ? { pdps: o.pdps } : { mods: [o.buy, o.add] }) },
   // priced at the 2nd cheapest listing, not the lower quartile: the sell search matches any base with these two
   // mods, and the listings above the bottom have better bases or more good mods (16 Dec 2026: six body armours
   // listed at 2–200 ex didn't sell overnight; the quartile said ~50–145 ex)
@@ -47,25 +49,25 @@ const essence = (o) => ({
 
 export const crafts = [
   essence({
-    id: "p2-razor-qs-phys", name: "Razor Quarterstaff: T2+ % phys + Greater Abrasion", category: "Weapon", type: "Razor Quarterstaff",
+    id: "p2-razor-qs-phys", name: "Razor Quarterstaff: T2+ % phys + Greater Abrasion", category: "Weapon", type: "Razor Quarterstaff", pdps: 460,
     summary: "Phys quarterstaff for Monk / Martial Artist: magic Razor Quarterstaff with 155%+ increased Physical Damage, Greater Essence of Abrasion for flat phys.",
     baseLabel: "Razor Quarterstaff", buyLabel: "155%+ increased Physical Damage", buy: PHYS,
     essence: "Greater Essence of Abrasion", addLabel: "Adds (21–32) to (36–54) Physical Damage", add: { text: "Adds # to # Physical Damage", min: 28 },
   }),
   essence({
-    id: "p2-gemini-xbow-phys", name: "Gemini Crossbow: T2+ % phys + Greater Abrasion", category: "Weapon", type: "Gemini Crossbow",
+    id: "p2-gemini-xbow-phys", name: "Gemini Crossbow: T2+ % phys + Greater Abrasion", category: "Weapon", type: "Gemini Crossbow", pdps: 480,
     summary: "Phys crossbow for Mercenary builds: magic Gemini Crossbow with 155%+ increased Physical Damage, Greater Essence of Abrasion for flat phys.",
     baseLabel: "Gemini Crossbow", buyLabel: "155%+ increased Physical Damage", buy: PHYS,
     essence: "Greater Essence of Abrasion", addLabel: "Adds (21–32) to (36–54) Physical Damage", add: { text: "Adds # to # Physical Damage", min: 28 },
   }),
   essence({
-    id: "p2-warmonger-bow-phys", name: "Warmonger Bow: T2+ % phys + Greater Abrasion", category: "Weapon", type: "Warmonger Bow",
+    id: "p2-warmonger-bow-phys", name: "Warmonger Bow: T2+ % phys + Greater Abrasion", category: "Weapon", type: "Warmonger Bow", pdps: 335,
     summary: "Phys bow for Ranger / Deadeye: magic Warmonger Bow with 155%+ increased Physical Damage, Greater Essence of Abrasion for flat phys.",
     baseLabel: "Warmonger Bow", buyLabel: "155%+ increased Physical Damage", buy: PHYS,
     essence: "Greater Essence of Abrasion", addLabel: "Adds (16–24) to (28–42) Physical Damage", add: { text: "Adds # to # Physical Damage", min: 22 },
   }),
   essence({
-    id: "p2-stalking-spear-as", name: "Stalking Spear: T2+ % phys + Greater Haste", category: "Weapon", type: "Stalking Spear",
+    id: "p2-stalking-spear-as", name: "Stalking Spear: T2+ % phys + Greater Haste", category: "Weapon", type: "Stalking Spear", pdps: 365,
     summary: "Spear for Huntress: magic Stalking Spear with 155%+ increased Physical Damage, Greater Essence of Haste for 23–25% attack speed.",
     baseLabel: "Stalking Spear", buyLabel: "155%+ increased Physical Damage", buy: PHYS,
     essence: "Greater Essence of Haste", addLabel: "(23–25)% increased Attack Speed", add: { text: "#% increased Attack Speed (Local)", min: 23 }, // weapon attack speed is local

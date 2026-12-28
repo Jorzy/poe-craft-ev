@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T18:51:49.729Z",
+ "generatedAt": "2026-12-28T18:58:05.707Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -7253,17 +7253,17 @@
    ],
    "needs": [
     "Magic amulet, +1 Melee Skills",
-    "Item level 33–35"
+    "Item level 32–35"
    ],
    "source": "The owner's method (28 Dec 2026); r/Poe2BudgetCraftGuide",
    "summary": "The price only counts the levels, spirit and life that every finished one has. Good extra mods sell for much more: the owner got 23 and 6 div.",
    "steps": [
-    "Buy a magic amulet with +1 to Level of all Melee Skills, item level 33–35.",
+    "Buy a magic amulet with +1 to Level of all Melee Skills, item level 32–35.",
     "Greater Essence of the Body (100–119 life).",
     "Gnawed Collarbone and Exalted Orbs until it is full.",
     "Sanguar Oil on everything except one bad prefix. Spirit already there: oil it too.",
     "Reforging Bench: +1 becomes +2, life becomes 120+, and the oiled mods are fractured.",
-    "No spirit yet: Chaos Orb, then Gnawed Collarbone, until 34+ (about 7 rounds)."
+    "No spirit yet: Chaos Orb, then Gnawed Collarbone, until 34+ (about 7 rounds, 10 at item level 32)."
    ],
    "sell": {
     "category": "accessory.amulet",
@@ -7323,7 +7323,7 @@
        "category": "accessory.amulet",
        "rarity": "magic",
        "ilvl": [
-        33,
+        32,
         35
        ],
        "mods": [
@@ -7333,7 +7333,7 @@
         }
        ]
       },
-      "note": "Magic amulet, ilvl 33–35, +1 Melee"
+      "note": "Magic amulet, ilvl 32–35, +1 Melee"
      },
      "stages": [
       {
@@ -7403,17 +7403,17 @@
    ],
    "needs": [
     "Magic amulet, +1 Projectile Skills",
-    "Item level 33–35"
+    "Item level 32–35"
    ],
    "source": "The owner's method (28 Dec 2026); r/Poe2BudgetCraftGuide",
    "summary": "The price only counts the levels, spirit and life that every finished one has. Good extra mods sell for much more: the owner got 23 and 6 div.",
    "steps": [
-    "Buy a magic amulet with +1 to Level of all Projectile Skills, item level 33–35.",
+    "Buy a magic amulet with +1 to Level of all Projectile Skills, item level 32–35.",
     "Greater Essence of the Body (100–119 life).",
     "Gnawed Collarbone and Exalted Orbs until it is full.",
     "Sanguar Oil on everything except one bad prefix. Spirit already there: oil it too.",
     "Reforging Bench: +1 becomes +2, life becomes 120+, and the oiled mods are fractured.",
-    "No spirit yet: Chaos Orb, then Gnawed Collarbone, until 34+ (about 7 rounds)."
+    "No spirit yet: Chaos Orb, then Gnawed Collarbone, until 34+ (about 7 rounds, 10 at item level 32)."
    ],
    "sell": {
     "category": "accessory.amulet",
@@ -7473,7 +7473,7 @@
        "category": "accessory.amulet",
        "rarity": "magic",
        "ilvl": [
-        33,
+        32,
         35
        ],
        "mods": [
@@ -7483,7 +7483,7 @@
         }
        ]
       },
-      "note": "Magic amulet, ilvl 33–35, +1 Projectile"
+      "note": "Magic amulet, ilvl 32–35, +1 Projectile"
      },
      "stages": [
       {
@@ -7553,17 +7553,17 @@
    ],
    "needs": [
     "Magic amulet, +1 Spell Skills",
-    "Item level 33–35"
+    "Item level 32–35"
    ],
    "source": "The owner's method (28 Dec 2026); r/Poe2BudgetCraftGuide",
    "summary": "The price only counts the levels, spirit and mana that every finished one has. Good extra mods sell for much more: the owner got 23 and 6 div.",
    "steps": [
-    "Buy a magic amulet with +1 to Level of all Spell Skills, item level 33–35.",
+    "Buy a magic amulet with +1 to Level of all Spell Skills, item level 32–35.",
     "Greater Essence of the Mind (90–104 mana).",
     "Gnawed Collarbone and Exalted Orbs until it is full.",
     "Sanguar Oil on everything except one bad prefix. Spirit already there: oil it too.",
     "Reforging Bench: +1 becomes +2, mana becomes 105+, and the oiled mods are fractured.",
-    "No spirit yet: Chaos Orb, then Gnawed Collarbone, until 34+ (about 7 rounds)."
+    "No spirit yet: Chaos Orb, then Gnawed Collarbone, until 34+ (about 7 rounds, 10 at item level 32)."
    ],
    "sell": {
     "category": "accessory.amulet",
@@ -7623,7 +7623,7 @@
        "category": "accessory.amulet",
        "rarity": "magic",
        "ilvl": [
-        33,
+        32,
         35
        ],
        "mods": [
@@ -7633,7 +7633,7 @@
         }
        ]
       },
-      "note": "Magic amulet, ilvl 33–35, +1 Spell"
+      "note": "Magic amulet, ilvl 32–35, +1 Spell"
      },
      "stages": [
       {

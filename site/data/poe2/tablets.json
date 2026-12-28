@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T21:59:02.200Z",
+ "generatedAt": "2026-12-28T20:04:39.141Z",
  "source": "RePoE PoE 2 + trade2 stat list",
  "tablets": [
   {
@@ -1054,7 +1054,7 @@
      "stat": "explicit.stat_1468737867",
      "note": "",
      "best": false,
-     "re": null,
+     "re": "of worship",
      "generic": false
     },
     {
@@ -1064,7 +1064,7 @@
      "stat": "explicit.stat_395808938",
      "note": "",
      "best": false,
-     "re": null,
+     "re": "of crystals",
      "generic": false
     },
     {
@@ -1074,7 +1074,7 @@
      "stat": "explicit.stat_358129101",
      "note": "",
      "best": false,
-     "re": null,
+     "re": "of wisps",
      "generic": false
     },
     {
@@ -1089,7 +1089,7 @@
     }
    ],
    "regexBest": "\"tity of i|rity of items d|l ran|ems f|sed n\"",
-   "regexAll": "\"tity of i|rity of items d|nes d|l ran|ems f|sed n|ed mo|sed p|nes f|al ro|nce g|l strongboxe|ses g\"",
+   "regexAll": "\"tity of i|rity of items d|nes d|l ran|ems f|sed n|ed mo|sed p|nes f|al ro|nce g|l strongboxe|of worship|of crystals|of wisps|ses g\"",
    "rollable": 32
   },
   {

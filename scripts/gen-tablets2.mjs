@@ -185,7 +185,14 @@ for (const [name, line, combo, own] of TABLETS) {
     if (!m) { console.warn(`${name}: ${id} cannot roll – left out`); continue; }
     const text = clean(m.text);
     const others = [...rollable.filter(([oid]) => oid !== id).map(([, o]) => norm(o.text).toLowerCase()), ...lines];
-    const re = shortestUnique(m.text, others);
+    let re = shortestUnique(m.text, others);
+    // Overseer's "(1-2) additional Azmeri Spirits / Shrines / Essences" read like general mods that roll there too, so no
+    // piece of the text is unique. A magic tablet shows the affix name ("… of Wisps") and the stash search finds names.
+    if (!re && m.name) {
+      const own = m.name.toLowerCase();
+      const taken = [...rollable.filter(([oid]) => oid !== id).flatMap(([, o]) => [norm(o.text), o.name || ""]), name, ...(base.implicits || []).map((i) => mods[i]?.text || "")];
+      if (own.length >= MIN && !taken.some((o) => o.toLowerCase().includes(own))) re = own;
+    }
     if (!re) console.warn(`${name}: no unique regex piece for ${id} – never in the regex`);
     const stat = tradeByKey.get(tradeKey(norm(m.text))) || ALIAS[norm(m.text)];
     if (!stat) console.warn(`${name}: no trade stat for "${norm(m.text)}"`);

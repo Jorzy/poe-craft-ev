@@ -979,7 +979,12 @@ async function main() {
     // % phys fractures without their base types yet are put early once (the owner is waiting for them, 25 Dec 2026);
     // at most every 2 h per search, so one that finds nothing can't take the scan over
     const noBases = (e) => e.scan && !e.seenBases && e.updatedAt && e.body?.query?.stats?.[0]?.filters?.[0]?.value?.max != null && e.uses.some((u) => /-pct-phys$/.test(u.craft)) && !(e.attemptedAt && tNow - Date.parse(e.attemptedAt) < 2 * 36e5);
-    const late = (e) => Math.max(starved(e) ? starvedDue(e) : 0, noBases(e) ? 5 : 0, overdue(e, kind.get(e), tNow));
+    // A mod that its group's last search didn't see (all its listings cost more than the group's cheapest) is searched
+    // apart from the mods that hide it: the extra map modifier on Breach, Abyss and Overseer tablets had no price at all
+    // (28 Dec 2026). Never priced: again after 6 h, not after its normal target age.
+    const unseen = (e) => e.scan && e.attemptedAt && (!e.updatedAt || e.attemptedAt > e.updatedAt);
+    const hidden = (e) => unseen(e) && !e.updatedAt && !e.error && tNow - Date.parse(e.attemptedAt) > 6 * 36e5;
+    const late = (e) => Math.max(starved(e) ? starvedDue(e) : 0, hidden(e) ? 5 : 0, noBases(e) ? 5 : 0, overdue(e, kind.get(e), tNow));
     const due = new Map(Object.values(entries).map((e) => [e, boost(e) * late(e)]));
     const byDue = ([, a], [, b]) => due.get(b) - due.get(a);
     const all = Object.entries(entries);
@@ -1003,6 +1008,7 @@ async function main() {
     for (const [k, e] of all) {
       if (!e.scan) continue;
       let g = groupKey(e.body) ?? `single:${k}`;
+      if (unseen(e)) g += "|unseen";
       while (groups.get(g)?.length >= GROUP_MAX_MODS) g += "+"; // the rest of a big group is its own search
       if (!groups.has(g)) groups.set(g, []);
       groups.get(g).push([k, e]);

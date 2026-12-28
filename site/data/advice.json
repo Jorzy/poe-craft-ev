@@ -719,6 +719,40 @@
         },
         {
           "game": "poe2",
+          "for": [
+            "armour"
+          ],
+          "title": "Budget boots: 35% movement speed with resistance",
+          "status": "guide",
+          "targets": {
+            "prefixes": "35% movement speed, defence or life",
+            "suffixes": "resistances"
+          },
+          "steps": [
+            "Level 33 character, act 3 vendor: buy boots with one mod, item level 33–35. Not movement speed.",
+            "Greater Essence of Ruin (chaos resistance), or another resistance essence.",
+            "Sanguar Thread on that resistance.",
+            "Essence of Hysteria (30% movement speed) + Omen of Crystallisation for the side the vendor mod is on: Sinistral = prefix, Dextral = suffix. It removes that mod.",
+            "Sanguar Thread on the movement speed.",
+            "Gnawed Rib, reveal, take the best of three, Sanguar Thread on it. Repeat until full, but leave a bad last mod without Thread.",
+            "Reforging Bench: every mod with Thread goes up a tier and is fractured. 30% speed becomes 35%.",
+            "Last mod still bad: Chaos Orb, then Gnawed Rib, until it is good. The fractured mods stay.",
+            "20% quality."
+          ],
+          "text": "About 1.2 div in materials (28 Dec), most of it Hysteria. Sanguar Thread only works up to item level 35, so the base has low defence: best for your own gear, check prices before you make them to sell.",
+          "prices": [
+            "Essence of Hysteria",
+            "Omen of Sinistral Crystallisation",
+            "Omen of Dextral Crystallisation",
+            "Greater Essence of Ruin",
+            "Sanguar Thread",
+            "Gnawed Rib",
+            "Chaos Orb"
+          ],
+          "source": "r/Poe2BudgetCraftGuide: Most Budget Way to craft 35% MS any boots with Resist (Dec 2026); poe2db"
+        },
+        {
+          "game": "poe2",
           "status": "guide",
           "for": [
             "armour"

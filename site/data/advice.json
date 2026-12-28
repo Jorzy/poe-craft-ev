@@ -283,25 +283,32 @@
         },
         {
           "game": "poe2",
-          "title": "Budget +2 skill amulet with 30 spirit (fracture the good mods)",
+          "title": "+2 skill amulet from a +1 base: item level 33–35 and Sanguar Oil",
           "status": "tested",
           "steps": [
-            "Gamble or buy an item level 25–35 amulet with +1 of the skill (1 in 50–100 at the act 2 vendor).",
+            "Buy a magic amulet with +1 spell, melee or projectile skills, item level 33–35. Or gamble for one (1 in 50–100 at the act 2 vendor).",
             "Greater Essence for life, mana or a resistance (not Opulence).",
-            "Exalted Orbs (or Gnawed Collarbone) to fill the mods.",
-            "Sanguar Oil on everything except one bad prefix, then reforge. Spirit already there? Oil the good mods and you're done.",
-            "Chaos Orb; no spirit: Gnawed Collarbone. Repeat, 10–20 tries."
+            "Gnawed Collarbone and Exalted Orbs until it is full.",
+            "Sanguar Oil on every good mod. No spirit yet: leave one bad prefix without Oil.",
+            "Reforging Bench: the oiled mods go up a tier and are fractured, so +1 becomes +2.",
+            "Bad mod left: Chaos Orb, then Gnawed Collarbone, until it is good. Spirit takes 10–20 tries."
           ],
-          "text": "A cheap start for the first 2–4 div; the market has moved to +3/+4.",
+          "text": "The owner, 28 Dec: seems to be what goes best right now, besides fractures. Sanguar Oil only works up to item level 35.",
           "prices": [
             "Sanguar Oil",
             "Gnawed Collarbone",
-            "Chaos Orb"
+            "Chaos Orb",
+            "Greater Essence of the Body",
+            "Greater Essence of Insulation"
           ],
           "source": "r/Poe2BudgetCraftGuide, done by the owner (Dec 2026)",
           "for": [
             "jewellery"
-          ]
+          ],
+          "targets": {
+            "prefixes": "spirit, life or mana",
+            "suffixes": "+2 spell, melee or projectile skills, resistances"
+          }
         },
         {
           "game": "poe2",

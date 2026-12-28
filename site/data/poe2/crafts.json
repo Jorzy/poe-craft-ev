@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T20:38:00.518Z",
+ "generatedAt": "2026-12-28T09:28:20.048Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -7271,6 +7271,925 @@
         ]
        ],
        "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Gear",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "sellLow": true,
+   "source": "Reddit, 28 Dec 2026: Crafting crash course",
+   "id": "p2-cc-ring",
+   "name": "Ring: T1 flat phys, life, rarity, resistances (cheap)",
+   "category": "Ring",
+   "summary": "Good result about 1 in 23, but each ring is cheap; the rest sell for the floor. Make many.",
+   "goodChance": 0.04366812227074236,
+   "needs": [
+    "Magic ring with T1 flat physical (17+ average) and 36%+ resistance"
+   ],
+   "steps": [
+    "Buy magic rings with T1 flat phys and a 36%+ resistance.",
+    "Greater Essence of Opulence (rarity suffix).",
+    "Greater Exalted Orb + Omen of Greater Exaltation (2 mods), then one more Greater Exalted Orb.",
+    "Nearly perfect ring (T1 phys, life, 70+ res): Auric Gold on the dead mods, then the Reforging Bench."
+   ],
+   "sell": {
+    "category": "accessory.ring",
+    "rarity": "rare",
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "Adds # to # Physical Damage to Attacks",
+        "min": 17
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to maximum Life",
+        "min": 100
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased Rarity of Items found",
+        "min": 15,
+        "kinds": [
+         "explicit",
+         "crafted",
+         "desecrated"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "floor": {
+    "category": "accessory.ring",
+    "rarity": "rare",
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "Adds # to # Physical Damage to Attacks",
+        "min": 17
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased Rarity of Items found",
+        "min": 15,
+        "kinds": [
+         "explicit",
+         "crafted",
+         "desecrated"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "methods": [
+    {
+     "id": "ess",
+     "name": "Opulence, then exalts",
+     "base": {
+      "trade": {
+       "category": "accessory.ring",
+       "rarity": "magic",
+       "mods": [
+        {
+         "text": "Adds # to # Physical Damage to Attacks",
+         "min": 17
+        }
+       ],
+       "counts": [
+        {
+         "min": 1,
+         "mods": [
+          {
+           "text": "#% to Fire Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% to Cold Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% to Lightning Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "note": "Magic ring, T1 flat phys, 36%+ resistance"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of Opulence (15–18% rarity)",
+       "cost": [
+        [
+         "Greater Essence of Opulence",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Greater Exalted Orb ×2, one with Omen of Greater Exaltation (3 mods)",
+       "cost": [
+        [
+         "Greater Exalted Orb",
+         2
+        ],
+        [
+         "Omen of Greater Exaltation",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Gear",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "sellLow": true,
+   "source": "Reddit, 28 Dec 2026: Crafting crash course",
+   "id": "p2-cc-ring-catalyst",
+   "name": "Ring: T1 flat phys, life, rarity, resistances (catalysts)",
+   "category": "Ring",
+   "summary": "Good result about 1 in 5; the rest sell for the floor. Only for dear bases: the catalysts cost more than the odds gain.",
+   "goodChance": 0.2127659574468085,
+   "needs": [
+    "Magic ring with T1 flat physical (17+ average) and 36%+ resistance"
+   ],
+   "steps": [
+    "Buy magic rings with T1 flat phys and a 36%+ resistance.",
+    "Greater Essence of Opulence (rarity suffix).",
+    "Flesh Catalysts to 20%, then Greater Exalted Orb with Omens of Catalysing and Sinistral Exaltation: you want life.",
+    "Life: Xoph's Catalysts to 20%, Greater Exalted Orb with Omens of Catalysing and Greater Exaltation. No life: repeat the step above.",
+    "Open suffix: Esh's or Tul's Catalysts to 20% and a catalysing exalt.",
+    "Nearly perfect ring (T1 phys, life, 70+ res): Auric Gold on the dead mods, then the Reforging Bench."
+   ],
+   "sell": {
+    "category": "accessory.ring",
+    "rarity": "rare",
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "Adds # to # Physical Damage to Attacks",
+        "min": 17
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to maximum Life",
+        "min": 100
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased Rarity of Items found",
+        "min": 15,
+        "kinds": [
+         "explicit",
+         "crafted",
+         "desecrated"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "floor": {
+    "category": "accessory.ring",
+    "rarity": "rare",
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "Adds # to # Physical Damage to Attacks",
+        "min": 17
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased Rarity of Items found",
+        "min": 15,
+        "kinds": [
+         "explicit",
+         "crafted",
+         "desecrated"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "methods": [
+    {
+     "id": "ess",
+     "name": "Opulence, then exalts",
+     "base": {
+      "trade": {
+       "category": "accessory.ring",
+       "rarity": "magic",
+       "mods": [
+        {
+         "text": "Adds # to # Physical Damage to Attacks",
+         "min": 17
+        }
+       ],
+       "counts": [
+        {
+         "min": 1,
+         "mods": [
+          {
+           "text": "#% to Fire Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% to Cold Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% to Lightning Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "note": "Magic ring, T1 flat phys, 36%+ resistance"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of Opulence (15–18% rarity)",
+       "cost": [
+        [
+         "Greater Essence of Opulence",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Flesh Catalysts to 20% + catalysing exalt on a prefix (~1.6 times)",
+       "cost": [
+        [
+         "Flesh Catalyst",
+         25
+        ],
+        [
+         "Omen of Catalysing Exaltation",
+         1.64
+        ],
+        [
+         "Omen of Sinistral Exaltation",
+         1.64
+        ],
+        [
+         "Greater Exalted Orb",
+         1.64
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      },
+      {
+       "label": "Resistance catalysts + catalysing exalt on what's left",
+       "cost": [
+        [
+         "Xoph's Catalyst",
+         5.4
+        ],
+        [
+         "Esh's Catalyst",
+         9.6
+        ],
+        [
+         "Omen of Catalysing Exaltation",
+         1
+        ],
+        [
+         "Omen of Greater Exaltation",
+         0.36
+        ],
+        [
+         "Greater Exalted Orb",
+         1
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Gear",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "sellLow": true,
+   "source": "Reddit, 28 Dec 2026: Crafting crash course",
+   "id": "p2-cc-helmet-es",
+   "name": "Ancestral Tiara: % + flat energy shield, rarity, resistances",
+   "category": "Helmet",
+   "needs": [
+    "Magic Ancestral Tiara, item level 75+",
+    "80%+ energy shield and 36%+ resistance"
+   ],
+   "summary": "Good result about 1 in 7; the rest sell for the floor. Cheap per try, so make many.",
+   "steps": [
+    "Buy a magic Ancestral Tiara with 80%+ energy shield and a 36%+ resistance.",
+    "Greater Essence of Opulence (rarity suffix).",
+    "Greater Exalted Orb twice: once with Omen of Sinistral, once with Dextral Exaltation. One prefix stays open.",
+    "Preserved Rib: it lands in the open prefix. Take flat energy shield.",
+    "Good item but bad options: Omen of Abyssal Echoes before you reveal. Bad mods: Incurable Hide.",
+    "20% quality and an energy shield rune. 450, 475 and 500 are price steps."
+   ],
+   "sell": {
+    "type": "Ancestral Tiara",
+    "rarity": "rare",
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased Energy Shield",
+        "min": 68
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to maximum Energy Shield (Local)",
+        "min": 42
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased Rarity of Items found",
+        "min": 15,
+        "kinds": [
+         "explicit",
+         "crafted",
+         "desecrated"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "floor": {
+    "type": "Ancestral Tiara",
+    "rarity": "rare",
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased Energy Shield",
+        "min": 80
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased Rarity of Items found",
+        "min": 15,
+        "kinds": [
+         "explicit",
+         "crafted",
+         "desecrated"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "goodChance": 0.13513513513513511,
+   "methods": [
+    {
+     "id": "ess",
+     "name": "Opulence, two exalts, desecrate",
+     "base": {
+      "trade": {
+       "type": "Ancestral Tiara",
+       "rarity": "magic",
+       "ilvl": [
+        75
+       ],
+       "mods": [
+        {
+         "text": "#% increased Energy Shield",
+         "min": 80
+        }
+       ],
+       "counts": [
+        {
+         "min": 1,
+         "mods": [
+          {
+           "text": "#% to Fire Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% to Cold Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          },
+          {
+           "text": "#% to Lightning Resistance",
+           "min": 36,
+           "kinds": [
+            "explicit"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "note": "Magic Ancestral Tiara, ilvl 75+, 80%+ energy shield, 36%+ resistance"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of Opulence (15–18% rarity)",
+       "cost": [
+        [
+         "Greater Essence of Opulence",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Greater Exalted Orb ×2 with Sinistral and Dextral Exaltation",
+       "cost": [
+        [
+         "Greater Exalted Orb",
+         2
+        ],
+        [
+         "Omen of Sinistral Exaltation",
+         1
+        ],
+        [
+         "Omen of Dextral Exaltation",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Preserved Rib in the last prefix",
+       "cost": [
+        [
+         "Preserved Rib",
+         1
+        ]
+       ],
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Gear",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "sellLow": true,
+   "source": "Reddit, 28 Dec 2026: Crafting crash course",
+   "id": "p2-cc-body-evasion",
+   "name": "Slipstrike Vest: % + flat evasion, deflection, resistances",
+   "category": "Body Armour",
+   "needs": [
+    "Magic Slipstrike Vest, item level 75+",
+    "92%+ evasion",
+    "21%+ deflection"
+   ],
+   "summary": "Good result about 1 in 7; the rest sell for the floor. Work on 5 or more at a time.",
+   "steps": [
+    "Buy a magic Slipstrike Vest with 92%+ evasion and 21%+ deflection.",
+    "Greater resistance Essence.",
+    "Preserved Rib + Omen of Sinistral Necromancy: take flat evasion.",
+    "Greater Exalted Orb + Omen of Greater Exaltation (2 mods).",
+    "Incurable Hide on up to 2 bad mods, then the Reforging Bench (once per item).",
+    "20% quality. Check whether a little more defence reaches a price step."
+   ],
+   "sell": {
+    "type": "Slipstrike Vest",
+    "rarity": "rare",
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased Evasion Rating (Local)",
+        "min": 92
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Evasion Rating (Local)",
+        "min": 208
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "Gain Deflection Rating equal to #% of Evasion Rating",
+        "min": 21
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "floor": {
+    "type": "Slipstrike Vest",
+    "rarity": "rare",
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased Evasion Rating (Local)",
+        "min": 92
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "Gain Deflection Rating equal to #% of Evasion Rating",
+        "min": 21
+       }
+      ]
+     }
+    ]
+   },
+   "goodChance": 0.14925373134328357,
+   "methods": [
+    {
+     "id": "ess",
+     "name": "Greater resistance Essence, desecrate, double exalt",
+     "base": {
+      "trade": {
+       "type": "Slipstrike Vest",
+       "rarity": "magic",
+       "ilvl": [
+        75
+       ],
+       "mods": [
+        {
+         "text": "#% increased Evasion Rating (Local)",
+         "min": 92
+        },
+        {
+         "text": "Gain Deflection Rating equal to #% of Evasion Rating",
+         "min": 21
+        }
+       ]
+      },
+      "note": "Magic Slipstrike Vest, ilvl 75+, 92%+ evasion, 21%+ deflection"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of Insulation (resistance)",
+       "cost": [
+        [
+         "Greater Essence of Insulation",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Desecrate a prefix",
+       "cost": [
+        [
+         "Preserved Rib",
+         1
+        ],
+        [
+         "Omen of Sinistral Necromancy",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "cost": [
+        [
+         "Greater Exalted Orb",
+         1
+        ],
+        [
+         "Omen of Greater Exaltation",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Incurable Hide on the bad mods (~1.7) + Reforging Bench",
+       "cost": [
+        [
+         "Incurable Hide",
+         1.7
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Gear",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "sellLow": true,
+   "source": "Reddit, 28 Dec 2026: Crafting crash course",
+   "id": "p2-cc-body-armour",
+   "name": "Warlord Cuirass: % + flat armour, armour-to-elemental, resistances",
+   "category": "Body Armour",
+   "needs": [
+    "Magic Warlord Cuirass, item level 75+",
+    "92%+ armour",
+    "38%+ armour-to-elemental"
+   ],
+   "summary": "Good result about 1 in 7; the rest sell for the floor. Work on 5 or more at a time.",
+   "steps": [
+    "Buy a magic Warlord Cuirass with 92%+ armour and 38%+ armour-to-elemental.",
+    "Greater resistance Essence.",
+    "Preserved Rib + Omen of Sinistral Necromancy: take flat armour.",
+    "Greater Exalted Orb + Omen of Greater Exaltation (2 mods).",
+    "Incurable Hide on up to 2 bad mods, then the Reforging Bench (once per item).",
+    "20% quality. Check whether a little more defence reaches a price step."
+   ],
+   "sell": {
+    "type": "Warlord Cuirass",
+    "rarity": "rare",
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased Armour (Local)",
+        "min": 92
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Armour (Local)",
+        "min": 222
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% of Armour also applies to Elemental Damage",
+        "min": 38
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "floor": {
+    "type": "Warlord Cuirass",
+    "rarity": "rare",
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% increased Armour (Local)",
+        "min": 92
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% of Armour also applies to Elemental Damage",
+        "min": 38
+       }
+      ]
+     }
+    ]
+   },
+   "goodChance": 0.14925373134328357,
+   "methods": [
+    {
+     "id": "ess",
+     "name": "Greater resistance Essence, desecrate, double exalt",
+     "base": {
+      "trade": {
+       "type": "Warlord Cuirass",
+       "rarity": "magic",
+       "ilvl": [
+        75
+       ],
+       "mods": [
+        {
+         "text": "#% increased Armour (Local)",
+         "min": 92
+        },
+        {
+         "text": "#% of Armour also applies to Elemental Damage",
+         "min": 38
+        }
+       ]
+      },
+      "note": "Magic Warlord Cuirass, ilvl 75+, 92%+ armour, 38%+ armour-to-elemental"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of Insulation (resistance)",
+       "cost": [
+        [
+         "Greater Essence of Insulation",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Desecrate a prefix",
+       "cost": [
+        [
+         "Preserved Rib",
+         1
+        ],
+        [
+         "Omen of Sinistral Necromancy",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Greater Exalted Orb + Omen of Greater Exaltation (2 mods)",
+       "cost": [
+        [
+         "Greater Exalted Orb",
+         1
+        ],
+        [
+         "Omen of Greater Exaltation",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Incurable Hide on the bad mods (~1.7) + Reforging Bench",
+       "cost": [
+        [
+         "Incurable Hide",
+         1.7
+        ]
+       ],
+       "chance": 1,
+       "est": true
       }
      ]
     }

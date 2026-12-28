@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T12:56:53.534Z",
+ "generatedAt": "2026-12-28T18:51:49.729Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -7235,6 +7235,456 @@
         ]
        ],
        "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-oil-amulet-melee",
+   "name": "Amulet: +2 Melee, 120+ life, 34+ spirit (Sanguar Oil)",
+   "category": "Amulet",
+   "group": "Gear",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "needs": [
+    "Magic amulet, +1 Melee Skills",
+    "Item level 33–35"
+   ],
+   "source": "The owner's method (28 Dec 2026); r/Poe2BudgetCraftGuide",
+   "summary": "The price only counts the levels, spirit and life that every finished one has. Good extra mods sell for much more: the owner got 23 and 6 div.",
+   "steps": [
+    "Buy a magic amulet with +1 to Level of all Melee Skills, item level 33–35.",
+    "Greater Essence of the Body (100–119 life).",
+    "Gnawed Collarbone and Exalted Orbs until it is full.",
+    "Sanguar Oil on everything except one bad prefix. Spirit already there: oil it too.",
+    "Reforging Bench: +1 becomes +2, life becomes 120+, and the oiled mods are fractured.",
+    "No spirit yet: Chaos Orb, then Gnawed Collarbone, until 34+ (about 7 rounds)."
+   ],
+   "sell": {
+    "category": "accessory.amulet",
+    "rarity": "rare",
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Level of all Melee Skills",
+        "min": 2,
+        "max": 2,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to maximum Life",
+        "min": 120,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Spirit",
+        "min": 34,
+        "kinds": [
+         "explicit",
+         "fractured",
+         "desecrated"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "oil",
+     "name": "Essence, fill, Sanguar Oil",
+     "base": {
+      "trade": {
+       "category": "accessory.amulet",
+       "rarity": "magic",
+       "ilvl": [
+        33,
+        35
+       ],
+       "mods": [
+        {
+         "text": "# to Level of all Melee Skills",
+         "min": 1
+        }
+       ]
+      },
+      "note": "Magic amulet, ilvl 33–35, +1 Melee"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of the Body",
+       "cost": [
+        [
+         "Greater Essence of the Body",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Fill the last three or four mods",
+       "cost": [
+        [
+         "Gnawed Collarbone",
+         2
+        ],
+        [
+         "Exalted Orb",
+         2
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      },
+      {
+       "label": "Sanguar Oil on five mods + Reforging Bench",
+       "cost": [
+        [
+         "Sanguar Oil",
+         5
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Chaos Orb + Gnawed Collarbone until 34+ spirit (~14% a round)",
+       "cost": [
+        [
+         "Chaos Orb",
+         1
+        ],
+        [
+         "Gnawed Collarbone",
+         1
+        ]
+       ],
+       "chance": 0.142,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-oil-amulet-projectile",
+   "name": "Amulet: +2 Projectile, 120+ life, 34+ spirit (Sanguar Oil)",
+   "category": "Amulet",
+   "group": "Gear",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "needs": [
+    "Magic amulet, +1 Projectile Skills",
+    "Item level 33–35"
+   ],
+   "source": "The owner's method (28 Dec 2026); r/Poe2BudgetCraftGuide",
+   "summary": "The price only counts the levels, spirit and life that every finished one has. Good extra mods sell for much more: the owner got 23 and 6 div.",
+   "steps": [
+    "Buy a magic amulet with +1 to Level of all Projectile Skills, item level 33–35.",
+    "Greater Essence of the Body (100–119 life).",
+    "Gnawed Collarbone and Exalted Orbs until it is full.",
+    "Sanguar Oil on everything except one bad prefix. Spirit already there: oil it too.",
+    "Reforging Bench: +1 becomes +2, life becomes 120+, and the oiled mods are fractured.",
+    "No spirit yet: Chaos Orb, then Gnawed Collarbone, until 34+ (about 7 rounds)."
+   ],
+   "sell": {
+    "category": "accessory.amulet",
+    "rarity": "rare",
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Level of all Projectile Skills",
+        "min": 2,
+        "max": 2,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to maximum Life",
+        "min": 120,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Spirit",
+        "min": 34,
+        "kinds": [
+         "explicit",
+         "fractured",
+         "desecrated"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "oil",
+     "name": "Essence, fill, Sanguar Oil",
+     "base": {
+      "trade": {
+       "category": "accessory.amulet",
+       "rarity": "magic",
+       "ilvl": [
+        33,
+        35
+       ],
+       "mods": [
+        {
+         "text": "# to Level of all Projectile Skills",
+         "min": 1
+        }
+       ]
+      },
+      "note": "Magic amulet, ilvl 33–35, +1 Projectile"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of the Body",
+       "cost": [
+        [
+         "Greater Essence of the Body",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Fill the last three or four mods",
+       "cost": [
+        [
+         "Gnawed Collarbone",
+         2
+        ],
+        [
+         "Exalted Orb",
+         2
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      },
+      {
+       "label": "Sanguar Oil on five mods + Reforging Bench",
+       "cost": [
+        [
+         "Sanguar Oil",
+         5
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Chaos Orb + Gnawed Collarbone until 34+ spirit (~14% a round)",
+       "cost": [
+        [
+         "Chaos Orb",
+         1
+        ],
+        [
+         "Gnawed Collarbone",
+         1
+        ]
+       ],
+       "chance": 0.142,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-oil-amulet-spell",
+   "name": "Amulet: +2 Spell, 105+ mana, 34+ spirit (Sanguar Oil)",
+   "category": "Amulet",
+   "group": "Gear",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "needs": [
+    "Magic amulet, +1 Spell Skills",
+    "Item level 33–35"
+   ],
+   "source": "The owner's method (28 Dec 2026); r/Poe2BudgetCraftGuide",
+   "summary": "The price only counts the levels, spirit and mana that every finished one has. Good extra mods sell for much more: the owner got 23 and 6 div.",
+   "steps": [
+    "Buy a magic amulet with +1 to Level of all Spell Skills, item level 33–35.",
+    "Greater Essence of the Mind (90–104 mana).",
+    "Gnawed Collarbone and Exalted Orbs until it is full.",
+    "Sanguar Oil on everything except one bad prefix. Spirit already there: oil it too.",
+    "Reforging Bench: +1 becomes +2, mana becomes 105+, and the oiled mods are fractured.",
+    "No spirit yet: Chaos Orb, then Gnawed Collarbone, until 34+ (about 7 rounds)."
+   ],
+   "sell": {
+    "category": "accessory.amulet",
+    "rarity": "rare",
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Level of all Spell Skills",
+        "min": 2,
+        "max": 2,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to maximum Mana",
+        "min": 105,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Spirit",
+        "min": 34,
+        "kinds": [
+         "explicit",
+         "fractured",
+         "desecrated"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "oil",
+     "name": "Essence, fill, Sanguar Oil",
+     "base": {
+      "trade": {
+       "category": "accessory.amulet",
+       "rarity": "magic",
+       "ilvl": [
+        33,
+        35
+       ],
+       "mods": [
+        {
+         "text": "# to Level of all Spell Skills",
+         "min": 1
+        }
+       ]
+      },
+      "note": "Magic amulet, ilvl 33–35, +1 Spell"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of the Mind",
+       "cost": [
+        [
+         "Greater Essence of the Mind",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Fill the last three or four mods",
+       "cost": [
+        [
+         "Gnawed Collarbone",
+         2
+        ],
+        [
+         "Exalted Orb",
+         2
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      },
+      {
+       "label": "Sanguar Oil on five mods + Reforging Bench",
+       "cost": [
+        [
+         "Sanguar Oil",
+         5
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Chaos Orb + Gnawed Collarbone until 34+ spirit (~14% a round)",
+       "cost": [
+        [
+         "Chaos Orb",
+         1
+        ],
+        [
+         "Gnawed Collarbone",
+         1
+        ]
+       ],
+       "chance": 0.142,
+       "est": true
       }
      ]
     }

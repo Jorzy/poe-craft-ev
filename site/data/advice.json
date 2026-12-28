@@ -287,19 +287,19 @@
           "status": "tested",
           "steps": [
             "Buy a magic amulet with +1 spell, melee or projectile skills, item level 33–35. Or gamble for one (1 in 50–100 at the act 2 vendor).",
-            "Greater Essence for life, mana or a resistance (not Opulence).",
+            "Greater Essence of the Body (life) for melee and projectile, of the Mind (mana) for spell. Not Opulence.",
             "Gnawed Collarbone and Exalted Orbs until it is full.",
             "Sanguar Oil on every good mod. No spirit yet: leave one bad prefix without Oil.",
-            "Reforging Bench: the oiled mods go up a tier and are fractured, so +1 becomes +2.",
-            "Bad mod left: Chaos Orb, then Gnawed Collarbone, until it is good. Spirit takes 10–20 tries."
+            "Reforging Bench: the oiled mods go up a tier and are fractured. +1 becomes +2, 100–119 life becomes 120–139.",
+            "No spirit yet: Chaos Orb, then Gnawed Collarbone, until 34+ (about 7 rounds)."
           ],
-          "text": "The owner, 28 Dec: seems to be what goes best right now, besides fractures. Sanguar Oil only works up to item level 35.",
+          "text": "Costs about 2–3 div each. The owner sold one for 23 div (+2 melee, 42 spirit, 26% armour, 5% life, 13% crit) and one for 6 (+2 projectile, 137 life, 34 spirit, 19% fire resistance). Hard to price: search levels + life + spirit first, that is the lowest it is worth. Sanguar Oil only works up to item level 35.",
           "prices": [
             "Sanguar Oil",
             "Gnawed Collarbone",
             "Chaos Orb",
             "Greater Essence of the Body",
-            "Greater Essence of Insulation"
+            "Greater Essence of the Mind"
           ],
           "source": "r/Poe2BudgetCraftGuide, done by the owner (Dec 2026)",
           "for": [
@@ -308,7 +308,9 @@
           "targets": {
             "prefixes": "spirit, life or mana",
             "suffixes": "+2 spell, melee or projectile skills, resistances"
-          }
+          },
+          "link": "./?game=poe2#craft=p2-oil-amulet-melee",
+          "linkText": "Melee, projectile and spell on the Crafts page"
         },
         {
           "game": "poe2",

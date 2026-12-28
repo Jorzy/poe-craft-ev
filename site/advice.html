@@ -6,11 +6,27 @@
   <title>PoE Craft EV – General advice</title>
   <link rel="stylesheet" href="style.css?v=8">
   <style>
-    .guide { max-width: 980px; margin: 0 auto; padding: 16px 24px 40px; }
-    .guide h2 { font-size: 17px; margin: 26px 0 8px; }
+    .guide { max-width: 980px; margin: 0 auto; padding: 12px 24px 40px; }
+    .guide h2 { font-size: 15px; margin: 20px 0 6px; color: var(--muted); }
     .guide .note { color: var(--muted); font-size: 13px; }
-    .tip { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 8px 0; }
-    .tip h3 { font-size: 15px; margin: 0 0 4px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .tabs { justify-content: flex-start; }
+    .tabs button .n { color: var(--muted); font-weight: 400; font-size: 12px; }
+    .find { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 8px; }
+    .find input { flex: 1 1 200px; max-width: 320px; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font: inherit; }
+    .find input:not(:placeholder-shown) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .find button { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+    .find button:hover { border-color: var(--accent); }
+    .find button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #111; font-weight: 600; }
+    .find #toggle { margin-left: auto; border-radius: 6px; }
+    .find [hidden], .find[hidden] { display: none; }
+    .tip { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; margin: 6px 0; }
+    .tip summary { cursor: pointer; padding: 9px 14px; font-size: 15px; font-weight: 600; }
+    .tip summary:hover { color: var(--accent); }
+    .tip summary .st { margin-left: 6px; vertical-align: 1px; }
+    .tip[open] { border-color: var(--accent); }
+    .tip .in { padding: 0 14px 10px; }
+    .tip .tg { color: var(--muted); }
+    .tip .tg b { color: var(--text); font-weight: 600; }
     .tip ol, .tip ul { margin: 6px 0; padding-left: 22px; }
     .tip li, .tip p { font-size: 14px; line-height: 1.5; margin: 3px 0; }
     .tip .meta { color: var(--muted); font-size: 12px; margin-top: 4px; }
@@ -33,7 +49,7 @@
           <button type="button" data-game="poe2" aria-pressed="false">PoE 2</button>
         </div>
       </div>
-      <p class="sub">Methods that work on many crafts, how to find a market and sell, and lessons learned during the leagues – filled in over time.</p>
+      <p class="sub">Crafting methods by item, selling, and good things to know.</p>
       <nav class="navlinks" aria-label="Pages">
         <a id="navCrafts" class="navbtn" href="./" title="Expected cost, risk and profit per craft">📋 Crafts</a>
         <a id="navScout" class="navbtn" href="scout.html" title="New videos and Reddit posts about money making and crafting, found every night">🔭 Scout: new ideas</a>
@@ -42,16 +58,27 @@
       </nav>
     </div>
   </header>
+  <nav class="tabs" role="tablist" aria-label="Advice" id="tabs"></nav>
   <main class="guide">
-    <p class="note">Labels: <span class="st tested">tested</span> done by the owner · <span class="st guide">guide</span> from a guide, not tried here · <span class="st unverified">unverified</span> not checked in the current patch. Prices are live from poe.ninja.</p>
+    <div class="find">
+      <input type="search" id="q" placeholder="Search, e.g. desecrate" aria-label="Search the advice">
+      <button type="button" id="toggle">Open all</button>
+    </div>
+    <div class="find" id="chips" role="group" aria-label="Item"></div>
     <div id="list"><p class="note">Loading…</p></div>
-    <p class="note" id="upd"></p>
+    <p class="note" id="legend">Labels: <span class="st tested">tested</span> done by the owner · <span class="st guide">guide</span> from a guide, not tried here · <span class="st unverified">unverified</span> not checked in the current patch. Prices are live from poe.ninja. <span id="upd"></span></p>
   </main>
   <script>
     // Content: site/data/advice.json (edited by hand). Game switch shared with the other pages.
     const GAME_KEY = "poe-craft-ev.game";
     let GAME = (new URLSearchParams(location.search).get("game") || localStorage.getItem(GAME_KEY)) === "poe2" ? "poe2" : "poe1";
     let DATA = null;
+    // one tab per section; the methods tab is also split by item (28 Dec 2026, the owner: too much to find anything)
+    const TABS = [["methods", "🛠️", "Crafting methods"], ["selling", "💰", "Selling"], ["lessons", "💡", "Good to know"]];
+    const ITEMS = [["any", "Any item"], ["weapon", "Weapons"], ["armour", "Armour"], ["jewellery", "Jewellery"], ["gem", "Gems"], ["tablet", "Tablets"]];
+    const tabFromUrl = () => TABS.find(([id]) => id === location.hash.slice(1))?.[0] || "methods";
+    let TAB = tabFromUrl(), ITEM = "all";
+    const OPEN = new Set(); // titles of opened cards, kept when the list is drawn again
     const PRICES = {};
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -63,23 +90,65 @@
       const got = names.map((n) => [n, p.prices?.[n]?.c]).filter(([, c]) => c != null);
       return got.length ? `<div class="px">Now: ${got.map(([n, c]) => `${esc(n)} <b>${fmt(c)} ${unit}</b>`).join(" · ")}</div>` : "";
     }
+    const matches = (x) => {
+      const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+      const hay = [x.title, x.text, ...(x.steps || []), x.targets?.prefixes, x.targets?.suffixes, ...(x.prices || []), ...(x.for || []).map((f) => ITEMS.find(([k]) => k === f)?.[1])].join(" ").toLowerCase();
+      return words.every((w) => hay.includes(w));
+    };
+    const itemsOf = (id) => (DATA.sections.find((s) => s.id === id)?.items || []).filter((x) => (!x.game || x.game === GAME) && matches(x));
+    const card = (x) => `
+      <details class="tip" data-t="${esc(x.title)}"${OPEN.has(x.title) ? " open" : ""}>
+        <summary>${esc(x.title)}${x.status ? ` <span class="st ${esc(x.status)}">${esc(x.status)}</span>` : ""}</summary>
+        <div class="in">
+          ${x.targets ? `<p class="tg"><b>Prefixes:</b> ${esc(x.targets.prefixes)}<br><b>Suffixes:</b> ${esc(x.targets.suffixes)}</p>` : ""}
+          ${x.steps?.length ? `<ol>${x.steps.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}
+          ${x.text ? `<p>${esc(x.text)}</p>` : ""}
+          ${x.link ? `<p><a href="${esc(x.link)}">${esc(x.linkText || "Open")} →</a></p>` : ""}
+          ${priceLine(x.prices)}
+          ${x.source ? `<div class="meta">Source: ${esc(x.source)}</div>` : ""}
+        </div>
+      </details>`;
+    const syncToggle = () => {
+      const all = [...document.querySelectorAll("#list details")];
+      $("toggle").hidden = !all.length;
+      $("toggle").textContent = all.length && all.every((d) => d.open) ? "Close all" : "Open all";
+    };
     function render() {
       if (!DATA) return;
-      $("list").innerHTML = DATA.sections.map((s) => {
-        const items = s.items.filter((x) => !x.game || x.game === GAME);
-        if (!items.length) return "";
-        return `<h2>${esc(s.title)}</h2>` + items.map((x) => `
-          <div class="tip">
-            <h3>${esc(x.title)} ${x.status ? `<span class="st ${esc(x.status)}">${esc(x.status)}</span>` : ""}${!x.game ? ' <span class="st both">both games</span>' : ""}</h3>
-            ${x.steps?.length ? `<ol>${x.steps.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}
-            ${x.text ? `<p>${esc(x.text)}</p>` : ""}
-            ${x.link ? `<p><a href="${esc(x.link)}">Open ↗</a></p>` : ""}
-            ${priceLine(x.prices)}
-            ${x.source ? `<div class="meta">Source: ${esc(x.source)}</div>` : ""}
-          </div>`).join("");
-      }).join("");
+      $("tabs").innerHTML = TABS.map(([id, icon, name]) => `<button type="button" role="tab" data-tab="${id}" aria-selected="${id === TAB}">${icon} ${name} <span class="n">${itemsOf(id).length}</span></button>`).join("");
+      const items = itemsOf(TAB), methods = TAB === "methods";
+      const has = (k) => items.filter((x) => x.for?.includes(k));
+      $("chips").hidden = !methods;
+      if (methods) {
+        const chips = ITEMS.filter(([k]) => k === ITEM || has(k).length);
+        $("chips").innerHTML = [["all", "All"], ...chips].map(([k, n]) => `<button type="button" data-item="${k}" aria-pressed="${k === ITEM}">${n} ${k === "all" ? items.length : has(k).length}</button>`).join("");
+      }
+      // "All": every method once, under its first item. One item: its methods, then the ones that work on anything
+      // (not for gems and tablets, which the general methods don't fit).
+      let groups = [["", items]];
+      if (methods && ITEM === "all") groups = ITEMS.map(([k, n]) => [n, items.filter((x) => (x.for?.[0] || "any") === k)]);
+      else if (methods) {
+        const own = has(ITEM), rest = ["weapon", "armour", "jewellery"].includes(ITEM) ? has("any").filter((x) => !own.includes(x)) : [];
+        groups = [[ITEMS.find(([k]) => k === ITEM)[1], own], ["Works on any item", rest]];
+      }
+      const html = groups.filter(([, l]) => l.length).map(([n, l]) => (n ? `<h2>${esc(n)}</h2>` : "") + l.map(card).join("")).join("");
+      $("list").innerHTML = html || '<p class="note">Nothing here matches. Clear the search or try another tab.</p>';
       $("upd").textContent = `Last added to: ${DATA.updated}.`;
+      syncToggle();
     }
+    $("tabs").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-tab]");
+      if (!b) return;
+      TAB = b.dataset.tab;
+      history.replaceState(null, "", location.pathname + location.search + (TAB === "methods" ? "" : "#" + TAB));
+      render();
+      $("tabs").querySelector(`[data-tab="${TAB}"]`)?.focus();
+    });
+    addEventListener("hashchange", () => { TAB = tabFromUrl(); render(); });
+    $("chips").addEventListener("click", (e) => { const b = e.target.closest("[data-item]"); if (b) { ITEM = b.dataset.item; render(); $("chips").querySelector(`[data-item="${ITEM}"]`)?.focus(); } });
+    $("q").addEventListener("input", render);
+    $("list").addEventListener("toggle", (e) => { const t = e.target.dataset?.t; if (t) { e.target.open ? OPEN.add(t) : OPEN.delete(t); syncToggle(); } }, true);
+    $("toggle").addEventListener("click", () => { const open = $("toggle").textContent === "Open all"; document.querySelectorAll("#list details").forEach((d) => { d.open = open; }); });
     function setGame(g) {
       GAME = g;
       localStorage.setItem(GAME_KEY, g);
@@ -93,7 +162,7 @@
       $("navAdvice").href = `advice.html${q}`;
       $("navTablets").hidden = g !== "poe2";
     }
-    document.querySelectorAll("#game button[data-game]").forEach((b) => b.addEventListener("click", () => { setGame(b.dataset.game); render(); }));
+    document.querySelectorAll("#game button[data-game]").forEach((b) => b.addEventListener("click", () => { setGame(b.dataset.game); ITEM = "all"; render(); }));
     setGame(GAME);
     fetch("data/advice.json").then((r) => r.json()).then((d) => { DATA = d; render(); })
       .catch(() => { $("list").innerHTML = '<p class="note">Could not load the advice list.</p>'; });

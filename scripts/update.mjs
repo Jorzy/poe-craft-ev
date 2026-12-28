@@ -573,7 +573,7 @@ const GROUP_MIN_SEEN = 3;
 const GROUP_MAX_MODS = 11;
 
 // Searches group when they differ only in the first filter of their "and" group (the fracture scan's
-// single mod; the PoE 2 essence scan's bought mod, with the essence's mod fixed).
+// single mod).
 const fixedStats = (st) => [...(st[0].filters.length > 1 ? [{ ...st[0], filters: st[0].filters.slice(1) }] : []), ...st.slice(1)];
 export function groupKey(body) {
   const st = body?.query?.stats;
@@ -1080,7 +1080,7 @@ async function main() {
         }
       }
     };
-    // fracture / essence scan, most overdue group first, with the reserve plus whatever is left over
+    // fracture scan, most overdue group first, with the reserve plus whatever is left over
     let scanDone = 0, groupsDone = 0;
     const doneGroups = new Set();
     const runScan = async (limit) => {

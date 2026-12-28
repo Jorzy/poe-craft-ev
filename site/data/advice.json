@@ -1,10 +1,10 @@
 {
-  "note": "General advice page (site/advice.html). Edit by hand: add an item to a section. game: poe1, poe2 or null (both). prices: poe.ninja names shown live. status: tested (owner did it), guide (from a guide, not tried), unverified (not checked in the current patch).",
+  "note": "General advice page (site/advice.html). Edit by hand: add an item to a section (= tab). game: poe1, poe2 or null (both). for (methods only): any, weapon, armour, jewellery, gem, tablet; the first one is the heading it is listed under. targets: {prefixes, suffixes}. link/linkText: usually the row on the Crafts page (./?game=poe2#craft=<id>). prices: poe.ninja names shown live. status: tested (owner did it), guide (from a guide, not tried), unverified (not checked in the current patch).",
   "updated": "2026-12-28",
   "sections": [
     {
       "id": "methods",
-      "title": "Methods that work on many crafts",
+      "title": "Crafting methods",
       "items": [
         {
           "game": "poe2",
@@ -26,7 +26,10 @@
             "Omen of Dextral Necromancy",
             "Preserved Rib"
           ],
-          "source": "Reddit comment updating the poe2wiki SSF guide (Dec 2026); order of step 4/5 from the owner"
+          "source": "Reddit comment updating the poe2wiki SSF guide (Dec 2026); order of step 4/5 from the owner",
+          "for": [
+            "any"
+          ]
         },
         {
           "game": "poe2",
@@ -44,7 +47,10 @@
             "Omen of Sinistral Crystallisation",
             "Omen of Dextral Crystallisation"
           ],
-          "source": "the owner (Dec 2026)"
+          "source": "the owner (Dec 2026)",
+          "for": [
+            "any"
+          ]
         },
         {
           "game": "poe2",
@@ -57,7 +63,10 @@
             "Omen of Sinistral Crystallisation",
             "Omen of Dextral Crystallisation"
           ],
-          "source": "poe2db + official forum, Reddit guide (18 Dec 2026)"
+          "source": "poe2db + official forum, Reddit guide (18 Dec 2026)",
+          "for": [
+            "any"
+          ]
         },
         {
           "game": "poe2",
@@ -73,7 +82,12 @@
             "Greater Orb of Transmutation; Greater Augmentation only if the first mod took the other side.",
             "Sell the hits magic: T4 % phys ~2 div, T2 4+ div."
           ],
-          "text": "High tiers are rare: T4–T2 % phys together ~2.3% (1 in 44), +3 spell skills on amulets 0.26%. The Crafts page prices several bases."
+          "text": "High tiers are rare: T4–T2 % phys together ~2.3% (1 in 44), +3 spell skills on amulets 0.26%. The Crafts page prices several bases.",
+          "for": [
+            "any",
+            "weapon",
+            "jewellery"
+          ]
         },
         {
           "game": "poe2",
@@ -87,7 +101,12 @@
             "Omen of Dextral Necromancy",
             "Greater Iron Rune"
           ],
-          "source": "Daviddav video (Dec 2026)"
+          "source": "Daviddav video (Dec 2026)",
+          "for": [
+            "armour"
+          ],
+          "link": "./?game=poe2#craft=p2-boots-ms-life",
+          "linkText": "Boots on the Crafts page"
         },
         {
           "game": "poe2",
@@ -105,7 +124,13 @@
             "Greater Essence of Grounding",
             "Greater Essence of Ruin"
           ],
-          "source": "The owner (26 Dec 2026: 31% lightning became T2 chaos); tiers from poe2wiki"
+          "source": "The owner (26 Dec 2026: 31% lightning became T2 chaos); tiers from poe2wiki",
+          "for": [
+            "armour",
+            "jewellery"
+          ],
+          "link": "./?game=poe2#craft=p2-flux-boots",
+          "linkText": "Odds and live prices on the Crafts page"
         },
         {
           "game": "poe2",
@@ -122,7 +147,12 @@
             "Regal Orb",
             "Exalted Orb"
           ],
-          "source": "poe2db (Fracturing Orb text), 1.0 patch notes via n3bst4r.com; the owner"
+          "source": "poe2db (Fracturing Orb text), 1.0 patch notes via n3bst4r.com; the owner",
+          "for": [
+            "any"
+          ],
+          "link": "./?game=poe2#fractured",
+          "linkText": "Fractured Bases tab"
         },
         {
           "game": "poe2",
@@ -134,7 +164,10 @@
             "Reforging Bench: each becomes a random fractured mod."
           ],
           "text": "Do all mods in one go: an item with a fractured mod can't be marked. The new mods are random.",
-          "source": "poe2wiki Solo Self Found Guide (16 Dec 2026), maxroll 1.0 overview"
+          "source": "poe2wiki Solo Self Found Guide (16 Dec 2026), maxroll 1.0 overview",
+          "for": [
+            "any"
+          ]
         },
         {
           "game": "poe2",
@@ -147,7 +180,10 @@
             "Essence of Hysteria",
             "Omen of Sinistral Crystallisation"
           ],
-          "source": "CaptainLance9 video (Dec 2026)"
+          "source": "CaptainLance9 video (Dec 2026)",
+          "for": [
+            "armour"
+          ]
         },
         {
           "game": "poe2",
@@ -164,7 +200,12 @@
             "Uncut Skill Gem (Level 20)",
             "Vaal Orb"
           ],
-          "source": "Reddit guide (0.4/0.5) + the owner's tests (Dec 2026)"
+          "source": "Reddit guide (0.4/0.5) + the owner's tests (Dec 2026)",
+          "for": [
+            "gem"
+          ],
+          "link": "./?game=poe2#gems",
+          "linkText": "Gems tab"
         },
         {
           "game": "poe2",
@@ -175,14 +216,23 @@
             "Sell it as it is – mediocre other mods are fine when the two that matter are there."
           ],
           "text": "Example from a profit-crafting guide: bows for a popular build at league start – far from perfect, but most players could use them and the margins were good.",
-          "source": "Reddit: Guide to Profit Crafting (0.4)"
+          "source": "Reddit: Guide to Profit Crafting (0.4)",
+          "for": [
+            "weapon"
+          ],
+          "link": "./?game=poe2#craft=p2-warmonger-bow-phys",
+          "linkText": "Odds and live prices on the Crafts page"
         },
         {
           "game": "poe2",
           "title": "Roll tablets you pick up anyway",
           "status": "guide",
           "text": "Transmutation + Augmentation on every tablet, keep the ones with the mods mappers buy. See the Tablet guide (regexes per type).",
-          "link": "tablets.html?game=poe2"
+          "link": "tablets.html?game=poe2",
+          "for": [
+            "tablet"
+          ],
+          "linkText": "Tablet guide"
         },
         {
           "game": "poe2",
@@ -203,7 +253,12 @@
             "Greater Exalted Orb",
             "Omen of Greater Exaltation"
           ],
-          "source": "The owner's method (21 Dec 2026)"
+          "source": "The owner's method (21 Dec 2026)",
+          "for": [
+            "armour"
+          ],
+          "link": "./?game=poe2#craft=p2-forge-body",
+          "linkText": "Odds and live prices on the Crafts page"
         },
         {
           "game": "poe2",
@@ -219,7 +274,12 @@
             "Bloodvial of Komaki",
             "Perfect Orb of Augmentation"
           ],
-          "source": "The owner's idea (21 Dec 2026); poe2db, showgamer Bloodmark list"
+          "source": "The owner's idea (21 Dec 2026); poe2db, showgamer Bloodmark list",
+          "for": [
+            "weapon"
+          ],
+          "link": "./?game=poe2#craft=p2-blood-wand-ed",
+          "linkText": "Odds and live prices on the Crafts page"
         },
         {
           "game": "poe2",
@@ -238,7 +298,10 @@
             "Gnawed Collarbone",
             "Chaos Orb"
           ],
-          "source": "r/Poe2BudgetCraftGuide, done by the owner (Dec 2026)"
+          "source": "r/Poe2BudgetCraftGuide, done by the owner (Dec 2026)",
+          "for": [
+            "jewellery"
+          ]
         },
         {
           "game": "poe2",
@@ -262,7 +325,12 @@
             "Omen of Catalysing Exaltation",
             "Preserved Collarbone"
           ],
-          "source": "The owner's endgame craft (21 Dec 2026); Mobalytics +4 Spells and Spirit guide (animeprincess)"
+          "source": "The owner's endgame craft (21 Dec 2026); Mobalytics +4 Spells and Spirit guide (animeprincess)",
+          "for": [
+            "jewellery"
+          ],
+          "link": "./?game=poe2#craft=p2-amulet4-spell-solar",
+          "linkText": "Odds and live prices on the Crafts page"
         },
         {
           "game": "poe1",
@@ -278,7 +346,10 @@
             "Orb of Alteration",
             "Regal Orb"
           ],
-          "source": "WizChamp's League Start Wealth Plan (3.30)"
+          "source": "WizChamp's League Start Wealth Plan (3.30)",
+          "for": [
+            "any"
+          ]
         },
         {
           "game": "poe1",
@@ -290,7 +361,10 @@
             "Harvest also has \"Reforge keeping prefixes / suffixes\" without the bench craft."
           ],
           "text": "Before an add/remove step: it needs at least one open prefix and suffixes that are not full – otherwise it becomes yolo annuls.",
-          "source": "poedb metamods table; the add/remove rule from the owner"
+          "source": "poedb metamods table; the add/remove rule from the owner",
+          "for": [
+            "any"
+          ]
         },
         {
           "game": "poe1",
@@ -311,7 +385,10 @@
             "Eldritch Chaos Orb",
             "Eldritch Exalted Orb"
           ],
-          "source": "the owner (Dec 2026)"
+          "source": "the owner (Dec 2026)",
+          "for": [
+            "any"
+          ]
         },
         {
           "game": "poe1",
@@ -328,13 +405,141 @@
             "Eldritch Chaos Orb",
             "Eldritch Exalted Orb"
           ],
-          "source": "the owner (Dec 2026)"
+          "source": "the owner (Dec 2026)",
+          "for": [
+            "armour"
+          ]
+        },
+        {
+          "game": "poe2",
+          "title": "Cut support gems and sell them",
+          "status": "unverified",
+          "steps": [
+            "Find a support with few listings at a high price (PoE Overlay lists support gem prices).",
+            "Cut it from an uncut support gem (~1–6 ex) and list it just under the cheapest.",
+            "Cut 2–3 at a time; more only when they sell."
+          ],
+          "text": "Some buyers don't cut their own. Anyone can make them, so a high price rarely lasts.",
+          "prices": [
+            "Uncut Support Gem (Level 5)",
+            "Uncut Support Gem (Level 4)",
+            "Uncut Support Gem (Level 3)",
+            "Uncut Support Gem (Level 2)"
+          ],
+          "source": "Reddit (26 Dec 2026), PoE Overlay",
+          "for": [
+            "gem"
+          ],
+          "link": "./?game=poe2#gems",
+          "linkText": "Gems tab"
+        },
+        {
+          "game": "poe2",
+          "for": [
+            "jewellery"
+          ],
+          "title": "Ring: flat damage, life, rarity and resistances",
+          "status": "guide",
+          "targets": {
+            "prefixes": "flat physical, flat fire, life, rarity, flat cold/lightning, % fire damage",
+            "suffixes": "resistances, rarity, strength, dexterity"
+          },
+          "steps": [
+            "Buy several magic rings with a T1 flat damage prefix and a T2+ resistance. Keep them cheap. Physical + all resistances is best. Prismatic, Gold, Sapphire, Ruby or Topaz Ring.",
+            "Greater Essence of Opulence (rarity). Rarity suffix already there: a Greater resistance essence.",
+            "Flesh Catalysts to 20%, then a Greater Exalted Orb with Omens of Catalysing and Sinistral Exaltation: you want life.",
+            "Life: Xoph's Catalysts to 20%, then a Greater Exalted Orb with Omens of Catalysing and Greater Exaltation. No life: repeat step 3.",
+            "Suffix still open: Esh's Catalysts (not cold) and a catalysing exalt, or desecrate.",
+            "Very good ring (T1 phys, T1 life, 70+ resistance): Auric Gold on the dead mods, then the Reforging Bench.",
+            "Catalysts to 20% if a total then passes a step such as 22 physical or 120 resistance."
+          ],
+          "text": "Make 5–8 at a time; only a few get good. Two T1 prefixes and good resistances: a Perfect Exalted Orb is worth it.",
+          "prices": [
+            "Greater Essence of Opulence",
+            "Flesh Catalyst",
+            "Xoph's Catalyst",
+            "Esh's Catalyst",
+            "Omen of Catalysing Exaltation",
+            "Greater Exalted Orb",
+            "Auric Gold"
+          ],
+          "source": "Reddit: Crafting crash course (28 Dec 2026)",
+          "link": "./?game=poe2#craft=p2-cc-ring",
+          "linkText": "Odds and live prices on the Crafts page"
+        },
+        {
+          "game": "poe2",
+          "for": [
+            "armour"
+          ],
+          "title": "Energy shield helmet: flat + % energy shield",
+          "status": "guide",
+          "targets": {
+            "prefixes": "flat energy shield, % energy shield, rarity",
+            "suffixes": "resistances, rarity, minion skill levels, critical chance"
+          },
+          "steps": [
+            "Buy a magic base with flat or % energy shield and a suffix you want.",
+            "Greater Essence of Opulence, or a resistance essence.",
+            "Two Greater Exalted Orbs: one with Omen of Sinistral, one with Dextral Exaltation. One prefix stays open.",
+            "Preserved Rib: it lands in the open prefix, so no Omen of Sinistral Necromancy is needed.",
+            "Good other mods: reveal with Omen of Abyssal Echoes. Decent: reveal without it. Bad: Incurable Hide on two bad mods first. Take the best energy shield mod.",
+            "20% quality and an energy shield rune. 450, 475 and 500 are price steps; Masterwork Runes and Vaal Armourer's Infusers can push it over one."
+          ],
+          "text": "Bigger version: item level 82 white or magic base, Perfect and Augmentation Orbs until the mods are right, then an Ancient Rib with Echoes for the missing energy shield mod.",
+          "prices": [
+            "Greater Essence of Opulence",
+            "Greater Exalted Orb",
+            "Omen of Sinistral Exaltation",
+            "Omen of Dextral Exaltation",
+            "Preserved Rib",
+            "Omen of Abyssal Echoes",
+            "Incurable Hide",
+            "Ancient Rib"
+          ],
+          "source": "Reddit: Crafting crash course (28 Dec 2026)",
+          "link": "./?game=poe2#craft=p2-cc-helmet-es",
+          "linkText": "Odds and live prices on the Crafts page"
+        },
+        {
+          "game": "poe2",
+          "for": [
+            "armour"
+          ],
+          "title": "Evasion or armour body: three defence prefixes",
+          "status": "guide",
+          "targets": {
+            "prefixes": "flat, % and hybrid evasion (or armour), life",
+            "suffixes": "deflection (evasion) or armour applies to elemental damage (armour), resistances"
+          },
+          "steps": [
+            "Buy an item level 81+ base with the special suffix and % evasion or armour, ideally both T1. Evasion: Slipstrike Vest, Corsair Coat. Armour: Warlord Cuirass.",
+            "Greater resistance essence.",
+            "Ancient Rib on a prefix, reveal with Omen of Abyssal Echoes: take the missing defence mod.",
+            "Greater or Perfect Exalted Orb with Omen of Greater Exaltation.",
+            "Incurable Hide on the bad mods, then the Reforging Bench.",
+            "20% quality. Check if a little more defence reaches the next price step."
+          ],
+          "text": "Costs more than the ring and the helmet. The Crafts page prices the cheap version: Preserved Rib, no Echoes. The guide advises against Omens of Whittling for now: too expensive for what the item sells for.",
+          "prices": [
+            "Greater Essence of Insulation",
+            "Ancient Rib",
+            "Preserved Rib",
+            "Omen of Sinistral Necromancy",
+            "Omen of Abyssal Echoes",
+            "Greater Exalted Orb",
+            "Perfect Exalted Orb",
+            "Incurable Hide"
+          ],
+          "source": "Reddit: Crafting crash course (28 Dec 2026)",
+          "link": "./?game=poe2#craft=p2-cc-body-evasion",
+          "linkText": "Odds and live prices on the Crafts page"
         }
       ]
     },
     {
       "id": "selling",
-      "title": "Finding a market and selling",
+      "title": "Selling",
       "items": [
         {
           "game": null,
@@ -342,6 +547,13 @@
           "status": "tested",
           "text": "Price a finished item by its totals: DPS, energy shield, evasion, armour, life, resistances. Search those on trade, not the single mods. Fractured bases are the exception: there it is the exact mod, on the right base type.",
           "source": "the owner (28 Dec 2026)"
+        },
+        {
+          "game": "poe2",
+          "title": "Push a total over the next price step",
+          "status": "guide",
+          "text": "Before you list: compare prices just above your item's total. Quality, a rune or catalysts can move it over a step, e.g. 450 / 475 / 500 energy shield on helmets or 120 resistance on rings. Pay for that only when the step is worth more.",
+          "source": "Reddit: Crafting crash course (28 Dec 2026)"
         },
         {
           "game": null,
@@ -373,30 +585,12 @@
           "status": "tested",
           "text": "Low volume is normal early in a league, but thin markets swing hard. Look at several listings and sales, not only the cheapest.",
           "source": "the site's own price history (Dec 2026)"
-        },
-        {
-          "game": "poe2",
-          "title": "Sell cut support gems",
-          "status": "unverified",
-          "steps": [
-            "Find a support with few listings at a high price (PoE Overlay lists support gem prices).",
-            "Cut it from an uncut support gem (~1–6 ex) and list it just under the cheapest.",
-            "Cut 2–3 at a time; more only when they sell."
-          ],
-          "text": "Some buyers don't cut their own. Anyone can make them, so a high price rarely lasts.",
-          "prices": [
-            "Uncut Support Gem (Level 5)",
-            "Uncut Support Gem (Level 4)",
-            "Uncut Support Gem (Level 3)",
-            "Uncut Support Gem (Level 2)"
-          ],
-          "source": "Reddit (26 Dec 2026), PoE Overlay"
         }
       ]
     },
     {
       "id": "lessons",
-      "title": "Lessons from the leagues",
+      "title": "Good to know",
       "items": [
         {
           "game": "poe2",

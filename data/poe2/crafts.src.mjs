@@ -20,7 +20,6 @@
 // average of the two numbers.
 
 import { readFileSync } from "node:fs";
-import { essenceScan } from "./essence-scan.src.mjs";
 
 export const recipes = {};
 
@@ -147,12 +146,6 @@ export const crafts = [
   ...fracture(),
   ...bloodforged(),
   ...transAug(),
-  // the essence scan, minus the pairs hand-picked above (same item class, mod and essence)
-  ...essenceScan(new Set([
-    "armour.boots|ms30|body100", "accessory.amulet|spell3|body100", "accessory.amulet|minion3|body100", "accessory.belt|life140|insulation",
-    "accessory.ring|allres15|body80", "armour.gloves|as14|body100", "armour.helmet|minion2|body120", "armour.chest|life200|enhancement",
-    "weapon.staff|spell4|alacrityStaff", "weapon.wand|spell3|alacrityWand",
-  ])),
 ];
 
 // ---------------- Level 21 skill gems ----------------
@@ -983,7 +976,7 @@ function crashCourse() {
       steps: [
         "Flesh Catalysts to 20%, then Greater Exalted Orb with Omens of Catalysing and Sinistral Exaltation: you want life.",
         "Life: Xoph's Catalysts to 20%, Greater Exalted Orb with Omens of Catalysing and Greater Exaltation. No life: repeat the step above.",
-        "Open suffix: Esh's or Tul's Catalysts to 20% and a catalysing exalt.",
+        "Open suffix: Esh's Catalysts to 20% and a catalysing exalt (not cold).",
       ],
       stages: [
         { label: "Flesh Catalysts to 20% + catalysing exalt on a prefix (~1.6 times)", cost: [["Flesh Catalyst", 25], ["Omen of Catalysing Exaltation", 1.64], ["Omen of Sinistral Exaltation", 1.64], ["Greater Exalted Orb", 1.64]], chance: 1, est: true },

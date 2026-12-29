@@ -1,6 +1,6 @@
 {
   "note": "General advice page (site/advice.html). Edit by hand: add an item to a section (= tab). game: poe1, poe2 or null (both). for (methods only): any, weapon, armour, jewellery, gem, tablet; the first one is the heading it is listed under. targets: {prefixes, suffixes}. link/linkText: usually the row on the Crafts page (./?game=poe2#craft=<id>). prices: poe.ninja names shown live. url: the guide or thread itself. status: tested (owner did it), guide (from a guide, not tried), unverified (not checked in the current patch).",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sections": [
     {
       "id": "methods",
@@ -811,7 +811,7 @@
             "Hit: Ancient Rib + Omen of Abyssal Echoes for flat energy shield.",
             "20% quality and two Iron Runes. Don't runeforge it: that removes the skill."
           ],
-          "text": "Heart of Ice is rare: readers report 0 of 25 and 0 of 8. Save the Rib for a hit.",
+          "text": "Heart of Ice is rare: readers report 0 of 25 and 0 of 8. Save the Rib for a hit. Another budget route starts from Vile Robes, item level 79+, with T1 % or flat energy shield, a Greater Essence and ten robes at a time.",
           "prices": [
             "Greater Essence of Enhancement",
             "Greater Exalted Orb",
@@ -819,7 +819,7 @@
             "Ancient Rib",
             "Omen of Abyssal Echoes"
           ],
-          "source": "animeprincess: Heart of Ice Crafting Guide (22 Dec 2026)",
+          "source": "animeprincess: Heart of Ice Crafting Guide (22 Dec 2026); Reddit: Budget Guide to Crafting 40+ Spirit, 700+ ES (29 Dec, only the start read)",
           "url": "https://mobalytics.gg/poe-2/guides/cold-spellcaster-es-body-armour-heart-of-ice-crafting-guide",
           "link": "./?game=poe2#craft=p2-blood-body-armour-heart-of-ice",
           "linkText": "Odds and live prices on the Crafts page"
@@ -987,8 +987,9 @@
             "Big budget: three Delirium tablets with a chance for uniques. The Omniphobia and Kosis bosses drop 15+ shards and sometimes expensive emotions.",
             "Cheap version: roll your own tablets (monster effectiveness, Abyss, Delirium) and rush across the Atlas."
           ],
-          "source": "Reddit: Deli Abyss Currency Farm Strat (20 Dec 2026); YouTube: Juiced Atlas rushing (20 Dec)",
-          "url": "https://www.youtube.com/watch?v=w0Pw2ftZ3N0"
+          "source": "Reddit: Deli Abyss Currency Farm Strat (20 Dec 2026); YouTube: Juiced Atlas rushing (20 Dec); Reddit: Getting 20+ divines per map (29 Dec)",
+          "url": "https://www.youtube.com/watch?v=w0Pw2ftZ3N0",
+          "text": "A six-player party reported ~20 div a map in city Abyss maps with 200% delirium (29 Dec). Alone it is far less."
         },
         {
           "game": "poe2",
@@ -1145,9 +1146,9 @@
         {
           "game": "poe2",
           "status": "tested",
-          "title": "Keep savings in Divines",
-          "text": "1 div was 121 ex on 14 Dec and 345 on 28 Dec. Hold Exalted Orbs only for what you are about to buy. Listings in Chaos tend to sell faster and are easier to lower.",
-          "source": "poe.ninja history on this site; Reddit (14 and 16 Dec 2026); Daviddav"
+          "title": "Savings: Chaos has risen faster than Divines",
+          "text": "1 div was 28 Chaos on 21 Dec, 20 on 28 Dec and 16 on 29 Dec: players need Chaos for fractured bases. Divines still rise against Exalted Orbs (121 ex on 14 Dec, 376 on 29 Dec). Buy the Chaos a craft needs before you need it, and keep Exalted Orbs only for what you are about to buy. It can turn, so check the trend first.",
+          "source": "poe.ninja history on this site; Reddit: Why did divine orbs suddenly tank in value? (29 Dec 2026)"
         },
         {
           "game": "poe2",

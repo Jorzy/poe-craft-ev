@@ -2,10 +2,100 @@
  "generatedAt": "2026-12-29T03:12:32.529Z",
  "status": {
   "youtube": "16/16 channels",
-  "reddit": "off – add REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET secrets",
+  "reddit": "Claude's Google scan 2026-12-29 (5 new)",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Budget Guide to Crafting 40+ Spirit, 700+ ES, with blood",
+   "text": "Vile Robes, item level 79+, with T1 % or flat energy shield, then a Greater Essence; ten robes per session, then the Reforging Bench. The rest isn't in the snippet. Added to the Heart of Ice method on the General page.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Budget%20Guide%20to%20Crafting%2040%2B%20Spirit%2C%20700%2B%20ES%2C%20with%20blood%22&restrict_sr=1",
+   "at": "2026-12-28T21:16:22.253Z",
+   "votes": null,
+   "comments": 2,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-29T21:16:22.253Z",
+   "via": "claude",
+   "hidden": true
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Why did divine orbs suddenly tank in value?",
+   "text": "Chaos rose from 24 to under 17 per Divine in two days, blamed on Chaos spam on fractured bases. Our own data agrees: 28 per Divine on 21 Dec, 16 on 29 Dec. The savings advice on the General page is updated.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Why%20did%20divine%20orbs%20suddenly%20tank%20in%20value%3F%22&restrict_sr=1",
+   "at": "2026-12-28T21:16:22.253Z",
+   "votes": null,
+   "comments": 100,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-29T21:16:22.253Z",
+   "via": "claude",
+   "hidden": false
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "I tracked (nearly) every map I ran this league",
+   "text": "Log of the first 362 maps with a breakdown per strategy. Most of the tablets used cost between 15 Chaos and 3 Divines. Farming, can't be priced.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22I%20tracked%20(nearly)%20every%20map%20I%20ran%20this%20league%22&restrict_sr=1",
+   "at": "2026-12-28T21:16:22.253Z",
+   "votes": null,
+   "comments": 110,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-29T21:16:22.253Z",
+   "via": "claude",
+   "hidden": false
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Getting 20+ divines per map is just insane.",
+   "text": "Six-player party, city Abyss maps with 200% delirium and 100% tablet effect: about 20 div a map. Added to the Farming tab.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Getting%2020%2B%20divines%20per%20map%20is%20just%20insane.%22&restrict_sr=1",
+   "at": "2026-12-28T21:16:22.253Z",
+   "votes": null,
+   "comments": 20,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-29T21:16:22.253Z",
+   "via": "claude",
+   "hidden": true
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Crafting Endgame Boots with Chill Immunity & an Extra Suffix",
+   "text": "Video (8 min): seven-mod boots, chill immunity from a Bloodvial of Eldra. Expensive, not a profit craft.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Crafting%20Endgame%20Boots%20with%20Chill%20Immunity%20%26%20an%20Extra%20Suffix%22&restrict_sr=1",
+   "at": "2026-12-28T21:16:22.253Z",
+   "votes": null,
+   "comments": 2,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-29T21:16:22.253Z",
+   "via": "claude",
+   "hidden": true
+  },
   {
    "src": "youtube",
    "who": "anime princess",

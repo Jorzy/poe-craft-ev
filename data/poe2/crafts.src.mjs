@@ -1060,6 +1060,38 @@ function crashCourse() {
         ],
       }],
     }),
+    // r/Poe2BudgetCraftGuide, "Budget Guide to Crafting 40+ Spirit, 700+ ES", sent by the owner 29 Dec 2026: 30 robes, 200 div
+    // of sales. Odds from scripts/sim-crashcourse.mjs (T1 % energy shield base, Ancient Rib + Echoes on the 19% where the exalt
+    // hits, a Hide on 37%); totals include 20% quality and two Greater Iron Runes. The Bloodvial of Eldra is left out: a bonus.
+    row({
+      id: "p2-es-body-spirit", name: "Vile Robe: 700+ energy shield, 40+ spirit, resistances", category: "Body Armour", source: "Reddit, 29 Dec 2026: Budget Guide to Crafting 40+ Spirit, 700+ ES",
+      needs: ["Magic Vile Robe, item level 79+, not fractured", "T1 % energy shield (101%+) and 31%+ resistance"],
+      summary: "Both about 1 in 7; 700+ energy shield without the spirit about 1 in 3. The rest sell cheap. Do ten at a time.",
+      steps: [
+        "Buy magic Vile Robes with 101%+ energy shield and a 31%+ resistance.",
+        "Greater Essence of another resistance.",
+        "Greater Exalted Orb. It hit a prefix: another one with Omen of Dextral Exaltation. It hit a suffix: another one without. One prefix stays open.",
+        "New prefix is good (flat energy shield 70+ or 40+ spirit): Ancient Rib + Omen of Abyssal Echoes. Bad: Preserved Rib.",
+        "Two great prefixes and one bad: Incurable Hide on the bad one, then the Reforging Bench.",
+        "20% quality, two sockets, two Greater Iron Runes.",
+        "Optional on a hit: Bloodvial of Eldra on a bad suffix. Heart of Ice is in high demand.",
+      ],
+      sell: { category: "armour.chest", rarity: "rare", es: 700, mods: [TOTAL_RES(60)], counts: [{ min: 1, mods: [{ text: "# to Spirit", min: 40, kinds: ["explicit", "desecrated", "fractured"] }] }] },
+      mid: { category: "armour.chest", rarity: "rare", es: 700, mods: [TOTAL_RES(60)] },
+      floor: { category: "armour.chest", rarity: "rare", es: 500, mods: [TOTAL_RES(60)] },
+      goodChance: 0.143, midChance: 0.339,
+      methods: [{
+        id: "ess", name: "Essence, exalts, desecrate",
+        base: { trade: { type: "Vile Robe", rarity: "magic", fractured: false, ilvl: [79], mods: [{ text: ES_PCT, min: 101 }], counts: [RES(31)] }, note: "Magic Vile Robe, ilvl 79+, 101%+ energy shield, 31%+ resistance" },
+        stages: [
+          { label: "Greater resistance Essence", cost: [["Greater Essence of Insulation", 1]], chance: 1 },
+          { label: "Greater Exalted Orb ×2, half the time with Omen of Dextral Exaltation", cost: [["Greater Exalted Orb", 2], ["Omen of Dextral Exaltation", 0.5]], chance: 1, est: true },
+          { label: "Preserved Rib (81%), or Ancient Rib + Omen of Abyssal Echoes (19%)", cost: [["Preserved Rib", 0.81], ["Ancient Rib", 0.19], ["Omen of Abyssal Echoes", 0.19]], chance: 1, est: true },
+          { label: "Incurable Hide on a bad prefix (37%)", cost: [["Incurable Hide", 0.37]], chance: 1, est: true },
+          { label: "Quality, sockets and runes", cost: [["Armourer's Scrap", 4], ["Artificer's Orb", 2], ["Greater Iron Rune", 2]], chance: 1, est: true },
+        ],
+      }],
+    }),
     body({ id: "p2-cc-body-evasion", type: "Slipstrike Vest", what: "evasion", short: "deflection", pct: "#% increased Evasion Rating (Local)", def: "ev", special: { text: "Gain Deflection Rating equal to #% of Evasion Rating", min: 21 } }),
     body({ id: "p2-cc-body-armour", type: "Warlord Cuirass", what: "armour", short: "armour-to-elemental", pct: "#% increased Armour (Local)", def: "ar", special: { text: "#% of Armour also applies to Elemental Damage", min: 38 } }),
   ];

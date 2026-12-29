@@ -794,6 +794,41 @@
         },
         {
           "game": "poe2",
+          "for": [
+            "armour"
+          ],
+          "title": "Energy shield body: 700+ with 40+ spirit, ten at a time",
+          "status": "guide",
+          "targets": {
+            "prefixes": "% energy shield, flat energy shield, spirit (40+)",
+            "suffixes": "two resistances (T3+), a Bloodforged mod or a third resistance"
+          },
+          "steps": [
+            "Vile Robes, item level 79+, not fractured, with one prefix: T1 % energy shield (101–110%), T1 flat (91–96) or 47+ spirit. 1 Chaos to 1 div each. Cheaper bases: Flowing Raiment, Sacramental Robe, Feathered Raiment (1–10 ex).",
+            "Magic: also a T2–T3 resistance, then a Greater Essence of another resistance. Rare: two resistances, T3 or better.",
+            "Greater Exalted Orb until the suffixes are full and one prefix is open. If the first one hits a prefix, use Omen of Dextral Exaltation on the next.",
+            "New prefix is good (T1–T3 energy shield or 40+ spirit): Ancient Rib + Omen of Abyssal Echoes. Bad: Preserved Rib.",
+            "Two great prefixes and one bad: Incurable Hide on the bad one, then the Reforging Bench. Still bad: sell it cheap or to a vendor for gold.",
+            "Three good prefixes: Bloodvial of Eldra on a bad suffix, then the Reforging Bench. Heart of Ice is in high demand.",
+            "20% quality and two Greater Iron Runes."
+          ],
+          "text": "The author made 30 and sold for 200 div in all; what they cost isn't said. Our estimate from a T1 % base: 700+ and 40+ spirit 1 in 7, 700+ alone 1 in 3. Ancient Rib + Echoes costs ~5 div, so only on items that are already good.",
+          "prices": [
+            "Ancient Rib",
+            "Omen of Abyssal Echoes",
+            "Preserved Rib",
+            "Incurable Hide",
+            "Bloodvial of Eldra",
+            "Greater Exalted Orb",
+            "Omen of Dextral Exaltation"
+          ],
+          "source": "r/Poe2BudgetCraftGuide: Budget Guide to Crafting 40+ Spirit, 700+ ES (29 Dec 2026)",
+          "url": "https://www.reddit.com/r/Poe2BudgetCraftGuide/comments/1yweno5/",
+          "link": "./?game=poe2#craft=p2-es-body-spirit",
+          "linkText": "Odds and live prices on the Crafts page"
+        },
+        {
+          "game": "poe2",
           "status": "guide",
           "for": [
             "armour"
@@ -811,7 +846,7 @@
             "Hit: Ancient Rib + Omen of Abyssal Echoes for flat energy shield.",
             "20% quality and two Iron Runes. Don't runeforge it: that removes the skill."
           ],
-          "text": "Heart of Ice is rare: readers report 0 of 25 and 0 of 8. Save the Rib for a hit. Another budget route starts from Vile Robes, item level 79+, with T1 % or flat energy shield, a Greater Essence and ten robes at a time.",
+          "text": "Heart of Ice is rare: readers report 0 of 25 and 0 of 8. Save the Rib for a hit.",
           "prices": [
             "Greater Essence of Enhancement",
             "Greater Exalted Orb",
@@ -819,7 +854,7 @@
             "Ancient Rib",
             "Omen of Abyssal Echoes"
           ],
-          "source": "animeprincess: Heart of Ice Crafting Guide (22 Dec 2026); Reddit: Budget Guide to Crafting 40+ Spirit, 700+ ES (29 Dec, only the start read)",
+          "source": "animeprincess: Heart of Ice Crafting Guide (22 Dec 2026)",
           "url": "https://mobalytics.gg/poe-2/guides/cold-spellcaster-es-body-armour-heart-of-ice-crafting-guide",
           "link": "./?game=poe2#craft=p2-blood-body-armour-heart-of-ice",
           "linkText": "Odds and live prices on the Crafts page"

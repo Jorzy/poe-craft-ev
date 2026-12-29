@@ -70,3 +70,29 @@ for (const [cls, name, base, what, steps] of [["Body Armour (DEX)", "Slipstrike 
     it.hides = h; return it;
   }, tiers);
 }
+// Energy shield body with spirit (r/Poe2BudgetCraftGuide, "Budget Guide to Crafting 40+ Spirit, 700+ ES", sent by the owner
+// 29 Dec 2026). Vile Robe 171, 20% quality and two Greater Iron Runes (+18% each). start: the T1 prefix the base is bought with.
+{
+  const B = pool("Body Armour (INT)"), sp = (it) => val(it, /^# to Spirit$/);
+  const esB = (it) => Math.floor((171 + val(it, /^# to maximum Energy Shield$/) + val(it, /^#% increased Energy Shield, \+# to maximum Energy Shield$/) * 0.8) * (1 + val(it, /^#% increased Energy Shield($|,)/) / 100 + 0.36) * 1.2);
+  const great = (x) => (/^# to Spirit$/.test(x.t) && x.v >= 40) || (/^#% increased Energy Shield$/.test(x.t) && x.v >= 80) || (/^# to maximum Energy Shield$/.test(x.t) && x.v >= 70);
+  const START = { "T1 % energy shield": [/^#% increased Energy Shield$/, 101, 110], "T1 flat energy shield": [/^# to maximum Energy Shield$/, 91, 96], "47+ spirit": [/^# to Spirit$/, 47, 53] };
+  // the third prefix is worth more the closer the item gets to the target
+  const score = (it) => Math.min(esB(it), 750) + (sp(it) >= 40 ? 260 : sp(it) >= 34 ? 120 : 0);
+  const tiers = [];
+  for (const [e, s] of [[700, 40], [650, 40], [600, 40], [500, 40], [700, 0], [600, 0]]) tiers.push([`${e}+ ES${s ? `, ${s}+ spirit` : ""}`, (it) => esB(it) >= e && sp(it) >= s]);
+  for (const rich of [true, false]) for (const [name, f] of Object.entries(START)) {
+    let echoes = 0;
+    run(`ES body from ${name}${rich ? ", Ancient Rib + Echoes when the exalt hits" : ", Preserved Rib only"}`, () => {
+      const it = [fixed(B, ...f), fixed(B, /to Fire Res/, 31, 35), fixed(B, /to Cold Res/, 26, 40)];
+      it.push(draw(B, it, null, 35)); it.push(draw(B, it, it[3].a === "prefix" ? "suffix" : "prefix", 35));
+      const second = it.find((x, i) => i > 2 && x.a === "prefix"), hit = great(second);
+      if (rich && hit) { echoes++; const a = pick(B, it, 40, score), b = pick(B, it, 40, score); it.push(score([...it, a]) >= score([...it, b]) ? a : b); }
+      else it.push(pick(B, it, 1, score));
+      const bad = it.filter((x) => x.a === "prefix" && !great(x));
+      if (bad.length === 1) { it.splice(it.indexOf(bad[0]), 1); it.push(draw(B, it, "prefix", 35)); it.hides = 1; }
+      return it;
+    }, tiers);
+    if (rich) console.log(`  Ancient Rib used ${(echoes / N).toFixed(3)} per robe`);
+  }
+}

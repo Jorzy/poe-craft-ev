@@ -114,6 +114,7 @@ tr.detail td { background: var(--panel); padding: 4px 16px 18px; }
 .settingsbtn { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; margin-bottom: 6px; font: inherit; cursor: pointer; }
 .settingsbtn:hover { border-color: var(--accent); }
 .warnline { color: var(--warn); }
+.unsure { color: var(--warn); font-weight: 600; }
 
 /* --- badges, confidence, risk, trend --- */
 .badge.data { background: #1f3326; color: var(--pos); }

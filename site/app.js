@@ -197,7 +197,7 @@ function withSelfFrac(ctx) {
   for (const c of DATA.crafts.crafts) {
     if (c.group !== "Fractured") continue;
     const r = evalCraft(ctx, c);
-    if (r.best.complete) ctx.selfFrac[c.id] = r.best.total;
+    if (r.best.complete && !r.unsure.base) ctx.selfFrac[c.id] = r.best.total;
   }
   return ctx;
 }
@@ -356,9 +356,46 @@ function loneLow(vals, indexed, at) {
 }
 const skipLow = (t) => P2 && !!t?.entry && loneLow(t.vals, t.entry.indexed, t.entry.updatedAt);
 
+// ---------- unsure prices (the owner, 30 Dec 2026: "no more wrong prices") ----------
+// PoE 2 only so far. A price that fails one of these checks is shown as "unsure" with the reason, never as a number, and
+// the craft gets no profit. Checked against the live data of 30 Dec: a 125 div base shown as 25, a 2 div item as 39.
+const UNSURE_AGE_H = 48;      // older than this
+const UNSURE_JUMP = 2;        // base this many times cheaper / item this many times dearer than its usual price
+const UNSURE_CUT_LISTED = 40; // GGG's filter limit left out some variants of a mod: with few listings the price is off
+// Usual price: the median of the last three days before today, in divines (the divine moves). what = 1 low, 2 to buy
+function usualPrice(key, what) {
+  const today = new Date().toISOString().slice(0, 10);
+  const v = DATA.history.filter((d) => d.date < today && d.trade?.[key] && d.divine).slice(-3)
+    .map((d) => { const [sell, low, buy] = d.trade[key]; return (what === 2 ? buy ?? low ?? sell : low ?? sell) / d.divine; }).filter((x) => x > 0).sort((a, b) => a - b);
+  return v.length ? v[Math.floor(v.length / 2)] * DATA.prices.divine : null;
+}
+// Why a trade price can't be trusted, or null. kind: "base" (what you buy) or "sell"
+function unsureTrade(ctx, craftId, role, kind, capped = false) {
+  if (!P2 || !ctx.live) return null;
+  const key = DATA.useKey[`${craftId}|${role}`], t = ctx.trade[key], e = t?.entry;
+  if (!e || !t.vals?.length) return null; // no price at all is already shown as missing
+  const h = e.updatedAt ? (Date.now() - Date.parse(e.updatedAt)) / 36e5 : Infinity;
+  if (h > UNSURE_AGE_H) return `price is ${Math.round(h / 24)} days old`;
+  const n = e.total ?? e.totalMin ?? t.vals.length, sold = t.sales?.n ?? 0;
+  if (role === "sell" && n < 5 && sold < MIN_SALES) return `only ${n} listed, ${sold || "none"} seen sold`;
+  const nots = (e.body?.query?.stats || []).filter((g) => g.type === "not").reduce((a, g) => a + g.filters.length, 0);
+  if (kind === "sell" && (e.cut || 0) > nots && e.total != null && e.total < UNSURE_CUT_LISTED) return "GGG's search limit hides some of the listings";
+  if (capped) return null; // priced at what sold, not at what is asked
+  const now = kind === "base" ? t.buy : t.low, was = usualPrice(key, kind === "base" ? 2 : 1), div = DATA.prices.divine;
+  if (now != null && was != null && Math.abs(now - was) > div && (kind === "base" ? now * UNSURE_JUMP < was : now > was * UNSURE_JUMP)) return `was ${money(was, false, true)}, now ${money(now, false, true)}`;
+  return null;
+}
+function unsureBase(ctx, c, x) {
+  if (!P2 || !ctx.live || !x.m.base?.trade || x.base.self) return null;
+  if ([...x.base.flags].some((f) => f.includes("costs more than the cheapest bases"))) return "its base type isn't among the cheapest listings";
+  return unsureTrade(ctx, c.id, `base:${x.m.id}`, "base");
+}
+
 function evalCraft(ctx, c) {
   const methods = c.methods.map((m) => evalMethod(ctx, c, m));
-  const valid = methods.filter((x) => x.complete);
+  for (const x of methods) x.unsure = unsureBase(ctx, c, x);
+  // a method with an unsure base only counts when there is no other
+  const complete = methods.filter((x) => x.complete), valid = complete.some((x) => !x.unsure) ? complete.filter((x) => !x.unsure) : complete;
   const best = (valid.length ? valid : methods).reduce((a, b) => (a.total <= b.total ? a : b));
   const t = tradeOf(ctx, c.id, "sell");
   // sellNinja: what the craft makes is priced on poe.ninja (bulk items, e.g. the PoE 2 Reforging Bench)
@@ -368,7 +405,9 @@ function evalCraft(ctx, c) {
   // With enough estimated sales, price from what actually sold instead of what is listed (not for sellLow:
   // what sold from its search includes the better items)
   const useSold = ctx.live && SETTINGS.useSold && !c.sellLow && !fracMin(c) && t?.sales?.n >= MIN_SALES && t.sales.median != null;
-  let raw = useSold ? t.sales.median : asking;
+  // fractured bases: never more than what they seem to sell for (30 Dec 2026: maces listed from 89 div, sold around 55)
+  const capped = P2 && ctx.live && fracMin(c) && asking != null && t?.sales?.n >= MIN_SALES && t.sales.median < asking;
+  let raw = useSold || capped ? t.sales.median : asking;
   // floor + goodChance: the sell search is a good result; the other tries sell for the floor, so the price is the average
   let mix = null;
   if (c.floor) {
@@ -379,8 +418,11 @@ function evalCraft(ctx, c) {
     raw = floor == null ? null : c.goodChance * (raw ?? mid ?? floor) + pm * (mid ?? floor) + (1 - c.goodChance - pm) * floor;
   }
   const sellC = raw != null ? raw * (SETTINGS.sellPct / 100) : null;
-  const profit = sellC != null && best.complete ? sellC - best.total : null;
-  return { methods, best, t, sellC, mix, sellSrc: c.sellNinja || c.sellNinjaAvg ? "poe.ninja" : useSold ? "sold" : "listed", asking, profit, margin: profit != null && best.total > 0 ? profit / best.total : null };
+  const byNinja = c.sellNinja || c.sellNinjaAvg;
+  const unsureSell = byNinja || sellC == null ? null : unsureTrade(ctx, c.id, "sell", "sell", capped) ?? (c.floor ? unsureTrade(ctx, c.id, "floor", "sell") : null);
+  const unsure = { base: best.complete ? best.unsure : null, sell: unsureSell };
+  const profit = sellC != null && best.complete && !unsure.base && !unsure.sell ? sellC - best.total : null;
+  return { methods, best, t, sellC, mix, unsure, sellSrc: byNinja ? "poe.ninja" : useSold || capped ? "sold" : "listed", asking, profit, margin: profit != null && best.total > 0 ? profit / best.total : null };
 }
 
 // ---------- risk (Monte Carlo over the cheapest method) ----------
@@ -417,6 +459,7 @@ function confidence(r) {
   const t = r.t;
   const n = t?.entry?.total ?? null;
   if (r.sellC == null) return { level: 0, label: "–", reasons: ["no sell price"] };
+  if (r.cur.unsure.base || r.cur.unsure.sell) return { level: 0, label: "–", reasons: [r.cur.unsure.base && `Base: ${r.cur.unsure.base}`, r.cur.unsure.sell && `Sell price: ${r.cur.unsure.sell}`].filter(Boolean) };
   if (n != null && n < 5) { score -= 2; reasons.push(`only ${n} listed`); }
   else if (n != null && n < 15) { score -= 1; reasons.push(`${n} listed`); }
   if (t?.fresh != null && SETTINGS.maxAge > 0 && t.fetched) {
@@ -634,7 +677,7 @@ function buildRows() {
       listingsMin: !c.sellNinja && cur.t?.entry?.total == null && cur.t?.entry?.totalMin != null,
       search: [c.name, c.category, c.summary, ...(c.sell?.notables || []), ...((c.sell?.anyOf || []).map((x) => x.text))].join(" ").toLowerCase(),
     };
-    r.risk = simulate(cur.best, cur.sellC, cur.mix);
+    r.risk = cur.unsure.base ? null : simulate(cur.best, cur.unsure.sell ? null : cur.sellC, cur.mix);
     r.conf = confidence(r);
     r.trend = trend(c);
     return r;
@@ -775,7 +818,7 @@ function renderFilterChrome() {
 function sortRows(rows) {
   const k = state.sort;
   const val = (r) => ({
-    name: r.c.name, cost: r.cur.best.complete ? r.cur.best.total : null, budget: r.risk?.p90 ?? null, sell: r.sellC,
+    name: r.c.name, cost: r.cur.best.complete && !r.cur.unsure.base ? r.cur.best.total : null, budget: r.risk?.p90 ?? null, sell: r.cur.unsure.sell ? null : r.sellC,
     profit: r.profit, margin: r.margin, loss: r.risk?.loss ?? null, conf: r.conf.level || null,
     trend: r.trend?.change ?? null, listings: r.listings,
   }[k]);
@@ -791,6 +834,8 @@ function sortRows(rows) {
 
 // Minimum requirements in bold, on the row and first in the details (gems; the owner, 23 Dec 2026)
 const needsHtml = (c) => (needsOf(c) || []).map((n) => `<div class="needs">${esc(n)}</div>`).join("");
+
+const unsureHtml = (what, why) => `<span class="unsure" title="This price can't be trusted right now, so no profit is shown. Check trade.">unsure</span><div class="small muted">${esc(why)}</div>`;
 
 function rowHtml(r, group = null, level = 0) {
   const c = r.c, best = r.cur.best;
@@ -811,9 +856,9 @@ function rowHtml(r, group = null, level = 0) {
         <div class="cmeta">${esc(c.category)} · ${esc(best.m.name)}${c.methods.length > 1 ? ` (best of ${c.methods.length})` : ""}${usedBy}${c.scan ? ` · <span class="scantag" title="Generated by the fracture scan">scan</span>` : ""}${c.phases.map((p) => ` <span class="phase">${PHASES[p] || p}</span>`).join("")}</div>
         ${group ? `<button type="button" class="grouptoggle" data-group="${esc(group.key)}" aria-expanded="${group.open}">${group.open ? "▾ hide" : "▸"} ${group.n} other base${group.n > 1 ? "s" : ""}</button>` : ""}
         ${needsHtml(c)}</td>
-    <td class="num c-cost" data-l="Exp. cost">${best.complete ? money(best.total) : '<span class="muted">–</span>'}${warn}${est}<div class="small muted">hardest step ${chanceTxt(best.minChance)}</div></td>
+    <td class="num c-cost" data-l="Exp. cost">${r.cur.unsure.base ? unsureHtml("base", r.cur.unsure.base) : best.complete ? money(best.total) : '<span class="muted">–</span>'}${warn}${est}<div class="small muted">hardest step ${chanceTxt(best.minChance)}</div></td>
     <td class="num c-budget" title="Budget that finishes the craft in 90% of simulated runs (median ${risk ? money(risk.p50, false, true) : "–"})">${risk ? money(risk.p90) : '<span class="muted">–</span>'}</td>
-    <td class="num c-sell" data-l="Sell price">${money(r.sellC)}${r.sellSrc === "sold" ? '<span class="badge data" title="Median estimated sold price">sold</span>' : ""}${r.cur.mix ? `<div class="small muted" title="Average of a good result and the floor">good ${money(r.cur.mix.good)} (${chanceTxt(r.cur.mix.p)})</div>` : ""}${freshnessHtml(r)}</td>
+    <td class="num c-sell" data-l="Sell price">${r.cur.unsure.sell ? unsureHtml("sell price", r.cur.unsure.sell) : money(r.sellC)}${r.sellSrc === "sold" && !r.cur.unsure.sell ? '<span class="badge data" title="Median estimated sold price">sold</span>' : ""}${r.cur.mix && !r.cur.unsure.sell ? `<div class="small muted" title="Average of a good result and the floor">good ${money(r.cur.mix.good)} (${chanceTxt(r.cur.mix.p)})</div>` : ""}${freshnessHtml(r)}</td>
     <td class="num c-profit ${r.profit > 0 ? "pos" : r.profit < 0 ? "neg" : ""}" data-l="Exp. profit">${money(r.profit, true)}</td>
     <td class="num c-margin ${r.margin > 0 ? "pos" : r.margin < 0 ? "neg" : ""}">${pct(r.margin)}</td>
     <td class="num c-loss ${lossCls}" data-l="Loss risk" title="Share of simulated runs that cost more than the sell price">${risk?.loss == null ? '<span class="muted">–</span>' : pct(risk.loss)}</td>
@@ -846,7 +891,7 @@ function methodHtml(r, x) {
     </tr>`).join("");
   return `
   <div class="method${isBest ? " best" : ""}">
-    <header><span>${esc(x.m.name)}${isBest ? ' <span class="muted small">– cheapest</span>' : ""}</span><span>${x.complete ? money(x.total) : "price missing"}</span></header>
+    <header><span>${esc(x.m.name)}${isBest ? ' <span class="muted small">– cheapest</span>' : ""}</span><span>${x.unsure ? `<span class="unsure">unsure</span> <span class="small muted">${esc(x.unsure)}</span>` : x.complete ? money(x.total) : "price missing"}</span></header>
     <table>
       <tr><th>Step</th><th class="num">Cost/attempt</th><th class="num">Chance</th><th class="num">Exp. attempts</th><th class="num">Exp. cost</th></tr>
       <tr><td>Base: ${esc(x.m.base?.note || "")} <span class="small muted">(${esc(x.base.src)}${x.base.listings != null ? `, ${x.base.listings} listed` : ""})</span>${frNote}</td>
@@ -993,6 +1038,8 @@ function detailHtml(r) {
           ? `<p>${money(r.sellC)} – no good result priced yet, only the lower ones.</p>`
           : r.sellC == null && !(e?.total > 0)
           ? `<p class="muted">${e?.updatedAt ? `None listed on trade when last searched (${ago(e.updatedAt)}).` : e?.error ? "No price yet." : "Not searched yet – a later run fills it in."}</p>`
+          : r.cur.unsure.sell
+          ? `<p><span class="unsure">Unsure</span> – ${esc(r.cur.unsure.sell)}. Updated ${ago(e?.updatedAt)}.</p>`
           : `<p>${money(r.sellC)} – ${r.sellSrc === "sold" ? "median estimated sold price" : sellNote}${SETTINGS.sellPct !== 100 ? `, at your ${SETTINGS.sellPct}%` : ""}, ${r.listings ?? "?"} listed. Updated ${ago(e?.updatedAt)}.</p>`}
         ${soldNote}
         ${marketHtml(r)}

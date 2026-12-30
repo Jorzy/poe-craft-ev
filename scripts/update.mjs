@@ -554,13 +554,18 @@ const QUERY_MAX_FILTERS = Number(process.env.QUERY_MAX_FILTERS || 5);
 let filterCap = QUERY_MAX_FILTERS;
 export const countFilters = (stats) => (stats || []).reduce((a, g) => a + (g.filters?.length || 0), 0);
 const tooComplex = (err) => /too complex/i.test(err?.message || "");
-// What goes first: "not" groups (checked on the fetched listings instead, hasUnwanted), then the rarer kinds of a mod in the
+// What goes first: "not" filters, one at a time from the last (checked on the fetched listings instead, hasUnwanted), the
+// pseudo ones ("no crafted mod") after the plain ones: until 30 Dec 2026 all went at once and the listing check missed
+// crafted mods, so a 125 div greatsword base showed as 25 (the owner saw it). Then the rarer kinds of a mod in the
 // biggest "any of these" group – that finds fewer listings, never wrong ones. "and" filters stay: without them the price
 // would be another item's.
 const RARE_FIRST = ["desecrated", "crafted", "fractured"];
 export function fitStats(stats, cap) {
   let out = (stats || []).map((g) => ({ ...g, filters: [...(g.filters || [])] }));
-  if (countFilters(out) > cap) out = out.filter((g) => g.type !== "not");
+  const nots = out.filter((g) => g.type === "not").flatMap((g) => g.filters.map((x) => [g, x]));
+  const plainFirst = [...nots.filter(([, x]) => !x.id.startsWith("pseudo.")).reverse(), ...nots.filter(([, x]) => x.id.startsWith("pseudo.")).reverse()];
+  for (const [g, x] of plainFirst) { if (countFilters(out) <= cap) break; g.filters.splice(g.filters.indexOf(x), 1); }
+  out = out.filter((g) => g.type !== "not" || g.filters.length);
   while (countFilters(out) > cap) {
     const big = out.filter((g) => g.type === "count" && g.filters.length > Math.max(1, g.value?.min || 1)).reduce((a, g) => (!a || g.filters.length >= a.filters.length ? g : a), null);
     if (!big) break;
@@ -582,7 +587,7 @@ export async function runTradeSearch(league, body, curMap) {
   for (let sent = Infinity; !s; ) {
     const stats = fitStats(full, filterCap), n = countFilters(stats);
     left = countFilters(full) - n;
-    checkNots = notStats.size > 0 && !stats.some((g) => g.type === "not");
+    checkNots = countFilters(full.filter((g) => g.type === "not")) > countFilters(stats.filter((g) => g.type === "not"));
     try { s = await tradeSearchRaw(league, { ...body, query: { ...body.query, stats } }); } catch (err) {
       if (!tooComplex(err) || n <= 1 || n >= sent) throw err;
       sent = n; filterCap = Math.min(filterCap, n - 1);
@@ -665,8 +670,10 @@ const modLines = (l) => [`${l.item?.baseType || l.item?.typeLine || "?"}, ilvl $
 // still saw accuracy hybrids on 23 Dec 2026. Any kind of the stat counts, and accuracy also by its text.
 export function hasUnwanted(item, notStats) {
   if (!notStats.size) return false;
-  if (notStats.has("pseudo_number_of_desecrated_mods") && item?.desecratedMods?.length) return true;
-  if (notStats.has("pseudo_number_of_crafted_mods") && item?.craftedMods?.length) return true;
+  // where trade2 puts a crafted mod isn't known (item.craftedMods alone missed them, 30 Dec 2026): its own list, the id's kind or a flag
+  const has = (kind) => item?.[`${kind}Mods`]?.length || itemMods(item).some(([, , , m]) => String(m?.hash || "").includes(`${kind}.`) || m?.[kind] || m?.flags?.[kind]);
+  if (notStats.has("pseudo_number_of_desecrated_mods") && has("desecrated")) return true;
+  if (notStats.has("pseudo_number_of_crafted_mods") && has("crafted")) return true;
   return itemMods(item).some(([stat, text]) => notStats.has(stat) || (notStats.has("stat_691932474") && /to Accuracy Rating/i.test(String(text))));
 }
 

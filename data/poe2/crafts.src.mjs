@@ -209,7 +209,7 @@ function resinSceptre() {
     id: "p2-resin-sceptre", name: "Rattling Sceptre: +3 Minion, 90%+ allies' damage (Sanguar Resin)", category: "Weapon", group: "Gear", tier: "$$", phases: ["v1", "mid", "late"],
     needs: ["Magic Rattling Sceptre, +2 Minion Skills", "Item level 25–35"],
     source: "r/Poe2BudgetCraftGuide (29 Dec 2026)",
-    summary: "The price only counts the two mods every finished one has.",
+    summary: "Only worth it with a base you gambled yourself: the bases on trade cost more than the finished sceptre. The price only counts the two mods every finished one has.",
     steps: [
       "Buy a magic Rattling Sceptre with +2 to Level of all Minion Skills, item level 25–35. Or gamble in act 2 (over 30 tries).",
       "Greater Essence of Command (75–89% increased damage for allies).",

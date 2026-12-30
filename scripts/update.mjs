@@ -545,13 +545,54 @@ function fetchHeadroom() {
   return used < 0.7 * long[0];
 }
 
+// ---------- GGG's limit on filters ----------
+// 30 Dec 2026 ~05:50 UTC: "Query is too complex. Please reduce the amount of filters used. Logging in will increase this
+// limit." 7+ stat filters were refused all morning, 6 mostly passed (11 did the day before): 207 searches stood still. So a
+// query is cut to QUERY_MAX_FILTERS before it is sent, and a refusal lowers the cap for the rest of the run. The entry
+// keeps its full query (its key, its history and the page's trade links don't change).
+const QUERY_MAX_FILTERS = Number(process.env.QUERY_MAX_FILTERS || 5);
+let filterCap = QUERY_MAX_FILTERS;
+export const countFilters = (stats) => (stats || []).reduce((a, g) => a + (g.filters?.length || 0), 0);
+const tooComplex = (err) => /too complex/i.test(err?.message || "");
+// What goes first: "not" groups (checked on the fetched listings instead, hasUnwanted), then the rarer kinds of a mod in the
+// biggest "any of these" group – that finds fewer listings, never wrong ones. "and" filters stay: without them the price
+// would be another item's.
+const RARE_FIRST = ["desecrated", "crafted", "fractured"];
+export function fitStats(stats, cap) {
+  let out = (stats || []).map((g) => ({ ...g, filters: [...(g.filters || [])] }));
+  if (countFilters(out) > cap) out = out.filter((g) => g.type !== "not");
+  while (countFilters(out) > cap) {
+    const big = out.filter((g) => g.type === "count" && g.filters.length > Math.max(1, g.value?.min || 1)).reduce((a, g) => (!a || g.filters.length >= a.filters.length ? g : a), null);
+    if (!big) break;
+    const stat = (x) => x.id.split(".").slice(1).join(".");
+    const alone = (x) => big.filters.filter((y) => stat(y) === stat(x)).length === 1;
+    let k = -1;
+    for (const kind of RARE_FIRST) { k = big.filters.findLastIndex ? big.filters.findLastIndex((x) => x.id.startsWith(kind + ".") && !alone(x)) : big.filters.map((x) => x.id.startsWith(kind + ".") && !alone(x)).lastIndexOf(true); if (k >= 0) break; }
+    big.filters.splice(k >= 0 ? k : big.filters.length - 1, 1);
+  }
+  return out;
+}
+const notStatsOf = (stats) => new Set((stats || []).filter((g) => g.type === "not").flatMap((g) => g.filters.map((f) => f.id.split(".").slice(1).join("."))));
+
 const sampleOf = (listings) => listings.slice(0, 10).map((l) => l?.listing?.price).filter(Boolean).map((p) => `${p.amount} ${p.currency}`);
 
 async function runTradeSearch(league, body, curMap) {
-  const s = await tradeSearchRaw(league, body);
-  const out = { total: s.total ?? s.result?.length ?? 0, chaos: null, low: null, vals: [], indexed: [], sample: [], items: [], fresh: 0, usedFresh: false };
+  const full = body.query.stats || [], notStats = notStatsOf(full);
+  let s = null, checkNots = false, left = 0;
+  for (let sent = Infinity; !s; ) {
+    const stats = fitStats(full, filterCap), n = countFilters(stats);
+    left = countFilters(full) - n;
+    checkNots = notStats.size > 0 && !stats.some((g) => g.type === "not");
+    try { s = await tradeSearchRaw(league, { ...body, query: { ...body.query, stats } }); } catch (err) {
+      if (!tooComplex(err) || n <= 1 || n >= sent) throw err;
+      sent = n; filterCap = Math.min(filterCap, n - 1);
+      log(`GGG refused ${n} filters – at most ${filterCap} for the rest of this run`);
+    }
+  }
+  const out = { total: s.total ?? s.result?.length ?? 0, chaos: null, low: null, vals: [], indexed: [], sample: [], items: [], fresh: 0, usedFresh: false, cut: left };
   if (s.result?.length) {
-    const listings = await fetchIds(s.result.slice(0, FETCH_LISTINGS), s.id, NIGHT && fetchHeadroom());
+    let listings = await fetchIds(s.result.slice(0, FETCH_LISTINGS), s.id, checkNots || (NIGHT && fetchHeadroom()));
+    if (checkNots) listings = listings.filter((l) => !hasUnwanted(l?.item, notStats));
     Object.assign(out, priceFromListings(listings, curMap));
     out.sample = sampleOf(listings);
   }
@@ -618,6 +659,8 @@ const modLines = (l) => [`${l.item?.baseType || l.item?.typeLine || "?"}, ilvl $
 // still saw accuracy hybrids on 23 Dec 2026. Any kind of the stat counts, and accuracy also by its text.
 export function hasUnwanted(item, notStats) {
   if (!notStats.size) return false;
+  if (notStats.has("pseudo_number_of_desecrated_mods") && item?.desecratedMods?.length) return true;
+  if (notStats.has("pseudo_number_of_crafted_mods") && item?.craftedMods?.length) return true;
   return itemMods(item).some(([stat, text]) => notStats.has(stat) || (notStats.has("stat_691932474") && /to Accuracy Rating/i.test(String(text))));
 }
 
@@ -641,26 +684,41 @@ export async function runGroupSearch(league, list, curMap, take) {
   const want = filt.map((f) => { const [kind, ...r] = f.id.split("."); return { kind, stat: r.join("."), min: f.value?.min ?? null, max: f.value?.max ?? null }; });
   const label = `${base.query.type || base.query.filters?.type_filters?.filters?.category?.option || "?"} ${want[0].kind} (${list.length} mods)`;
   const rows = list.map(() => null);
-  const notStats = new Set(rest.filter((g) => g.type === "not").flatMap((g) => g.filters.map((f) => f.id.split(".").slice(1).join("."))));
+  const notStats = notStatsOf(rest);
   // mods with an exact range (a max) can be faked by a hybrid: checked per listing, and more listings are read when
   // the fakes leave too few (at most CHECK_LISTINGS)
   const CHECK_LISTINGS = 50;
   let dropped = 0;
   const rejected = [];
-  const sawAll = list.map(() => false);
+  const sawAll = list.map(() => false), cuts = list.map(() => 0);
   const open = new Set(list.map((_, i) => i));
   let searches = 0, failed = null;
   // An error in a later round (mostly the 429) keeps what the earlier rounds found: until 26 Dec 2026 it was all thrown
   // away, so big groups were searched again and again and their rare mods (+levels) never got a price.
   const safe = async (f) => { try { return await f(); } catch (err) { if (!rows.some((r) => r?.length)) throw err; failed = err; return null; } };
-  for (let round = 0; round < GROUP_ROUNDS && open.size && !failed; round++) {
+  // As many mods per search as GGG's filter limit leaves room for beside the fixed filters. A mod not seen often enough goes
+  // to the back of the queue, so it ends up in a search with only the other hidden ones, at most GROUP_ROUNDS times.
+  const queue = list.map((_, i) => i), tries = list.map(() => 0);
+  const fixedN = countFilters(rest.filter((g) => g.type !== "not"));
+  let refused = 0;
+  while (queue.length && !failed) {
     if (!(await take())) break;
-    const idx = [...open];
-    const done = list.map((_, i) => i).filter((i) => !open.has(i));
-    const stats = [{ type: "count", value: { min: 1 }, filters: idx.map((i) => filt[i]) }, ...rest];
-    if (done.length) stats.push({ type: "not", filters: done.map((i) => ({ id: filt[i].id })) });
-    const s = await safe(() => tradeSearchRaw(league, { ...base, query: { ...base.query, stats } }));
+    const idx = queue.splice(0, Math.max(1, Math.min(GROUP_MAX_MODS, filterCap - fixedN)));
+    const fit = fitStats(rest, Math.max(0, filterCap - idx.length));
+    const stats = [{ type: "count", value: { min: 1 }, filters: idx.map((i) => filt[i]) }, ...fit];
+    const s = await safe(async () => {
+      try { return await tradeSearchRaw(league, { ...base, query: { ...base.query, stats } }); } catch (err) {
+        const n = countFilters(stats);
+        if (!tooComplex(err) || n <= 1 || ++refused > 4) throw err;
+        filterCap = Math.min(filterCap, n - 1);
+        // nothing left to cut: the same query would be refused again
+        if (idx.length === 1 && 1 + countFilters(fitStats(rest, Math.max(0, filterCap - 1))) >= n) throw err;
+        log(`GGG refused ${n} filters – at most ${filterCap} for the rest of this run`);
+        return "smaller";
+      }
+    });
     searches++;
+    if (s === "smaller") { queue.unshift(...idx); continue; }
     if (!s) break;
     const ids = (s.result || []).slice(0, FETCH_LISTINGS);
     let listings = ids.length ? await safe(() => fetchIds(ids, s.id, true)) : [];
@@ -689,7 +747,9 @@ export async function runGroupSearch(league, list, curMap, take) {
     const all = (s.total ?? read) <= read;
     for (const i of idx) {
       rows[i] = [...per.get(i).values()];
+      cuts[i] = countFilters(rest) - countFilters(fit);
       if (all || rows[i].length >= GROUP_MIN_SEEN) { open.delete(i); sawAll[i] = all; }
+      else if (++tries[i] < GROUP_ROUNDS) queue.push(i);
     }
   }
   const results = list.map((_, i) => {
@@ -698,7 +758,7 @@ export async function runGroupSearch(league, list, curMap, take) {
     // not all seen: at least this many are listed (shown as "≥N" instead of nothing)
     // base type per price, for the fractured bases searched on a whole class (mainBase in priority.mjs)
     if (!P2 || base.query.type || !/^weapon|^armour|^accessory/.test(base.query.filters?.type_filters?.filters?.category?.option || "")) delete r.types;
-    return { ...r, sample: sampleOf(rows[i]), total: sawAll[i] ? rows[i].length : null, totalMin: sawAll[i] ? null : rows[i].length, grouped: true,
+    return { ...r, sample: sampleOf(rows[i]), total: sawAll[i] ? rows[i].length : null, totalMin: sawAll[i] ? null : rows[i].length, grouped: true, cut: cuts[i],
       // base types of the cheapest listings: a class search takes every base, and a weak one is worth far less
       ...(want[i].max != null ? { seenBases: rows[i].slice(0, 20).map((l) => l.item?.baseType || l.item?.typeLine || "?") } : {}),
       // what the cheapest ones really are and how many the check above threw out – to see from outside that it works
@@ -751,7 +811,8 @@ export function checkHealth({ entries, profits, tradeUp, tradeError, run, prevLo
 function applyResult(e, r, curMap, label) {
   const nowIso = new Date().toISOString();
   // estimated sales since the last look (see detectSales), kept for SALES_DAYS
-  const sold = detectSales(e.items, r.items, r.total, curMap).map(round);
+  // not when the search was cut differently from last time (GGG's filter limit): then listings vanish without being sold
+  const sold = (e.cut || 0) === (r.cut || 0) ? detectSales(e.items, r.items, r.total, curMap).map(round) : [];
   const keepAfter = Date.now() - SALES_DAYS * 864e5;
   e.sales = [...(e.sales || []).filter(([, at]) => Date.parse(at) >= keepAfter), ...sold.map((c) => [c, nowIso])];
   if (!e.observedSince && r.items?.length) e.observedSince = nowIso;
@@ -895,6 +956,7 @@ async function main() {
             items: legacy ? [] : old?.items ?? [], sales: legacy ? [] : old?.sales ?? [], observedSince: legacy ? null : old?.observedSince ?? null,
             // what the cheapest listings were (runGroupSearch) – without this the next run threw it away (24–25 Dec 2026)
             ...(old?.types ? { types: old.types } : {}),
+            ...(old?.cut ? { cut: old.cut } : {}),
             ...(old?.seenBases ? { seenBases: old.seenBases, seenMods: old.seenMods, rejectedMods: old.rejectedMods, dropped: old.dropped } : {}),
           };
         }
@@ -955,8 +1017,8 @@ async function main() {
       const tgt = (e) => TARGET_HOURS[e.scan ? "scan" : "guide"][kind.get(e)];
       const guideDemand = Object.values(entries).filter((e) => !e.scan).reduce((a, e) => a + 24 / tgt(e), 0);
       const scanGroups = new Map();
-      for (const [k, e] of Object.entries(entries)) if (e.scan) { const g = groupKey(e.body) ?? `single:${k}`; scanGroups.set(g, Math.min(scanGroups.get(g) ?? Infinity, tgt(e))); }
-      const scanDemand = [...scanGroups.values()].reduce((a, t) => a + (1.5 * 24) / t, 0);
+      for (const [k, e] of Object.entries(entries)) if (e.scan) { const g = groupKey(e.body) ?? `single:${k}`, x = scanGroups.get(g) || { t: Infinity, n: 0 }; scanGroups.set(g, { t: Math.min(x.t, tgt(e)), n: x.n + 1 }); }
+      const scanDemand = [...scanGroups.values()].reduce((a, { t, n }) => a + (1.3 * Math.ceil(n / Math.max(1, filterCap - 1)) * 24) / t, 0);
       // The scan's stretch applies to the queue too; the craft searches keep their own targets in the queue (they go
       // first – fresh craft prices matter most) and only the health check judges them by the stretched ones.
       guideScale = +Math.max(1, guideDemand / half).toFixed(2);

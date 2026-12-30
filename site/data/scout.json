@@ -2,10 +2,100 @@
  "generatedAt": "2026-12-29T23:29:13.250Z",
  "status": {
   "youtube": "16/16 channels",
-  "reddit": "off – add REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET secrets",
+  "reddit": "Claude's Google scan 2026-12-30 (5 new)",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "reddit",
+   "who": "r/Poe2BudgetCraftGuide",
+   "title": "My End of Trade League Comments and Notes",
+   "text": "From 200 Exalted to 100 Divines, mostly with the +3 sceptre craft, minion helmets and +2 amulets with spirit. Only the start was readable; the sceptre is on the General page.",
+   "url": "https://www.reddit.com/r/Poe2BudgetCraftGuide/search/?q=%22My%20End%20of%20Trade%20League%20Comments%20and%20Notes%22&restrict_sr=1",
+   "at": "2026-12-29T12:38:50.763Z",
+   "votes": null,
+   "comments": 2,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-30T12:38:50.763Z",
+   "via": "claude",
+   "hidden": true
+  },
+  {
+   "src": "reddit",
+   "who": "r/Poe2BudgetCraftGuide",
+   "title": "Most Budget way to Rattling Sceptres +3 with at least 90%",
+   "text": "Act 2 gamble for +2 minion skills and 75-89% damage, then Crimson Copper raises both a tier. On the General page.",
+   "url": "https://www.reddit.com/r/Poe2BudgetCraftGuide/search/?q=%22Most%20Budget%20way%20to%20Rattling%20Sceptres%20%2B3%20with%20at%20least%2090%25%22&restrict_sr=1",
+   "at": "2026-12-29T12:38:50.763Z",
+   "votes": null,
+   "comments": 10,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-30T12:38:50.763Z",
+   "via": "claude",
+   "hidden": true
+  },
+  {
+   "src": "reddit",
+   "who": "r/Poe2BudgetCraftGuide",
+   "title": "Crafting Minion+4 75% Damage Rattling Sceptre with 145+ Spirit",
+   "text": "Endgame: four magic +4 minion sceptres (item level 82, 10-14 div each) to fracture, 1 in 4. The rest wasn't readable.",
+   "url": "https://www.reddit.com/r/Poe2BudgetCraftGuide/search/?q=%22Crafting%20Minion%2B4%2075%25%20Damage%20Rattling%20Sceptre%20with%20145%2B%20Spirit%22&restrict_sr=1",
+   "at": "2026-12-29T12:38:50.763Z",
+   "votes": null,
+   "comments": 5,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-30T12:38:50.763Z",
+   "via": "claude",
+   "hidden": true
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "Ethical Guide to Temple Farming - Updated for 1.0",
+   "text": "Atziri first for passive points, Temple Tablets with additional Crystals, simple layouts. On the Farming tab.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Ethical%20Guide%20to%20Temple%20Farming%20-%20Updated%20for%201.0%22&restrict_sr=1",
+   "at": "2026-12-29T12:38:50.763Z",
+   "votes": null,
+   "comments": 40,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-30T12:38:50.763Z",
+   "via": "claude",
+   "hidden": false
+  },
+  {
+   "src": "reddit",
+   "who": "r/PathOfExile2",
+   "title": "What are some steady, consistent farms that don't require",
+   "text": "Top answer: Trial of Chaos, 30 rooms. On the Farming tab.",
+   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22What%20are%20some%20steady%2C%20consistent%20farms%20that%20don't%20require%22&restrict_sr=1",
+   "at": "2026-12-29T12:38:50.763Z",
+   "votes": null,
+   "comments": 26,
+   "relevance": 6,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-30T12:38:50.763Z",
+   "via": "claude",
+   "hidden": false
+  },
   {
    "src": "youtube",
    "who": "Fubgun",

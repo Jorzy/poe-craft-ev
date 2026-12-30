@@ -1,6 +1,6 @@
 {
   "note": "General advice page (site/advice.html). Edit by hand: add an item to a section (= tab). game: poe1, poe2 or null (both). for (methods only): any, weapon, armour, jewellery, gem, tablet; the first one is the heading it is listed under. targets: {prefixes, suffixes}. link/linkText: usually the row on the Crafts page (./?game=poe2#craft=<id>). prices: poe.ninja names shown live. url: the guide or thread itself. status: tested (owner did it), guide (from a guide, not tried), unverified (not checked in the current patch).",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sections": [
     {
       "id": "methods",
@@ -280,6 +280,29 @@
           ],
           "link": "./?game=poe2#craft=p2-blood-wand-ed",
           "linkText": "Odds and live prices on the Crafts page"
+        },
+        {
+          "game": "poe2",
+          "for": [
+            "weapon"
+          ],
+          "title": "+3 minion sceptre from a low-level base and Crimson Copper",
+          "status": "guide",
+          "targets": {
+            "prefixes": "+3 minion skills, 90%+ allies' damage",
+            "suffixes": "anything minion builds want"
+          },
+          "steps": [
+            "Rattling Sceptre up to item level 35 with +2 minion skills and 75–89% damage for allies. Gamble in act 2 (over 30 tries), or buy the magic base.",
+            "Crimson Copper on both mods, then the Reforging Bench: +2 becomes +3 and the damage goes over 90%. They are fractured.",
+            "Fill the rest like the +2 amulet: desecrate, exalt, Chaos Orb on what is still loose."
+          ],
+          "text": "The same trick as the +2 amulet. One player went from 200 ex to 100 div mostly with these, plus minion helmets and +2 spirit amulets. Only the start of the threads was readable, so check prices first.",
+          "prices": [
+            "Crimson Copper",
+            "Chaos Orb"
+          ],
+          "source": "r/Poe2BudgetCraftGuide: Most Budget way to Rattling Sceptres +3; My End of Trade League Comments and Notes (29 Dec 2026)"
         },
         {
           "game": "poe2",
@@ -1028,6 +1051,29 @@
         },
         {
           "game": "poe2",
+          "title": "Trial of Chaos: 30 rooms, steady income",
+          "status": "guide",
+          "text": "The top answer to a player who wanted a steady farm with no currency to spend. It drops Chaos Orbs, and Chaos is worth more every day. Room cleared: reset to the checkpoint instead of walking to the next one.",
+          "prices": [
+            "Chaos Orb"
+          ],
+          "source": "Reddit: What are some steady, consistent farms (30 Dec 2026); 50 hours in, teach me something random"
+        },
+        {
+          "game": "poe2",
+          "title": "Temple: Atziri and Vaal currency",
+          "status": "guide",
+          "steps": [
+            "Kill Atziri for Temple passive points first (3 each run).",
+            "Three Temple Tablets with a 5–10% chance for an additional Crystal: 60 Crystals in under 10 maps.",
+            "Run many simple temples for Atziri and Vaal currency instead of building long, complicated ones."
+          ],
+          "link": "tablets.html?game=poe2",
+          "linkText": "Tablet guide",
+          "source": "Reddit: Ethical Guide to Temple Farming, updated for 1.0; Temple is ridiculously unintuitive (Dec 2026)"
+        },
+        {
+          "game": "poe2",
           "status": "guide",
           "title": "Lazy farm: magic maps and Abysses",
           "text": "Magic tier 15 maps. Look for Abysses with 6+ remnants, reroll small ones, open every currency chest.",
@@ -1182,7 +1228,7 @@
           "game": "poe2",
           "status": "tested",
           "title": "Savings: Chaos has risen faster than Divines",
-          "text": "1 div was 28 Chaos on 21 Dec, 20 on 28 Dec and 16 on 29 Dec: players need Chaos for fractured bases. Divines still rise against Exalted Orbs (121 ex on 14 Dec, 376 on 29 Dec). Buy the Chaos a craft needs before you need it, and keep Exalted Orbs only for what you are about to buy. It can turn, so check the trend first.",
+          "text": "1 div was 28 Chaos on 21 Dec, 20 on 28 Dec, 16 on 29 Dec and 13 on 30 Dec: players need Chaos for fractured bases. Divines still rise against Exalted Orbs (121 ex on 14 Dec, 376 on 29 Dec). Buy the Chaos a craft needs before you need it, and keep Exalted Orbs only for what you are about to buy. It can turn, so check the trend first.",
           "source": "poe.ninja history on this site; Reddit: Why did divine orbs suddenly tank in value? (29 Dec 2026)"
         },
         {

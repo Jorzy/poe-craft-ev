@@ -293,16 +293,19 @@
             "suffixes": "anything minion builds want"
           },
           "steps": [
-            "Rattling Sceptre up to item level 35 with +2 minion skills and 75–89% damage for allies. Gamble in act 2 (over 30 tries), or buy the magic base.",
-            "Crimson Copper on both mods, then the Reforging Bench: +2 becomes +3 and the damage goes over 90%. They are fractured.",
+            "Rattling Sceptre up to item level 35 with +2 minion skills. Gamble in act 2 (over 30 tries), or buy the magic base.",
+            "Greater Essence of Command: 75–89% increased damage for allies.",
+            "Crimson Copper on both mods, then the Reforging Bench: +2 becomes +3, the damage 90–104%. Both are fractured.",
             "Fill the rest like the +2 amulet: desecrate, exalt, Chaos Orb on what is still loose."
           ],
           "text": "The same trick as the +2 amulet. One player went from 200 ex to 100 div mostly with these, plus minion helmets and +2 spirit amulets. Only the start of the threads was readable, so check prices first.",
           "prices": [
-            "Crimson Copper",
+            "Greater Essence of Command",
             "Chaos Orb"
           ],
-          "source": "r/Poe2BudgetCraftGuide: Most Budget way to Rattling Sceptres +3; My End of Trade League Comments and Notes (29 Dec 2026)"
+          "source": "r/Poe2BudgetCraftGuide: Most Budget way to Rattling Sceptres +3; My End of Trade League Comments and Notes (29 Dec 2026); poe2db",
+          "link": "./?game=poe2#craft=p2-copper-sceptre",
+          "linkText": "Live prices on the Crafts page"
         },
         {
           "game": "poe2",

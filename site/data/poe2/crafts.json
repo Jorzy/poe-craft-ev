@@ -1,8 +1,9 @@
 {
- "generatedAt": "2026-12-29T21:23:57.452Z",
+ "generatedAt": "2026-12-30T12:40:15.574Z",
  "recipes": {},
  "fallbackPrices": {
-  "Incurable Hide": 100
+  "Incurable Hide": 100,
+  "Crimson Copper": 5
  },
  "crafts": [
   {
@@ -7834,6 +7835,126 @@
         ]
        ],
        "chance": 0.142,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2-copper-sceptre",
+   "name": "Rattling Sceptre: +3 Minion, 90%+ allies' damage (Crimson Copper)",
+   "category": "Weapon",
+   "group": "Gear",
+   "tier": "$$",
+   "phases": [
+    "v1",
+    "mid",
+    "late"
+   ],
+   "needs": [
+    "Magic Rattling Sceptre, +2 Minion Skills",
+    "Item level 25–35"
+   ],
+   "source": "r/Poe2BudgetCraftGuide (29 Dec 2026)",
+   "summary": "The price only counts the two mods every finished one has. The price of Crimson Copper is a guess.",
+   "steps": [
+    "Buy a magic Rattling Sceptre with +2 to Level of all Minion Skills, item level 25–35. Or gamble in act 2 (over 30 tries).",
+    "Greater Essence of Command (75–89% increased damage for allies).",
+    "Crimson Copper on both mods, then the Reforging Bench: +3 and 90–104%, fractured.",
+    "Fill the rest with Exalted Orbs and a Jawbone; Chaos Orb on what is bad."
+   ],
+   "sell": {
+    "type": "Rattling Sceptre",
+    "rarity": "rare",
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Level of all Minion Skills",
+        "min": 3,
+        "max": 3,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "Allies in your Presence deal #% increased Damage",
+        "min": 90,
+        "kinds": [
+         "explicit",
+         "fractured"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "sellLow": true,
+   "methods": [
+    {
+     "id": "copper",
+     "name": "Essence, Crimson Copper",
+     "base": {
+      "trade": {
+       "type": "Rattling Sceptre",
+       "rarity": "magic",
+       "ilvl": [
+        25,
+        35
+       ],
+       "mods": [
+        {
+         "text": "# to Level of all Minion Skills",
+         "min": 2
+        }
+       ]
+      },
+      "note": "Magic Rattling Sceptre, ilvl 25–35, +2 Minion"
+     },
+     "stages": [
+      {
+       "label": "Greater Essence of Command",
+       "cost": [
+        [
+         "Greater Essence of Command",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Crimson Copper on both mods + Reforging Bench",
+       "cost": [
+        [
+         "Crimson Copper",
+         2
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      },
+      {
+       "label": "Fill the item",
+       "cost": [
+        [
+         "Exalted Orb",
+         3
+        ],
+        [
+         "Gnawed Jawbone",
+         1
+        ]
+       ],
+       "chance": 1,
        "est": true
       }
      ]

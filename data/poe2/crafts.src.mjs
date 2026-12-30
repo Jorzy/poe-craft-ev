@@ -24,8 +24,7 @@ import { readFileSync } from "node:fs";
 export const recipes = {};
 
 // Incurable Hide until the first run reads poe.ninja's Forgemarks category (0.34 div on 21 Dec 2026)
-// not on poe.ninja (30 Dec 2026); its siblings: Crimson Iron 1 ex, Sanguar Thread 2 ex, Sanguar Oil 65 ex
-export const fallbackPrices = { "Incurable Hide": 100, "Crimson Copper": 5 };
+export const fallbackPrices = { "Incurable Hide": 100 };
 
 const PHYS = { text: "#% increased Physical Damage", min: 155 }; // T2 Tyrannical 155–169 (ilvl 75), T1 170–179 (ilvl 82)
 
@@ -140,7 +139,7 @@ export const crafts = [
   ...thirdPhys(),
   ...voidFlux(),
   ...supportGems(),
-  ...amulets(), ...oilAmulets(), ...copperSceptre(), ...crashCourse(),
+  ...amulets(), ...oilAmulets(), ...resinSceptre(), ...crashCourse(),
   ...bench(),
   ...combine(),
   ...gems(),
@@ -202,18 +201,19 @@ function oilAmulets() {
 
 // The same trick on a sceptre (r/Poe2BudgetCraftGuide, 29 Dec 2026: 200 ex → 100 div, "mostly the +3 Sceptre craft"). RePoE: +2 minion
 // levels roll from level 25, +3 from 55; Greater Essence of Command gives 75–89% allies' damage (poe2db), the next tier is 90–104%.
-// Crimson Copper raises a weapon mod a tier, item level 35 or lower. Priced on those two mods only; the fill is left out.
-function copperSceptre() {
+// Sanguar Resin raises a weapon mod a tier, item level 35 or lower (poe2db). The thread calls it Crimson Copper, which doesn't
+// exist in 1.0 (the owner, 30 Dec); Crimson Iron is something else: it replaces the mod. Priced on those two mods only; the fill is left out.
+function resinSceptre() {
   const both = ["explicit", "fractured"], LV = "# to Level of all Minion Skills";
   return [{
-    id: "p2-copper-sceptre", name: "Rattling Sceptre: +3 Minion, 90%+ allies' damage (Crimson Copper)", category: "Weapon", group: "Gear", tier: "$$", phases: ["v1", "mid", "late"],
+    id: "p2-resin-sceptre", name: "Rattling Sceptre: +3 Minion, 90%+ allies' damage (Sanguar Resin)", category: "Weapon", group: "Gear", tier: "$$", phases: ["v1", "mid", "late"],
     needs: ["Magic Rattling Sceptre, +2 Minion Skills", "Item level 25–35"],
     source: "r/Poe2BudgetCraftGuide (29 Dec 2026)",
-    summary: "The price only counts the two mods every finished one has. The price of Crimson Copper is a guess.",
+    summary: "The price only counts the two mods every finished one has.",
     steps: [
       "Buy a magic Rattling Sceptre with +2 to Level of all Minion Skills, item level 25–35. Or gamble in act 2 (over 30 tries).",
       "Greater Essence of Command (75–89% increased damage for allies).",
-      "Crimson Copper on both mods, then the Reforging Bench: +3 and 90–104%, fractured.",
+      "Sanguar Resin on both mods, then the Reforging Bench: +3 and 90–104%, fractured.",
       "Fill the rest with Exalted Orbs and a Jawbone; Chaos Orb on what is bad.",
     ],
     sell: { type: "Rattling Sceptre", rarity: "rare", counts: [
@@ -222,11 +222,11 @@ function copperSceptre() {
     ] },
     sellLow: true,
     methods: [{
-      id: "copper", name: "Essence, Crimson Copper",
+      id: "resin", name: "Essence, Sanguar Resin",
       base: { trade: { type: "Rattling Sceptre", rarity: "magic", ilvl: [25, 35], mods: [{ text: LV, min: 2 }] }, note: "Magic Rattling Sceptre, ilvl 25–35, +2 Minion" },
       stages: [
         { label: "Greater Essence of Command", cost: [["Greater Essence of Command", 1]], chance: 1 },
-        { label: "Crimson Copper on both mods + Reforging Bench", cost: [["Crimson Copper", 2]], chance: 1, est: true },
+        { label: "Sanguar Resin on both mods + Reforging Bench", cost: [["Sanguar Resin", 2]], chance: 1 },
         { label: "Fill the item", cost: [["Exalted Orb", 3], ["Gnawed Jawbone", 1]], chance: 1, est: true },
       ],
     }],

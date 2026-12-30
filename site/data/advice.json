@@ -286,7 +286,7 @@
           "for": [
             "weapon"
           ],
-          "title": "+3 minion sceptre from a low-level base and Crimson Copper",
+          "title": "+3 minion sceptre from a low-level base and Sanguar Resin",
           "status": "guide",
           "targets": {
             "prefixes": "+3 minion skills, 90%+ allies' damage",
@@ -295,16 +295,17 @@
           "steps": [
             "Rattling Sceptre up to item level 35 with +2 minion skills. Gamble in act 2 (over 30 tries), or buy the magic base.",
             "Greater Essence of Command: 75–89% increased damage for allies.",
-            "Crimson Copper on both mods, then the Reforging Bench: +2 becomes +3, the damage 90–104%. Both are fractured.",
+            "Sanguar Resin on both mods, then the Reforging Bench: +2 becomes +3, the damage 90–104%. Both are fractured.",
             "Fill the rest like the +2 amulet: desecrate, exalt, Chaos Orb on what is still loose."
           ],
-          "text": "The same trick as the +2 amulet. One player went from 200 ex to 100 div mostly with these, plus minion helmets and +2 spirit amulets. Only the start of the threads was readable, so check prices first.",
+          "text": "The same trick as the +2 amulet. One player went from 200 ex to 100 div mostly with these, plus minion helmets and +2 spirit amulets. Not Crimson Iron: that replaces the mod. Only the start of the threads was readable, so check prices first.",
           "prices": [
+            "Sanguar Resin",
             "Greater Essence of Command",
             "Chaos Orb"
           ],
           "source": "r/Poe2BudgetCraftGuide: Most Budget way to Rattling Sceptres +3; My End of Trade League Comments and Notes (29 Dec 2026); poe2db",
-          "link": "./?game=poe2#craft=p2-copper-sceptre",
+          "link": "./?game=poe2#craft=p2-resin-sceptre",
           "linkText": "Live prices on the Crafts page"
         },
         {
@@ -1207,7 +1208,7 @@
             "Essence of the Breach's +20% maximum quality is now fractured; amulets reach 40%, Breach Rings 50%.",
             "Two-handed added damage mods ~9% lower; gloves lost crit damage bonus but can roll crit chance.",
             "The recombinator is gone in 1.0 – recombination crafts from Early Access guides no longer exist (the owner, 17 Dec 2026).",
-            "Crimson Copper (and Crimson Leather/Silver) only work on items of item level 35 or lower.",
+            "Upgrading a mod's tier only works up to item level 35: Sanguar Resin (weapons), Thread (armour, belts), Oil (rings, amulets).",
             "Several tablet mods older guides name (three additional Breaches, Breach Splinters) are on unique tablets only."
           ],
           "source": "1.0 patch notes (via n3bst4r.com, 7 Dec 2026), poe2db, game data, Reddit",

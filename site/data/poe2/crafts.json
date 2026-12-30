@@ -1,9 +1,8 @@
 {
- "generatedAt": "2026-12-30T12:40:15.574Z",
+ "generatedAt": "2026-12-30T12:46:10.860Z",
  "recipes": {},
  "fallbackPrices": {
-  "Incurable Hide": 100,
-  "Crimson Copper": 5
+  "Incurable Hide": 100
  },
  "crafts": [
   {
@@ -7842,8 +7841,8 @@
    ]
   },
   {
-   "id": "p2-copper-sceptre",
-   "name": "Rattling Sceptre: +3 Minion, 90%+ allies' damage (Crimson Copper)",
+   "id": "p2-resin-sceptre",
+   "name": "Rattling Sceptre: +3 Minion, 90%+ allies' damage (Sanguar Resin)",
    "category": "Weapon",
    "group": "Gear",
    "tier": "$$",
@@ -7857,11 +7856,11 @@
     "Item level 25–35"
    ],
    "source": "r/Poe2BudgetCraftGuide (29 Dec 2026)",
-   "summary": "The price only counts the two mods every finished one has. The price of Crimson Copper is a guess.",
+   "summary": "The price only counts the two mods every finished one has.",
    "steps": [
     "Buy a magic Rattling Sceptre with +2 to Level of all Minion Skills, item level 25–35. Or gamble in act 2 (over 30 tries).",
     "Greater Essence of Command (75–89% increased damage for allies).",
-    "Crimson Copper on both mods, then the Reforging Bench: +3 and 90–104%, fractured.",
+    "Sanguar Resin on both mods, then the Reforging Bench: +3 and 90–104%, fractured.",
     "Fill the rest with Exalted Orbs and a Jawbone; Chaos Orb on what is bad."
    ],
    "sell": {
@@ -7901,8 +7900,8 @@
    "sellLow": true,
    "methods": [
     {
-     "id": "copper",
-     "name": "Essence, Crimson Copper",
+     "id": "resin",
+     "name": "Essence, Sanguar Resin",
      "base": {
       "trade": {
        "type": "Rattling Sceptre",
@@ -7932,15 +7931,14 @@
        "chance": 1
       },
       {
-       "label": "Crimson Copper on both mods + Reforging Bench",
+       "label": "Sanguar Resin on both mods + Reforging Bench",
        "cost": [
         [
-         "Crimson Copper",
+         "Sanguar Resin",
          2
         ]
        ],
-       "chance": 1,
-       "est": true
+       "chance": 1
       },
       {
        "label": "Fill the item",

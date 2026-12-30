@@ -576,7 +576,7 @@ const notStatsOf = (stats) => new Set((stats || []).filter((g) => g.type === "no
 
 const sampleOf = (listings) => listings.slice(0, 10).map((l) => l?.listing?.price).filter(Boolean).map((p) => `${p.amount} ${p.currency}`);
 
-async function runTradeSearch(league, body, curMap) {
+export async function runTradeSearch(league, body, curMap) {
   const full = body.query.stats || [], notStats = notStatsOf(full);
   let s = null, checkNots = false, left = 0;
   for (let sent = Infinity; !s; ) {
@@ -591,8 +591,14 @@ async function runTradeSearch(league, body, curMap) {
   }
   const out = { total: s.total ?? s.result?.length ?? 0, chaos: null, low: null, vals: [], indexed: [], sample: [], items: [], fresh: 0, usedFresh: false, cut: left };
   if (s.result?.length) {
-    let listings = await fetchIds(s.result.slice(0, FETCH_LISTINGS), s.id, checkNots || (NIGHT && fetchHeadroom()));
-    if (checkNots) listings = listings.filter((l) => !hasUnwanted(l?.item, notStats));
+    let listings = [];
+    if (checkNots) {
+      // the "not" filters were cut: read on past listings with an unwanted mod until 10 fit, at most 50 (30 Dec 2026: the 20
+      // cheapest greatswords all had flat phys or attack speed, and the row lost its price)
+      for (let i = 0; i < Math.min(50, s.result.length) && listings.length < 10; i += 10)
+        listings.push(...(await fetchIds(s.result.slice(i, i + 10), s.id, true)).filter((l) => l?.item && !hasUnwanted(l.item, notStats)));
+      if (!listings.length) throw new Error("no listing without the unwanted mods among the cheapest – old price kept");
+    } else listings = await fetchIds(s.result.slice(0, FETCH_LISTINGS), s.id, NIGHT && fetchHeadroom());
     Object.assign(out, priceFromListings(listings, curMap));
     out.sample = sampleOf(listings);
   }

@@ -11,7 +11,7 @@ const LIMITS = process.env.MOCK_LIMITS || "5:10:60,15:60:300,30:300:1800";
 const lim = LIMITS.split(",").map((x) => x.split(":").map(Number));
 const calls = []; let over = 0, n = 0, refused = 0, biggest = 0;
 // MOCK_MAX_FILTERS=<n>: more stat filters than this get GGG's "too complex" answer. MOCK_LISTINGS=1: every mod asked for has 8
-// listings at a price of its own, so the dear mods hide behind the cheap ones.
+// listings at a price of its own, so the dear mods hide behind the cheap ones. MOCK_CRAFTED=<n>: the n cheapest of each have a crafted mod.
 const MAXF = Number(process.env.MOCK_MAX_FILTERS || 0), LISTED = new Map();
 const hash = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 function listingsFor(q) {
@@ -20,7 +20,7 @@ function listingsFor(q) {
   for (const f of any?.filters || []) for (let i = 0; i < 8; i++) {
     const id = `${hash(f.id + JSON.stringify(q.type || q.filters.type_filters))}x${i}`, v = f.value?.min ?? 1;
     const [kind] = f.id.split("."), line = { description: `${v} mod`, hash: `stat.${f.id}`, mods: [{ tier: "P1", magnitudes: [{ min: String(v), max: String(v) }] }] };
-    LISTED.set(id, { id, listing: { indexed: new Date(realNow()).toISOString(), price: { amount: 1 + (hash(f.id) % 200) + i, currency: "divine" } }, item: { id, baseType: q.type || "Mock Base", ilvl: 82, [`${kind}Mods`]: [line] } });
+    LISTED.set(id, { id, listing: { indexed: new Date(realNow()).toISOString(), price: { amount: 1 + (hash(f.id) % 200) + i, currency: "divine" } }, item: { id, baseType: q.type || "Mock Base", ilvl: 82, [`${kind}Mods`]: [line], ...(process.env.MOCK_CRAFTED && i < Number(process.env.MOCK_CRAFTED) ? { craftedMods: [{ description: "crafted", hash: "stat.crafted.stat_1" }] } : {}) } });
     out.push(id);
   }
   return out.sort((a, b) => LISTED.get(a).listing.price.amount - LISTED.get(b).listing.price.amount);

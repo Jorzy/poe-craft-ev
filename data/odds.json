@@ -1,6 +1,6 @@
 {
  "source": "RePoE 3.30.0.9.2",
- "generatedAt": "2026-12-30T22:15:13.384Z",
+ "generatedAt": "2026-12-31T22:07:09.781Z",
  "odds": {
   "{\"annul\":true,\"base\":\"Titanium Spirit Shield\",\"ilvl\":84,\"keep\":{\"type\":\"WeaponSpellDamage\"},\"kind\":\"reforge\",\"open\":{\"suffix\":1},\"tag\":\"physical\",\"targets\":[{\"min\":1,\"stat\":\"physical_spell_skill_gem_level_+\"}]}": {
    "p": 0.04721,
@@ -612,80 +612,72 @@
    "p": 0.01011,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Torturer Garb\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":175,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
+  "{\"base\":\"Necrotic Armour\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":175,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
    "p": 0.01778,
    "note": "alt+aug: weight share among prefixes"
   },
-  "{\"base\":\"Torturer Garb\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":175,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
+  "{\"base\":\"Necrotic Armour\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":175,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
    "p": 0.007663,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Torturer Garb\",\"fossils\":[\"Fractured Fossil\",\"Pristine Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":175,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
+  "{\"base\":\"Necrotic Armour\",\"fossils\":[\"Fractured Fossil\",\"Pristine Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":175,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
    "p": 0.01734,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Torturer Garb\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":101,\"stat\":\"local_evasion_and_energy_shield_+%\",\"type\":\"LocalEvasionAndEnergyShield\"}}": {
+  "{\"base\":\"Necrotic Armour\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":101,\"stat\":\"local_evasion_and_energy_shield_+%\",\"type\":\"LocalEvasionAndEnergyShield\"}}": {
    "p": 0.01778,
    "note": "alt+aug: weight share among prefixes"
   },
-  "{\"base\":\"Torturer Garb\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":101,\"stat\":\"local_evasion_and_energy_shield_+%\",\"type\":\"LocalEvasionAndEnergyShield\"}}": {
+  "{\"base\":\"Necrotic Armour\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":101,\"stat\":\"local_evasion_and_energy_shield_+%\",\"type\":\"LocalEvasionAndEnergyShield\"}}": {
    "p": 0.009513,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Torturer Garb\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":101,\"stat\":\"local_evasion_and_energy_shield_+%\",\"type\":\"LocalEvasionAndEnergyShield\"}}": {
+  "{\"base\":\"Necrotic Armour\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":101,\"stat\":\"local_evasion_and_energy_shield_+%\",\"type\":\"LocalEvasionAndEnergyShield\"}}": {
    "p": 0.02265,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Torturer Garb\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":39,\"stat\":\"local_evasion_and_energy_shield_+%\",\"type\":\"LocalEvasionAndEnergyShieldAndStunRecovery\"}}": {
+  "{\"base\":\"Necrotic Armour\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":39,\"stat\":\"local_evasion_and_energy_shield_+%\",\"type\":\"LocalEvasionAndEnergyShieldAndStunRecovery\"}}": {
    "p": 0.01778,
    "note": "alt+aug: weight share among prefixes"
   },
-  "{\"base\":\"Torturer Garb\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":39,\"stat\":\"local_evasion_and_energy_shield_+%\",\"type\":\"LocalEvasionAndEnergyShieldAndStunRecovery\"}}": {
+  "{\"base\":\"Necrotic Armour\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":39,\"stat\":\"local_evasion_and_energy_shield_+%\",\"type\":\"LocalEvasionAndEnergyShieldAndStunRecovery\"}}": {
    "p": 0.009275,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Torturer Garb\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":39,\"stat\":\"local_evasion_and_energy_shield_+%\",\"type\":\"LocalEvasionAndEnergyShieldAndStunRecovery\"}}": {
+  "{\"base\":\"Necrotic Armour\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":39,\"stat\":\"local_evasion_and_energy_shield_+%\",\"type\":\"LocalEvasionAndEnergyShieldAndStunRecovery\"}}": {
    "p": 0.02622,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Torturer Garb\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_fire_damage_resistance_%\",\"type\":\"FireResistance\"}}": {
+  "{\"base\":\"Necrotic Armour\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_fire_damage_resistance_%\",\"type\":\"FireResistance\"}}": {
    "p": 0.008762,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Torturer Garb\",\"fossils\":[\"Fractured Fossil\",\"Scorched Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_fire_damage_resistance_%\",\"type\":\"FireResistance\"}}": {
+  "{\"base\":\"Necrotic Armour\",\"fossils\":[\"Fractured Fossil\",\"Scorched Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_fire_damage_resistance_%\",\"type\":\"FireResistance\"}}": {
    "p": 0.02689,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Torturer Garb\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_cold_damage_resistance_%\",\"type\":\"ColdResistance\"}}": {
+  "{\"base\":\"Necrotic Armour\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_cold_damage_resistance_%\",\"type\":\"ColdResistance\"}}": {
    "p": 0.0087,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Torturer Garb\",\"fossils\":[\"Fractured Fossil\",\"Frigid Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_cold_damage_resistance_%\",\"type\":\"ColdResistance\"}}": {
+  "{\"base\":\"Necrotic Armour\",\"fossils\":[\"Fractured Fossil\",\"Frigid Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_cold_damage_resistance_%\",\"type\":\"ColdResistance\"}}": {
    "p": 0.02689,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Torturer Garb\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_lightning_damage_resistance_%\",\"type\":\"LightningResistance\"}}": {
+  "{\"base\":\"Necrotic Armour\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_lightning_damage_resistance_%\",\"type\":\"LightningResistance\"}}": {
    "p": 0.009113,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Torturer Garb\",\"fossils\":[\"Fractured Fossil\",\"Metallic Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_lightning_damage_resistance_%\",\"type\":\"LightningResistance\"}}": {
+  "{\"base\":\"Necrotic Armour\",\"fossils\":[\"Fractured Fossil\",\"Metallic Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_lightning_damage_resistance_%\",\"type\":\"LightningResistance\"}}": {
    "p": 0.02639,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Torturer Garb\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":31,\"stat\":\"base_chaos_damage_resistance_%\",\"type\":\"ChaosResistance\"}}": {
+  "{\"base\":\"Necrotic Armour\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":31,\"stat\":\"base_chaos_damage_resistance_%\",\"type\":\"ChaosResistance\"}}": {
    "p": 0.002638,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Torturer Garb\",\"fossils\":[\"Fractured Fossil\",\"Aberrant Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":31,\"stat\":\"base_chaos_damage_resistance_%\",\"type\":\"ChaosResistance\"}}": {
+  "{\"base\":\"Necrotic Armour\",\"fossils\":[\"Fractured Fossil\",\"Aberrant Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":31,\"stat\":\"base_chaos_damage_resistance_%\",\"type\":\"ChaosResistance\"}}": {
    "p": 0.01896,
-   "note": "80,000 simulated fossil rerolls"
-  },
-  "{\"base\":\"Torturer Garb\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":20,\"stat\":\"base_spell_suppression_chance_%\",\"type\":\"ChanceToSuppressSpells\"}}": {
-   "p": 0.008591,
-   "note": "alt+aug: weight share among suffixes"
-  },
-  "{\"base\":\"Torturer Garb\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":20,\"stat\":\"base_spell_suppression_chance_%\",\"type\":\"ChanceToSuppressSpells\"}}": {
-   "p": 0.004275,
    "note": "80,000 simulated fossil rerolls"
   },
   "{\"base\":\"Twilight Regalia\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":175,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
@@ -756,71 +748,71 @@
    "p": 0.0182,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Legion Plate\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":175,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
+  "{\"base\":\"Royal Plate\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":175,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
    "p": 0.02198,
    "note": "alt+aug: weight share among prefixes"
   },
-  "{\"base\":\"Legion Plate\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":175,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
+  "{\"base\":\"Royal Plate\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":175,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
    "p": 0.00885,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Legion Plate\",\"fossils\":[\"Fractured Fossil\",\"Pristine Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":175,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
+  "{\"base\":\"Royal Plate\",\"fossils\":[\"Fractured Fossil\",\"Pristine Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":175,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
    "p": 0.01727,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Legion Plate\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":101,\"stat\":\"local_physical_damage_reduction_rating_+%\",\"type\":\"LocalPhysicalDamageReductionRatingPercent\"}}": {
+  "{\"base\":\"Royal Plate\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":101,\"stat\":\"local_physical_damage_reduction_rating_+%\",\"type\":\"LocalPhysicalDamageReductionRatingPercent\"}}": {
    "p": 0.02198,
    "note": "alt+aug: weight share among prefixes"
   },
-  "{\"base\":\"Legion Plate\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":101,\"stat\":\"local_physical_damage_reduction_rating_+%\",\"type\":\"LocalPhysicalDamageReductionRatingPercent\"}}": {
+  "{\"base\":\"Royal Plate\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":101,\"stat\":\"local_physical_damage_reduction_rating_+%\",\"type\":\"LocalPhysicalDamageReductionRatingPercent\"}}": {
    "p": 0.01064,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Legion Plate\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":101,\"stat\":\"local_physical_damage_reduction_rating_+%\",\"type\":\"LocalPhysicalDamageReductionRatingPercent\"}}": {
+  "{\"base\":\"Royal Plate\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":101,\"stat\":\"local_physical_damage_reduction_rating_+%\",\"type\":\"LocalPhysicalDamageReductionRatingPercent\"}}": {
    "p": 0.02531,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Legion Plate\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":39,\"stat\":\"local_physical_damage_reduction_rating_+%\",\"type\":\"LocalPhysicalDamageReductionRatingAndStunRecoveryPercent\"}}": {
+  "{\"base\":\"Royal Plate\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":39,\"stat\":\"local_physical_damage_reduction_rating_+%\",\"type\":\"LocalPhysicalDamageReductionRatingAndStunRecoveryPercent\"}}": {
    "p": 0.02198,
    "note": "alt+aug: weight share among prefixes"
   },
-  "{\"base\":\"Legion Plate\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":39,\"stat\":\"local_physical_damage_reduction_rating_+%\",\"type\":\"LocalPhysicalDamageReductionRatingAndStunRecoveryPercent\"}}": {
+  "{\"base\":\"Royal Plate\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":39,\"stat\":\"local_physical_damage_reduction_rating_+%\",\"type\":\"LocalPhysicalDamageReductionRatingAndStunRecoveryPercent\"}}": {
    "p": 0.01075,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Legion Plate\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":39,\"stat\":\"local_physical_damage_reduction_rating_+%\",\"type\":\"LocalPhysicalDamageReductionRatingAndStunRecoveryPercent\"}}": {
+  "{\"base\":\"Royal Plate\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":39,\"stat\":\"local_physical_damage_reduction_rating_+%\",\"type\":\"LocalPhysicalDamageReductionRatingAndStunRecoveryPercent\"}}": {
    "p": 0.03176,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Legion Plate\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_fire_damage_resistance_%\",\"type\":\"FireResistance\"}}": {
+  "{\"base\":\"Royal Plate\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_fire_damage_resistance_%\",\"type\":\"FireResistance\"}}": {
    "p": 0.009113,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Legion Plate\",\"fossils\":[\"Fractured Fossil\",\"Scorched Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_fire_damage_resistance_%\",\"type\":\"FireResistance\"}}": {
+  "{\"base\":\"Royal Plate\",\"fossils\":[\"Fractured Fossil\",\"Scorched Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_fire_damage_resistance_%\",\"type\":\"FireResistance\"}}": {
    "p": 0.02755,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Legion Plate\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_cold_damage_resistance_%\",\"type\":\"ColdResistance\"}}": {
+  "{\"base\":\"Royal Plate\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_cold_damage_resistance_%\",\"type\":\"ColdResistance\"}}": {
    "p": 0.009025,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Legion Plate\",\"fossils\":[\"Fractured Fossil\",\"Frigid Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_cold_damage_resistance_%\",\"type\":\"ColdResistance\"}}": {
+  "{\"base\":\"Royal Plate\",\"fossils\":[\"Fractured Fossil\",\"Frigid Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_cold_damage_resistance_%\",\"type\":\"ColdResistance\"}}": {
    "p": 0.02755,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Legion Plate\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_lightning_damage_resistance_%\",\"type\":\"LightningResistance\"}}": {
+  "{\"base\":\"Royal Plate\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_lightning_damage_resistance_%\",\"type\":\"LightningResistance\"}}": {
    "p": 0.009437,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Legion Plate\",\"fossils\":[\"Fractured Fossil\",\"Metallic Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_lightning_damage_resistance_%\",\"type\":\"LightningResistance\"}}": {
+  "{\"base\":\"Royal Plate\",\"fossils\":[\"Fractured Fossil\",\"Metallic Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_lightning_damage_resistance_%\",\"type\":\"LightningResistance\"}}": {
    "p": 0.02676,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Legion Plate\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":31,\"stat\":\"base_chaos_damage_resistance_%\",\"type\":\"ChaosResistance\"}}": {
+  "{\"base\":\"Royal Plate\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":31,\"stat\":\"base_chaos_damage_resistance_%\",\"type\":\"ChaosResistance\"}}": {
    "p": 0.0028,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Legion Plate\",\"fossils\":[\"Fractured Fossil\",\"Aberrant Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":31,\"stat\":\"base_chaos_damage_resistance_%\",\"type\":\"ChaosResistance\"}}": {
+  "{\"base\":\"Royal Plate\",\"fossils\":[\"Fractured Fossil\",\"Aberrant Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":31,\"stat\":\"base_chaos_damage_resistance_%\",\"type\":\"ChaosResistance\"}}": {
    "p": 0.01947,
    "note": "80,000 simulated fossil rerolls"
   },
@@ -2676,71 +2668,71 @@
    "p": 0.003887,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Champion Kite Shield\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":145,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
+  "{\"base\":\"Mosaic Kite Shield\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":145,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
    "p": 0.0155,
    "note": "alt+aug: weight share among prefixes"
   },
-  "{\"base\":\"Champion Kite Shield\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":145,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
+  "{\"base\":\"Mosaic Kite Shield\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":145,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
    "p": 0.0067,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Champion Kite Shield\",\"fossils\":[\"Fractured Fossil\",\"Pristine Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":145,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
+  "{\"base\":\"Mosaic Kite Shield\",\"fossils\":[\"Fractured Fossil\",\"Pristine Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":145,\"stat\":\"base_maximum_life\",\"type\":\"IncreasedLife\"}}": {
    "p": 0.02036,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Champion Kite Shield\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":101,\"stat\":\"local_armour_and_energy_shield_+%\",\"type\":\"LocalArmourAndEnergyShield\"}}": {
+  "{\"base\":\"Mosaic Kite Shield\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":101,\"stat\":\"local_armour_and_energy_shield_+%\",\"type\":\"LocalArmourAndEnergyShield\"}}": {
    "p": 0.0155,
    "note": "alt+aug: weight share among prefixes"
   },
-  "{\"base\":\"Champion Kite Shield\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":101,\"stat\":\"local_armour_and_energy_shield_+%\",\"type\":\"LocalArmourAndEnergyShield\"}}": {
+  "{\"base\":\"Mosaic Kite Shield\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":101,\"stat\":\"local_armour_and_energy_shield_+%\",\"type\":\"LocalArmourAndEnergyShield\"}}": {
    "p": 0.0074,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Champion Kite Shield\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":101,\"stat\":\"local_armour_and_energy_shield_+%\",\"type\":\"LocalArmourAndEnergyShield\"}}": {
+  "{\"base\":\"Mosaic Kite Shield\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":101,\"stat\":\"local_armour_and_energy_shield_+%\",\"type\":\"LocalArmourAndEnergyShield\"}}": {
    "p": 0.02125,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Champion Kite Shield\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":39,\"stat\":\"local_armour_and_energy_shield_+%\",\"type\":\"LocalArmourAndEnergyShieldAndStunRecovery\"}}": {
+  "{\"base\":\"Mosaic Kite Shield\",\"ilvl\":86,\"kind\":\"alt\",\"target\":{\"min\":39,\"stat\":\"local_armour_and_energy_shield_+%\",\"type\":\"LocalArmourAndEnergyShieldAndStunRecovery\"}}": {
    "p": 0.0155,
    "note": "alt+aug: weight share among prefixes"
   },
-  "{\"base\":\"Champion Kite Shield\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":39,\"stat\":\"local_armour_and_energy_shield_+%\",\"type\":\"LocalArmourAndEnergyShieldAndStunRecovery\"}}": {
+  "{\"base\":\"Mosaic Kite Shield\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":39,\"stat\":\"local_armour_and_energy_shield_+%\",\"type\":\"LocalArmourAndEnergyShieldAndStunRecovery\"}}": {
    "p": 0.007425,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Champion Kite Shield\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":39,\"stat\":\"local_armour_and_energy_shield_+%\",\"type\":\"LocalArmourAndEnergyShieldAndStunRecovery\"}}": {
+  "{\"base\":\"Mosaic Kite Shield\",\"fossils\":[\"Fractured Fossil\",\"Dense Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":39,\"stat\":\"local_armour_and_energy_shield_+%\",\"type\":\"LocalArmourAndEnergyShieldAndStunRecovery\"}}": {
    "p": 0.02271,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Champion Kite Shield\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_fire_damage_resistance_%\",\"type\":\"FireResistance\"}}": {
+  "{\"base\":\"Mosaic Kite Shield\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_fire_damage_resistance_%\",\"type\":\"FireResistance\"}}": {
    "p": 0.006088,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Champion Kite Shield\",\"fossils\":[\"Fractured Fossil\",\"Scorched Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_fire_damage_resistance_%\",\"type\":\"FireResistance\"}}": {
+  "{\"base\":\"Mosaic Kite Shield\",\"fossils\":[\"Fractured Fossil\",\"Scorched Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_fire_damage_resistance_%\",\"type\":\"FireResistance\"}}": {
    "p": 0.02403,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Champion Kite Shield\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_cold_damage_resistance_%\",\"type\":\"ColdResistance\"}}": {
+  "{\"base\":\"Mosaic Kite Shield\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_cold_damage_resistance_%\",\"type\":\"ColdResistance\"}}": {
    "p": 0.006363,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Champion Kite Shield\",\"fossils\":[\"Fractured Fossil\",\"Frigid Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_cold_damage_resistance_%\",\"type\":\"ColdResistance\"}}": {
+  "{\"base\":\"Mosaic Kite Shield\",\"fossils\":[\"Fractured Fossil\",\"Frigid Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_cold_damage_resistance_%\",\"type\":\"ColdResistance\"}}": {
    "p": 0.02403,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Champion Kite Shield\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_lightning_damage_resistance_%\",\"type\":\"LightningResistance\"}}": {
+  "{\"base\":\"Mosaic Kite Shield\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_lightning_damage_resistance_%\",\"type\":\"LightningResistance\"}}": {
    "p": 0.006,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Champion Kite Shield\",\"fossils\":[\"Fractured Fossil\",\"Metallic Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_lightning_damage_resistance_%\",\"type\":\"LightningResistance\"}}": {
+  "{\"base\":\"Mosaic Kite Shield\",\"fossils\":[\"Fractured Fossil\",\"Metallic Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":46,\"stat\":\"base_lightning_damage_resistance_%\",\"type\":\"LightningResistance\"}}": {
    "p": 0.02297,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Champion Kite Shield\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":31,\"stat\":\"base_chaos_damage_resistance_%\",\"type\":\"ChaosResistance\"}}": {
+  "{\"base\":\"Mosaic Kite Shield\",\"fossils\":[\"Fractured Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":31,\"stat\":\"base_chaos_damage_resistance_%\",\"type\":\"ChaosResistance\"}}": {
    "p": 0.00155,
    "note": "80,000 simulated fossil rerolls"
   },
-  "{\"base\":\"Champion Kite Shield\",\"fossils\":[\"Fractured Fossil\",\"Aberrant Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":31,\"stat\":\"base_chaos_damage_resistance_%\",\"type\":\"ChaosResistance\"}}": {
+  "{\"base\":\"Mosaic Kite Shield\",\"fossils\":[\"Fractured Fossil\",\"Aberrant Fossil\"],\"fracture\":true,\"ilvl\":86,\"kind\":\"fossil\",\"target\":{\"min\":31,\"stat\":\"base_chaos_damage_resistance_%\",\"type\":\"ChaosResistance\"}}": {
    "p": 0.01307,
    "note": "80,000 simulated fossil rerolls"
   }

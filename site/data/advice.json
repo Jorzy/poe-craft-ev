@@ -76,13 +76,13 @@
             "Greater Orb of Transmutation",
             "Greater Orb of Augmentation"
           ],
-          "source": "the owner (Dec 2026)",
+          "source": "the owner (Dec 2026) + Reddit (31 Dec 2026)",
           "steps": [
             "Pick the most played base, white, at the lowest item level that rolls the tiers you want (76 for Greatswords).",
             "Greater Orb of Transmutation; Greater Augmentation only if the first mod took the other side.",
             "Sell the hits magic: T4 % phys ~2 div, T2 4+ div."
           ],
-          "text": "High tiers are rare: T4–T2 % phys together ~2.3% (1 in 44), +3 spell skills on amulets 0.26%. The Crafts page prices greatswords and +3 spell amulets.",
+          "text": "High tiers are rare: T4–T2 % phys together ~2.3% (1 in 44), +3 spell skills on amulets 0.26%. The Crafts page prices greatswords and +3 spell amulets. One crafter sold two magic gloves with +2 projectile skills for 30 div each.",
           "for": [
             "any",
             "weapon",
@@ -909,6 +909,32 @@
         },
         {
           "game": "poe2",
+          "status": "guide",
+          "for": [
+            "armour"
+          ],
+          "title": "Max Rage helmets with Omen of Putrefaction, many at a time",
+          "steps": [
+            "Paragon Greathelm with 2 sockets, any rarity: about 2 Chaos. Not the best base, but far cheaper.",
+            "Quality to 20% first: the omen corrupts the item.",
+            "Vorana's Carnage in one socket: the helmet can now roll max Rage (up to +12). Leave the other socket for the buyer.",
+            "White or blue: Orb of Alchemy, bones need a rare. Keep it if it rolls well.",
+            "Omen of Putrefaction + Preserved Rib: all mods are replaced. Reveal at the Well of Souls and stop if the first few are bad.",
+            "Sell max Rage plus something more: armour applied to elemental damage, high armour, life, resistances, rarity or crit chance."
+          ],
+          "text": "About 0.5 div each on 31 Dec. The author got 5 good ones out of 18: two sold (7 and 3 div), three were listed for 24 div. So the sales only just cover all 18. Make a few and wait for a sale. Works for other slots too.",
+          "prices": [
+            "Vorana's Carnage",
+            "Omen of Putrefaction",
+            "Preserved Rib",
+            "Armourer's Scrap",
+            "Orb of Alchemy"
+          ],
+          "source": "Reddit: Why I think people have PoE2 crafting wrong (31 Dec 2026)",
+          "url": "https://www.reddit.com/r/PathOfExile2/comments/1yy17fc/text_guide_12_min_video_why_i_think_people_have/"
+        },
+        {
+          "game": "poe2",
           "status": "unverified",
           "for": [
             "jewellery"
@@ -1111,10 +1137,11 @@
           "steps": [
             "Skip the most popular builds: the big crafting groups compete there. Builds at roughly 3–10% play rate have enough buyers and less competition.",
             "On poe.ninja look at what the top players of that build wear; on trade, which stats push the price up.",
+            "On poe.ninja, filter on level 90–94 and one slot: those players pay 2–5 div for an upgrade. See which stats they share.",
             "New currencies are the least understood – that is where the biggest edges are early in a league.",
             "A craft does not have to start from a white base: look for cheap magic/rare starting points with the right mod or item level."
           ],
-          "source": "Reddit: Guide to Profit Crafting – 2 mirrors in 5 days (PoE 2, 0.4)"
+          "source": "Reddit: Guide to Profit Crafting – 2 mirrors in 5 days (PoE 2, 0.4) + Why I think people have PoE2 crafting wrong (31 Dec 2026)"
         },
         {
           "game": null,
@@ -1145,7 +1172,7 @@
           "game": "poe2",
           "title": "Omen of Putrefaction – keep bases for when it gets cheap",
           "status": "unverified",
-          "text": "The next desecration replaces ALL mods (best of three each) and corrupts the item, so only the base matters: popular item level 82 bases. Keep failed ones in a tab and use them when the omen is cheap.",
+          "text": "The next desecration replaces ALL mods (best of three each) and corrupts the item, so only the base matters: popular item level 82 bases. Keep failed ones in a tab and use them when the omen is cheap. It cost 42 ex on 17 Dec and 8 ex on 31 Dec.",
           "prices": [
             "Omen of Putrefaction",
             "Preserved Rib"

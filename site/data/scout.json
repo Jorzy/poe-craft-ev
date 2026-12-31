@@ -2,10 +2,30 @@
  "generatedAt": "2026-12-30T22:12:34.815Z",
  "status": {
   "youtube": "16/16 channels",
-  "reddit": "off – add REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET secrets",
+  "reddit": "Claude's Google scan 2026-12-31 (1 new)",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "reddit",
+   "who": "PathOfExile2",
+   "title": "[Text Guide + 12 min Video] Why I think people have PoE2 crafting wrong, and how I budget craft for profit with Omen of Putrefaction",
+   "text": "About 5 div in, about 19 div out, with Omen of Putrefaction (all mods replaced, item corrupted). Only the title and snippet read so far.",
+   "url": "https://www.reddit.com/PathOfExile2/search/?q=%22%5BText%20Guide%20%2B%2012%20min%20Video%5D%20Why%20I%20think%20people%20have%20PoE2%20crafting%20wrong%2C%20and%20how%20I%20budget%20craft%20for%20profit%20with%20Omen%20of%20Putrefaction%22&restrict_sr=1",
+   "at": "2026-12-31T10:37:08.120Z",
+   "votes": null,
+   "comments": 2,
+   "relevance": 8,
+   "tags": [
+    "money",
+    "craft",
+    "guide"
+   ],
+   "game": "poe2",
+   "firstSeen": "2026-12-31T12:37:08.120Z",
+   "via": "claude",
+   "hidden": true
+  },
   {
    "src": "youtube",
    "who": "anime princess",

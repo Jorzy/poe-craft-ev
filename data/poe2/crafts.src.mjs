@@ -1010,6 +1010,9 @@ function exceptionalBases() {
   const finish = (sockets) => ({ label: `20% quality and ${sockets} Greater Iron Runes`, cost: [["Armourer's Scrap", 4], ["Greater Iron Rune", sockets]], chance: 1, est: true });
   const ANNUL = { label: "Orb of Annulment if the base has six mods", cost: [["Orb of Annulment", 1]], chance: 1, est: true };
   const OPEN = { id: "pseudo.pseudo_number_of_empty_prefix_mods", text: "# open prefix", min: 1 }, DESECRATED = "pseudo.pseudo_number_of_desecrated_mods";
+  // Searched on the two prefixes, not on total energy shield: nobody lists a finished 750+ robe or 450+ tiara with an open prefix
+  // (0 found, 31 Dec), and an unfinished one shows less because the runes and quality are missing.
+  const nearly = (type, pct, flat, sockets) => ({ type, rarity: "rare", runeSockets: sockets, mods: [{ text: ES_PCT, min: pct }, { text: "# to maximum Energy Shield (Local)", min: flat }, RES, OPEN], notMods: [DESECRATED] });
   const RIB = { label: "Ancient Rib + Omens of Abyssal Echoes and Sinistral Necromancy", cost: [["Ancient Rib", 1], ["Omen of Abyssal Echoes", 1], ["Omen of Sinistral Necromancy", 1]], chance: 1 };
   const source = "The owner's idea (31 Dec 2026)";
   return [
@@ -1033,37 +1036,37 @@ function exceptionalBases() {
     // First prices (31 Dec): 3-socket robes with 750+ energy shield cost 1–2 div without spirit and 33–49 with it, so the cheapest way is
     // to buy one with an open prefix. From a white base (23 div) it lost ~24 div a robe: dropped.
     row({
-      id: "p2-exc-robe-rib", name: "3-socket robe with 750+ energy shield: add 40+ spirit", category: "Body Armour", source,
-      needs: ["Rare body armour with 3 sockets, 750+ energy shield, 60%+ resistances", "One open prefix, no desecrated mod"],
+      id: "p2-exc-robe-rib", name: "Vile Robe with 3 sockets and both energy shield prefixes: add 40+ spirit", category: "Body Armour", source,
+      needs: ["Vile Robe with 3 sockets, 101%+ and 70+ flat energy shield, 60%+ resistances", "One open prefix, no desecrated mod"],
       summary: "Buy it nearly finished, one step left. Spirit about 1 in 2. A miss is worth about what the robe cost.",
       steps: [
         "Buy the robe. Check that a prefix is open and that no mod is desecrated.",
         "Omens of Sinistral Necromancy and Abyssal Echoes active, then an Ancient Rib.",
         "Well of Souls: take 40+ spirit. Not there: reroll once.",
-        "Empty sockets or low quality: Greater Iron Runes and 20% quality.",
+        "20% quality and three Greater Iron Runes: 750+ energy shield.",
       ],
       sell: robe(750, true), floor: robe(750), goodChance: 0.55,
       methods: [{
         id: "rib", name: "Buy it with an open prefix, then desecrate",
-        base: { trade: { ...robe(750), mods: [RES, OPEN], notMods: [DESECRATED] }, note: "Body armour, 3 sockets, 750+ energy shield, 60%+ resistances, open prefix, not desecrated" },
-        stages: [RIB],
+        base: { trade: nearly("Vile Robe", 101, 70, 3), note: "Vile Robe, 3 sockets, 101%+ and 70+ flat energy shield, 60%+ resistances, open prefix, not desecrated" },
+        stages: [RIB, finish(3)],
       }],
     }),
     row({
-      id: "p2-exc-tiara-rib", name: "2-socket tiara with 450+ energy shield: push it over 550", category: "Helmet", source,
-      needs: ["Rare helmet with 2 sockets, 450+ energy shield, 60%+ resistances", "One open prefix, no desecrated mod"],
-      summary: "Buy it nearly finished, one step left. 550+ about 1 in 2, most of the rest end at 500+.",
+      id: "p2-exc-tiara-rib", name: "Ancestral Tiara with 2 sockets and both energy shield prefixes: push it over 550", category: "Helmet", source,
+      needs: ["Ancestral Tiara with 2 sockets, 92%+ and 61+ flat energy shield, 60%+ resistances", "One open prefix, no desecrated mod"],
+      summary: "Buy it nearly finished, one step left. 550+ about 8 in 10, the rest mostly 500+.",
       steps: [
         "Buy the helmet. Check that a prefix is open and that no mod is desecrated.",
         "Omens of Sinistral Necromancy and Abyssal Echoes active, then an Ancient Rib.",
         "Well of Souls: take the most energy shield (% with life or mana). Nothing good: reroll once.",
-        "Empty sockets or low quality: Greater Iron Runes and 20% quality.",
+        "20% quality and two Greater Iron Runes.",
       ],
-      sell: tiara(550), mid: tiara(500), floor: tiara(400), goodChance: 0.49, midChance: 0.45,
+      sell: tiara(550), mid: tiara(500), floor: tiara(400), goodChance: 0.8, midChance: 0.15,
       methods: [{
         id: "rib", name: "Buy it with an open prefix, then desecrate",
-        base: { trade: { ...tiara(450), mods: [RES, OPEN], notMods: [DESECRATED] }, note: "Helmet, 2 sockets, 450+ energy shield, 60%+ resistances, open prefix, not desecrated" },
-        stages: [RIB],
+        base: { trade: nearly("Ancestral Tiara", 92, 61, 2), note: "Ancestral Tiara, 2 sockets, 92%+ and 61+ flat energy shield, 60%+ resistances, open prefix, not desecrated" },
+        stages: [RIB, finish(2)],
       }],
     }),
     row({

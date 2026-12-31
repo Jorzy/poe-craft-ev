@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T22:08:45.043Z",
+ "generatedAt": "2026-12-31T22:12:44.992Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -4983,11 +4983,11 @@
     "late"
    ],
    "id": "p2-exc-robe-rib",
-   "name": "3-socket robe with 750+ energy shield: add 40+ spirit",
+   "name": "Vile Robe with 3 sockets and both energy shield prefixes: add 40+ spirit",
    "category": "Body Armour",
    "source": "The owner's idea (31 Dec 2026)",
    "needs": [
-    "Rare body armour with 3 sockets, 750+ energy shield, 60%+ resistances",
+    "Vile Robe with 3 sockets, 101%+ and 70+ flat energy shield, 60%+ resistances",
     "One open prefix, no desecrated mod"
    ],
    "summary": "Buy it nearly finished, one step left. Spirit about 1 in 2. A miss is worth about what the robe cost.",
@@ -4995,7 +4995,7 @@
     "Buy the robe. Check that a prefix is open and that no mod is desecrated.",
     "Omens of Sinistral Necromancy and Abyssal Echoes active, then an Ancient Rib.",
     "Well of Souls: take 40+ spirit. Not there: reroll once.",
-    "Empty sockets or low quality: Greater Iron Runes and 20% quality."
+    "20% quality and three Greater Iron Runes: 750+ energy shield."
    ],
    "sell": {
     "category": "armour.chest",
@@ -5047,11 +5047,18 @@
      "name": "Buy it with an open prefix, then desecrate",
      "base": {
       "trade": {
-       "category": "armour.chest",
+       "type": "Vile Robe",
        "rarity": "rare",
        "runeSockets": 3,
-       "es": 750,
        "mods": [
+        {
+         "text": "#% increased Energy Shield",
+         "min": 101
+        },
+        {
+         "text": "# to maximum Energy Shield (Local)",
+         "min": 70
+        },
         {
          "id": "pseudo.pseudo_total_elemental_resistance",
          "text": "+#% total Elemental Resistance",
@@ -5067,7 +5074,7 @@
         "pseudo.pseudo_number_of_desecrated_mods"
        ]
       },
-      "note": "Body armour, 3 sockets, 750+ energy shield, 60%+ resistances, open prefix, not desecrated"
+      "note": "Vile Robe, 3 sockets, 101%+ and 70+ flat energy shield, 60%+ resistances, open prefix, not desecrated"
      },
      "stages": [
       {
@@ -5087,6 +5094,21 @@
         ]
        ],
        "chance": 1
+      },
+      {
+       "label": "20% quality and 3 Greater Iron Runes",
+       "cost": [
+        [
+         "Armourer's Scrap",
+         4
+        ],
+        [
+         "Greater Iron Rune",
+         3
+        ]
+       ],
+       "chance": 1,
+       "est": true
       }
      ]
     }
@@ -5100,19 +5122,19 @@
     "late"
    ],
    "id": "p2-exc-tiara-rib",
-   "name": "2-socket tiara with 450+ energy shield: push it over 550",
+   "name": "Ancestral Tiara with 2 sockets and both energy shield prefixes: push it over 550",
    "category": "Helmet",
    "source": "The owner's idea (31 Dec 2026)",
    "needs": [
-    "Rare helmet with 2 sockets, 450+ energy shield, 60%+ resistances",
+    "Ancestral Tiara with 2 sockets, 92%+ and 61+ flat energy shield, 60%+ resistances",
     "One open prefix, no desecrated mod"
    ],
-   "summary": "Buy it nearly finished, one step left. 550+ about 1 in 2, most of the rest end at 500+.",
+   "summary": "Buy it nearly finished, one step left. 550+ about 8 in 10, the rest mostly 500+.",
    "steps": [
     "Buy the helmet. Check that a prefix is open and that no mod is desecrated.",
     "Omens of Sinistral Necromancy and Abyssal Echoes active, then an Ancient Rib.",
     "Well of Souls: take the most energy shield (% with life or mana). Nothing good: reroll once.",
-    "Empty sockets or low quality: Greater Iron Runes and 20% quality."
+    "20% quality and two Greater Iron Runes."
    ],
    "sell": {
     "category": "armour.helmet",
@@ -5154,19 +5176,26 @@
      }
     ]
    },
-   "goodChance": 0.49,
-   "midChance": 0.45,
+   "goodChance": 0.8,
+   "midChance": 0.15,
    "methods": [
     {
      "id": "rib",
      "name": "Buy it with an open prefix, then desecrate",
      "base": {
       "trade": {
-       "category": "armour.helmet",
+       "type": "Ancestral Tiara",
        "rarity": "rare",
        "runeSockets": 2,
-       "es": 450,
        "mods": [
+        {
+         "text": "#% increased Energy Shield",
+         "min": 92
+        },
+        {
+         "text": "# to maximum Energy Shield (Local)",
+         "min": 61
+        },
         {
          "id": "pseudo.pseudo_total_elemental_resistance",
          "text": "+#% total Elemental Resistance",
@@ -5182,7 +5211,7 @@
         "pseudo.pseudo_number_of_desecrated_mods"
        ]
       },
-      "note": "Helmet, 2 sockets, 450+ energy shield, 60%+ resistances, open prefix, not desecrated"
+      "note": "Ancestral Tiara, 2 sockets, 92%+ and 61+ flat energy shield, 60%+ resistances, open prefix, not desecrated"
      },
      "stages": [
       {
@@ -5202,6 +5231,21 @@
         ]
        ],
        "chance": 1
+      },
+      {
+       "label": "20% quality and 2 Greater Iron Runes",
+       "cost": [
+        [
+         "Armourer's Scrap",
+         4
+        ],
+        [
+         "Greater Iron Rune",
+         2
+        ]
+       ],
+       "chance": 1,
+       "est": true
       }
      ]
     }

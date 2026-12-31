@@ -633,6 +633,7 @@ function describeItem(c) {
   if (s.influences?.length) lines.push([s.influences.map((x) => x[0].toUpperCase() + x.slice(1)).join(" + ") + " influenced", "searched"]);
   if (s.enchant) lines.push([`Adds ${s.passives?.[0]} Passive Skills`, "enchant"], [`Added Small Passive Skills grant: ${s.enchant}`, "enchant"]);
   if (s.gemLevel) lines.push([`Level ${s.gemLevel[0]}${s.gemLevel[1] === s.gemLevel[0] ? "" : "+"}`, "searched"]);
+  if (s.runeSockets) lines.push([`${s.runeSockets}+ augment sockets`, "searched"]);
   if (s.gemSockets) lines.push([`${s.gemSockets[0]}${s.gemSockets[1] === s.gemSockets[0] ? "" : "+"} support sockets`, "searched"]);
   if (s.pdps) lines.push([`Physical DPS ${s.pdps}+`, "searched"]);
   if (s.es) lines.push([`Energy Shield ${s.es}+`, "searched"]);

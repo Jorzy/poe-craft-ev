@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T12:34:48.755Z",
+ "generatedAt": "2026-12-31T21:35:15.421Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -4812,6 +4812,585 @@
        ],
        "chance": 1,
        "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Gear",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "id": "p2-exc-robe-fractured",
+   "name": "Vile Robe with 3 sockets: 750+ energy shield, 40+ spirit (bought fracture)",
+   "category": "Body Armour",
+   "source": "The owner's idea (31 Dec 2026)",
+   "needs": [
+    "Vile Robe with 3 sockets, item level 80+",
+    "T1 % energy shield (101%+), already fractured"
+   ],
+   "summary": "No fracturing yourself. 750+ with spirit about 6 in 10, 750+ without it 3 in 10. About 88 Greater Chaos Orbs per robe, so keep money for twice that.",
+   "steps": [
+    "Buy the robe with 101%+ energy shield fractured. Six mods: one Orb of Annulment.",
+    "Greater Chaos Orb until one more prefix is good (flat energy shield 70+ or 40+ spirit), the last prefix is empty and the resistances are 60%+.",
+    "Ancient Rib + Omen of Abyssal Echoes: take what is missing, spirit or energy shield.",
+    "20% quality and three Greater Iron Runes."
+   ],
+   "sell": {
+    "category": "armour.chest",
+    "rarity": "rare",
+    "runeSockets": 3,
+    "es": 750,
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Spirit",
+        "min": 40,
+        "kinds": [
+         "explicit",
+         "desecrated",
+         "fractured"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "mid": {
+    "category": "armour.chest",
+    "rarity": "rare",
+    "runeSockets": 3,
+    "es": 750,
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ]
+   },
+   "floor": {
+    "category": "armour.chest",
+    "rarity": "rare",
+    "runeSockets": 3,
+    "es": 600
+   },
+   "goodChance": 0.58,
+   "midChance": 0.29,
+   "methods": [
+    {
+     "id": "chaos",
+     "name": "Buy the fracture, then Greater Chaos",
+     "base": {
+      "trade": {
+       "type": "Vile Robe",
+       "rarity": "rare",
+       "ilvl": [
+        80
+       ],
+       "runeSockets": 3,
+       "counts": [
+        {
+         "min": 1,
+         "mods": [
+          {
+           "text": "#% increased Energy Shield",
+           "min": 101,
+           "kinds": [
+            "fractured"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "note": "Vile Robe, ilvl 80+, 3 sockets, fractured 101%+ energy shield"
+     },
+     "stages": [
+      {
+       "label": "Orb of Annulment if the base has six mods",
+       "cost": [
+        [
+         "Orb of Annulment",
+         1
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      },
+      {
+       "label": "Greater Chaos Orb until the rest is good (~88)",
+       "cost": [
+        [
+         "Greater Chaos Orb",
+         1
+        ]
+       ],
+       "chance": 0.011363636363636364,
+       "est": true
+      },
+      {
+       "label": "Ancient Rib + Omen of Abyssal Echoes in the last prefix",
+       "cost": [
+        [
+         "Ancient Rib",
+         1
+        ],
+        [
+         "Omen of Abyssal Echoes",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "20% quality and 3 Greater Iron Runes",
+       "cost": [
+        [
+         "Armourer's Scrap",
+         4
+        ],
+        [
+         "Greater Iron Rune",
+         3
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Gear",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "id": "p2-exc-robe-white",
+   "name": "Vile Robe with 3 sockets: 750+ energy shield, 40+ spirit (from white)",
+   "category": "Body Armour",
+   "source": "The owner's idea (31 Dec 2026)",
+   "needs": [
+    "White Vile Robe with 3 sockets, item level 82"
+   ],
+   "summary": "Cheaper per robe than the bought fracture, but only 1 in 10 gets spirit too. 750+ without it about 1 in 3.",
+   "steps": [
+    "Perfect Orb of Transmutation and Perfect Orb of Augmentation.",
+    "Orb of Annulment + Perfect Augmentation until you have a T1–T2 energy shield or T1 spirit prefix and a 36%+ resistance (~8 times).",
+    "Greater Essence of another resistance.",
+    "Greater Exalted Orb with Omen of Sinistral Exaltation (a prefix).",
+    "That prefix is good: Ancient Rib + Omen of Abyssal Echoes. Bad: Preserved Rib.",
+    "Greater Exalted Orb on the last suffix, 20% quality and three Greater Iron Runes."
+   ],
+   "sell": {
+    "category": "armour.chest",
+    "rarity": "rare",
+    "runeSockets": 3,
+    "es": 750,
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Spirit",
+        "min": 40,
+        "kinds": [
+         "explicit",
+         "desecrated",
+         "fractured"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "mid": {
+    "category": "armour.chest",
+    "rarity": "rare",
+    "runeSockets": 3,
+    "es": 750,
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ]
+   },
+   "floor": {
+    "category": "armour.chest",
+    "rarity": "rare",
+    "runeSockets": 3,
+    "es": 600
+   },
+   "goodChance": 0.1,
+   "midChance": 0.35,
+   "methods": [
+    {
+     "id": "white",
+     "name": "Transmute, augment, annul, then exalts",
+     "base": {
+      "trade": {
+       "type": "Vile Robe",
+       "rarity": "normal",
+       "ilvl": [
+        82
+       ],
+       "runeSockets": 3
+      },
+      "note": "White Vile Robe, ilvl 82, 3 sockets"
+     },
+     "stages": [
+      {
+       "label": "Perfect Transmutation, then ~8 Annulments and ~9 Perfect Augmentations",
+       "cost": [
+        [
+         "Perfect Orb of Transmutation",
+         1
+        ],
+        [
+         "Orb of Annulment",
+         8.1
+        ],
+        [
+         "Perfect Orb of Augmentation",
+         9.1
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      },
+      {
+       "label": "Greater resistance Essence",
+       "cost": [
+        [
+         "Greater Essence of Insulation",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Greater Exalted Orb ×2, one with Omen of Sinistral Exaltation",
+       "cost": [
+        [
+         "Greater Exalted Orb",
+         2
+        ],
+        [
+         "Omen of Sinistral Exaltation",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "Preserved Rib (81%), or Ancient Rib + Omen of Abyssal Echoes (19%)",
+       "cost": [
+        [
+         "Preserved Rib",
+         0.81
+        ],
+        [
+         "Ancient Rib",
+         0.19
+        ],
+        [
+         "Omen of Abyssal Echoes",
+         0.19
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      },
+      {
+       "label": "20% quality and 3 Greater Iron Runes",
+       "cost": [
+        [
+         "Armourer's Scrap",
+         4
+        ],
+        [
+         "Greater Iron Rune",
+         3
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Gear",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "id": "p2-exc-tiara-fractured",
+   "name": "Ancestral Tiara with 2 sockets: 550+ energy shield, resistances (bought fracture)",
+   "category": "Helmet",
+   "source": "The owner's idea (31 Dec 2026)",
+   "needs": [
+    "Ancestral Tiara with 2 sockets, item level 80+",
+    "T1 % energy shield (92%+), already fractured"
+   ],
+   "summary": "No fracturing yourself. 550+ about 4 in 10, 500+ another 3 in 10. About 52 Greater Chaos Orbs per helmet.",
+   "steps": [
+    "Buy the tiara with 92%+ energy shield fractured. Six mods: one Orb of Annulment.",
+    "Greater Chaos Orb until one more prefix is good (flat 61+, or 33%+ with life or mana), the last prefix is empty and the resistances are 60%+.",
+    "Ancient Rib + Omen of Abyssal Echoes: take the most energy shield.",
+    "20% quality and two Greater Iron Runes."
+   ],
+   "sell": {
+    "category": "armour.helmet",
+    "rarity": "rare",
+    "runeSockets": 2,
+    "es": 550,
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "anyKind": []
+   },
+   "mid": {
+    "category": "armour.helmet",
+    "rarity": "rare",
+    "runeSockets": 2,
+    "es": 500,
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ]
+   },
+   "floor": {
+    "category": "armour.helmet",
+    "rarity": "rare",
+    "runeSockets": 2,
+    "es": 400,
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ]
+   },
+   "goodChance": 0.43,
+   "midChance": 0.3,
+   "methods": [
+    {
+     "id": "chaos",
+     "name": "Buy the fracture, then Greater Chaos",
+     "base": {
+      "trade": {
+       "type": "Ancestral Tiara",
+       "rarity": "rare",
+       "ilvl": [
+        80
+       ],
+       "runeSockets": 2,
+       "counts": [
+        {
+         "min": 1,
+         "mods": [
+          {
+           "text": "#% increased Energy Shield",
+           "min": 92,
+           "kinds": [
+            "fractured"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "note": "Ancestral Tiara, ilvl 80+, 2 sockets, fractured 92%+ energy shield"
+     },
+     "stages": [
+      {
+       "label": "Orb of Annulment if the base has six mods",
+       "cost": [
+        [
+         "Orb of Annulment",
+         1
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      },
+      {
+       "label": "Greater Chaos Orb until the rest is good (~52)",
+       "cost": [
+        [
+         "Greater Chaos Orb",
+         1
+        ]
+       ],
+       "chance": 0.019230769230769232,
+       "est": true
+      },
+      {
+       "label": "Ancient Rib + Omen of Abyssal Echoes in the last prefix",
+       "cost": [
+        [
+         "Ancient Rib",
+         1
+        ],
+        [
+         "Omen of Abyssal Echoes",
+         1
+        ]
+       ],
+       "chance": 1
+      },
+      {
+       "label": "20% quality and 2 Greater Iron Runes",
+       "cost": [
+        [
+         "Armourer's Scrap",
+         4
+        ],
+        [
+         "Greater Iron Rune",
+         2
+        ]
+       ],
+       "chance": 1,
+       "est": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Gear",
+   "tier": "$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "id": "p2-exc-rage-helmet",
+   "name": "Paragon Greathelm with 2 sockets: 8+ max Rage (Omen of Putrefaction)",
+   "category": "Helmet",
+   "source": "Reddit, 31 Dec 2026: Why I think people have PoE2 crafting wrong",
+   "needs": [
+    "Paragon Greathelm with 2 sockets, one of them empty"
+   ],
+   "summary": "Cheap, make six or more. The chance is one crafter's count: 4 of 18. Misses count as worthless.",
+   "steps": [
+    "20% quality first: the omen corrupts the helmet.",
+    "Vorana's Carnage in one socket. Leave the other for the buyer.",
+    "White or blue: Orb of Alchemy.",
+    "Omen of Putrefaction + Preserved Rib, then the Well of Souls. Stop if the first few mods are bad.",
+    "Sell 8+ max Rage with armour applied to elemental damage."
+   ],
+   "sell": {
+    "category": "armour.helmet",
+    "rarity": "rare",
+    "corrupted": true,
+    "runeSockets": 2,
+    "counts": [
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "# to Maximum Rage",
+        "min": 8,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       }
+      ]
+     },
+     {
+      "min": 1,
+      "mods": [
+       {
+        "text": "#% of Armour also applies to Elemental Damage",
+        "min": 1,
+        "kinds": [
+         "explicit",
+         "desecrated"
+        ]
+       }
+      ]
+     }
+    ],
+    "anyKind": []
+   },
+   "methods": [
+    {
+     "id": "putrefaction",
+     "name": "Omen of Putrefaction",
+     "base": {
+      "trade": {
+       "type": "Paragon Greathelm",
+       "runeSockets": 2
+      },
+      "note": "Paragon Greathelm, 2 sockets, any rarity"
+     },
+     "stages": [
+      {
+       "label": "Quality, Vorana's Carnage, Alchemy, Omen of Putrefaction + Preserved Rib (4 in 18)",
+       "cost": [
+        [
+         "Armourer's Scrap",
+         20
+        ],
+        [
+         "Vorana's Carnage",
+         1
+        ],
+        [
+         "Orb of Alchemy",
+         1
+        ],
+        [
+         "Omen of Putrefaction",
+         1
+        ],
+        [
+         "Preserved Rib",
+         1
+        ]
+       ],
+       "chance": 0.2222222222222222,
+       "est": true,
+       "restart": true
       }
      ]
     }

@@ -370,6 +370,8 @@ export function buildQuery(spec) {
   // total defences of the item (base, local mods, maximum quality)
   const def = Object.fromEntries(["ar", "ev", "es"].filter((k) => spec[k]).map((k) => [k, { min: spec[k] }]));
   if (Object.keys(def).length) { const g = P2 ? "equipment_filters" : "armour_filters"; query.filters[g] = { filters: { ...query.filters[g]?.filters, ...def } }; }
+  // PoE 2: at least this many augment sockets (exceptional bases have one more than usual), filled or not
+  if (spec.runeSockets) query.filters.equipment_filters = { filters: { ...query.filters.equipment_filters?.filters, rune_sockets: { min: spec.runeSockets } } };
   if (spec.maxLinks != null) query.filters.socket_filters = { filters: { links: { max: spec.maxLinks } } };
   if (spec.priceMin != null || spec.priceMax != null) { // chaos equivalent
     query.filters.trade_filters = { filters: { price: { ...(spec.priceMin != null ? { min: spec.priceMin } : {}), ...(spec.priceMax != null ? { max: spec.priceMax } : {}) } } };

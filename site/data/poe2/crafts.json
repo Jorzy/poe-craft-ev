@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T21:35:15.421Z",
+ "generatedAt": "2026-12-31T22:08:45.043Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -4982,21 +4982,20 @@
     "mid",
     "late"
    ],
-   "id": "p2-exc-robe-white",
-   "name": "Vile Robe with 3 sockets: 750+ energy shield, 40+ spirit (from white)",
+   "id": "p2-exc-robe-rib",
+   "name": "3-socket robe with 750+ energy shield: add 40+ spirit",
    "category": "Body Armour",
    "source": "The owner's idea (31 Dec 2026)",
    "needs": [
-    "White Vile Robe with 3 sockets, item level 82"
+    "Rare body armour with 3 sockets, 750+ energy shield, 60%+ resistances",
+    "One open prefix, no desecrated mod"
    ],
-   "summary": "Cheaper per robe than the bought fracture, but only 1 in 10 gets spirit too. 750+ without it about 1 in 3.",
+   "summary": "Buy it nearly finished, one step left. Spirit about 1 in 2. A miss is worth about what the robe cost.",
    "steps": [
-    "Perfect Orb of Transmutation and Perfect Orb of Augmentation.",
-    "Orb of Annulment + Perfect Augmentation until you have a T1–T2 energy shield or T1 spirit prefix and a 36%+ resistance (~8 times).",
-    "Greater Essence of another resistance.",
-    "Greater Exalted Orb with Omen of Sinistral Exaltation (a prefix).",
-    "That prefix is good: Ancient Rib + Omen of Abyssal Echoes. Bad: Preserved Rib.",
-    "Greater Exalted Orb on the last suffix, 20% quality and three Greater Iron Runes."
+    "Buy the robe. Check that a prefix is open and that no mod is desecrated.",
+    "Omens of Sinistral Necromancy and Abyssal Echoes active, then an Ancient Rib.",
+    "Well of Souls: take 40+ spirit. Not there: reroll once.",
+    "Empty sockets or low quality: Greater Iron Runes and 20% quality."
    ],
    "sell": {
     "category": "armour.chest",
@@ -5028,7 +5027,7 @@
     ],
     "anyKind": []
    },
-   "mid": {
+   "floor": {
     "category": "armour.chest",
     "rarity": "rare",
     "runeSockets": 3,
@@ -5041,106 +5040,168 @@
      }
     ]
    },
-   "floor": {
-    "category": "armour.chest",
-    "rarity": "rare",
-    "runeSockets": 3,
-    "es": 600
-   },
-   "goodChance": 0.1,
-   "midChance": 0.35,
+   "goodChance": 0.55,
    "methods": [
     {
-     "id": "white",
-     "name": "Transmute, augment, annul, then exalts",
+     "id": "rib",
+     "name": "Buy it with an open prefix, then desecrate",
      "base": {
       "trade": {
-       "type": "Vile Robe",
-       "rarity": "normal",
-       "ilvl": [
-        82
+       "category": "armour.chest",
+       "rarity": "rare",
+       "runeSockets": 3,
+       "es": 750,
+       "mods": [
+        {
+         "id": "pseudo.pseudo_total_elemental_resistance",
+         "text": "+#% total Elemental Resistance",
+         "min": 60
+        },
+        {
+         "id": "pseudo.pseudo_number_of_empty_prefix_mods",
+         "text": "# open prefix",
+         "min": 1
+        }
        ],
-       "runeSockets": 3
+       "notMods": [
+        "pseudo.pseudo_number_of_desecrated_mods"
+       ]
       },
-      "note": "White Vile Robe, ilvl 82, 3 sockets"
+      "note": "Body armour, 3 sockets, 750+ energy shield, 60%+ resistances, open prefix, not desecrated"
      },
      "stages": [
       {
-       "label": "Perfect Transmutation, then ~8 Annulments and ~9 Perfect Augmentations",
+       "label": "Ancient Rib + Omens of Abyssal Echoes and Sinistral Necromancy",
        "cost": [
-        [
-         "Perfect Orb of Transmutation",
-         1
-        ],
-        [
-         "Orb of Annulment",
-         8.1
-        ],
-        [
-         "Perfect Orb of Augmentation",
-         9.1
-        ]
-       ],
-       "chance": 1,
-       "est": true
-      },
-      {
-       "label": "Greater resistance Essence",
-       "cost": [
-        [
-         "Greater Essence of Insulation",
-         1
-        ]
-       ],
-       "chance": 1
-      },
-      {
-       "label": "Greater Exalted Orb ×2, one with Omen of Sinistral Exaltation",
-       "cost": [
-        [
-         "Greater Exalted Orb",
-         2
-        ],
-        [
-         "Omen of Sinistral Exaltation",
-         1
-        ]
-       ],
-       "chance": 1
-      },
-      {
-       "label": "Preserved Rib (81%), or Ancient Rib + Omen of Abyssal Echoes (19%)",
-       "cost": [
-        [
-         "Preserved Rib",
-         0.81
-        ],
         [
          "Ancient Rib",
-         0.19
+         1
         ],
         [
          "Omen of Abyssal Echoes",
-         0.19
-        ]
-       ],
-       "chance": 1,
-       "est": true
-      },
-      {
-       "label": "20% quality and 3 Greater Iron Runes",
-       "cost": [
-        [
-         "Armourer's Scrap",
-         4
+         1
         ],
         [
-         "Greater Iron Rune",
-         3
+         "Omen of Sinistral Necromancy",
+         1
         ]
        ],
-       "chance": 1,
-       "est": true
+       "chance": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Gear",
+   "tier": "$$$",
+   "phases": [
+    "mid",
+    "late"
+   ],
+   "id": "p2-exc-tiara-rib",
+   "name": "2-socket tiara with 450+ energy shield: push it over 550",
+   "category": "Helmet",
+   "source": "The owner's idea (31 Dec 2026)",
+   "needs": [
+    "Rare helmet with 2 sockets, 450+ energy shield, 60%+ resistances",
+    "One open prefix, no desecrated mod"
+   ],
+   "summary": "Buy it nearly finished, one step left. 550+ about 1 in 2, most of the rest end at 500+.",
+   "steps": [
+    "Buy the helmet. Check that a prefix is open and that no mod is desecrated.",
+    "Omens of Sinistral Necromancy and Abyssal Echoes active, then an Ancient Rib.",
+    "Well of Souls: take the most energy shield (% with life or mana). Nothing good: reroll once.",
+    "Empty sockets or low quality: Greater Iron Runes and 20% quality."
+   ],
+   "sell": {
+    "category": "armour.helmet",
+    "rarity": "rare",
+    "runeSockets": 2,
+    "es": 550,
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ],
+    "anyKind": []
+   },
+   "mid": {
+    "category": "armour.helmet",
+    "rarity": "rare",
+    "runeSockets": 2,
+    "es": 500,
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ]
+   },
+   "floor": {
+    "category": "armour.helmet",
+    "rarity": "rare",
+    "runeSockets": 2,
+    "es": 400,
+    "mods": [
+     {
+      "id": "pseudo.pseudo_total_elemental_resistance",
+      "text": "+#% total Elemental Resistance",
+      "min": 60
+     }
+    ]
+   },
+   "goodChance": 0.49,
+   "midChance": 0.45,
+   "methods": [
+    {
+     "id": "rib",
+     "name": "Buy it with an open prefix, then desecrate",
+     "base": {
+      "trade": {
+       "category": "armour.helmet",
+       "rarity": "rare",
+       "runeSockets": 2,
+       "es": 450,
+       "mods": [
+        {
+         "id": "pseudo.pseudo_total_elemental_resistance",
+         "text": "+#% total Elemental Resistance",
+         "min": 60
+        },
+        {
+         "id": "pseudo.pseudo_number_of_empty_prefix_mods",
+         "text": "# open prefix",
+         "min": 1
+        }
+       ],
+       "notMods": [
+        "pseudo.pseudo_number_of_desecrated_mods"
+       ]
+      },
+      "note": "Helmet, 2 sockets, 450+ energy shield, 60%+ resistances, open prefix, not desecrated"
+     },
+     "stages": [
+      {
+       "label": "Ancient Rib + Omens of Abyssal Echoes and Sinistral Necromancy",
+       "cost": [
+        [
+         "Ancient Rib",
+         1
+        ],
+        [
+         "Omen of Abyssal Echoes",
+         1
+        ],
+        [
+         "Omen of Sinistral Necromancy",
+         1
+        ]
+       ],
+       "chance": 1
       }
      ]
     }
@@ -5321,7 +5382,6 @@
     "category": "armour.helmet",
     "rarity": "rare",
     "corrupted": true,
-    "runeSockets": 2,
     "counts": [
      {
       "min": 1,

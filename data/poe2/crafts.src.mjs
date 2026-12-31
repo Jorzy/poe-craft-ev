@@ -1009,6 +1009,8 @@ function exceptionalBases() {
   const ECHOES = { label: "Ancient Rib + Omen of Abyssal Echoes in the last prefix", cost: [["Ancient Rib", 1], ["Omen of Abyssal Echoes", 1]], chance: 1 };
   const finish = (sockets) => ({ label: `20% quality and ${sockets} Greater Iron Runes`, cost: [["Armourer's Scrap", 4], ["Greater Iron Rune", sockets]], chance: 1, est: true });
   const ANNUL = { label: "Orb of Annulment if the base has six mods", cost: [["Orb of Annulment", 1]], chance: 1, est: true };
+  const OPEN = { id: "pseudo.pseudo_number_of_empty_prefix_mods", text: "# open prefix", min: 1 }, DESECRATED = "pseudo.pseudo_number_of_desecrated_mods";
+  const RIB = { label: "Ancient Rib + Omens of Abyssal Echoes and Sinistral Necromancy", cost: [["Ancient Rib", 1], ["Omen of Abyssal Echoes", 1], ["Omen of Sinistral Necromancy", 1]], chance: 1 };
   const source = "The owner's idea (31 Dec 2026)";
   return [
     row({
@@ -1028,29 +1030,40 @@ function exceptionalBases() {
         stages: [ANNUL, { label: "Greater Chaos Orb until the rest is good (~88)", cost: [["Greater Chaos Orb", 1]], chance: 1 / 88, est: true }, ECHOES, finish(3)],
       }],
     }),
+    // First prices (31 Dec): 3-socket robes with 750+ energy shield cost 1–2 div without spirit and 33–49 with it, so the cheapest way is
+    // to buy one with an open prefix. From a white base (23 div) it lost ~24 div a robe: dropped.
     row({
-      id: "p2-exc-robe-white", name: "Vile Robe with 3 sockets: 750+ energy shield, 40+ spirit (from white)", category: "Body Armour", source,
-      needs: ["White Vile Robe with 3 sockets, item level 82"],
-      summary: "Cheaper per robe than the bought fracture, but only 1 in 10 gets spirit too. 750+ without it about 1 in 3.",
+      id: "p2-exc-robe-rib", name: "3-socket robe with 750+ energy shield: add 40+ spirit", category: "Body Armour", source,
+      needs: ["Rare body armour with 3 sockets, 750+ energy shield, 60%+ resistances", "One open prefix, no desecrated mod"],
+      summary: "Buy it nearly finished, one step left. Spirit about 1 in 2. A miss is worth about what the robe cost.",
       steps: [
-        "Perfect Orb of Transmutation and Perfect Orb of Augmentation.",
-        "Orb of Annulment + Perfect Augmentation until you have a T1–T2 energy shield or T1 spirit prefix and a 36%+ resistance (~8 times).",
-        "Greater Essence of another resistance.",
-        "Greater Exalted Orb with Omen of Sinistral Exaltation (a prefix).",
-        "That prefix is good: Ancient Rib + Omen of Abyssal Echoes. Bad: Preserved Rib.",
-        "Greater Exalted Orb on the last suffix, 20% quality and three Greater Iron Runes.",
+        "Buy the robe. Check that a prefix is open and that no mod is desecrated.",
+        "Omens of Sinistral Necromancy and Abyssal Echoes active, then an Ancient Rib.",
+        "Well of Souls: take 40+ spirit. Not there: reroll once.",
+        "Empty sockets or low quality: Greater Iron Runes and 20% quality.",
       ],
-      sell: robe(750, true), mid: robe(750), floor: robe(600, false, false), goodChance: 0.1, midChance: 0.35,
+      sell: robe(750, true), floor: robe(750), goodChance: 0.55,
       methods: [{
-        id: "white", name: "Transmute, augment, annul, then exalts",
-        base: { trade: { type: "Vile Robe", rarity: "normal", ilvl: [82], runeSockets: 3 }, note: "White Vile Robe, ilvl 82, 3 sockets" },
-        stages: [
-          { label: "Perfect Transmutation, then ~8 Annulments and ~9 Perfect Augmentations", cost: [["Perfect Orb of Transmutation", 1], ["Orb of Annulment", 8.1], ["Perfect Orb of Augmentation", 9.1]], chance: 1, est: true },
-          { label: "Greater resistance Essence", cost: [["Greater Essence of Insulation", 1]], chance: 1 },
-          { label: "Greater Exalted Orb ×2, one with Omen of Sinistral Exaltation", cost: [["Greater Exalted Orb", 2], ["Omen of Sinistral Exaltation", 1]], chance: 1 },
-          { label: "Preserved Rib (81%), or Ancient Rib + Omen of Abyssal Echoes (19%)", cost: [["Preserved Rib", 0.81], ["Ancient Rib", 0.19], ["Omen of Abyssal Echoes", 0.19]], chance: 1, est: true },
-          finish(3),
-        ],
+        id: "rib", name: "Buy it with an open prefix, then desecrate",
+        base: { trade: { ...robe(750), mods: [RES, OPEN], notMods: [DESECRATED] }, note: "Body armour, 3 sockets, 750+ energy shield, 60%+ resistances, open prefix, not desecrated" },
+        stages: [RIB],
+      }],
+    }),
+    row({
+      id: "p2-exc-tiara-rib", name: "2-socket tiara with 450+ energy shield: push it over 550", category: "Helmet", source,
+      needs: ["Rare helmet with 2 sockets, 450+ energy shield, 60%+ resistances", "One open prefix, no desecrated mod"],
+      summary: "Buy it nearly finished, one step left. 550+ about 1 in 2, most of the rest end at 500+.",
+      steps: [
+        "Buy the helmet. Check that a prefix is open and that no mod is desecrated.",
+        "Omens of Sinistral Necromancy and Abyssal Echoes active, then an Ancient Rib.",
+        "Well of Souls: take the most energy shield (% with life or mana). Nothing good: reroll once.",
+        "Empty sockets or low quality: Greater Iron Runes and 20% quality.",
+      ],
+      sell: tiara(550), mid: tiara(500), floor: tiara(400), goodChance: 0.49, midChance: 0.45,
+      methods: [{
+        id: "rib", name: "Buy it with an open prefix, then desecrate",
+        base: { trade: { ...tiara(450), mods: [RES, OPEN], notMods: [DESECRATED] }, note: "Helmet, 2 sockets, 450+ energy shield, 60%+ resistances, open prefix, not desecrated" },
+        stages: [RIB],
       }],
     }),
     row({
@@ -1081,7 +1094,7 @@ function exceptionalBases() {
         "Omen of Putrefaction + Preserved Rib, then the Well of Souls. Stop if the first few mods are bad.",
         "Sell 8+ max Rage with armour applied to elemental damage.",
       ],
-      sell: { category: "armour.helmet", rarity: "rare", corrupted: true, runeSockets: 2, counts: [
+      sell: { category: "armour.helmet", rarity: "rare", corrupted: true, counts: [ // any sockets: with 2 there was one listed, for 300 div (31 Dec)
         { min: 1, mods: [{ text: "# to Maximum Rage", min: 8, kinds: ["explicit", "desecrated"] }] },
         { min: 1, mods: [{ text: "#% of Armour also applies to Elemental Damage", min: 1, kinds: ["explicit", "desecrated"] }] },
       ] },

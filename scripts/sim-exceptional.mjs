@@ -66,3 +66,12 @@ function white(p, first, good, score, magic = 70) {
   run("Ancestral Tiara, bought T1 % ES fracture + Greater Chaos", chaos(H, () => fixed(H, "P", 92, 100), good, 60, E), tiers);
   run("Ancestral Tiara, white base", white(H, (x) => x.k === "P" && x.v >= 92, (x) => good(x) || (x.k === "P" && x.v >= 80), E, 44), tiers);
 }
+// bought with 750+ (robe) or 450+ (tiara) energy shield, 60%+ resistances and an open prefix: only the rib is left
+{
+  const B = pool("Body Armour (INT)"), H = pool("Helmet (INT)"), EB = (it) => es(it, 171, 3), EH = (it) => es(it, 109, 2);
+  const buy = (p, E, min) => { for (;;) { const it = []; while (it.length < 2) it.push(draw(p, it, "prefix", 40)); while (it.length < 5) it.push(draw(p, it, "suffix", 30)); if (E(it) >= min && g(it, "R") >= 60) return it; } };
+  const some = (p, E, min) => { const l = Array.from({ length: 1000 }, () => buy(p, E, min)); return () => l[Math.floor(R() * l.length)]; };
+  const b = some(B, EB, 750), h = some(H, EH, 450);
+  run("Robe 750+ with an open prefix, Ancient Rib + Echoes", () => desecrate(B, b(), 40, 2, (it) => EB(it) + (g(it, "S") >= 40 ? 1e4 : 0)), [["40+ spirit", (it) => g(it, "S") >= 40]]);
+  run("Tiara 450+ with an open prefix, Ancient Rib + Echoes", () => desecrate(H, h(), 40, 2, EH), [["550+ ES", (it) => EH(it) >= 550], ["500–549 ES", (it) => EH(it) >= 500 && EH(it) < 550]]);
+}

@@ -82,7 +82,7 @@
             "Greater Orb of Transmutation; Greater Augmentation only if the first mod took the other side.",
             "Sell the hits magic: T4 % phys ~2 div, T2 4+ div."
           ],
-          "text": "High tiers are rare: T4–T2 % phys together ~2.3% (1 in 44), +3 spell skills on amulets 0.26%. The Crafts page prices several bases.",
+          "text": "High tiers are rare: T4–T2 % phys together ~2.3% (1 in 44), +3 spell skills on amulets 0.26%. The Crafts page prices greatswords and +3 spell amulets.",
           "for": [
             "any",
             "weapon",
@@ -104,9 +104,7 @@
           "source": "Daviddav video (Dec 2026)",
           "for": [
             "armour"
-          ],
-          "link": "./?game=poe2#craft=p2-boots-ms-life",
-          "linkText": "Boots on the Crafts page"
+          ]
         },
         {
           "game": "poe2",
@@ -128,9 +126,7 @@
           "for": [
             "armour",
             "jewellery"
-          ],
-          "link": "./?game=poe2#craft=p2-flux-boots",
-          "linkText": "Odds and live prices on the Crafts page"
+          ]
         },
         {
           "game": "poe2",
@@ -219,9 +215,7 @@
           "source": "Reddit: Guide to Profit Crafting (0.4)",
           "for": [
             "weapon"
-          ],
-          "link": "./?game=poe2#craft=p2-warmonger-bow-phys",
-          "linkText": "Odds and live prices on the Crafts page"
+          ]
         },
         {
           "game": "poe2",
@@ -304,9 +298,7 @@
             "Greater Essence of Command",
             "Chaos Orb"
           ],
-          "source": "r/Poe2BudgetCraftGuide: Most Budget way to Rattling Sceptres +3; My End of Trade League Comments and Notes (29 Dec 2026); poe2db",
-          "link": "./?game=poe2#craft=p2-resin-sceptre",
-          "linkText": "Live prices on the Crafts page"
+          "source": "r/Poe2BudgetCraftGuide: Most Budget way to Rattling Sceptres +3; My End of Trade League Comments and Notes (29 Dec 2026); poe2db"
         },
         {
           "game": "poe2",
@@ -499,9 +491,7 @@
             "Greater Exalted Orb",
             "Auric Gold"
           ],
-          "source": "Reddit: Crafting crash course (28 Dec 2026)",
-          "link": "./?game=poe2#craft=p2-cc-ring",
-          "linkText": "Odds and live prices on the Crafts page"
+          "source": "Reddit: Crafting crash course (28 Dec 2026)"
         },
         {
           "game": "poe2",
@@ -533,9 +523,7 @@
             "Incurable Hide",
             "Ancient Rib"
           ],
-          "source": "Reddit: Crafting crash course (28 Dec 2026)",
-          "link": "./?game=poe2#craft=p2-cc-helmet-es",
-          "linkText": "Odds and live prices on the Crafts page"
+          "source": "Reddit: Crafting crash course (28 Dec 2026)"
         },
         {
           "game": "poe2",
@@ -556,7 +544,7 @@
             "Incurable Hide on the bad mods, then the Reforging Bench.",
             "20% quality. Check if a little more defence reaches the next price step."
           ],
-          "text": "Costs more than the ring and the helmet. The Crafts page prices the cheap version: Preserved Rib, no Echoes. The guide advises against Omens of Whittling for now: too expensive for what the item sells for.",
+          "text": "Costs more than the ring and the helmet. The guide advises against Omens of Whittling for now: too expensive for what the item sells for.",
           "prices": [
             "Greater Essence of Insulation",
             "Ancient Rib",
@@ -567,9 +555,7 @@
             "Perfect Exalted Orb",
             "Incurable Hide"
           ],
-          "source": "Reddit: Crafting crash course (28 Dec 2026)",
-          "link": "./?game=poe2#craft=p2-cc-body-evasion",
-          "linkText": "Odds and live prices on the Crafts page"
+          "source": "Reddit: Crafting crash course (28 Dec 2026)"
         },
         {
           "game": "poe2",
@@ -614,15 +600,13 @@
             "Open prefix: Greater Exalted Orb + Omen of Sinistral Exaltation first (flat physical ~15%).",
             "Sanguine Iron on the bad prefix, then the Reforging Bench (~15%). One try per sword."
           ],
-          "text": "Often cheaper to buy the finished sword: compare on the Crafts page first.",
+          "text": "Often cheaper to buy the finished sword: compare on trade first.",
           "prices": [
             "Sanguine Iron",
             "Greater Exalted Orb",
             "Omen of Sinistral Exaltation"
           ],
-          "source": "The owner's idea (27 Dec 2026)",
-          "link": "./?game=poe2#craft=p2-sword-third-phys-open",
-          "linkText": "Odds and live prices on the Crafts page"
+          "source": "The owner's idea (27 Dec 2026)"
         },
         {
           "game": "poe2",
@@ -640,9 +624,7 @@
             "Perfect Essence of Battle",
             "Astrid's Creativity"
           ],
-          "source": "The owner's idea (27 Dec 2026), poe2db",
-          "link": "./?game=poe2#craft=p2-sword-attack-levels",
-          "linkText": "Odds and live prices on the Crafts page"
+          "source": "The owner's idea (27 Dec 2026), poe2db"
         },
         {
           "game": "poe2",
@@ -725,9 +707,7 @@
             "Exalted Orb",
             "Bloodvial of Komaki"
           ],
-          "source": "Reddit: Completed my Exsanguinate Wand on a budget (28 Dec 2026), only the summary read",
-          "link": "./?game=poe2#craft=p2-blood-wand-physical-spells-bleed",
-          "linkText": "Bloodforged wand on the Crafts page"
+          "source": "Reddit: Completed my Exsanguinate Wand on a budget (28 Dec 2026), only the summary read"
         },
         {
           "game": "poe2",
@@ -882,9 +862,7 @@
             "Omen of Abyssal Echoes"
           ],
           "source": "animeprincess: Heart of Ice Crafting Guide (22 Dec 2026)",
-          "url": "https://mobalytics.gg/poe-2/guides/cold-spellcaster-es-body-armour-heart-of-ice-crafting-guide",
-          "link": "./?game=poe2#craft=p2-blood-body-armour-heart-of-ice",
-          "linkText": "Odds and live prices on the Crafts page"
+          "url": "https://mobalytics.gg/poe-2/guides/cold-spellcaster-es-body-armour-heart-of-ice-crafting-guide"
         },
         {
           "game": "poe2",

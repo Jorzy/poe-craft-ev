@@ -1130,3 +1130,11 @@ function crashCourse() {
     body({ id: "p2-cc-body-armour", type: "Warlord Cuirass", what: "armour", short: "armour-to-elemental", pct: "#% increased Armour (Local)", def: "ar", special: { text: "#% of Armour also applies to Elemental Damage", min: 38 } }),
   ];
 }
+
+// Methods switched off by the owner on 31 Dec 2026 (they lost money and took the searches from the rest). Their code stays
+// above: delete an id from removed.json to bring that method back.
+{
+  const off = new Set(Object.values(JSON.parse(readFileSync(new URL("./removed.json", import.meta.url), "utf8")).crafts).flat());
+  for (let i = crafts.length - 1; i >= 0; i--) if (off.delete(crafts[i].id)) crafts.splice(i, 1);
+  if (off.size) throw new Error(`removed.json has unknown ids: ${[...off].join(", ")}`);
+}

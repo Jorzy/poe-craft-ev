@@ -159,6 +159,7 @@ function shortestUnique(text, others) {
 const irr = new Set(Object.values(bases).find((b) => b.name === "Irradiated Tablet" && b.release_state !== "unreleased").tags);
 const anyTablet = new Set(Object.entries(mods).filter(([, m]) => m.domain === "tablet" && ["prefix", "suffix"].includes(m.generation_type) && ((m.spawn_weights || []).find((s) => irr.has(s.tag))?.weight > 0)).map(([id]) => id));
 
+const REMOVED = new Set(JSON.parse(await readFile(path.join(ROOT, "data/poe2/removed.json"), "utf8")).tablets);
 const out = { generatedAt: new Date().toISOString(), source: "RePoE PoE 2 + trade2 stat list", tablets: [] };
 for (const [name, line, combo, own] of TABLETS) {
   const base = Object.values(bases).find((b) => b.name === name && b.release_state !== "unreleased");
@@ -196,7 +197,8 @@ for (const [name, line, combo, own] of TABLETS) {
     if (!re) console.warn(`${name}: no unique regex piece for ${id} – never in the regex`);
     const stat = tradeByKey.get(tradeKey(norm(m.text))) || ALIAS[norm(m.text)];
     if (!stat) console.warn(`${name}: no trade stat for "${norm(m.text)}"`);
-    rows.push({ id, side: m.generation_type, text, stat: stat || null, note, best, re, generic: anyTablet.has(id) });
+    const off = REMOVED.has(`p2-tab-${name.split(" ")[0].toLowerCase()}-${id}`); // no price search (data/poe2/removed.json)
+    rows.push({ id, side: m.generation_type, text, stat: stat || null, note, best, re, generic: anyTablet.has(id), ...(off ? { off } : {}) });
   }
   const q = (rs) => `"${rs.map((r) => r.re).filter(Boolean).join("|")}"`;
   out.tablets.push({ name, line, combo, mods: rows, regexBest: q(rows.filter((r) => r.best)), regexAll: q(rows), rollable: rollable.length });

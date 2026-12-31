@@ -224,7 +224,7 @@ async function ninjaTablets(league) {
 async function tabletSpecs() {
   try {
     const { tablets } = JSON.parse(await readFile(path.join(SITE_DATA, "tablets.json"), "utf8"));
-    return tablets.flatMap((t) => t.mods.filter((m) => m.stat).map((m) => ({
+    return tablets.flatMap((t) => t.mods.filter((m) => m.stat && !m.off).map((m) => ({
       id: `p2-tab-${t.name.split(" ")[0].toLowerCase()}-${m.id}`, scan: true, methods: [],
       sell: { type: t.name, rarity: "magic", mods: [{ id: m.stat }, { id: "pseudo.pseudo_number_of_uses_remaining", min: 10 }] },
     })));

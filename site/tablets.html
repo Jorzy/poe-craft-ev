@@ -46,7 +46,7 @@
         <li><strong>Orb of Transmutation</strong> + <strong>Orb of Augmentation</strong> (<span id="cost">…</span>).</li>
         <li>Paste the type's regex into the stash search: only tablets with a mod that pays light up. A mod can pay on one type and not on another.</li>
       </ol>
-      <p class="note">Prices: 2nd cheapest magic tablet with the mod and all 10 uses, refreshed every few days. A mod pays when it sells for at least 25% and 10 ex more than a white one.</p>
+      <p class="note">Prices: 2nd cheapest magic tablet with the mod and all 10 uses, refreshed about once a day. A mod pays when it sells for at least 25% and 10 ex more than a white one.</p>
     </div>
     <div id="top"></div>
     <div id="lists"><p class="note">Loading…</p></div>
@@ -68,24 +68,29 @@
     function floorOf(t, priced) {
       const w = PRICES?.tablets?.normal?.find((x) => x.b === t.name);
       if (w && w.v >= 50) return { v: w.c, white: true };
+      if (t.mods.some((m) => m.off)) return null; // only the best mods have a price, so they say nothing about the floor
       const v = priced.map((m) => m.low).sort((a, b) => a - b);
       return v.length ? { v: v[Math.floor(v.length / 4)], white: false } : null;
     }
     // general mods without their own search on this type (only priced on the Irradiated Tablet) don't exist here
     const view = (t) => {
-      const mods = t.mods.map((m) => { const e = BYMOD[`p2-tab-${t.name.split(" ")[0].toLowerCase()}-${m.id}`]; return { ...m, low: e?.updatedAt ? e.low : null, n: e?.total ?? e?.totalMin, more: e?.total == null, looked: !!(e?.updatedAt || (e?.attemptedAt && !e.error)) }; });
+      const mods = t.mods.map((m) => { const e = BYMOD[`p2-tab-${t.name.split(" ")[0].toLowerCase()}-${m.id}`]; return { ...m, low: e?.updatedAt && !m.off ? e.low : null, n: e?.total ?? e?.totalMin, more: e?.total == null, looked: !!(e?.updatedAt || (e?.attemptedAt && !e.error)) }; });
       const priced = mods.filter((m) => m.low != null), floor = floorOf(t, priced);
-      const pays = floor ? priced.filter((m) => m.low >= floor.v * 1.25 && m.low >= floor.v + 10).sort((a, b) => b.low - a.low) : [];
+      const pays = floor ? priced.filter((m) => m.low >= floor.v * 1.25 && m.low >= floor.v + 10).sort((a, b) => b.low - a.low) : [...priced].sort((a, b) => b.low - a.low);
       // looked at, but none among the cheapest: rare or dear, so worth a look on trade
-      const unseen = mods.filter((m) => m.low == null);
-      return { t, mods, priced, floor, pays, unseen, rest: priced.filter((m) => !pays.includes(m)).sort((a, b) => b.low - a.low) };
+      const unseen = mods.filter((m) => m.low == null && !m.off), off = mods.filter((m) => m.off);
+      return { t, mods, priced, floor, pays, unseen, off, rest: priced.filter((m) => !pays.includes(m)).sort((a, b) => b.low - a.low) };
     };
     const row = (t, m) => `<tr><td>${esc(m.text)}</td><td class="side">${esc(m.side)}</td><td class="side">${m.low != null ? `<strong>${ex(m.low)}</strong>` : m.maybe ? `<span title="Pays on ${m.maybe} other tablet types">no price yet, check trade</span>` : "–"}</td><td class="go">${m.stat ? `<a href="${link(t.name, [m.stat])}" target="_blank" rel="noopener">Trade ↗</a>` : ""}</td></tr>`;
     const table = (t, list) => `<table><tr><th>Mod</th><th>Side</th><th>Price</th><th></th></tr>${list.map((m) => row(t, m)).join("")}</table>`;
     // Rolling costs the white price: p × a paying mod + (1 − p) × a worthless one must beat it. The mods' odds aren't published.
-    function odds({ floor, pays, rest }) {
-      if (!floor.white || !rest.length) return "";
-      const avg = pays.reduce((a, m) => a + m.low, 0) / pays.length, junk = rest[Math.floor(rest.length / 2)].low;
+    function odds({ floor, pays, rest, off }) {
+      if (!floor?.white) return "";
+      const avg = pays.reduce((a, m) => a + m.low, 0) / pays.length;
+      // the cheap mods have no price search any more (31 Dec 2026), so a miss counts as worthless
+      if (off.length) return `<p>Rolling beats selling white if you hit ${pays.length > 1 ? "one of these" : "this"} at least <strong>1 in ${Math.floor(avg / floor.v)}</strong>, with a miss worth nothing.</p>`;
+      if (!rest.length) return "";
+      const junk = rest[Math.floor(rest.length / 2)].low;
       if (junk >= floor.v) return "";
       const n = (avg - junk) / (floor.v - junk);
       return `<p>Rolling beats selling white if you hit ${pays.length > 1 ? "one of these" : "this"} at least <strong>1 in ${Math.floor(n)}</strong>. A miss sells for ~${ex(junk)}.</p>`;
@@ -98,20 +103,22 @@
       const paysOn = {};
       for (const v of views) for (const m of v.pays) paysOn[m.id] = (paysOn[m.id] || 0) + 1;
       for (const v of views) {
-        v.maybe = v.priced.length ? v.unseen.filter((m) => paysOn[m.id] >= 2).map((m) => ({ ...m, maybe: paysOn[m.id] })) : [];
+        v.maybe = v.priced.length ? [...v.unseen, ...v.off].filter((m) => paysOn[m.id] >= 2).map((m) => ({ ...m, maybe: paysOn[m.id] })) : [];
         v.unseen = v.unseen.filter((m) => !(v.priced.length && paysOn[m.id] >= 2));
+        v.off = v.off.filter((m) => !v.maybe.some((x) => x.id === m.id));
       }
-      const top = views.flatMap((v) => v.pays.map((m) => ({ t: v.t, m, gain: m.low - v.floor.v }))).sort((a, b) => b.gain - a.gain).slice(0, 8);
+      const top = views.flatMap((v) => v.pays.map((m) => ({ t: v.t, m, gain: v.floor ? m.low - v.floor.v : null }))).filter((x) => x.gain != null).sort((a, b) => b.gain - a.gain).slice(0, 8);
       document.getElementById("top").innerHTML = top.length ? `<div class="card"><strong>Best mods right now</strong><table><tr><th>Mod</th><th>Tablet</th><th>Price</th><th>Over white</th></tr>${top.map(({ t, m, gain }) => `<tr><td><a href="${link(t.name, [m.stat])}" target="_blank" rel="noopener">${esc(m.text)}</a></td><td class="side">${esc(t.name.replace(" Tablet", ""))}</td><td class="side"><strong>${ex(m.low)}</strong></td><td class="side">+${ex(gain)}</td></tr>`).join("")}</table></div>` : "";
-      document.getElementById("lists").innerHTML = views.map(({ t, mods, priced, floor, pays, maybe, unseen, rest }) => {
+      document.getElementById("lists").innerHTML = views.map(({ t, mods, priced, floor, pays, maybe, unseen, rest, off }) => {
         const white = PRICES?.tablets?.normal?.find((x) => x.b === t.name);
         const head = `<h2>${esc(t.name)} <span class="note">– ${floor?.white ? `white: ${ex(floor.v)}` : white ? `white: only ${white.v} listed` : "white: no price"}</span></h2>`;
         // no prices yet (new league, new mods): the hand-picked ones
         if (!priced.length) { const best = mods.filter((m) => m.best); return `${head}<p class="note">Not priced yet – these are guesses.</p>${rx("Regex", regex(best))}${table(t, best)}`; }
         return `${head}
-        ${pays.length || maybe.length ? `${pays.length ? odds({ floor, pays, rest }) : ""}${rx("Regex", regex([...pays, ...maybe]))}${table(t, [...pays, ...maybe])}` : `<p>${unseen.length ? "No mod pays so far." : "No mod pays. Sell it white."}</p>`}
+        ${pays.length || maybe.length ? `${pays.length ? odds({ floor, pays, rest, off: mods.filter((m) => m.off) }) : ""}${rx("Regex", regex([...pays, ...maybe]))}${table(t, [...pays, ...maybe])}` : `<p>${unseen.length ? "No mod pays so far." : "No mod pays. Sell it white."}</p>`}
         ${unseen.length ? `<details><summary class="note">${unseen.length} mods without a price (few or none listed cheap)</summary>${table(t, unseen)}</details>` : ""}
-        ${rest.length ? `<details><summary class="note">${rest.length} mods that don't pay</summary>${table(t, rest)}</details>` : ""}`;
+        ${rest.length ? `<details><summary class="note">${rest.length} mods that don't pay</summary>${table(t, rest)}</details>` : ""}
+        ${off.length ? `<details><summary class="note">${off.length} mods we don't price: sold for under 0.3 div on 31 Dec</summary>${table(t, off)}</details>` : ""}`;
       }).join("");
     }
     document.addEventListener("click", (e) => {

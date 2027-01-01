@@ -2,10 +2,46 @@
  "generatedAt": "2026-12-31T22:06:24.292Z",
  "status": {
   "youtube": "16/16 channels",
-  "reddit": "off – add REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET secrets",
+  "reddit": "Claude's Google scan 2027-01-01 (2 new)",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "reddit",
+   "who": "PathOfExile2",
+   "title": "Lucky outcome from a budget crafting for a rarity ring",
+   "text": "Magic Gold Ring, Greater Essence of Opulence, two Greater Exalted Orbs. On the General page; only the start was readable.",
+   "url": "https://www.reddit.com/PathOfExile2/search/?q=%22Lucky%20outcome%20from%20a%20budget%20crafting%20for%20a%20rarity%20ring%22&restrict_sr=1",
+   "at": "2027-01-01T11:54:33.321Z",
+   "votes": null,
+   "comments": 4,
+   "relevance": 3,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2027-01-01T11:54:33.321Z",
+   "via": "claude",
+   "hidden": false
+  },
+  {
+   "src": "reddit",
+   "who": "PathOfExile2",
+   "title": "PSA: if you are poor, sell your tablets",
+   "text": "Tablets sell well right now. See the Tablet guide. Only the title was readable.",
+   "url": "https://www.reddit.com/PathOfExile2/search/?q=%22PSA%3A%20if%20you%20are%20poor%2C%20sell%20your%20tablets%22&restrict_sr=1",
+   "at": "2027-01-01T11:54:33.321Z",
+   "votes": null,
+   "comments": 170,
+   "relevance": 3,
+   "tags": [
+    "money"
+   ],
+   "game": "poe2",
+   "firstSeen": "2027-01-01T11:54:33.321Z",
+   "via": "claude",
+   "hidden": false
+  },
   {
    "src": "youtube",
    "who": "Fubgun",

@@ -495,6 +495,33 @@
         },
         {
           "game": "poe2",
+          "status": "guide",
+          "for": [
+            "jewellery"
+          ],
+          "title": "Rarity rings from Gold Rings, many at a time",
+          "steps": [
+            "Magic Gold Rings with two useful mods: rarity + resistance, life + resistance, or a top damage roll. Or roll white ones, item level 75+, with Perfect Transmutation and Augmentation.",
+            "Two good magic mods can sell as they are: check the price first.",
+            "Greater Essence of Opulence (15–18% rarity).",
+            "Budget: Greater Exalted Orb twice. Good ring: catalysts to 20%, then a Perfect Exalted Orb with Omens of Catalysing and Sinistral or Dextral Exaltation.",
+            "Last mod: Preserved Collarbone with a Necromancy omen for the side you need."
+          ],
+          "text": "No fracturing. The guide spent ~500 div on 144 rings last league and listed them for ~2,300; only one sale is shown. No prices from this league yet, so start with five.",
+          "prices": [
+            "Greater Essence of Opulence",
+            "Perfect Orb of Transmutation",
+            "Perfect Orb of Augmentation",
+            "Greater Exalted Orb",
+            "Perfect Exalted Orb",
+            "Omen of Catalysing Exaltation",
+            "Preserved Collarbone"
+          ],
+          "source": "Guides Factory: Gold Rarity Rings (0.5.5 prices) + Reddit: Lucky outcome from a budget crafting for a rarity ring (1 Jan 2027), only the start read",
+          "url": "https://guides-factory.com/guides/poe2-ring-crafting-guide"
+        },
+        {
+          "game": "poe2",
           "for": [
             "armour"
           ],

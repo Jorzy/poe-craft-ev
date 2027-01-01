@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T22:15:24.596Z",
+ "generatedAt": "2027-01-01T20:11:47.192Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -10459,8 +10459,7 @@
      "crafted.stat_691932474",
      "crafted.stat_803737631"
     ],
-    "notText": "No accuracy (a hybrid would fake the tier)",
-    "maxMods": 4
+    "notText": "No accuracy (a hybrid would fake the tier)"
    },
    "methods": [
     {
@@ -10575,8 +10574,7 @@
      "crafted.stat_691932474",
      "crafted.stat_803737631"
     ],
-    "notText": "No accuracy (a hybrid would fake the tier)",
-    "maxMods": 4
+    "notText": "No accuracy (a hybrid would fake the tier)"
    },
    "methods": [
     {
@@ -10691,8 +10689,7 @@
      "crafted.stat_691932474",
      "crafted.stat_803737631"
     ],
-    "notText": "No accuracy (a hybrid would fake the tier)",
-    "maxMods": 4
+    "notText": "No accuracy (a hybrid would fake the tier)"
    },
    "methods": [
     {
@@ -10807,8 +10804,7 @@
      "crafted.stat_691932474",
      "crafted.stat_803737631"
     ],
-    "notText": "No accuracy (a hybrid would fake the tier)",
-    "maxMods": 4
+    "notText": "No accuracy (a hybrid would fake the tier)"
    },
    "methods": [
     {
@@ -10923,8 +10919,7 @@
      "crafted.stat_691932474",
      "crafted.stat_803737631"
     ],
-    "notText": "No accuracy (a hybrid would fake the tier)",
-    "maxMods": 4
+    "notText": "No accuracy (a hybrid would fake the tier)"
    },
    "methods": [
     {
@@ -11039,8 +11034,7 @@
      "crafted.stat_691932474",
      "crafted.stat_803737631"
     ],
-    "notText": "No accuracy (a hybrid would fake the tier)",
-    "maxMods": 4
+    "notText": "No accuracy (a hybrid would fake the tier)"
    },
    "methods": [
     {
@@ -11155,8 +11149,7 @@
      "crafted.stat_691932474",
      "crafted.stat_803737631"
     ],
-    "notText": "No accuracy (a hybrid would fake the tier)",
-    "maxMods": 4
+    "notText": "No accuracy (a hybrid would fake the tier)"
    },
    "methods": [
     {
@@ -11271,8 +11264,7 @@
      "crafted.stat_691932474",
      "crafted.stat_803737631"
     ],
-    "notText": "No accuracy (a hybrid would fake the tier)",
-    "maxMods": 4
+    "notText": "No accuracy (a hybrid would fake the tier)"
    },
    "methods": [
     {
@@ -11387,8 +11379,7 @@
      "crafted.stat_691932474",
      "crafted.stat_803737631"
     ],
-    "notText": "No accuracy (a hybrid would fake the tier)",
-    "maxMods": 4
+    "notText": "No accuracy (a hybrid would fake the tier)"
    },
    "methods": [
     {
@@ -11503,8 +11494,7 @@
      "crafted.stat_691932474",
      "crafted.stat_803737631"
     ],
-    "notText": "No accuracy (a hybrid would fake the tier)",
-    "maxMods": 4
+    "notText": "No accuracy (a hybrid would fake the tier)"
    },
    "methods": [
     {
@@ -11599,8 +11589,7 @@
       "text": "# to Level of all Melee Skills",
       "min": 4
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "methods": [
     {
@@ -11699,8 +11688,7 @@
      "crafted.stat_691932474",
      "crafted.stat_803737631"
     ],
-    "notText": "No accuracy (a hybrid would fake the tier)",
-    "maxMods": 4
+    "notText": "No accuracy (a hybrid would fake the tier)"
    },
    "methods": [
     {
@@ -11815,8 +11803,7 @@
      "crafted.stat_691932474",
      "crafted.stat_803737631"
     ],
-    "notText": "No accuracy (a hybrid would fake the tier)",
-    "maxMods": 4
+    "notText": "No accuracy (a hybrid would fake the tier)"
    },
    "methods": [
     {
@@ -11931,8 +11918,7 @@
      "crafted.stat_691932474",
      "crafted.stat_803737631"
     ],
-    "notText": "No accuracy (a hybrid would fake the tier)",
-    "maxMods": 4
+    "notText": "No accuracy (a hybrid would fake the tier)"
    },
    "methods": [
     {
@@ -12047,8 +12033,7 @@
      "crafted.stat_691932474",
      "crafted.stat_803737631"
     ],
-    "notText": "No accuracy (a hybrid would fake the tier)",
-    "maxMods": 4
+    "notText": "No accuracy (a hybrid would fake the tier)"
    },
    "methods": [
     {
@@ -12163,8 +12148,7 @@
      "crafted.stat_691932474",
      "crafted.stat_803737631"
     ],
-    "notText": "No accuracy (a hybrid would fake the tier)",
-    "maxMods": 4
+    "notText": "No accuracy (a hybrid would fake the tier)"
    },
    "methods": [
     {
@@ -12279,8 +12263,7 @@
      "crafted.stat_691932474",
      "crafted.stat_803737631"
     ],
-    "notText": "No accuracy (a hybrid would fake the tier)",
-    "maxMods": 4
+    "notText": "No accuracy (a hybrid would fake the tier)"
    },
    "methods": [
     {
@@ -12395,8 +12378,7 @@
      "crafted.stat_691932474",
      "crafted.stat_803737631"
     ],
-    "notText": "No accuracy (a hybrid would fake the tier)",
-    "maxMods": 4
+    "notText": "No accuracy (a hybrid would fake the tier)"
    },
    "methods": [
     {
@@ -12511,8 +12493,7 @@
      "crafted.stat_691932474",
      "crafted.stat_803737631"
     ],
-    "notText": "No accuracy (a hybrid would fake the tier)",
-    "maxMods": 4
+    "notText": "No accuracy (a hybrid would fake the tier)"
    },
    "methods": [
     {
@@ -12607,8 +12588,7 @@
       "text": "# to Level of all Spell Skills",
       "min": 3
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "methods": [
     {
@@ -12687,8 +12667,7 @@
       "text": "# to Level of all Melee Skills",
       "min": 3
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "methods": [
     {
@@ -12766,8 +12745,7 @@
       "kind": "fractured",
       "text": "Trigger Elemental Discharge when you Consume Ignite"
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "methods": [
     {
@@ -12820,8 +12798,7 @@
       "kind": "fractured",
       "text": "Trigger Elemental Discharge when you Consume Ignite"
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "methods": [
     {
@@ -12874,8 +12851,7 @@
       "kind": "fractured",
       "text": "Gain # Darkness on Hit with Chaos Skills"
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "methods": [
     {
@@ -12928,8 +12904,7 @@
       "kind": "fractured",
       "text": "Legacy of Quicksilver"
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "methods": [
     {

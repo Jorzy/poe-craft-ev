@@ -427,15 +427,15 @@ export function listingStats(vals, indexed, maxAgeDays = MAX_LISTING_AGE_DAYS, n
 
 function priceFromListings(listings, curMap) {
   const rows = listings
-    .map((l) => ({ p: l?.listing?.price, t: l?.listing?.indexed || null, b: l?.item?.baseType || l?.item?.typeLine || "?", id: (l?.item?.id || l?.id || "").slice(0, 16) }))
+    .map((l) => ({ p: l?.listing?.price, t: l?.listing?.indexed || null, b: l?.item?.baseType || l?.item?.typeLine || "?", n: ["explicit", "fractured", "crafted", "desecrated"].reduce((a, k) => a + (l?.item?.[`${k}Mods`]?.length || 0), 0), id: (l?.item?.id || l?.id || "").slice(0, 16) }))
     .filter(({ p }) => p && p.amount > 0 && curMap[p.currency] != null)
-    .map(({ p, t, b, id }) => ({ c: p.amount * curMap[p.currency], t, b, id, amount: p.amount, cur: p.currency }))
+    .map(({ p, t, b, n, id }) => ({ c: p.amount * curMap[p.currency], t, b, n, id, amount: p.amount, cur: p.currency }))
     .sort((a, b) => a.c - b.c);
   const vals = rows.map((r) => round(r.c));
   const indexed = rows.map((r) => r.t);
   const st = listingStats(vals, indexed);
   // items: the listed items we saw (short item id, price) – the next run compares them to spot sales
-  return { chaos: st.chaos, low: st.low, vals, indexed, fresh: st.fresh, usedFresh: st.usedFresh, items: rows.map((r) => [r.id, round(r.c), r.amount, r.cur]), types: rows.map((r) => r.b) };
+  return { chaos: st.chaos, low: st.low, vals, indexed, fresh: st.fresh, usedFresh: st.usedFresh, items: rows.map((r) => [r.id, round(r.c), r.amount, r.cur]), types: rows.map((r) => r.b), lines: rows.map((r) => r.n) }; // lines: mod lines per listing (a hybrid mod has two)
 }
 
 // Sales are not public, so they are estimated: an item that was among the cheapest listings last time

@@ -382,6 +382,8 @@ function unsureTrade(ctx, craftId, role, kind, capped = false) {
   if (h > UNSURE_AGE_H) return `price is ${Math.round(h / 24)} days old`;
   const n = e.total ?? e.totalMin ?? t.vals.length, sold = t.sales?.n ?? 0;
   if (role === "sell" && n < 5 && sold < MIN_SALES) return `only ${n} listed, ${sold || "none"} seen sold`;
+  // fractured bases: nothing but finished items (6+ mod lines) is listed, so nothing shows what a base sells for
+  if (P2 && role === "sell" && /^p2-frac-/.test(craftId) && e.lines?.length && e.lines.every((x) => x >= 6)) return "only finished items are listed";
   if (!P2 && role === "sell" && !sold && (t.sales?.days ?? 0) >= UNSURE_NO_SALE_D) return `none seen sold in ${Math.floor(t.sales.days)} days`;
   if (!P2 && role === "sell" && (t.sales?.perDay ?? 0) < 1 && t.vals.length >= 3 && t.vals[0] * 2.5 < t.low) return `listed from ${money(t.vals[0], false, true)}, the next ${money(t.vals[1], false, true)}, and few sold`;
   const nots = (e.body?.query?.stats || []).filter((g) => g.type === "not").reduce((a, g) => a + g.filters.length, 0);

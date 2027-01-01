@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T18:53:22.848Z",
+ "generatedAt": "2027-01-01T20:11:46.784Z",
  "recipes": {
   "Alt+Aug": [
    [
@@ -300,8 +300,7 @@
        ],
        "ilvl": [
         84
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Fractured suppress boots ilvl 84+",
       "fracturedFrom": "fr-boots-suppress"
@@ -395,8 +394,7 @@
        ],
        "ilvl": [
         84
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Fractured %ES Vaal Regalia ilvl 84+ (swap base for the meta)",
       "fracturedFrom": "fr-regalia-es"
@@ -1611,8 +1609,7 @@
          "text": "#% increased Spell Damage",
          "min": 100
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Fractured spell damage Titanium Spirit Shield",
       "fracturedFrom": "fr-tss-spelldmg"
@@ -1703,8 +1700,7 @@
        ],
        "ilvl": [
         83
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Fractured %phys two-hand axe ilvl 83+",
       "fracturedFrom": "fr-axe-phys"
@@ -1828,8 +1824,7 @@
        ],
        "ilvl": [
         83
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Fractured flat cold sword",
       "fracturedFrom": "fr-sword-cold"
@@ -1927,8 +1922,7 @@
          "text": "+#% to Chaos Damage over Time Multiplier",
          "min": 34
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Convoking Wand with fractured chaos DoT multi",
       "fracturedFrom": "fr-convoking-chaosdot"
@@ -2027,8 +2021,7 @@
          "text": "#% increased Projectile Speed",
          "min": 42
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Profane Wand with fractured T1 projectile speed (42-46%)",
       "fracturedFrom": "fr-profane-projspeed"
@@ -2167,8 +2160,7 @@
          "text": "+#% to Global Critical Strike Multiplier",
          "min": 35
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Kinetic Wand with fractured crit multi",
       "fracturedFrom": "fr-kinetic-critmulti"
@@ -2285,8 +2277,7 @@
          "text": "#% increased Spell Damage",
          "min": 100
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Wand with fractured spell damage",
       "fracturedFrom": "fr-wand-spelldmg"
@@ -2432,8 +2423,7 @@
        "ilvl": [
         1,
         82
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Convoking Wand ilvl ≤82 with fractured minion damage",
       "fracturedFrom": "fr-convoking-minion"
@@ -2547,8 +2537,7 @@
          "text": "Bow Attacks fire # additional Arrows",
          "min": 2
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Spine Bow with fractured +2 arrows",
       "fracturedFrom": "fr-spine-arrows"
@@ -2674,8 +2663,7 @@
          "text": "+#% to Critical Strike Multiplier with Bows",
          "min": 35
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Fractured crit multi quiver",
       "fracturedFrom": "fr-quiver-bowcrit"
@@ -2791,8 +2779,7 @@
          "text": "+# to maximum Life",
          "min": 115
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Fractured life amulet",
       "fracturedFrom": "fr-amulet-life"
@@ -3130,8 +3117,7 @@
          "text": "+# to maximum Life",
          "min": 100
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Fractured life Amethyst Ring",
       "fracturedFrom": "fr-amethyst-life"
@@ -3312,8 +3298,7 @@
          "text": "+# to maximum Life",
          "min": 100
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Fractured life Bone Ring",
       "fracturedFrom": "fr-bone-life"
@@ -3422,8 +3407,7 @@
          "text": "+# to maximum Life",
          "min": 100
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Fractured life Vermillion Ring",
       "fracturedFrom": "fr-vermillion-life"
@@ -3689,8 +3673,7 @@
          "text": "+#% to Damage over Time Multiplier",
          "min": 4
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Fractured DoT multi jewel",
       "fracturedFrom": "fr-jewel-dotmulti"
@@ -3778,8 +3761,7 @@
          "text": "#% increased maximum Life",
          "min": 5
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Fractured %life jewel",
       "fracturedFrom": "fr-jewel-life"
@@ -13233,8 +13215,7 @@
       "text": "Bow Attacks fire # additional Arrows",
       "min": 2
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "skills": [
@@ -13401,8 +13382,7 @@
       "text": "+#% chance to Suppress Spell Damage",
       "min": 20
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": [
@@ -13579,8 +13559,7 @@
     "ilvl": [
      1,
      82
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "skills": [
@@ -13761,8 +13740,7 @@
       "text": "+#% to Chaos Damage over Time Multiplier",
       "min": 34
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "skills": [
@@ -13939,8 +13917,7 @@
       "text": "#% increased Projectile Speed",
       "min": 42
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "skills": [
@@ -14113,8 +14090,7 @@
       "text": "+#% to Global Critical Strike Multiplier",
       "min": 35
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "skills": [
@@ -14291,8 +14267,7 @@
       "text": "#% increased Spell Damage",
       "min": 100
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "skills": [
@@ -14469,8 +14444,7 @@
       "text": "#% increased Spell Damage",
       "min": 100
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": [
@@ -14650,8 +14624,7 @@
     ],
     "ilvl": [
      84
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": [
@@ -14825,8 +14798,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -14998,8 +14970,7 @@
       "text": "+# to maximum Life",
       "min": 100
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -15174,8 +15145,7 @@
       "text": "+# to maximum Life",
       "min": 100
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "skills": [
@@ -15352,8 +15322,7 @@
       "text": "+# to maximum Life",
       "min": 100
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -15526,8 +15495,7 @@
       "text": "+#% to Damage over Time Multiplier",
       "min": 24
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "skills": [
@@ -15700,8 +15668,7 @@
       "text": "+# to maximum Life",
       "min": 115
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -15876,8 +15843,7 @@
       "text": "+#% to Critical Strike Multiplier with Bows",
       "min": 35
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "skills": [
@@ -16057,8 +16023,7 @@
     ],
     "ilvl": [
      84
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": [
@@ -16241,8 +16206,7 @@
     ],
     "ilvl": [
      83
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "skills": [
@@ -16425,8 +16389,7 @@
     ],
     "ilvl": [
      83
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "skills": [
@@ -16600,8 +16563,7 @@
       "text": "#% increased maximum Life",
       "min": 5
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -16772,8 +16734,7 @@
       "text": "+#% to Damage over Time Multiplier",
       "min": 4
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -16939,8 +16900,7 @@
       "text": "+#% chance to Suppress Spell Damage",
       "min": 17
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": [
@@ -17116,8 +17076,7 @@
     "ilvl": [
      1,
      82
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "skills": [
@@ -17296,8 +17255,7 @@
       "text": "+#% to Chaos Damage over Time Multiplier",
       "min": 29
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "skills": [
@@ -17472,8 +17430,7 @@
       "text": "#% increased Projectile Speed",
       "min": 34
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "skills": [
@@ -17644,8 +17601,7 @@
       "text": "+#% to Global Critical Strike Multiplier",
       "min": 30
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "skills": [
@@ -17820,8 +17776,7 @@
       "text": "#% increased Spell Damage",
       "min": 85
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "skills": [
@@ -17996,8 +17951,7 @@
       "text": "#% increased Spell Damage",
       "min": 85
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": [
@@ -18175,8 +18129,7 @@
     ],
     "ilvl": [
      84
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": [
@@ -18350,8 +18303,7 @@
       "text": "+# to maximum Life",
       "min": 85
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -18524,8 +18476,7 @@
       "text": "+# to maximum Life",
       "min": 85
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "skills": [
@@ -18700,8 +18651,7 @@
       "text": "+# to maximum Life",
       "min": 85
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -18874,8 +18824,7 @@
       "text": "+#% to Damage over Time Multiplier",
       "min": 20
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "skills": [
@@ -19046,8 +18995,7 @@
       "text": "+# to maximum Life",
       "min": 100
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -19220,8 +19168,7 @@
       "text": "+#% to Critical Strike Multiplier with Bows",
       "min": 30
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "skills": [
@@ -19399,8 +19346,7 @@
     ],
     "ilvl": [
      84
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": [
@@ -19581,8 +19527,7 @@
     ],
     "ilvl": [
      83
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "skills": [
@@ -19759,8 +19704,7 @@
       "text": "+# to maximum Life",
       "min": 175
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -19964,8 +19908,7 @@
       "text": "#% increased Evasion Rating (Local)",
       "min": 101
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -20174,8 +20117,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -20383,8 +20325,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -20586,8 +20527,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -20789,8 +20729,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -20992,8 +20931,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -21195,8 +21133,7 @@
       "text": "+#% chance to Suppress Spell Damage",
       "min": 20
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -21362,8 +21299,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -21534,8 +21470,7 @@
       "text": "+# to maximum Life",
       "min": 175
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -21739,8 +21674,7 @@
       "text": "#% increased Evasion and Energy Shield (Local)",
       "min": 101
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -21949,8 +21883,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -22158,8 +22091,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -22361,8 +22293,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -22564,8 +22495,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -22767,8 +22697,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -22970,8 +22899,7 @@
       "text": "+#% chance to Suppress Spell Damage",
       "min": 20
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -23137,8 +23065,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -23309,8 +23236,7 @@
       "text": "+# to maximum Life",
       "min": 175
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -23514,8 +23440,7 @@
       "text": "#% increased Energy Shield (Local)",
       "min": 101
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -23724,8 +23649,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -23933,8 +23857,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -24136,8 +24059,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -24339,8 +24261,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -24542,8 +24463,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -24745,8 +24665,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -24917,8 +24836,7 @@
       "text": "+# to maximum Life",
       "min": 175
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -25122,8 +25040,7 @@
       "text": "#% increased Armour (Local)",
       "min": 101
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -25332,8 +25249,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -25541,8 +25457,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -25744,8 +25659,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -25947,8 +25861,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -26150,8 +26063,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -26353,8 +26265,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -26525,8 +26436,7 @@
       "text": "+# to maximum Life",
       "min": 175
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -26730,8 +26640,7 @@
       "text": "#% increased Armour and Evasion (Local)",
       "min": 101
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -26940,8 +26849,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -27149,8 +27057,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -27352,8 +27259,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -27555,8 +27461,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -27758,8 +27663,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -27961,8 +27865,7 @@
       "text": "+#% chance to Suppress Spell Damage",
       "min": 20
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -28128,8 +28031,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -28300,8 +28202,7 @@
       "text": "+# to maximum Life",
       "min": 175
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -28505,8 +28406,7 @@
       "text": "#% increased Armour and Energy Shield (Local)",
       "min": 101
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -28715,8 +28615,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -28924,8 +28823,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -29127,8 +29025,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -29330,8 +29227,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -29533,8 +29429,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -29736,8 +29631,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -29908,8 +29802,7 @@
       "text": "+# to maximum Life",
       "min": 115
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -30113,8 +30006,7 @@
       "text": "#% increased Evasion Rating (Local)",
       "min": 92
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -30323,8 +30215,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -30532,8 +30423,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -30735,8 +30625,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -30938,8 +30827,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -31141,8 +31029,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -31344,8 +31231,7 @@
       "text": "+#% chance to Suppress Spell Damage",
       "min": 13
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -31511,8 +31397,7 @@
       "text": "#% increased Movement Speed",
       "min": 35
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -31678,8 +31563,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -31850,8 +31734,7 @@
       "text": "+# to maximum Life",
       "min": 115
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -32055,8 +31938,7 @@
       "text": "#% increased Evasion and Energy Shield (Local)",
       "min": 92
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -32265,8 +32147,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -32474,8 +32355,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -32677,8 +32557,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -32880,8 +32759,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -33083,8 +32961,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -33286,8 +33163,7 @@
       "text": "+#% chance to Suppress Spell Damage",
       "min": 13
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -33453,8 +33329,7 @@
       "text": "#% increased Movement Speed",
       "min": 35
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -33620,8 +33495,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -33792,8 +33666,7 @@
       "text": "+# to maximum Life",
       "min": 115
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -33997,8 +33870,7 @@
       "text": "#% increased Energy Shield (Local)",
       "min": 92
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -34207,8 +34079,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -34416,8 +34287,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -34619,8 +34489,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -34822,8 +34691,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -35025,8 +34893,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -35228,8 +35095,7 @@
       "text": "#% increased Movement Speed",
       "min": 35
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -35395,8 +35261,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -35567,8 +35432,7 @@
       "text": "+# to maximum Life",
       "min": 115
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -35772,8 +35636,7 @@
       "text": "#% increased Armour (Local)",
       "min": 92
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -35982,8 +35845,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -36191,8 +36053,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -36394,8 +36255,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -36597,8 +36457,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -36800,8 +36659,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -37003,8 +36861,7 @@
       "text": "#% increased Movement Speed",
       "min": 35
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -37170,8 +37027,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -37342,8 +37198,7 @@
       "text": "+# to maximum Life",
       "min": 115
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -37547,8 +37402,7 @@
       "text": "#% increased Armour and Evasion (Local)",
       "min": 92
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -37757,8 +37611,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -37966,8 +37819,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -38169,8 +38021,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -38372,8 +38223,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -38575,8 +38425,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -38778,8 +38627,7 @@
       "text": "+#% chance to Suppress Spell Damage",
       "min": 13
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -38945,8 +38793,7 @@
       "text": "#% increased Movement Speed",
       "min": 35
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -39112,8 +38959,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -39284,8 +39130,7 @@
       "text": "+# to maximum Life",
       "min": 115
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -39489,8 +39334,7 @@
       "text": "#% increased Armour and Energy Shield (Local)",
       "min": 92
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -39699,8 +39543,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -39908,8 +39751,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -40111,8 +39953,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -40314,8 +40155,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -40517,8 +40357,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -40720,8 +40559,7 @@
       "text": "#% increased Movement Speed",
       "min": 35
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -40887,8 +40725,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -41059,8 +40896,7 @@
       "text": "+# to maximum Life",
       "min": 115
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -41264,8 +41100,7 @@
       "text": "#% increased Evasion Rating (Local)",
       "min": 92
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -41474,8 +41309,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -41683,8 +41517,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -41886,8 +41719,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -42089,8 +41921,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -42292,8 +42123,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -42495,8 +42325,7 @@
       "text": "+#% chance to Suppress Spell Damage",
       "min": 13
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -42662,8 +42491,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -42834,8 +42662,7 @@
       "text": "+# to maximum Life",
       "min": 115
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -43039,8 +42866,7 @@
       "text": "#% increased Evasion and Energy Shield (Local)",
       "min": 92
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -43249,8 +43075,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -43458,8 +43283,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -43661,8 +43485,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -43864,8 +43687,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -44067,8 +43889,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -44270,8 +44091,7 @@
       "text": "+#% chance to Suppress Spell Damage",
       "min": 13
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -44437,8 +44257,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -44609,8 +44428,7 @@
       "text": "+# to maximum Life",
       "min": 115
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -44814,8 +44632,7 @@
       "text": "#% increased Energy Shield (Local)",
       "min": 92
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -45024,8 +44841,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -45233,8 +45049,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -45436,8 +45251,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -45639,8 +45453,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -45842,8 +45655,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -46045,8 +45857,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -46217,8 +46028,7 @@
       "text": "+# to maximum Life",
       "min": 115
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -46422,8 +46232,7 @@
       "text": "#% increased Armour (Local)",
       "min": 92
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -46632,8 +46441,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -46841,8 +46649,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -47044,8 +46851,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -47247,8 +47053,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -47450,8 +47255,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -47653,8 +47457,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -47825,8 +47628,7 @@
       "text": "+# to maximum Life",
       "min": 115
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -48030,8 +47832,7 @@
       "text": "#% increased Armour and Evasion (Local)",
       "min": 92
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -48240,8 +48041,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -48449,8 +48249,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -48652,8 +48451,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -48855,8 +48653,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -49058,8 +48855,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -49261,8 +49057,7 @@
       "text": "+#% chance to Suppress Spell Damage",
       "min": 13
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -49428,8 +49223,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -49600,8 +49394,7 @@
       "text": "+# to maximum Life",
       "min": 115
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -49805,8 +49598,7 @@
       "text": "#% increased Armour and Energy Shield (Local)",
       "min": 92
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -50015,8 +49807,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -50224,8 +50015,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -50427,8 +50217,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -50630,8 +50419,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -50833,8 +50621,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -51036,8 +50823,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -51208,8 +50994,7 @@
       "text": "+# to maximum Life",
       "min": 130
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -51413,8 +51198,7 @@
       "text": "#% increased Evasion Rating (Local)",
       "min": 92
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -51623,8 +51407,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -51832,8 +51615,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -52035,8 +51817,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -52238,8 +52019,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -52441,8 +52221,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -52644,8 +52423,7 @@
       "text": "+#% chance to Suppress Spell Damage",
       "min": 13
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -52811,8 +52589,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -52983,8 +52760,7 @@
       "text": "+# to maximum Life",
       "min": 130
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -53188,8 +52964,7 @@
       "text": "#% increased Evasion and Energy Shield (Local)",
       "min": 92
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -53398,8 +53173,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -53607,8 +53381,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -53810,8 +53583,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -54013,8 +53785,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -54216,8 +53987,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -54419,8 +54189,7 @@
       "text": "+#% chance to Suppress Spell Damage",
       "min": 13
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -54586,8 +54355,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -54758,8 +54526,7 @@
       "text": "+# to maximum Life",
       "min": 130
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -54963,8 +54730,7 @@
       "text": "#% increased Energy Shield (Local)",
       "min": 92
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -55173,8 +54939,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -55382,8 +55147,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -55585,8 +55349,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -55788,8 +55551,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -55991,8 +55753,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -56194,8 +55955,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -56366,8 +56126,7 @@
       "text": "+# to maximum Life",
       "min": 130
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -56571,8 +56330,7 @@
       "text": "#% increased Armour (Local)",
       "min": 92
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -56781,8 +56539,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -56990,8 +56747,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -57193,8 +56949,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -57396,8 +57151,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -57599,8 +57353,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -57802,8 +57555,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -57974,8 +57726,7 @@
       "text": "+# to maximum Life",
       "min": 130
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -58179,8 +57930,7 @@
       "text": "#% increased Armour and Evasion (Local)",
       "min": 92
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -58389,8 +58139,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -58598,8 +58347,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -58801,8 +58549,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -59004,8 +58751,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -59207,8 +58953,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -59410,8 +59155,7 @@
       "text": "+#% chance to Suppress Spell Damage",
       "min": 13
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -59577,8 +59321,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -59749,8 +59492,7 @@
       "text": "+# to maximum Life",
       "min": 130
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -59954,8 +59696,7 @@
       "text": "#% increased Armour and Energy Shield (Local)",
       "min": 92
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -60164,8 +59905,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -60373,8 +60113,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -60576,8 +60315,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -60779,8 +60517,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -60982,8 +60719,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -61185,8 +60921,7 @@
       "text": "Has # Abyssal Sockets",
       "min": 1
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -61357,8 +61092,7 @@
       "text": "+# to maximum Life",
       "min": 145
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -61562,8 +61296,7 @@
       "text": "#% increased Evasion Rating (Local)",
       "min": 101
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -61772,8 +61505,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -61981,8 +61713,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -62184,8 +61915,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -62387,8 +62117,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -62590,8 +62319,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -62793,8 +62521,7 @@
       "text": "+#% chance to Suppress Spell Damage",
       "min": 20
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -62960,8 +62687,7 @@
       "text": "+# to maximum Life",
       "min": 145
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -63165,8 +62891,7 @@
       "text": "#% increased Evasion and Energy Shield (Local)",
       "min": 101
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -63375,8 +63100,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -63584,8 +63308,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -63787,8 +63510,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -63990,8 +63712,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -64193,8 +63914,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -64396,8 +64116,7 @@
       "text": "+#% chance to Suppress Spell Damage",
       "min": 20
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -64563,8 +64282,7 @@
       "text": "+# to maximum Life",
       "min": 145
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -64768,8 +64486,7 @@
       "text": "#% increased Energy Shield (Local)",
       "min": 101
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -64978,8 +64695,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -65187,8 +64903,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -65390,8 +65105,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -65593,8 +65307,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -65796,8 +65509,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -65999,8 +65711,7 @@
       "text": "+# to maximum Life",
       "min": 145
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -66204,8 +65915,7 @@
       "text": "#% increased Armour (Local)",
       "min": 101
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -66414,8 +66124,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -66623,8 +66332,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -66826,8 +66534,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -67029,8 +66736,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -67232,8 +66938,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -67435,8 +67140,7 @@
       "text": "+# to maximum Life",
       "min": 145
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -67640,8 +67344,7 @@
       "text": "#% increased Armour and Evasion (Local)",
       "min": 101
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -67850,8 +67553,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -68059,8 +67761,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -68262,8 +67963,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -68465,8 +68165,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -68668,8 +68367,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -68871,8 +68569,7 @@
       "text": "+#% chance to Suppress Spell Damage",
       "min": 20
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -69038,8 +68735,7 @@
       "text": "+# to maximum Life",
       "min": 145
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -69243,8 +68939,7 @@
       "text": "#% increased Armour and Energy Shield (Local)",
       "min": 101
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -69453,8 +69148,7 @@
       "text": "#% increased Stun and Block Recovery",
       "min": 6
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -69662,8 +69356,7 @@
       "text": "+#% to Fire Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -69865,8 +69558,7 @@
       "text": "+#% to Cold Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -70068,8 +69760,7 @@
       "text": "+#% to Lightning Resistance",
       "min": 46
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -70271,8 +69962,7 @@
       "text": "+#% to Chaos Resistance",
       "min": 31
      }
-    ],
-    "maxMods": 4
+    ]
    },
    "usage": {
     "keypassives": []
@@ -70506,8 +70196,7 @@
        "ilvl": [
         1,
         82
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Convoking Wand ilvl ≤82 with fractured minion damage",
       "fracturedFrom": "fr-convoking-minion"
@@ -70627,8 +70316,7 @@
          "text": "+#% to Chaos Damage over Time Multiplier",
          "min": 29
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Convoking Wand with fractured chaos DoT multi",
       "fracturedFrom": "fr-convoking-chaosdot"
@@ -70728,8 +70416,7 @@
          "text": "#% increased Projectile Speed",
          "min": 34
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Profane Wand with fractured T1 projectile speed (42-46%)",
       "fracturedFrom": "fr-profane-projspeed"
@@ -70869,8 +70556,7 @@
          "text": "+#% to Global Critical Strike Multiplier",
          "min": 30
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Kinetic Wand with fractured crit multi",
       "fracturedFrom": "fr-kinetic-critmulti"
@@ -70988,8 +70674,7 @@
          "text": "#% increased Spell Damage",
          "min": 85
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Wand with fractured spell damage",
       "fracturedFrom": "fr-wand-spelldmg"
@@ -71131,8 +70816,7 @@
          "text": "#% increased Spell Damage",
          "min": 85
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Fractured spell damage Titanium Spirit Shield",
       "fracturedFrom": "fr-tss-spelldmg"
@@ -71237,8 +70921,7 @@
        ],
        "ilvl": [
         84
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Fractured suppress boots ilvl 84+",
       "fracturedFrom": "fr-boots-suppress"
@@ -71336,8 +71019,7 @@
          "text": "+# to maximum Life",
          "min": 85
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Fractured life Amethyst Ring",
       "fracturedFrom": "fr-amethyst-life"
@@ -71433,8 +71115,7 @@
          "text": "+# to maximum Life",
          "min": 85
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Fractured life Bone Ring",
       "fracturedFrom": "fr-bone-life"
@@ -71544,8 +71225,7 @@
          "text": "+# to maximum Life",
          "min": 85
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Fractured life Vermillion Ring",
       "fracturedFrom": "fr-vermillion-life"
@@ -71641,8 +71321,7 @@
          "text": "+# to maximum Life",
          "min": 100
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Fractured life amulet",
       "fracturedFrom": "fr-amulet-life"
@@ -71740,8 +71419,7 @@
          "text": "+#% to Critical Strike Multiplier with Bows",
          "min": 30
         }
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Fractured crit multi quiver",
       "fracturedFrom": "fr-quiver-bowcrit"
@@ -71850,8 +71528,7 @@
        ],
        "ilvl": [
         84
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Fractured %ES Vaal Regalia ilvl 84+ (swap base for the meta)",
       "fracturedFrom": "fr-regalia-es"
@@ -71949,8 +71626,7 @@
        ],
        "ilvl": [
         83
-       ],
-       "maxMods": 4
+       ]
       },
       "note": "Fractured %phys two-hand axe ilvl 83+",
       "fracturedFrom": "fr-axe-phys"

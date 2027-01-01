@@ -164,7 +164,7 @@ export const fractured = [
   }),
   fracture({
     id: "fr-boots-abyss", name: "Two-Toned Boots – fractured Abyssal Socket", slot: "Boots",
-    base: "Two-Toned Boots", baseIlvl: [84, 86], category: "armour.boots", mod: "Has # Abyssal Sockets", min: 1, short: "the Abyssal Socket",
+    base: "Two-Toned Boots", baseIlvl: [84, 86], type: "Two-Toned Boots", mod: "Has # Abyssal Sockets", min: 1, short: "the Abyssal Socket",
     hollow: true, helper: "Hollow Fossil", fossilChance: "1/4.5", fossilFromGuide: true,
     summary: "Hollow Fossil guarantees an abyssal socket; fracture it. The guide's Hollow + Fractured Fossil gamble is 1/4.5.",
     usage: { keypassives: [] },

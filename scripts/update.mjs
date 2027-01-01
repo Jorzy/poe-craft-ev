@@ -233,6 +233,12 @@ async function tabletSpecs() {
   } catch (e) { log(`tablets.json: ${e.message}`); return []; }
 }
 
+// PoE 1: fractured abyssal sockets on any base of a slot – shows which base types are listed (seenBases), so the right ones
+// get rows of their own (1 Jan 2027, the owner: "more on fractures, especially abyssal socket"). Not shown on the page.
+const abyssClasses = () => [["helmet", "armour.helmet"], ["gloves", "armour.gloves"], ["boots", "armour.boots"], ["body", "armour.chest"]].map(([k, category]) => ({
+  id: `x-class-${k}-abyss`, scan: true, methods: [], sell: { category, mods: [{ kind: "fractured", text: "Has # Abyssal Sockets", min: 1 }] },
+}));
+
 function cheapestReliable(rows) {
   if (!rows.length) return null;
   const ok = rows.filter((r) => (r.listingCount || r.count || 0) >= 5);
@@ -813,7 +819,7 @@ export async function runGroupSearch(league, list, curMap, take) {
     if (!P2 || base.query.type || !/^weapon|^armour|^accessory/.test(base.query.filters?.type_filters?.filters?.category?.option || "")) delete r.types;
     return { ...r, sample: sampleOf(rows[i]), total: sawAll[i] ? rows[i].length : null, totalMin: sawAll[i] ? null : rows[i].length, grouped: true, cut: cuts[i],
       // base types of the cheapest listings: a class search takes every base, and a weak one is worth far less
-      ...(want[i].max != null ? { seenBases: rows[i].slice(0, 20).map((l) => l.item?.baseType || l.item?.typeLine || "?") } : {}),
+      ...(want[i].max != null || (!P2 && !base.query.type) ? { seenBases: rows[i].slice(0, 20).map((l) => l.item?.baseType || l.item?.typeLine || "?") } : {}),
       // what the cheapest ones really are and how many the check above threw out – to see from outside that it works
       ...(want[i].max != null ? { dropped, seenMods: rows[i].slice(0, 3).map(modLines), rejectedMods: rejected.map(modLines) } : {}) };
   });
@@ -988,7 +994,7 @@ async function main() {
   const entries = STATS ? {} : { ...prevEntries };
   const errors = [];
   const failed = new Set(); // craft|role whose search couldn't be built this run
-  for (const c of STATS ? [...crafts, ...(P2 ? await tabletSpecs() : [])] : []) {
+  for (const c of STATS ? [...crafts, ...(P2 ? await tabletSpecs() : abyssClasses())] : []) {
     const specs = [];
     if (c.sell) specs.push(["sell", c.sell]);
     if (c.mid) specs.push(["mid", c.mid]); // a decent result, between the good one and the floor (midChance)
@@ -1092,7 +1098,12 @@ async function main() {
     // first in the scan and are refreshed more often (the owner, 20 Dec 2026: "100% focus on the fracture data")
     // several prefixes with commas, e.g. "fr-,fs-" (PoE 1's fractured bases)
     const focusPrefixes = (process.env.FOCUS_CRAFTS || "").split(",").map((s) => s.trim()).filter(Boolean);
-    const boost = (e) => (focusPrefixes.length && e.uses.some((u) => focusPrefixes.some((p) => u.craft.startsWith(p))) ? 10 : 1);
+    const boost = (e) => (focusPrefixes.length && e.uses.some((u) => focusPrefixes.some((p) => u.craft.startsWith(p))) ? Number(process.env.FOCUS_BOOST || 10) : 1);
+    // FOCUS_HOURS: sell searches of crafts whose id holds this text are due after this many hours, and are searched on their own –
+    // in a group a dear mod is never among the cheapest listings, so it got no price ("-abyss=1": fractured abyssal sockets)
+    const focusHours = (process.env.FOCUS_HOURS || "").split(",").map((s) => s.split("=")).filter(([t, h]) => t && Number(h) > 0);
+    const focusH = (e) => Math.min(...focusHours.filter(([t]) => e.uses.some((u) => u.role === "sell" && u.craft.includes(t))).map(([, h]) => Number(h)), Infinity);
+    const focusDue = (e) => { const at = Math.max(Date.parse(e.updatedAt || 0) || 0, Date.parse(e.attemptedAt || 0) || 0); return (tNow - at) / 36e5 / focusH(e); };
     // % phys fractures without their base types yet are put early once (the owner is waiting for them, 25 Dec 2026);
     // at most every 2 h per search, so one that finds nothing can't take the scan over
     const noBases = (e) => e.scan && !e.seenBases && e.updatedAt && e.body?.query?.stats?.[0]?.filters?.[0]?.value?.max != null && e.uses.some((u) => /-pct-phys$/.test(u.craft)) && !(e.attemptedAt && tNow - Date.parse(e.attemptedAt) < 2 * 36e5);
@@ -1102,7 +1113,7 @@ async function main() {
     const unseen = (e) => e.scan && e.attemptedAt && (!e.updatedAt || e.attemptedAt > e.updatedAt);
     const hidden = (e) => unseen(e) && !e.updatedAt && !e.error && tNow - Date.parse(e.attemptedAt) > 6 * 36e5;
     const late = (e) => Math.max(starved(e) ? starvedDue(e) : 0, hidden(e) ? 5 : 0, noBases(e) ? 5 : 0, overdue(e, kind.get(e), tNow));
-    const due = new Map(Object.values(entries).map((e) => [e, boost(e) * late(e)]));
+    const due = new Map(Object.values(entries).map((e) => [e, focusDue(e) >= 1 ? 1e6 * Math.min(focusDue(e), 1e3) : Math.min(boost(e) * late(e), 1e5)])); // focus searches before everything else once due
     const byDue = ([, a], [, b]) => due.get(b) - due.get(a);
     const all = Object.entries(entries);
     const count = (scan, k) => all.filter(([, e]) => !!e.scan === scan && kind.get(e) === k).length;
@@ -1125,7 +1136,8 @@ async function main() {
     for (const [k, e] of all) {
       if (!e.scan) continue;
       let g = groupKey(e.body) ?? `single:${k}`;
-      if (unseen(e)) g += "|unseen";
+      if (focusH(e) < Infinity) g += `|${k}`;
+      else if (unseen(e)) g += "|unseen";
       while (groups.get(g)?.length >= GROUP_MAX_MODS) g += "+"; // the rest of a big group is its own search
       if (!groups.has(g)) groups.set(g, []);
       groups.get(g).push([k, e]);

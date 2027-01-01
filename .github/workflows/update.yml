@@ -59,6 +59,7 @@ jobs:
         env:
           GAMES: ${{ github.event.inputs.games || (github.event_name == 'push' && 'both') || vars.AUTO_GAMES || 'poe1' }}
           BUDGET_IN: ${{ github.event.inputs.trade_budget }}
+          SCAN_IN: ${{ github.event.inputs.scan_budget || '20' }}
           GAMES_IN: ${{ github.event.inputs.games }}
           EVENT: ${{ github.event_name }}
           # The game the owner is focusing on (Actions variable FOCUS: poe1, poe2, both or none). poe2 from 13 Dec 2026,
@@ -131,6 +132,11 @@ jobs:
           # …but a timed run waits out the 429's retry-after and goes on (WAIT_ON_429 below), so it gets ~12 searches
           # per retry window for its 25 minutes, with PoE 1 searching beside it
           if [ $p2 = true ] && [ -z "$BUDGET_IN" ] && [ "$EVENT" != push ]; then b2=50; fi
+          # PoE 1's timed runs: 75 searches, up to 50 of them fractures (1 Jan 2027, the owner: more PoE 1, above all fractures).
+          # With PoE 2's ~25 that fits in 25 minutes at GGG's pace.
+          sb1=$SCAN_IN
+          if [ $p1 = true ] && [ -z "$BUDGET_IN" ] && [ "$EVENT" != push ]; then b1=75; sb1=50; fi
+          echo "sb1=$sb1" >> "$GITHUB_OUTPUT"
           echo "Focus: $FOCUS. Games: $GAMES – PoE 1: $p1 ($b1 searches), PoE 2: $p2 ($b2 searches, $n2 crafts, $s2 trade searches)"
           echo "poe1=$p1" >> "$GITHUB_OUTPUT"; echo "poe2=$p2" >> "$GITHUB_OUTPUT"
           echo "b1=$b1" >> "$GITHUB_OUTPUT"; echo "b2=$b2" >> "$GITHUB_OUTPUT"; echo "sb2=$((b2 / 2))" >> "$GITHUB_OUTPUT"
@@ -148,7 +154,7 @@ jobs:
           LEAGUE2: ${{ vars.LEAGUE2 }}
           B1: ${{ steps.plan.outputs.b1 }}
           B2: ${{ steps.plan.outputs.b2 }}
-          SB1: ${{ github.event.inputs.scan_budget || '20' }}
+          SB1: ${{ steps.plan.outputs.sb1 }}
           SB2: ${{ steps.plan.outputs.sb2 }} # the scan (fractures, essences): up to half of PoE 2's searches
           DATA: ${{ steps.pages.outputs.base_url }}/data
           FILL_MAX_MINUTES: "25" # keep the 30-minute rhythm
@@ -167,7 +173,7 @@ jobs:
           # trade2 stops a runner after ~12 searches whatever the spacing: wait out its retry-after and go on (WAIT_ON_429)
           ( export GAME=poe2 LEAGUE="$LEAGUE2" TRADE_BUDGET="$B2" SCAN_BUDGET="$SB2" WAIT_ON_429=1; urls "$DATA/poe2"; one "$P2" 2>&1 | sed -u 's/^/[PoE 2] /' ) & j2=$!
           # FILL=0: the crafts go first; fill mode gave new fracture searches the whole run (they get their normal share instead)
-          ( export GAME=poe1 LEAGUE="$LEAGUE1" TRADE_BUDGET="$B1" SCAN_BUDGET="$SB1" FILL=0; urls "$DATA"; one "$P1" 2>&1 | sed -u 's/^/[PoE 1] /' ) & j1=$!
+          ( export GAME=poe1 LEAGUE="$LEAGUE1" TRADE_BUDGET="$B1" SCAN_BUDGET="$SB1" FILL=0 FOCUS_CRAFTS=fr-,fs- FOCUS_BOOST=3 FOCUS_HOURS=-abyss=1; urls "$DATA"; one "$P1" 2>&1 | sed -u 's/^/[PoE 1] /' ) & j1=$!
           ok=0; wait $j2 || ok=1; wait $j1 || ok=1; exit $ok
 
       - uses: actions/upload-pages-artifact@v5

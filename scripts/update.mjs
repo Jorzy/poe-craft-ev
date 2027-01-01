@@ -239,6 +239,37 @@ const abyssClasses = () => [["helmet", "armour.helmet"], ["gloves", "armour.glov
   id: `x-class-${k}-abyss`, scan: true, methods: [], sell: { category, mods: [{ kind: "fractured", text: "Has # Abyssal Sockets", min: 1 }] },
 }));
 
+// PoE 1: the highest quality to be had on each armour base to fracture, for at most 20, 50 and 100 chaos (the owner, 1 Jan 2027:
+// "the base with the highest quality before it starts to cost too much" – 23% on one base, 28% on another for the same 20c).
+// One search per price step, base and day, sorted by quality (100c alone would only show the 30% ones); all mods on a base share them. Stored in trade.json as "quality", outside the
+// entries: no sales, no history. Abyssal bases first, gloves before the rest (they sell best). The page builds the same search as a link (ninjaBaseUrl in site/app.js).
+const QUALITY_STEPS = [20, 50, 100], QUALITY_TOP = 30, QUALITY_HOURS = 22, QUALITY_PER_RUN = 6; // 30% is the highest a base drops with; bases per run
+const ARMOUR = new Set(["Body Armour", "Helmet", "Gloves", "Boots", "Shield"]);
+function qualityBases(crafts) {
+  const out = new Map();
+  for (const c of crafts) {
+    const b = c.group === "Fractured" && ARMOUR.has(c.category) && c.methods.find((m) => m.base?.ninjaBase)?.base.ninjaBase;
+    if (!b) continue;
+    const key = `${b.name}|${b.ilvl[0]}`, x = out.get(key) || { key, name: b.name, ilvl: b.ilvl[0], abyss: false, gloves: c.category === "Gloves" };
+    x.abyss ||= /abyss/.test(c.id);
+    out.set(key, x);
+  }
+  return [...out.values()];
+}
+export function qualityBody({ name, ilvl }, maxC) {
+  const body = buildQuery({ type: name, ilvl: [ilvl], quality: 21, priceMax: maxC, fractured: false, mirrored: false, noInfluence: true });
+  return { ...body, sort: { quality: "desc" } };
+}
+// "+28%" on a listing's Quality property → 28
+const itemQuality = (item) => Number((String((item?.properties || []).find((p) => /^Quality\b/.test(p.name || ""))?.values?.[0]?.[0] ?? "").match(/\d+/) || [0])[0]);
+async function searchQuality(league, b, maxC, curMap) {
+  const s = await tradeSearchRaw(league, qualityBody(b, maxC));
+  const list = s.result?.length ? await fetchIds(s.result.slice(0, 10), s.id, true) : [];
+  // [quality, chaos], in the order GGG gave them
+  const rows = list.map((l) => [itemQuality(l?.item), l?.listing?.price?.amount * curMap[l?.listing?.price?.currency]]).filter(([q, c]) => q > 0 && c > 0).map(([q, c]) => [q, round(c)]);
+  return { max: maxC, total: s.total ?? rows.length, rows };
+}
+
 function cheapestReliable(rows) {
   if (!rows.length) return null;
   const ok = rows.filter((r) => (r.listingCount || r.count || 0) >= 5);
@@ -992,6 +1023,7 @@ async function main() {
     tradeUp = false;
   }
   const entries = STATS ? {} : { ...prevEntries };
+  const quality = { steps: QUALITY_STEPS, bases: (prev?.league === league && String(prev.quality?.steps) === String(QUALITY_STEPS) && prev.quality.bases) || {} };
   const errors = [];
   const failed = new Set(); // craft|role whose search couldn't be built this run
   for (const c of STATS ? [...crafts, ...(P2 ? await tabletSpecs() : abyssClasses())] : []) {
@@ -1130,7 +1162,9 @@ async function main() {
     // round or two) prices the whole group – new scan searches simply make their group due.
     const neverQ = never.filter(([, e]) => !e.scan).slice(0, budget);
     const isNew = new Set(neverQ.map(([k]) => k));
-    const left = budget - neverQ.length;
+    const qAge = (b) => { const x = quality.bases[b.key]; return Math.min(x?.at ? (tNow - Date.parse(x.at)) / 36e5 : Infinity, x?.triedAt ? 20 + (tNow - Date.parse(x.triedAt)) / 36e5 : Infinity); }; // a failed one again after 2 h
+    const qualityQ = P2 || !STATS ? [] : qualityBases(crafts).filter((b) => qAge(b) >= QUALITY_HOURS).sort((a, b) => b.abyss - a.abyss || b.gloves - a.gloves || qAge(b) - qAge(a) || 0).slice(0, QUALITY_PER_RUN);
+    const left = Math.max(0, budget - neverQ.length - qualityQ.length * QUALITY_STEPS.length);
     const plan = fill ? left : Math.min(left, Math.round(perRun)); // the part of it GGG will let through
     const groups = new Map();
     for (const [k, e] of all) {
@@ -1255,6 +1289,27 @@ async function main() {
         }
       }
     };
+    for (const b of qualityQ) {
+      const steps = [];
+      let whole = true;
+      try {
+        for (const maxC of QUALITY_STEPS) {
+          if (!(await canSearch())) { whole = false; break; }
+          done++;
+          const x = await searchQuality(league, b, maxC, curMap);
+          steps.push(x);
+          log(`  quality ${b.name} up to ${maxC}c: ${x.total} listed, ${x.rows.slice(0, 5).map(([q, c]) => `${q}% ${c}c`).join(", ") || "none"}`);
+          if (x.rows.filter(([q]) => q >= QUALITY_TOP).length >= 5) break; // paying more gives nothing better
+        }
+        if (whole) quality.bases[b.key] = { at: new Date().toISOString(), steps };
+      } catch (err) {
+        log(`  quality ${b.name}: ${err.message}`);
+        const x = quality.bases[b.key] = { ...quality.bases[b.key] };
+        onError(x, err);
+        x.triedAt = x.attemptedAt;
+        delete x.attemptedAt;
+      }
+    }
     // New scan searches go first: when GGG's limit runs out mid-run the guide searches – refreshed every
     // run – lose least (13–14 Dec: the PoE 2 essence scan never ran because each run stopped earlier)
     // …but craft searches that never ran get the first 12: on 23 Dec 2026 new rows waited run after run behind a new scan.
@@ -1271,7 +1326,7 @@ async function main() {
 
   await writeFile(
     path.join(SITE_DATA, "trade.json"),
-    JSON.stringify({ league, updatedAt: now, statsSource: STATS_SOURCE, tradeError, health: health.summary, healthLog: health.log, specErrors: errors, entries }),
+    JSON.stringify({ league, updatedAt: now, statsSource: STATS_SOURCE, tradeError, health: health.summary, healthLog: health.log, specErrors: errors, ...(P2 ? {} : { quality }), entries }),
   );
   await writeHistory({ league, now, divine, prices, bases, entries, crafts, prev: prevHistory });
   log("Done");

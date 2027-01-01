@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T22:25:41.974Z",
+ "generatedAt": "2027-01-01T22:32:42.578Z",
  "recipes": {
   "Alt+Aug": [
    [
@@ -13366,7 +13366,7 @@
    ],
    "summary": "Fractured T1 Suppress (20–22) on Necrotic Armour. Used as the starting point for other crafts, so demand follows the meta.",
    "steps": [
-    "Buy Necrotic Armour (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Necrotic Armour (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until T1 Suppress (20–22) (1/150, from the guide), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -14427,7 +14427,7 @@
    ],
    "summary": "Fractured T1 Spell Damage (100–109) on Titanium Spirit Shield. Used as the starting point for other crafts, so demand follows the meta.",
    "steps": [
-    "Buy Titanium Spirit Shield (ilvl 83+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Titanium Spirit Shield (ilvl 83+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until T1 Spell Damage (100–109), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil + Aetheric Fossil on a fresh base.",
@@ -14604,7 +14604,7 @@
    ],
    "summary": "Fractured T1 Suppress (13–14) on Two-Toned Boots. Used as the starting point for other crafts, so demand follows the meta.",
    "steps": [
-    "Buy Two-Toned Boots (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Two-Toned Boots (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until T1 Suppress (13–14), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -14783,7 +14783,7 @@
    ],
    "summary": "Hollow Fossil guarantees an abyssal socket; fracture it. The guide's Hollow + Fractured Fossil gamble is 1/4.5.",
    "steps": [
-    "Buy Two-Toned Boots (ilvl 84+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Two-Toned Boots (ilvl 84+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -16003,7 +16003,7 @@
    ],
    "summary": "Fractured T1 %ES (101–110) on Vaal Regalia. Used as the starting point for other crafts, so demand follows the meta.",
    "steps": [
-    "Buy Vaal Regalia (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Vaal Regalia (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until T1 %ES (101–110), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil + Dense Fossil on a fresh base.",
@@ -16884,7 +16884,7 @@
    ],
    "summary": "Fractured T2+ Suppress (17+) on Necrotic Armour. Used as the starting point for other crafts, so demand follows the meta.",
    "steps": [
-    "Buy Necrotic Armour (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Necrotic Armour (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until T2+ Suppress (17+), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -17936,7 +17936,7 @@
    ],
    "summary": "Fractured T2+ Spell Damage (85+) on Titanium Spirit Shield. Used as the starting point for other crafts, so demand follows the meta.",
    "steps": [
-    "Buy Titanium Spirit Shield (ilvl 83+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Titanium Spirit Shield (ilvl 83+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until T2+ Spell Damage (85+), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil + Aetheric Fossil on a fresh base.",
@@ -18111,7 +18111,7 @@
    ],
    "summary": "Fractured T2+ Suppress (11+) on Two-Toned Boots. Used as the starting point for other crafts, so demand follows the meta.",
    "steps": [
-    "Buy Two-Toned Boots (ilvl 84+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Two-Toned Boots (ilvl 84+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until T2+ Suppress (11+), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -19328,7 +19328,7 @@
    ],
    "summary": "Fractured T2+ %ES (92+) on Vaal Regalia. Used as the starting point for other crafts, so demand follows the meta.",
    "steps": [
-    "Buy Vaal Regalia (ilvl 84+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Vaal Regalia (ilvl 84+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until T2+ %ES (92+), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil + Dense Fossil on a fresh base.",
@@ -19689,7 +19689,7 @@
    ],
    "summary": "Fractured Life (175–189) on Syndicate's Garb – the most-bought Evasion body armour base.",
    "steps": [
-    "Buy Syndicate's Garb (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Syndicate's Garb (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (175–189), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -19893,7 +19893,7 @@
    ],
    "summary": "Fractured %Evasion (101–110) on Syndicate's Garb – the most-bought Evasion body armour base.",
    "steps": [
-    "Buy Syndicate's Garb (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Syndicate's Garb (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Evasion (101–110), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -20097,7 +20097,7 @@
    ],
    "summary": "Fractured %Evasion + Stun Recovery (39–42) on Syndicate's Garb – the most-bought Evasion body armour base.",
    "steps": [
-    "Buy Syndicate's Garb (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Syndicate's Garb (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Evasion + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -20310,7 +20310,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Syndicate's Garb – the most-bought Evasion body armour base.",
    "steps": [
-    "Buy Syndicate's Garb (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Syndicate's Garb (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -20512,7 +20512,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Syndicate's Garb – the most-bought Evasion body armour base.",
    "steps": [
-    "Buy Syndicate's Garb (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Syndicate's Garb (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -20714,7 +20714,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Syndicate's Garb – the most-bought Evasion body armour base.",
    "steps": [
-    "Buy Syndicate's Garb (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Syndicate's Garb (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -20916,7 +20916,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Syndicate's Garb – the most-bought Evasion body armour base.",
    "steps": [
-    "Buy Syndicate's Garb (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Syndicate's Garb (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -21118,7 +21118,7 @@
    ],
    "summary": "Fractured Suppress (20–22) on Syndicate's Garb – the most-bought Evasion body armour base.",
    "steps": [
-    "Buy Syndicate's Garb (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Syndicate's Garb (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Suppress (20–22), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -21284,7 +21284,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Syndicate's Garb – the most-bought Evasion body armour base.",
    "steps": [
-    "Buy Syndicate's Garb (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Syndicate's Garb (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -21455,7 +21455,7 @@
    ],
    "summary": "Fractured Life (175–189) on Torturer Garb – the most-bought Evasion/ES body armour base.",
    "steps": [
-    "Buy Torturer Garb (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Torturer Garb (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (175–189), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -21659,7 +21659,7 @@
    ],
    "summary": "Fractured %Evasion/ES (101–110) on Torturer Garb – the most-bought Evasion/ES body armour base.",
    "steps": [
-    "Buy Torturer Garb (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Torturer Garb (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Evasion/ES (101–110), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -21863,7 +21863,7 @@
    ],
    "summary": "Fractured %Evasion/ES + Stun Recovery (39–42) on Torturer Garb – the most-bought Evasion/ES body armour base.",
    "steps": [
-    "Buy Torturer Garb (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Torturer Garb (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Evasion/ES + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -22076,7 +22076,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Torturer Garb – the most-bought Evasion/ES body armour base.",
    "steps": [
-    "Buy Torturer Garb (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Torturer Garb (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -22278,7 +22278,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Torturer Garb – the most-bought Evasion/ES body armour base.",
    "steps": [
-    "Buy Torturer Garb (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Torturer Garb (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -22480,7 +22480,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Torturer Garb – the most-bought Evasion/ES body armour base.",
    "steps": [
-    "Buy Torturer Garb (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Torturer Garb (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -22682,7 +22682,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Torturer Garb – the most-bought Evasion/ES body armour base.",
    "steps": [
-    "Buy Torturer Garb (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Torturer Garb (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -22884,7 +22884,7 @@
    ],
    "summary": "Fractured Suppress (20–22) on Torturer Garb – the most-bought Evasion/ES body armour base.",
    "steps": [
-    "Buy Torturer Garb (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Torturer Garb (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Suppress (20–22), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -23050,7 +23050,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Torturer Garb – the most-bought Evasion/ES body armour base.",
    "steps": [
-    "Buy Torturer Garb (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Torturer Garb (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -23221,7 +23221,7 @@
    ],
    "summary": "Fractured Life (175–189) on Twilight Regalia – the most-bought Energy Shield body armour base.",
    "steps": [
-    "Buy Twilight Regalia (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Twilight Regalia (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (175–189), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -23425,7 +23425,7 @@
    ],
    "summary": "Fractured %Energy Shield (101–110) on Twilight Regalia – the most-bought Energy Shield body armour base.",
    "steps": [
-    "Buy Twilight Regalia (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Twilight Regalia (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Energy Shield (101–110), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -23629,7 +23629,7 @@
    ],
    "summary": "Fractured %Energy Shield + Stun Recovery (39–42) on Twilight Regalia – the most-bought Energy Shield body armour base.",
    "steps": [
-    "Buy Twilight Regalia (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Twilight Regalia (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Energy Shield + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -23842,7 +23842,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Twilight Regalia – the most-bought Energy Shield body armour base.",
    "steps": [
-    "Buy Twilight Regalia (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Twilight Regalia (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -24044,7 +24044,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Twilight Regalia – the most-bought Energy Shield body armour base.",
    "steps": [
-    "Buy Twilight Regalia (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Twilight Regalia (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -24246,7 +24246,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Twilight Regalia – the most-bought Energy Shield body armour base.",
    "steps": [
-    "Buy Twilight Regalia (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Twilight Regalia (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -24448,7 +24448,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Twilight Regalia – the most-bought Energy Shield body armour base.",
    "steps": [
-    "Buy Twilight Regalia (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Twilight Regalia (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -24650,7 +24650,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Twilight Regalia – the most-bought Energy Shield body armour base.",
    "steps": [
-    "Buy Twilight Regalia (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Twilight Regalia (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -24821,7 +24821,7 @@
    ],
    "summary": "Fractured Life (175–189) on Royal Plate – the most-bought Armour body armour base.",
    "steps": [
-    "Buy Royal Plate (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Royal Plate (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (175–189), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -25025,7 +25025,7 @@
    ],
    "summary": "Fractured %Armour (101–110) on Royal Plate – the most-bought Armour body armour base.",
    "steps": [
-    "Buy Royal Plate (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Royal Plate (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour (101–110), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -25229,7 +25229,7 @@
    ],
    "summary": "Fractured %Armour + Stun Recovery (39–42) on Royal Plate – the most-bought Armour body armour base.",
    "steps": [
-    "Buy Royal Plate (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Royal Plate (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -25442,7 +25442,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Royal Plate – the most-bought Armour body armour base.",
    "steps": [
-    "Buy Royal Plate (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Royal Plate (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -25644,7 +25644,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Royal Plate – the most-bought Armour body armour base.",
    "steps": [
-    "Buy Royal Plate (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Royal Plate (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -25846,7 +25846,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Royal Plate – the most-bought Armour body armour base.",
    "steps": [
-    "Buy Royal Plate (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Royal Plate (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -26048,7 +26048,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Royal Plate – the most-bought Armour body armour base.",
    "steps": [
-    "Buy Royal Plate (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Royal Plate (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -26250,7 +26250,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Royal Plate – the most-bought Armour body armour base.",
    "steps": [
-    "Buy Royal Plate (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Royal Plate (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -26421,7 +26421,7 @@
    ],
    "summary": "Fractured Life (175–189) on Conquest Lamellar – the most-bought Armour/Evasion body armour base.",
    "steps": [
-    "Buy Conquest Lamellar (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Conquest Lamellar (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (175–189), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -26625,7 +26625,7 @@
    ],
    "summary": "Fractured %Armour/Evasion (101–110) on Conquest Lamellar – the most-bought Armour/Evasion body armour base.",
    "steps": [
-    "Buy Conquest Lamellar (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Conquest Lamellar (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour/Evasion (101–110), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -26829,7 +26829,7 @@
    ],
    "summary": "Fractured %Armour/Evasion + Stun Recovery (39–42) on Conquest Lamellar – the most-bought Armour/Evasion body armour base.",
    "steps": [
-    "Buy Conquest Lamellar (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Conquest Lamellar (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour/Evasion + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -27042,7 +27042,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Conquest Lamellar – the most-bought Armour/Evasion body armour base.",
    "steps": [
-    "Buy Conquest Lamellar (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Conquest Lamellar (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -27244,7 +27244,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Conquest Lamellar – the most-bought Armour/Evasion body armour base.",
    "steps": [
-    "Buy Conquest Lamellar (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Conquest Lamellar (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -27446,7 +27446,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Conquest Lamellar – the most-bought Armour/Evasion body armour base.",
    "steps": [
-    "Buy Conquest Lamellar (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Conquest Lamellar (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -27648,7 +27648,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Conquest Lamellar – the most-bought Armour/Evasion body armour base.",
    "steps": [
-    "Buy Conquest Lamellar (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Conquest Lamellar (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -27850,7 +27850,7 @@
    ],
    "summary": "Fractured Suppress (20–22) on Conquest Lamellar – the most-bought Armour/Evasion body armour base.",
    "steps": [
-    "Buy Conquest Lamellar (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Conquest Lamellar (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Suppress (20–22), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -28016,7 +28016,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Conquest Lamellar – the most-bought Armour/Evasion body armour base.",
    "steps": [
-    "Buy Conquest Lamellar (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Conquest Lamellar (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -28187,7 +28187,7 @@
    ],
    "summary": "Fractured Life (175–189) on Grand Ringmail – the most-bought Armour/ES body armour base.",
    "steps": [
-    "Buy Grand Ringmail (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Grand Ringmail (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (175–189), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -28391,7 +28391,7 @@
    ],
    "summary": "Fractured %Armour/ES (101–110) on Grand Ringmail – the most-bought Armour/ES body armour base.",
    "steps": [
-    "Buy Grand Ringmail (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Grand Ringmail (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour/ES (101–110), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -28595,7 +28595,7 @@
    ],
    "summary": "Fractured %Armour/ES + Stun Recovery (39–42) on Grand Ringmail – the most-bought Armour/ES body armour base.",
    "steps": [
-    "Buy Grand Ringmail (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Grand Ringmail (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour/ES + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -28808,7 +28808,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Grand Ringmail – the most-bought Armour/ES body armour base.",
    "steps": [
-    "Buy Grand Ringmail (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Grand Ringmail (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -29010,7 +29010,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Grand Ringmail – the most-bought Armour/ES body armour base.",
    "steps": [
-    "Buy Grand Ringmail (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Grand Ringmail (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -29212,7 +29212,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Grand Ringmail – the most-bought Armour/ES body armour base.",
    "steps": [
-    "Buy Grand Ringmail (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Grand Ringmail (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -29414,7 +29414,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Grand Ringmail – the most-bought Armour/ES body armour base.",
    "steps": [
-    "Buy Grand Ringmail (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Grand Ringmail (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -29616,7 +29616,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Grand Ringmail – the most-bought Armour/ES body armour base.",
    "steps": [
-    "Buy Grand Ringmail (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Grand Ringmail (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -29787,7 +29787,7 @@
    ],
    "summary": "Fractured Life (115–129) on Stealth Boots – the most-bought Evasion boots base.",
    "steps": [
-    "Buy Stealth Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Stealth Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (115–129), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -29991,7 +29991,7 @@
    ],
    "summary": "Fractured %Evasion (92–100) on Stealth Boots – the most-bought Evasion boots base.",
    "steps": [
-    "Buy Stealth Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Stealth Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Evasion (92–100), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -30195,7 +30195,7 @@
    ],
    "summary": "Fractured %Evasion + Stun Recovery (39–42) on Stealth Boots – the most-bought Evasion boots base.",
    "steps": [
-    "Buy Stealth Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Stealth Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Evasion + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -30408,7 +30408,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Stealth Boots – the most-bought Evasion boots base.",
    "steps": [
-    "Buy Stealth Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Stealth Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -30610,7 +30610,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Stealth Boots – the most-bought Evasion boots base.",
    "steps": [
-    "Buy Stealth Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Stealth Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -30812,7 +30812,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Stealth Boots – the most-bought Evasion boots base.",
    "steps": [
-    "Buy Stealth Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Stealth Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -31014,7 +31014,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Stealth Boots – the most-bought Evasion boots base.",
    "steps": [
-    "Buy Stealth Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Stealth Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -31216,7 +31216,7 @@
    ],
    "summary": "Fractured Suppress (13–14) on Stealth Boots – the most-bought Evasion boots base.",
    "steps": [
-    "Buy Stealth Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Stealth Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Suppress (13–14), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -31382,7 +31382,7 @@
    ],
    "summary": "Fractured Movement Speed (35–35) on Stealth Boots – the most-bought Evasion boots base.",
    "steps": [
-    "Buy Stealth Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Stealth Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Movement Speed (35–35), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -31548,7 +31548,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Stealth Boots – the most-bought Evasion boots base.",
    "steps": [
-    "Buy Stealth Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Stealth Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -31719,7 +31719,7 @@
    ],
    "summary": "Fractured Life (115–129) on Phantom Boots – the most-bought Evasion/ES boots base.",
    "steps": [
-    "Buy Phantom Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Phantom Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (115–129), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -31923,7 +31923,7 @@
    ],
    "summary": "Fractured %Evasion/ES (92–100) on Phantom Boots – the most-bought Evasion/ES boots base.",
    "steps": [
-    "Buy Phantom Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Phantom Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Evasion/ES (92–100), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -32127,7 +32127,7 @@
    ],
    "summary": "Fractured %Evasion/ES + Stun Recovery (39–42) on Phantom Boots – the most-bought Evasion/ES boots base.",
    "steps": [
-    "Buy Phantom Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Phantom Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Evasion/ES + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -32340,7 +32340,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Phantom Boots – the most-bought Evasion/ES boots base.",
    "steps": [
-    "Buy Phantom Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Phantom Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -32542,7 +32542,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Phantom Boots – the most-bought Evasion/ES boots base.",
    "steps": [
-    "Buy Phantom Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Phantom Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -32744,7 +32744,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Phantom Boots – the most-bought Evasion/ES boots base.",
    "steps": [
-    "Buy Phantom Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Phantom Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -32946,7 +32946,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Phantom Boots – the most-bought Evasion/ES boots base.",
    "steps": [
-    "Buy Phantom Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Phantom Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -33148,7 +33148,7 @@
    ],
    "summary": "Fractured Suppress (13–14) on Phantom Boots – the most-bought Evasion/ES boots base.",
    "steps": [
-    "Buy Phantom Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Phantom Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Suppress (13–14), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -33314,7 +33314,7 @@
    ],
    "summary": "Fractured Movement Speed (35–35) on Phantom Boots – the most-bought Evasion/ES boots base.",
    "steps": [
-    "Buy Phantom Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Phantom Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Movement Speed (35–35), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -33480,7 +33480,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Phantom Boots – the most-bought Evasion/ES boots base.",
    "steps": [
-    "Buy Phantom Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Phantom Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -33651,7 +33651,7 @@
    ],
    "summary": "Fractured Life (115–129) on Warlock Boots – the most-bought Energy Shield boots base.",
    "steps": [
-    "Buy Warlock Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Warlock Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (115–129), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -33855,7 +33855,7 @@
    ],
    "summary": "Fractured %Energy Shield (92–100) on Warlock Boots – the most-bought Energy Shield boots base.",
    "steps": [
-    "Buy Warlock Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Warlock Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Energy Shield (92–100), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -34059,7 +34059,7 @@
    ],
    "summary": "Fractured %Energy Shield + Stun Recovery (39–42) on Warlock Boots – the most-bought Energy Shield boots base.",
    "steps": [
-    "Buy Warlock Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Warlock Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Energy Shield + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -34272,7 +34272,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Warlock Boots – the most-bought Energy Shield boots base.",
    "steps": [
-    "Buy Warlock Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Warlock Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -34474,7 +34474,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Warlock Boots – the most-bought Energy Shield boots base.",
    "steps": [
-    "Buy Warlock Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Warlock Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -34676,7 +34676,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Warlock Boots – the most-bought Energy Shield boots base.",
    "steps": [
-    "Buy Warlock Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Warlock Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -34878,7 +34878,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Warlock Boots – the most-bought Energy Shield boots base.",
    "steps": [
-    "Buy Warlock Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Warlock Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -35080,7 +35080,7 @@
    ],
    "summary": "Fractured Movement Speed (35–35) on Warlock Boots – the most-bought Energy Shield boots base.",
    "steps": [
-    "Buy Warlock Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Warlock Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Movement Speed (35–35), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -35246,7 +35246,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Warlock Boots – the most-bought Energy Shield boots base.",
    "steps": [
-    "Buy Warlock Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Warlock Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -35417,7 +35417,7 @@
    ],
    "summary": "Fractured Life (115–129) on Leviathan Greaves – the most-bought Armour boots base.",
    "steps": [
-    "Buy Leviathan Greaves (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Leviathan Greaves (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (115–129), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -35621,7 +35621,7 @@
    ],
    "summary": "Fractured %Armour (92–100) on Leviathan Greaves – the most-bought Armour boots base.",
    "steps": [
-    "Buy Leviathan Greaves (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Leviathan Greaves (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour (92–100), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -35825,7 +35825,7 @@
    ],
    "summary": "Fractured %Armour + Stun Recovery (39–42) on Leviathan Greaves – the most-bought Armour boots base.",
    "steps": [
-    "Buy Leviathan Greaves (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Leviathan Greaves (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -36038,7 +36038,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Leviathan Greaves – the most-bought Armour boots base.",
    "steps": [
-    "Buy Leviathan Greaves (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Leviathan Greaves (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -36240,7 +36240,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Leviathan Greaves – the most-bought Armour boots base.",
    "steps": [
-    "Buy Leviathan Greaves (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Leviathan Greaves (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -36442,7 +36442,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Leviathan Greaves – the most-bought Armour boots base.",
    "steps": [
-    "Buy Leviathan Greaves (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Leviathan Greaves (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -36644,7 +36644,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Leviathan Greaves – the most-bought Armour boots base.",
    "steps": [
-    "Buy Leviathan Greaves (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Leviathan Greaves (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -36846,7 +36846,7 @@
    ],
    "summary": "Fractured Movement Speed (35–35) on Leviathan Greaves – the most-bought Armour boots base.",
    "steps": [
-    "Buy Leviathan Greaves (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Leviathan Greaves (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Movement Speed (35–35), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -37012,7 +37012,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Leviathan Greaves – the most-bought Armour boots base.",
    "steps": [
-    "Buy Leviathan Greaves (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Leviathan Greaves (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -37183,7 +37183,7 @@
    ],
    "summary": "Fractured Life (115–129) on Wyvernscale Boots – the most-bought Armour/Evasion boots base.",
    "steps": [
-    "Buy Wyvernscale Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Wyvernscale Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (115–129), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -37387,7 +37387,7 @@
    ],
    "summary": "Fractured %Armour/Evasion (92–100) on Wyvernscale Boots – the most-bought Armour/Evasion boots base.",
    "steps": [
-    "Buy Wyvernscale Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Wyvernscale Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour/Evasion (92–100), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -37591,7 +37591,7 @@
    ],
    "summary": "Fractured %Armour/Evasion + Stun Recovery (39–42) on Wyvernscale Boots – the most-bought Armour/Evasion boots base.",
    "steps": [
-    "Buy Wyvernscale Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Wyvernscale Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour/Evasion + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -37804,7 +37804,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Wyvernscale Boots – the most-bought Armour/Evasion boots base.",
    "steps": [
-    "Buy Wyvernscale Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Wyvernscale Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -38006,7 +38006,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Wyvernscale Boots – the most-bought Armour/Evasion boots base.",
    "steps": [
-    "Buy Wyvernscale Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Wyvernscale Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -38208,7 +38208,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Wyvernscale Boots – the most-bought Armour/Evasion boots base.",
    "steps": [
-    "Buy Wyvernscale Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Wyvernscale Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -38410,7 +38410,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Wyvernscale Boots – the most-bought Armour/Evasion boots base.",
    "steps": [
-    "Buy Wyvernscale Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Wyvernscale Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -38612,7 +38612,7 @@
    ],
    "summary": "Fractured Suppress (13–14) on Wyvernscale Boots – the most-bought Armour/Evasion boots base.",
    "steps": [
-    "Buy Wyvernscale Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Wyvernscale Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Suppress (13–14), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -38778,7 +38778,7 @@
    ],
    "summary": "Fractured Movement Speed (35–35) on Wyvernscale Boots – the most-bought Armour/Evasion boots base.",
    "steps": [
-    "Buy Wyvernscale Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Wyvernscale Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Movement Speed (35–35), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -38944,7 +38944,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Wyvernscale Boots – the most-bought Armour/Evasion boots base.",
    "steps": [
-    "Buy Wyvernscale Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Wyvernscale Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -39115,7 +39115,7 @@
    ],
    "summary": "Fractured Life (115–129) on Paladin Boots – the most-bought Armour/ES boots base.",
    "steps": [
-    "Buy Paladin Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Paladin Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (115–129), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -39319,7 +39319,7 @@
    ],
    "summary": "Fractured %Armour/ES (92–100) on Paladin Boots – the most-bought Armour/ES boots base.",
    "steps": [
-    "Buy Paladin Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Paladin Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour/ES (92–100), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -39523,7 +39523,7 @@
    ],
    "summary": "Fractured %Armour/ES + Stun Recovery (39–42) on Paladin Boots – the most-bought Armour/ES boots base.",
    "steps": [
-    "Buy Paladin Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Paladin Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour/ES + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -39736,7 +39736,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Paladin Boots – the most-bought Armour/ES boots base.",
    "steps": [
-    "Buy Paladin Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Paladin Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -39938,7 +39938,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Paladin Boots – the most-bought Armour/ES boots base.",
    "steps": [
-    "Buy Paladin Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Paladin Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -40140,7 +40140,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Paladin Boots – the most-bought Armour/ES boots base.",
    "steps": [
-    "Buy Paladin Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Paladin Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -40342,7 +40342,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Paladin Boots – the most-bought Armour/ES boots base.",
    "steps": [
-    "Buy Paladin Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Paladin Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -40544,7 +40544,7 @@
    ],
    "summary": "Fractured Movement Speed (35–35) on Paladin Boots – the most-bought Armour/ES boots base.",
    "steps": [
-    "Buy Paladin Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Paladin Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Movement Speed (35–35), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -40710,7 +40710,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Paladin Boots – the most-bought Armour/ES boots base.",
    "steps": [
-    "Buy Paladin Boots (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Paladin Boots (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -40881,7 +40881,7 @@
    ],
    "summary": "Fractured Life (115–129) on Stealth Gloves – the most-bought Evasion gloves base.",
    "steps": [
-    "Buy Stealth Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Stealth Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (115–129), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -41085,7 +41085,7 @@
    ],
    "summary": "Fractured %Evasion (92–100) on Stealth Gloves – the most-bought Evasion gloves base.",
    "steps": [
-    "Buy Stealth Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Stealth Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Evasion (92–100), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -41289,7 +41289,7 @@
    ],
    "summary": "Fractured %Evasion + Stun Recovery (39–42) on Stealth Gloves – the most-bought Evasion gloves base.",
    "steps": [
-    "Buy Stealth Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Stealth Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Evasion + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -41502,7 +41502,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Stealth Gloves – the most-bought Evasion gloves base.",
    "steps": [
-    "Buy Stealth Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Stealth Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -41704,7 +41704,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Stealth Gloves – the most-bought Evasion gloves base.",
    "steps": [
-    "Buy Stealth Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Stealth Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -41906,7 +41906,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Stealth Gloves – the most-bought Evasion gloves base.",
    "steps": [
-    "Buy Stealth Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Stealth Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -42108,7 +42108,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Stealth Gloves – the most-bought Evasion gloves base.",
    "steps": [
-    "Buy Stealth Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Stealth Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -42310,7 +42310,7 @@
    ],
    "summary": "Fractured Suppress (13–14) on Stealth Gloves – the most-bought Evasion gloves base.",
    "steps": [
-    "Buy Stealth Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Stealth Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Suppress (13–14), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -42476,7 +42476,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Stealth Gloves – the most-bought Evasion gloves base.",
    "steps": [
-    "Buy Stealth Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Stealth Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -42647,7 +42647,7 @@
    ],
    "summary": "Fractured Life (115–129) on Phantom Mitts – the most-bought Evasion/ES gloves base.",
    "steps": [
-    "Buy Phantom Mitts (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Phantom Mitts (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (115–129), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -42851,7 +42851,7 @@
    ],
    "summary": "Fractured %Evasion/ES (92–100) on Phantom Mitts – the most-bought Evasion/ES gloves base.",
    "steps": [
-    "Buy Phantom Mitts (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Phantom Mitts (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Evasion/ES (92–100), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -43055,7 +43055,7 @@
    ],
    "summary": "Fractured %Evasion/ES + Stun Recovery (39–42) on Phantom Mitts – the most-bought Evasion/ES gloves base.",
    "steps": [
-    "Buy Phantom Mitts (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Phantom Mitts (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Evasion/ES + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -43268,7 +43268,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Phantom Mitts – the most-bought Evasion/ES gloves base.",
    "steps": [
-    "Buy Phantom Mitts (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Phantom Mitts (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -43470,7 +43470,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Phantom Mitts – the most-bought Evasion/ES gloves base.",
    "steps": [
-    "Buy Phantom Mitts (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Phantom Mitts (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -43672,7 +43672,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Phantom Mitts – the most-bought Evasion/ES gloves base.",
    "steps": [
-    "Buy Phantom Mitts (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Phantom Mitts (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -43874,7 +43874,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Phantom Mitts – the most-bought Evasion/ES gloves base.",
    "steps": [
-    "Buy Phantom Mitts (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Phantom Mitts (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -44076,7 +44076,7 @@
    ],
    "summary": "Fractured Suppress (13–14) on Phantom Mitts – the most-bought Evasion/ES gloves base.",
    "steps": [
-    "Buy Phantom Mitts (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Phantom Mitts (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Suppress (13–14), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -44242,7 +44242,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Phantom Mitts – the most-bought Evasion/ES gloves base.",
    "steps": [
-    "Buy Phantom Mitts (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Phantom Mitts (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -44413,7 +44413,7 @@
    ],
    "summary": "Fractured Life (115–129) on Warlock Gloves – the most-bought Energy Shield gloves base.",
    "steps": [
-    "Buy Warlock Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Warlock Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (115–129), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -44617,7 +44617,7 @@
    ],
    "summary": "Fractured %Energy Shield (92–100) on Warlock Gloves – the most-bought Energy Shield gloves base.",
    "steps": [
-    "Buy Warlock Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Warlock Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Energy Shield (92–100), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -44821,7 +44821,7 @@
    ],
    "summary": "Fractured %Energy Shield + Stun Recovery (39–42) on Warlock Gloves – the most-bought Energy Shield gloves base.",
    "steps": [
-    "Buy Warlock Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Warlock Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Energy Shield + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -45034,7 +45034,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Warlock Gloves – the most-bought Energy Shield gloves base.",
    "steps": [
-    "Buy Warlock Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Warlock Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -45236,7 +45236,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Warlock Gloves – the most-bought Energy Shield gloves base.",
    "steps": [
-    "Buy Warlock Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Warlock Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -45438,7 +45438,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Warlock Gloves – the most-bought Energy Shield gloves base.",
    "steps": [
-    "Buy Warlock Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Warlock Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -45640,7 +45640,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Warlock Gloves – the most-bought Energy Shield gloves base.",
    "steps": [
-    "Buy Warlock Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Warlock Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -45842,7 +45842,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Warlock Gloves – the most-bought Energy Shield gloves base.",
    "steps": [
-    "Buy Warlock Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Warlock Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -46013,7 +46013,7 @@
    ],
    "summary": "Fractured Life (115–129) on Leviathan Gauntlets – the most-bought Armour gloves base.",
    "steps": [
-    "Buy Leviathan Gauntlets (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Leviathan Gauntlets (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (115–129), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -46217,7 +46217,7 @@
    ],
    "summary": "Fractured %Armour (92–100) on Leviathan Gauntlets – the most-bought Armour gloves base.",
    "steps": [
-    "Buy Leviathan Gauntlets (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Leviathan Gauntlets (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour (92–100), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -46421,7 +46421,7 @@
    ],
    "summary": "Fractured %Armour + Stun Recovery (39–42) on Leviathan Gauntlets – the most-bought Armour gloves base.",
    "steps": [
-    "Buy Leviathan Gauntlets (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Leviathan Gauntlets (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -46634,7 +46634,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Leviathan Gauntlets – the most-bought Armour gloves base.",
    "steps": [
-    "Buy Leviathan Gauntlets (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Leviathan Gauntlets (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -46836,7 +46836,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Leviathan Gauntlets – the most-bought Armour gloves base.",
    "steps": [
-    "Buy Leviathan Gauntlets (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Leviathan Gauntlets (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -47038,7 +47038,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Leviathan Gauntlets – the most-bought Armour gloves base.",
    "steps": [
-    "Buy Leviathan Gauntlets (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Leviathan Gauntlets (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -47240,7 +47240,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Leviathan Gauntlets – the most-bought Armour gloves base.",
    "steps": [
-    "Buy Leviathan Gauntlets (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Leviathan Gauntlets (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -47442,7 +47442,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Leviathan Gauntlets – the most-bought Armour gloves base.",
    "steps": [
-    "Buy Leviathan Gauntlets (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Leviathan Gauntlets (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -47613,7 +47613,7 @@
    ],
    "summary": "Fractured Life (115–129) on Wyvernscale Gauntlets – the most-bought Armour/Evasion gloves base.",
    "steps": [
-    "Buy Wyvernscale Gauntlets (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Wyvernscale Gauntlets (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (115–129), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -47817,7 +47817,7 @@
    ],
    "summary": "Fractured %Armour/Evasion (92–100) on Wyvernscale Gauntlets – the most-bought Armour/Evasion gloves base.",
    "steps": [
-    "Buy Wyvernscale Gauntlets (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Wyvernscale Gauntlets (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour/Evasion (92–100), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -48021,7 +48021,7 @@
    ],
    "summary": "Fractured %Armour/Evasion + Stun Recovery (39–42) on Wyvernscale Gauntlets – the most-bought Armour/Evasion gloves base.",
    "steps": [
-    "Buy Wyvernscale Gauntlets (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Wyvernscale Gauntlets (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour/Evasion + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -48234,7 +48234,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Wyvernscale Gauntlets – the most-bought Armour/Evasion gloves base.",
    "steps": [
-    "Buy Wyvernscale Gauntlets (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Wyvernscale Gauntlets (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -48436,7 +48436,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Wyvernscale Gauntlets – the most-bought Armour/Evasion gloves base.",
    "steps": [
-    "Buy Wyvernscale Gauntlets (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Wyvernscale Gauntlets (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -48638,7 +48638,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Wyvernscale Gauntlets – the most-bought Armour/Evasion gloves base.",
    "steps": [
-    "Buy Wyvernscale Gauntlets (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Wyvernscale Gauntlets (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -48840,7 +48840,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Wyvernscale Gauntlets – the most-bought Armour/Evasion gloves base.",
    "steps": [
-    "Buy Wyvernscale Gauntlets (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Wyvernscale Gauntlets (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -49042,7 +49042,7 @@
    ],
    "summary": "Fractured Suppress (13–14) on Wyvernscale Gauntlets – the most-bought Armour/Evasion gloves base.",
    "steps": [
-    "Buy Wyvernscale Gauntlets (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Wyvernscale Gauntlets (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Suppress (13–14), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -49208,7 +49208,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Wyvernscale Gauntlets – the most-bought Armour/Evasion gloves base.",
    "steps": [
-    "Buy Wyvernscale Gauntlets (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Wyvernscale Gauntlets (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -49379,7 +49379,7 @@
    ],
    "summary": "Fractured Life (115–129) on Paladin Gloves – the most-bought Armour/ES gloves base.",
    "steps": [
-    "Buy Paladin Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Paladin Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (115–129), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -49583,7 +49583,7 @@
    ],
    "summary": "Fractured %Armour/ES (92–100) on Paladin Gloves – the most-bought Armour/ES gloves base.",
    "steps": [
-    "Buy Paladin Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Paladin Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour/ES (92–100), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -49787,7 +49787,7 @@
    ],
    "summary": "Fractured %Armour/ES + Stun Recovery (39–42) on Paladin Gloves – the most-bought Armour/ES gloves base.",
    "steps": [
-    "Buy Paladin Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Paladin Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour/ES + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -50000,7 +50000,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Paladin Gloves – the most-bought Armour/ES gloves base.",
    "steps": [
-    "Buy Paladin Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Paladin Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -50202,7 +50202,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Paladin Gloves – the most-bought Armour/ES gloves base.",
    "steps": [
-    "Buy Paladin Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Paladin Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -50404,7 +50404,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Paladin Gloves – the most-bought Armour/ES gloves base.",
    "steps": [
-    "Buy Paladin Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Paladin Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -50606,7 +50606,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Paladin Gloves – the most-bought Armour/ES gloves base.",
    "steps": [
-    "Buy Paladin Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Paladin Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -50808,7 +50808,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Paladin Gloves – the most-bought Armour/ES gloves base.",
    "steps": [
-    "Buy Paladin Gloves (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Paladin Gloves (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -50979,7 +50979,7 @@
    ],
    "summary": "Fractured Life (130–144) on Sinner Tricorne – the most-bought Evasion helmet base.",
    "steps": [
-    "Buy Sinner Tricorne (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Sinner Tricorne (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (130–144), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -51183,7 +51183,7 @@
    ],
    "summary": "Fractured %Evasion (92–100) on Sinner Tricorne – the most-bought Evasion helmet base.",
    "steps": [
-    "Buy Sinner Tricorne (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Sinner Tricorne (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Evasion (92–100), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -51387,7 +51387,7 @@
    ],
    "summary": "Fractured %Evasion + Stun Recovery (39–42) on Sinner Tricorne – the most-bought Evasion helmet base.",
    "steps": [
-    "Buy Sinner Tricorne (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Sinner Tricorne (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Evasion + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -51600,7 +51600,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Sinner Tricorne – the most-bought Evasion helmet base.",
    "steps": [
-    "Buy Sinner Tricorne (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Sinner Tricorne (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -51802,7 +51802,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Sinner Tricorne – the most-bought Evasion helmet base.",
    "steps": [
-    "Buy Sinner Tricorne (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Sinner Tricorne (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -52004,7 +52004,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Sinner Tricorne – the most-bought Evasion helmet base.",
    "steps": [
-    "Buy Sinner Tricorne (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Sinner Tricorne (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -52206,7 +52206,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Sinner Tricorne – the most-bought Evasion helmet base.",
    "steps": [
-    "Buy Sinner Tricorne (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Sinner Tricorne (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -52408,7 +52408,7 @@
    ],
    "summary": "Fractured Suppress (13–14) on Sinner Tricorne – the most-bought Evasion helmet base.",
    "steps": [
-    "Buy Sinner Tricorne (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Sinner Tricorne (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Suppress (13–14), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -52574,7 +52574,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Sinner Tricorne – the most-bought Evasion helmet base.",
    "steps": [
-    "Buy Sinner Tricorne (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Sinner Tricorne (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -52745,7 +52745,7 @@
    ],
    "summary": "Fractured Life (130–144) on Torturer's Mask – the most-bought Evasion/ES helmet base.",
    "steps": [
-    "Buy Torturer's Mask (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Torturer's Mask (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (130–144), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -52949,7 +52949,7 @@
    ],
    "summary": "Fractured %Evasion/ES (92–100) on Torturer's Mask – the most-bought Evasion/ES helmet base.",
    "steps": [
-    "Buy Torturer's Mask (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Torturer's Mask (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Evasion/ES (92–100), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -53153,7 +53153,7 @@
    ],
    "summary": "Fractured %Evasion/ES + Stun Recovery (39–42) on Torturer's Mask – the most-bought Evasion/ES helmet base.",
    "steps": [
-    "Buy Torturer's Mask (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Torturer's Mask (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Evasion/ES + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -53366,7 +53366,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Torturer's Mask – the most-bought Evasion/ES helmet base.",
    "steps": [
-    "Buy Torturer's Mask (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Torturer's Mask (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -53568,7 +53568,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Torturer's Mask – the most-bought Evasion/ES helmet base.",
    "steps": [
-    "Buy Torturer's Mask (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Torturer's Mask (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -53770,7 +53770,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Torturer's Mask – the most-bought Evasion/ES helmet base.",
    "steps": [
-    "Buy Torturer's Mask (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Torturer's Mask (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -53972,7 +53972,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Torturer's Mask – the most-bought Evasion/ES helmet base.",
    "steps": [
-    "Buy Torturer's Mask (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Torturer's Mask (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -54174,7 +54174,7 @@
    ],
    "summary": "Fractured Suppress (13–14) on Torturer's Mask – the most-bought Evasion/ES helmet base.",
    "steps": [
-    "Buy Torturer's Mask (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Torturer's Mask (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Suppress (13–14), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -54340,7 +54340,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Torturer's Mask – the most-bought Evasion/ES helmet base.",
    "steps": [
-    "Buy Torturer's Mask (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Torturer's Mask (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -54511,7 +54511,7 @@
    ],
    "summary": "Fractured Life (130–144) on Lich's Circlet – the most-bought Energy Shield helmet base.",
    "steps": [
-    "Buy Lich's Circlet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Lich's Circlet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (130–144), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -54715,7 +54715,7 @@
    ],
    "summary": "Fractured %Energy Shield (92–100) on Lich's Circlet – the most-bought Energy Shield helmet base.",
    "steps": [
-    "Buy Lich's Circlet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Lich's Circlet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Energy Shield (92–100), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -54919,7 +54919,7 @@
    ],
    "summary": "Fractured %Energy Shield + Stun Recovery (39–42) on Lich's Circlet – the most-bought Energy Shield helmet base.",
    "steps": [
-    "Buy Lich's Circlet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Lich's Circlet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Energy Shield + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -55132,7 +55132,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Lich's Circlet – the most-bought Energy Shield helmet base.",
    "steps": [
-    "Buy Lich's Circlet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Lich's Circlet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -55334,7 +55334,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Lich's Circlet – the most-bought Energy Shield helmet base.",
    "steps": [
-    "Buy Lich's Circlet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Lich's Circlet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -55536,7 +55536,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Lich's Circlet – the most-bought Energy Shield helmet base.",
    "steps": [
-    "Buy Lich's Circlet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Lich's Circlet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -55738,7 +55738,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Lich's Circlet – the most-bought Energy Shield helmet base.",
    "steps": [
-    "Buy Lich's Circlet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Lich's Circlet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -55940,7 +55940,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Lich's Circlet – the most-bought Energy Shield helmet base.",
    "steps": [
-    "Buy Lich's Circlet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Lich's Circlet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -56111,7 +56111,7 @@
    ],
    "summary": "Fractured Life (130–144) on Conqueror's Helmet – the most-bought Armour helmet base.",
    "steps": [
-    "Buy Conqueror's Helmet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Conqueror's Helmet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (130–144), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -56315,7 +56315,7 @@
    ],
    "summary": "Fractured %Armour (92–100) on Conqueror's Helmet – the most-bought Armour helmet base.",
    "steps": [
-    "Buy Conqueror's Helmet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Conqueror's Helmet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour (92–100), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -56519,7 +56519,7 @@
    ],
    "summary": "Fractured %Armour + Stun Recovery (39–42) on Conqueror's Helmet – the most-bought Armour helmet base.",
    "steps": [
-    "Buy Conqueror's Helmet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Conqueror's Helmet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -56732,7 +56732,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Conqueror's Helmet – the most-bought Armour helmet base.",
    "steps": [
-    "Buy Conqueror's Helmet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Conqueror's Helmet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -56934,7 +56934,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Conqueror's Helmet – the most-bought Armour helmet base.",
    "steps": [
-    "Buy Conqueror's Helmet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Conqueror's Helmet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -57136,7 +57136,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Conqueror's Helmet – the most-bought Armour helmet base.",
    "steps": [
-    "Buy Conqueror's Helmet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Conqueror's Helmet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -57338,7 +57338,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Conqueror's Helmet – the most-bought Armour helmet base.",
    "steps": [
-    "Buy Conqueror's Helmet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Conqueror's Helmet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -57540,7 +57540,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Conqueror's Helmet – the most-bought Armour helmet base.",
    "steps": [
-    "Buy Conqueror's Helmet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Conqueror's Helmet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -57711,7 +57711,7 @@
    ],
    "summary": "Fractured Life (130–144) on Nightmare Bascinet – the most-bought Armour/Evasion helmet base.",
    "steps": [
-    "Buy Nightmare Bascinet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Nightmare Bascinet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (130–144), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -57915,7 +57915,7 @@
    ],
    "summary": "Fractured %Armour/Evasion (92–100) on Nightmare Bascinet – the most-bought Armour/Evasion helmet base.",
    "steps": [
-    "Buy Nightmare Bascinet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Nightmare Bascinet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour/Evasion (92–100), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -58119,7 +58119,7 @@
    ],
    "summary": "Fractured %Armour/Evasion + Stun Recovery (39–42) on Nightmare Bascinet – the most-bought Armour/Evasion helmet base.",
    "steps": [
-    "Buy Nightmare Bascinet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Nightmare Bascinet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour/Evasion + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -58332,7 +58332,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Nightmare Bascinet – the most-bought Armour/Evasion helmet base.",
    "steps": [
-    "Buy Nightmare Bascinet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Nightmare Bascinet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -58534,7 +58534,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Nightmare Bascinet – the most-bought Armour/Evasion helmet base.",
    "steps": [
-    "Buy Nightmare Bascinet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Nightmare Bascinet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -58736,7 +58736,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Nightmare Bascinet – the most-bought Armour/Evasion helmet base.",
    "steps": [
-    "Buy Nightmare Bascinet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Nightmare Bascinet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -58938,7 +58938,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Nightmare Bascinet – the most-bought Armour/Evasion helmet base.",
    "steps": [
-    "Buy Nightmare Bascinet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Nightmare Bascinet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -59140,7 +59140,7 @@
    ],
    "summary": "Fractured Suppress (13–14) on Nightmare Bascinet – the most-bought Armour/Evasion helmet base.",
    "steps": [
-    "Buy Nightmare Bascinet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Nightmare Bascinet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Suppress (13–14), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -59306,7 +59306,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Nightmare Bascinet – the most-bought Armour/Evasion helmet base.",
    "steps": [
-    "Buy Nightmare Bascinet (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Nightmare Bascinet (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -59477,7 +59477,7 @@
    ],
    "summary": "Fractured Life (130–144) on Divine Crown – the most-bought Armour/ES helmet base.",
    "steps": [
-    "Buy Divine Crown (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Divine Crown (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (130–144), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -59681,7 +59681,7 @@
    ],
    "summary": "Fractured %Armour/ES (92–100) on Divine Crown – the most-bought Armour/ES helmet base.",
    "steps": [
-    "Buy Divine Crown (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Divine Crown (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour/ES (92–100), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -59885,7 +59885,7 @@
    ],
    "summary": "Fractured %Armour/ES + Stun Recovery (39–42) on Divine Crown – the most-bought Armour/ES helmet base.",
    "steps": [
-    "Buy Divine Crown (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Divine Crown (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour/ES + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -60098,7 +60098,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Divine Crown – the most-bought Armour/ES helmet base.",
    "steps": [
-    "Buy Divine Crown (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Divine Crown (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -60300,7 +60300,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Divine Crown – the most-bought Armour/ES helmet base.",
    "steps": [
-    "Buy Divine Crown (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Divine Crown (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -60502,7 +60502,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Divine Crown – the most-bought Armour/ES helmet base.",
    "steps": [
-    "Buy Divine Crown (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Divine Crown (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -60704,7 +60704,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Divine Crown – the most-bought Armour/ES helmet base.",
    "steps": [
-    "Buy Divine Crown (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Divine Crown (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -60906,7 +60906,7 @@
    ],
    "summary": "Fractured the Abyssal Socket on Divine Crown – the most-bought Armour/ES helmet base.",
    "steps": [
-    "Buy Divine Crown (ilvl 85+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Divine Crown (ilvl 85+). Extra quality is worth a few chaos – see the table below.",
     "Hollow Fossil guarantees the abyssal socket.",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil + Hollow Fossil on a fresh base.",
@@ -61077,7 +61077,7 @@
    ],
    "summary": "Fractured Life (145–159) on Vaal Buckler – the most-bought Evasion shield base.",
    "steps": [
-    "Buy Vaal Buckler (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Vaal Buckler (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (145–159), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -61281,7 +61281,7 @@
    ],
    "summary": "Fractured %Evasion (101–110) on Vaal Buckler – the most-bought Evasion shield base.",
    "steps": [
-    "Buy Vaal Buckler (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Vaal Buckler (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Evasion (101–110), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -61485,7 +61485,7 @@
    ],
    "summary": "Fractured %Evasion + Stun Recovery (39–42) on Vaal Buckler – the most-bought Evasion shield base.",
    "steps": [
-    "Buy Vaal Buckler (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Vaal Buckler (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Evasion + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -61698,7 +61698,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Vaal Buckler – the most-bought Evasion shield base.",
    "steps": [
-    "Buy Vaal Buckler (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Vaal Buckler (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -61900,7 +61900,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Vaal Buckler – the most-bought Evasion shield base.",
    "steps": [
-    "Buy Vaal Buckler (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Vaal Buckler (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -62102,7 +62102,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Vaal Buckler – the most-bought Evasion shield base.",
    "steps": [
-    "Buy Vaal Buckler (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Vaal Buckler (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -62304,7 +62304,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Vaal Buckler – the most-bought Evasion shield base.",
    "steps": [
-    "Buy Vaal Buckler (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Vaal Buckler (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -62506,7 +62506,7 @@
    ],
    "summary": "Fractured Suppress (20–22) on Vaal Buckler – the most-bought Evasion shield base.",
    "steps": [
-    "Buy Vaal Buckler (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Vaal Buckler (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Suppress (20–22), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -62672,7 +62672,7 @@
    ],
    "summary": "Fractured Life (145–159) on Supreme Spiked Shield – the most-bought Evasion/ES shield base.",
    "steps": [
-    "Buy Supreme Spiked Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Supreme Spiked Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (145–159), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -62876,7 +62876,7 @@
    ],
    "summary": "Fractured %Evasion/ES (101–110) on Supreme Spiked Shield – the most-bought Evasion/ES shield base.",
    "steps": [
-    "Buy Supreme Spiked Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Supreme Spiked Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Evasion/ES (101–110), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -63080,7 +63080,7 @@
    ],
    "summary": "Fractured %Evasion/ES + Stun Recovery (39–42) on Supreme Spiked Shield – the most-bought Evasion/ES shield base.",
    "steps": [
-    "Buy Supreme Spiked Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Supreme Spiked Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Evasion/ES + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -63293,7 +63293,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Supreme Spiked Shield – the most-bought Evasion/ES shield base.",
    "steps": [
-    "Buy Supreme Spiked Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Supreme Spiked Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -63495,7 +63495,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Supreme Spiked Shield – the most-bought Evasion/ES shield base.",
    "steps": [
-    "Buy Supreme Spiked Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Supreme Spiked Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -63697,7 +63697,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Supreme Spiked Shield – the most-bought Evasion/ES shield base.",
    "steps": [
-    "Buy Supreme Spiked Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Supreme Spiked Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -63899,7 +63899,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Supreme Spiked Shield – the most-bought Evasion/ES shield base.",
    "steps": [
-    "Buy Supreme Spiked Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Supreme Spiked Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -64101,7 +64101,7 @@
    ],
    "summary": "Fractured Suppress (20–22) on Supreme Spiked Shield – the most-bought Evasion/ES shield base.",
    "steps": [
-    "Buy Supreme Spiked Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Supreme Spiked Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Suppress (20–22), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -64267,7 +64267,7 @@
    ],
    "summary": "Fractured Life (145–159) on Titanium Spirit Shield – the most-bought Energy Shield shield base.",
    "steps": [
-    "Buy Titanium Spirit Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Titanium Spirit Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (145–159), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -64471,7 +64471,7 @@
    ],
    "summary": "Fractured %Energy Shield (101–110) on Titanium Spirit Shield – the most-bought Energy Shield shield base.",
    "steps": [
-    "Buy Titanium Spirit Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Titanium Spirit Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Energy Shield (101–110), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -64675,7 +64675,7 @@
    ],
    "summary": "Fractured %Energy Shield + Stun Recovery (39–42) on Titanium Spirit Shield – the most-bought Energy Shield shield base.",
    "steps": [
-    "Buy Titanium Spirit Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Titanium Spirit Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Energy Shield + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -64888,7 +64888,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Titanium Spirit Shield – the most-bought Energy Shield shield base.",
    "steps": [
-    "Buy Titanium Spirit Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Titanium Spirit Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -65090,7 +65090,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Titanium Spirit Shield – the most-bought Energy Shield shield base.",
    "steps": [
-    "Buy Titanium Spirit Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Titanium Spirit Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -65292,7 +65292,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Titanium Spirit Shield – the most-bought Energy Shield shield base.",
    "steps": [
-    "Buy Titanium Spirit Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Titanium Spirit Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -65494,7 +65494,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Titanium Spirit Shield – the most-bought Energy Shield shield base.",
    "steps": [
-    "Buy Titanium Spirit Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Titanium Spirit Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -65696,7 +65696,7 @@
    ],
    "summary": "Fractured Life (145–159) on Pinnacle Tower Shield – the most-bought Armour shield base.",
    "steps": [
-    "Buy Pinnacle Tower Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Pinnacle Tower Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (145–159), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -65900,7 +65900,7 @@
    ],
    "summary": "Fractured %Armour (101–110) on Pinnacle Tower Shield – the most-bought Armour shield base.",
    "steps": [
-    "Buy Pinnacle Tower Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Pinnacle Tower Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour (101–110), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -66104,7 +66104,7 @@
    ],
    "summary": "Fractured %Armour + Stun Recovery (39–42) on Pinnacle Tower Shield – the most-bought Armour shield base.",
    "steps": [
-    "Buy Pinnacle Tower Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Pinnacle Tower Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -66317,7 +66317,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Pinnacle Tower Shield – the most-bought Armour shield base.",
    "steps": [
-    "Buy Pinnacle Tower Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Pinnacle Tower Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -66519,7 +66519,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Pinnacle Tower Shield – the most-bought Armour shield base.",
    "steps": [
-    "Buy Pinnacle Tower Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Pinnacle Tower Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -66721,7 +66721,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Pinnacle Tower Shield – the most-bought Armour shield base.",
    "steps": [
-    "Buy Pinnacle Tower Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Pinnacle Tower Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -66923,7 +66923,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Pinnacle Tower Shield – the most-bought Armour shield base.",
    "steps": [
-    "Buy Pinnacle Tower Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Pinnacle Tower Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -67125,7 +67125,7 @@
    ],
    "summary": "Fractured Life (145–159) on Spiny Round Shield – the most-bought Armour/Evasion shield base.",
    "steps": [
-    "Buy Spiny Round Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Spiny Round Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (145–159), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -67329,7 +67329,7 @@
    ],
    "summary": "Fractured %Armour/Evasion (101–110) on Spiny Round Shield – the most-bought Armour/Evasion shield base.",
    "steps": [
-    "Buy Spiny Round Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Spiny Round Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour/Evasion (101–110), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -67533,7 +67533,7 @@
    ],
    "summary": "Fractured %Armour/Evasion + Stun Recovery (39–42) on Spiny Round Shield – the most-bought Armour/Evasion shield base.",
    "steps": [
-    "Buy Spiny Round Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Spiny Round Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour/Evasion + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -67746,7 +67746,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Spiny Round Shield – the most-bought Armour/Evasion shield base.",
    "steps": [
-    "Buy Spiny Round Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Spiny Round Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -67948,7 +67948,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Spiny Round Shield – the most-bought Armour/Evasion shield base.",
    "steps": [
-    "Buy Spiny Round Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Spiny Round Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -68150,7 +68150,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Spiny Round Shield – the most-bought Armour/Evasion shield base.",
    "steps": [
-    "Buy Spiny Round Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Spiny Round Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -68352,7 +68352,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Spiny Round Shield – the most-bought Armour/Evasion shield base.",
    "steps": [
-    "Buy Spiny Round Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Spiny Round Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",
@@ -68554,7 +68554,7 @@
    ],
    "summary": "Fractured Suppress (20–22) on Spiny Round Shield – the most-bought Armour/Evasion shield base.",
    "steps": [
-    "Buy Spiny Round Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Spiny Round Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Suppress (20–22), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil on a fresh base.",
@@ -68720,7 +68720,7 @@
    ],
    "summary": "Fractured Life (145–159) on Mosaic Kite Shield – the most-bought Armour/ES shield base.",
    "steps": [
-    "Buy Mosaic Kite Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Mosaic Kite Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until Life (145–159), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Pristine Fossil on a fresh base.",
@@ -68924,7 +68924,7 @@
    ],
    "summary": "Fractured %Armour/ES (101–110) on Mosaic Kite Shield – the most-bought Armour/ES shield base.",
    "steps": [
-    "Buy Mosaic Kite Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Mosaic Kite Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour/ES (101–110), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -69128,7 +69128,7 @@
    ],
    "summary": "Fractured %Armour/ES + Stun Recovery (39–42) on Mosaic Kite Shield – the most-bought Armour/ES shield base.",
    "steps": [
-    "Buy Mosaic Kite Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Mosaic Kite Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Alt + Aug until %Armour/ES + Stun Recovery (39–42), then Regal + Exalt to reach 4 mods.",
     "Fracturing Orb: 1/4. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Dense Fossil on a fresh base.",
@@ -69341,7 +69341,7 @@
    ],
    "summary": "Fractured Fire Res (46–48) on Mosaic Kite Shield – the most-bought Armour/ES shield base.",
    "steps": [
-    "Buy Mosaic Kite Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Mosaic Kite Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Anger – it guarantees Fire Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Scorched Fossil on a fresh base.",
@@ -69543,7 +69543,7 @@
    ],
    "summary": "Fractured Cold Res (46–48) on Mosaic Kite Shield – the most-bought Armour/ES shield base.",
    "steps": [
-    "Buy Mosaic Kite Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Mosaic Kite Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Hatred – it guarantees Cold Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Frigid Fossil on a fresh base.",
@@ -69745,7 +69745,7 @@
    ],
    "summary": "Fractured Lightning Res (46–48) on Mosaic Kite Shield – the most-bought Armour/ES shield base.",
    "steps": [
-    "Buy Mosaic Kite Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Mosaic Kite Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Wrath – it guarantees Lightning Res (46–48).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Metallic Fossil on a fresh base.",
@@ -69947,7 +69947,7 @@
    ],
    "summary": "Fractured Chaos Res (31–35) on Mosaic Kite Shield – the most-bought Armour/ES shield base.",
    "steps": [
-    "Buy Mosaic Kite Shield (ilvl 86+). Extra quality (21%+) usually costs only a little more.",
+    "Buy Mosaic Kite Shield (ilvl 86+). Extra quality is worth a few chaos – see the table below.",
     "Spam Deafening Essence of Envy – it guarantees Chaos Res (31–35).",
     "Fracturing Orb: ≈1/4.3. A miss: start over.",
     "Alternative: Fractured Fossil or Fractured Fossil + Aberrant Fossil on a fresh base.",

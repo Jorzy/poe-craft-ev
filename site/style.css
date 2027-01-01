@@ -201,6 +201,8 @@ tr.slotrow:hover td { background: rgba(127, 127, 127, 0.16); }
 .gameswitch button:not([aria-pressed="true"]):hover { color: inherit; }
 table.pricelist { margin: 14px auto 0; width: auto; min-width: 360px; text-align: left; }
 table.pricelist td, table.pricelist th { padding: 3px 12px; }
+table.qtab { width: auto; text-align: left; }
+tr.detail table.qtab td, table.qtab th { padding: 3px 18px 3px 0; text-align: left; white-space: nowrap; }
 [hidden] { display: none !important; }
 
 /* price freshness: hot / warm / cold searches are refreshed at different rates */

@@ -588,7 +588,8 @@ function ninjaBuildsUrl(usage) {
 // influence), in the craft's ilvl range – so you see what you can actually buy.
 // Cluster jewels keep their poe.ninja page – their enchants are awkward to search on trade.
 const INFLUENCES = ["shaper", "elder", "crusader", "redeemer", "hunter", "warlord"]; // trade: pseudo.pseudo_has_<x>_influence
-function ninjaBaseUrl(base, minQuality) {
+// bestQuality = the most chaos to pay: the bases with the highest quality first (same search as qualityBody in scripts/update.mjs)
+function ninjaBaseUrl(base, bestQuality) {
   const slug = DATA.prices.leagueSlug;
   if (base?.ninjaCluster) return `https://poe.ninja/poe1/economy/${slug}/cluster-jewels?name=${encodeURIComponent(base.ninjaCluster.enchant)}`;
   if (base?.ninjaUnique) { // uncorrupted, not Foulborn – what you Vaal
@@ -601,7 +602,7 @@ function ninjaBaseUrl(base, minQuality) {
   const misc = { fractured_item: { option: "false" }, corrupted: { option: "false" }, mirrored: { option: "false" } };
   // poe.ninja's 86 means 86 and up, so only a lower maximum (≤82 wands) is a real limit
   if (nb.ilvl) misc.ilvl = { min: nb.ilvl[0], ...(nb.ilvl[1] && nb.ilvl[1] < 86 ? { max: nb.ilvl[1] } : {}) };
-  if (minQuality) misc.quality = { min: minQuality };
+  if (bestQuality) misc.quality = { min: 21 };
   // exactly the influences the craft needs (usually none): each one required, and no others
   const want = (nb.influence || "").toLowerCase().split("/").filter((x) => INFLUENCES.includes(x));
   const stats = [
@@ -610,8 +611,8 @@ function ninjaBaseUrl(base, minQuality) {
   ];
   return tradeUrl({
     query: { status: { option: "securable" }, type: nb.name, stats,
-      filters: { type_filters: { filters: { rarity: { option: "nonunique" } } }, misc_filters: { filters: misc } } },
-    sort: { price: "asc" },
+      filters: { type_filters: { filters: { rarity: { option: "nonunique" } } }, misc_filters: { filters: misc }, ...(bestQuality ? { trade_filters: { filters: { price: { max: bestQuality } } } } : {}) } },
+    sort: bestQuality ? { quality: "desc" } : { price: "asc" },
   });
 }
 
@@ -1021,9 +1022,17 @@ function detailHtml(r) {
     </div>
 ` : "";
   const sellUrl = tradeUrl(tradeBody(c.id, "sell")), baseUrl = r.cur.best.base.url || ninjaBaseUrl(r.cur.best.m.base);
-  // armour to fracture: the same base with extra quality (just a link, not priced)
+  // armour to fracture: the highest quality on the same base for a few chaos (not part of the cost)
   const plain = c.group === "Fractured" && /^(Body Armour|Helmet|Gloves|Boots|Shield)$/.test(c.category) && c.methods.find((m) => m.base?.ninjaBase)?.base;
-  const qualityUrl = plain && ninjaBaseUrl(plain, 21);
+  // five: about what one hit takes (Fractured + Hollow Fossil 1 in 4.5)
+  const qInfo = plain && DATA.trade.quality?.bases?.[`${plain.ninjaBase.name}|${plain.ninjaBase.ilvl[0]}`];
+  const qualityNote = plain ? `<h3>Base with extra quality</h3>
+        <table class="qtab"><thead><tr><th>Pay up to</th><th>Best</th><th>At least 5 with</th></tr></thead><tbody>${(DATA.trade.quality?.steps || [20, 50, 100]).map((max) => {
+    const st = qInfo?.steps?.find((x) => x.max === max), done = qInfo?.steps?.length && !st;
+    const q = (st?.rows || []).map((x) => x[0]).sort((a, b) => b - a), v = (x) => (x ? `${x}%` : st ? "≤20%" : "–");
+    return `<tr><td><a href="${esc(ninjaBaseUrl(plain, max))}" target="_blank" rel="noopener" title="The same base for at most ${max}c, highest quality first">${max}c ↗</a></td>${done ? `<td colspan="2" class="muted">no better</td>` : `<td><strong>${v(q[0])}</strong></td><td>${q.length && q.length < 5 ? `only ${q.length}` : v(q[4])}</td>`}</tr>`;
+  }).join("")}</tbody></table>
+        ${qInfo?.at ? `<p class="small muted">Updated ${ago(qInfo.at)}. Not part of the cost.</p>` : `<p class="small muted">Not searched yet – the links work.</p>`}` : "";
   const recent = r.t?.usedFresh ? ` listed in the last ${SETTINGS.maxAge} days` : "";
   const soldNote = r.sellSrc === "sold" ? `<p class="small">Using the median <strong>sold</strong> price (${r.t.sales.n} estimated sales); listed price ${money(c.group === "Fractured" || c.sellLow ? r.t.low : r.t.sell)}.</p>` : "";
   const sellNote = r.cur.mix ? `average: a good result ${money(r.cur.mix.good)} (${chanceTxt(r.cur.mix.p)}, estimate)${r.cur.mix.pm ? `, a decent one ${r.cur.mix.midKnown ? money(r.cur.mix.mid) : "not priced yet"} (${chanceTxt(r.cur.mix.pm)})` : ""}, otherwise the floor ${money(r.cur.mix.floor)}; good ones` : c.sellLow ? `2nd cheapest${recent}` : mainBase(e) ? `cheapest ${mainBase(e).type} (${mainBase(e).n} of ${e.types.length} listed)` : fracMin(c) ? (skipLow(r.t) ? `2nd cheapest, a lone new one at ${money(r.t.vals[0])} left out` : `cheapest${recent}`) : c.group === "Fractured" ? `2nd cheapest${recent}` : `${(r.t?.vals?.length ?? 0) >= 8 ? "lower quartile" : "2nd cheapest"} of the cheapest listings${recent}`;
@@ -1031,7 +1040,6 @@ function detailHtml(r) {
   <tr class="detail"><td colspan="11">
     <div class="dact">
       ${baseUrl ? `<a class="dbtn main" href="${esc(baseUrl)}" target="_blank" rel="noopener">1. Buy the base ↗</a>` : ""}
-      ${qualityUrl ? `<a class="dbtn" href="${esc(qualityUrl)}" target="_blank" rel="noopener" title="Plain base with more than 20% quality – not part of the price shown">Base with 21%+ quality ↗</a>` : ""}
       ${sellUrl ? `<a class="dbtn${baseUrl ? "" : " main"}" href="${esc(sellUrl)}" target="_blank" rel="noopener">${c.group === "Fractured" ? "Fractured ones for sale" : "Finished items for sale"} ↗</a>` : ""}
       <button type="button" class="dbtn" data-copylink="${esc(c.id)}">Copy link</button>
     </div>
@@ -1041,6 +1049,7 @@ function detailHtml(r) {
         <h3>Steps</h3>
         <p>${esc(c.summary)}</p>
         <ol>${c.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+        ${qualityNote}
         ${c.source ? `<p class="small muted">Source: ${esc(c.source)}</p>` : ""}
         ${shoppingHtml(r)}
         <h3>Expected item</h3>

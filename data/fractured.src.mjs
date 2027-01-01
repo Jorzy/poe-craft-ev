@@ -24,7 +24,7 @@ const OPTS = new WeakMap(); // craft -> the options it was built from (for tier 
 // poe.ninja's highest level is 86, which means 86 and up – so a range ending there has no upper limit.
 const ilvlText = ([lo, hi]) => (hi >= 86 ? `${lo}+` : lo > 1 ? `${lo}–${hi}` : `≤${hi}`);
 
-// The owner buys armour bases with extra quality (1 Jan 2027). Only a text and a link on the page – pricing it would double the base searches.
+// The owner buys armour bases with extra quality (1 Jan 2027). What 20, 50 and 100c get you per base: qualityBases in scripts/update.mjs.
 const ARMOUR = new Set(["Body Armour", "Helmet", "Gloves", "Boots", "Shield"]);
 
 export function fracture(o) {
@@ -93,7 +93,7 @@ export function fracture(o) {
     id: o.id, name: o.name, group: "Fractured", category: o.slot, tier: o.tier || "$$", phases: o.phases || ["v1", "mid", "late"],
     summary: o.summary || `Fractured ${o.short} on ${o.base}. Used as the starting point for other crafts, so demand follows the meta.`,
     steps: [
-      `Buy ${o.base} (ilvl ${ilvlText(o.baseIlvl)}).${ARMOUR.has(o.slot) ? " Extra quality (21%+) usually costs only a little more." : ""}`,
+      `Buy ${o.base} (ilvl ${ilvlText(o.baseIlvl)}).${ARMOUR.has(o.slot) ? " Extra quality is worth a few chaos – see the table below." : ""}`,
       o.essence ? `Spam ${o.essence} – it guarantees ${o.short}.` : o.hollow ? "Hollow Fossil guarantees the abyssal socket." : `Alt + Aug until ${o.short}${o.altFromGuide ? ` (${o.alt}, from the guide)` : ""}, then Regal + Exalt to reach 4 mods.`,
       `Fracturing Orb: ${k === 4 ? "1/4" : "≈1/4.3"}. A miss: start over.`,
       `Alternative: ${helperSets.map((hs) => ["Fractured Fossil", ...hs].join(" + ")).join(" or ")} on a fresh base.`,

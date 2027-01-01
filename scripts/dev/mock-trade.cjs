@@ -40,7 +40,9 @@ globalThis.fetch = async (url, opts) => {
     const q = JSON.parse(opts.body).query, nf = (q.stats || []).reduce((a, g) => a + g.filters.length, 0);
     if (MAXF && nf > MAXF) { refused++; return new Response(JSON.stringify({ error: { code: 2, message: "Query is too complex. Please reduce the amount of filters used." } }), { status: 400, headers: { "x-rate-limit-ip": LIMITS } }); }
     biggest = Math.max(biggest, nf);
-    const ids = process.env.MOCK_LISTINGS ? listingsFor(q) : [];
+    // sorted by quality (PoE 1 bases to fracture): ten listings from 28% down, 11–20 chaos
+    const byQuality = JSON.parse(opts.body).sort?.quality ? Array.from({ length: 10 }, (_, i) => { const id = `q${hash(q.type)}x${i}`; LISTED.set(id, { id, listing: { indexed: new Date(realNow()).toISOString(), price: { amount: 20 - i, currency: "chaos" } }, item: { id, baseType: q.type, ilvl: 86, properties: [{ name: "Quality", values: [[`+${28 - (i >> 1)}%`, 1]] }] } }); return id; }) : null;
+    const ids = byQuality || (process.env.MOCK_LISTINGS ? listingsFor(q) : []);
     return json({ id: "mock" + n, result: ids.slice(0, 100), total: ids.length }, { "x-rate-limit-ip": LIMITS, "x-rate-limit-ip-state": st.map(([c, , p]) => `${c}:${p}:0`).join(",") });
   }
   if (u.includes("/fetch/")) return json({ result: u.split("/fetch/")[1].split("?")[0].split(",").map((id) => LISTED.get(id)).filter(Boolean) }, { "x-rate-limit-ip": "12:4:10,16:12:300", "x-rate-limit-ip-state": "1:4:0,1:12:0" });

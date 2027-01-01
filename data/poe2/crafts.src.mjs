@@ -1008,7 +1008,6 @@ function exceptionalBases() {
   const fractured = (type, min, sockets) => ({ type, rarity: "rare", ilvl: [80], runeSockets: sockets, counts: [{ min: 1, mods: [{ text: ES_PCT, min, kinds: ["fractured"] }] }] });
   const ECHOES = { label: "Ancient Rib + Omen of Abyssal Echoes in the last prefix", cost: [["Ancient Rib", 1], ["Omen of Abyssal Echoes", 1]], chance: 1 };
   const finish = (sockets) => ({ label: `20% quality and ${sockets} Greater Iron Runes`, cost: [["Armourer's Scrap", 4], ["Greater Iron Rune", sockets]], chance: 1, est: true });
-  const ANNUL = { label: "Orb of Annulment if the base has six mods", cost: [["Orb of Annulment", 1]], chance: 1, est: true };
   const OPEN = { id: "pseudo.pseudo_number_of_empty_prefix_mods", text: "# open prefix", min: 1 }, DESECRATED = "pseudo.pseudo_number_of_desecrated_mods";
   // Searched on the two prefixes, not on total energy shield: nobody lists a finished 750+ robe or 450+ tiara with an open prefix
   // (0 found, 31 Dec), and an unfinished one shows less because the runes and quality are missing.
@@ -1019,10 +1018,11 @@ function exceptionalBases() {
     row({
       id: "p2-exc-robe-fractured", name: "Vile Robe with 3 sockets: 750+ energy shield, 40+ spirit (bought fracture)", category: "Body Armour", source,
       needs: ["Vile Robe with 3 sockets, item level 80+", "T1 % energy shield (101%+), already fractured"],
-      summary: "No fracturing yourself. 750+ with spirit about 6 in 10, 750+ without it 3 in 10. About 88 Greater Chaos Orbs per robe, so keep money for twice that.",
+      summary: "No fracturing yourself. 750+ with spirit about 6 in 10, 750+ without it 3 in 10. About 54 Greater Chaos Orbs and 10 Annulments per robe, so keep money for twice that.",
       steps: [
-        "Buy the robe with 101%+ energy shield fractured. Six mods: one Orb of Annulment.",
-        "Greater Chaos Orb until one more prefix is good (flat energy shield 70+ or 40+ spirit), the last prefix is empty and the resistances are 60%+.",
+        "Buy the robe with 101%+ energy shield fractured. Annul until one other mod is left.",
+        "Greater Chaos Orb until that mod is flat energy shield 70+ or 40+ spirit. Fill the suffixes: Greater Exalted Orb + Omen of Dextral Exaltation.",
+        "Greater Chaos Orb until the resistances are 60%+, with the last prefix empty. Good prefix gone: annul to one mod again.",
         "Ancient Rib + Omen of Abyssal Echoes: take what is missing, spirit or energy shield.",
         "20% quality and three Greater Iron Runes.",
       ],
@@ -1030,7 +1030,7 @@ function exceptionalBases() {
       methods: [{
         id: "chaos", name: "Buy the fracture, then Greater Chaos",
         base: { trade: fractured("Vile Robe", 101, 3), note: "Vile Robe, ilvl 80+, 3 sockets, fractured 101%+ energy shield" },
-        stages: [ANNUL, { label: "Greater Chaos Orb until the rest is good (~88)", cost: [["Greater Chaos Orb", 1]], chance: 1 / 88, est: true }, ECHOES, finish(3)],
+        stages: [{ label: "Greater Chaos until the rest is good (~54), annulled to one loose mod first and when the prefix is lost (~9.5)", cost: [["Greater Chaos Orb", 1], ["Orb of Annulment", 0.176], ["Greater Exalted Orb", 0.176], ["Omen of Dextral Exaltation", 0.176]], chance: 1 / 54, est: true }, ECHOES, finish(3)],
       }],
     }),
     // First prices (31 Dec): 3-socket robes with 750+ energy shield cost 1–2 div without spirit and 33–49 with it, so the cheapest way is
@@ -1072,10 +1072,11 @@ function exceptionalBases() {
     row({
       id: "p2-exc-tiara-fractured", name: "Ancestral Tiara with 2 sockets: 550+ energy shield, resistances (bought fracture)", category: "Helmet", source,
       needs: ["Ancestral Tiara with 2 sockets, item level 80+", "T1 % energy shield (92%+), already fractured"],
-      summary: "No fracturing yourself. 550+ about 4 in 10, 500+ another 3 in 10. About 52 Greater Chaos Orbs per helmet.",
+      summary: "No fracturing yourself. 550+ about 4 in 10, 500+ another 3 in 10. About 25 Greater Chaos Orbs and 6 Annulments per helmet.",
       steps: [
-        "Buy the tiara with 92%+ energy shield fractured. Six mods: one Orb of Annulment.",
-        "Greater Chaos Orb until one more prefix is good (flat 61+, or 33%+ with life or mana), the last prefix is empty and the resistances are 60%+.",
+        "Buy the tiara with 92%+ energy shield fractured. Annul until one other mod is left.",
+        "Greater Chaos Orb until that mod is flat 61+, or 33%+ with life or mana. Fill the suffixes: Greater Exalted Orb + Omen of Dextral Exaltation.",
+        "Greater Chaos Orb until the resistances are 60%+, with the last prefix empty. Good prefix gone: annul to one mod again.",
         "Ancient Rib + Omen of Abyssal Echoes: take the most energy shield.",
         "20% quality and two Greater Iron Runes.",
       ],
@@ -1083,7 +1084,7 @@ function exceptionalBases() {
       methods: [{
         id: "chaos", name: "Buy the fracture, then Greater Chaos",
         base: { trade: fractured("Ancestral Tiara", 92, 2), note: "Ancestral Tiara, ilvl 80+, 2 sockets, fractured 92%+ energy shield" },
-        stages: [ANNUL, { label: "Greater Chaos Orb until the rest is good (~52)", cost: [["Greater Chaos Orb", 1]], chance: 1 / 52, est: true }, ECHOES, finish(2)],
+        stages: [{ label: "Greater Chaos until the rest is good (~25), annulled to one loose mod first and when the prefix is lost (~5.9)", cost: [["Greater Chaos Orb", 1], ["Orb of Annulment", 0.236], ["Greater Exalted Orb", 0.236], ["Omen of Dextral Exaltation", 0.236]], chance: 1 / 25, est: true }, ECHOES, finish(2)],
       }],
     }),
     row({

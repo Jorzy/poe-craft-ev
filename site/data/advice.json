@@ -152,6 +152,29 @@
         },
         {
           "game": "poe2",
+          "title": "Use a fractured base: annul to one mod, then Chaos",
+          "status": "tested",
+          "for": [
+            "any"
+          ],
+          "steps": [
+            "Buy it fractured. The other mods don't matter, full items are fine.",
+            "Orb of Annulment until one other mod is left. The fractured mod stays.",
+            "Chaos Orb: every orb now rolls that one mod.",
+            "It is good: fill up with Exalted Orbs and omens, or desecrate."
+          ],
+          "text": "On a full item only 1 Chaos in 4 or 5 touches the mod you want to change.",
+          "source": "the owner (1 Jan 2027)",
+          "prices": [
+            "Orb of Annulment",
+            "Chaos Orb",
+            "Greater Chaos Orb"
+          ],
+          "link": "./?game=poe2#craft=p2-exc-robe-fractured",
+          "linkText": "Example: Vile Robe with 3 sockets"
+        },
+        {
+          "game": "poe2",
           "title": "Forgemark several mods before reforging (league mechanic)",
           "status": "guide",
           "steps": [

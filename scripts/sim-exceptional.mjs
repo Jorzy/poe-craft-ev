@@ -26,15 +26,22 @@ function run(name, make, tiers) {
   console.log(`\n${name} (${k} items): ${Object.entries(use).map(([q, v]) => `${q} ${(v / k).toFixed(2)}`).join(", ")}`);
   tiers.forEach((t, i) => console.log(`  ${((100 * n[i]) / k).toFixed(1).padStart(5)}%  ${t[0]}`));
 }
-// a bought fractured T1 % energy shield with 5 mods: Greater Chaos (modifier level 35+) until the rest is good and one prefix is open
+// A bought fractured T1 % energy shield with 5 mods (the owner, 1 Jan 2027: nobody chaoses a full item): annul to one loose mod, Greater Chaos
+// (modifier level 35+) until it is a good prefix, three suffixes (Greater Exalted + Dextral Exaltation), then Greater Chaos until the resistances
+// are there and one prefix is open. Prefix lost: annul again. Robe 54 chaos + 9.5 annuls, against 88 chaos on the full item.
 function chaos(p, start, good, res, score) {
   return (u) => {
+    u.chaos = u.annul = u.suffix = 0;
     let it = [start()]; while (it.length < 5) it.push(draw(p, it, null, 1));
-    for (u.chaos = 0; ; u.chaos++) {
-      const pre = it.slice(1).filter((x) => x.a === "prefix");
-      if (pre.length === 1 && good(pre[0]) && g(it, "R") >= res) break;
-      it.splice(1 + Math.floor(R() * 4), 1); it.push(draw(p, it, null, 35));
-    }
+    const swap = (n) => { it.splice(1 + Math.floor(R() * n), 1); it.push(draw(p, it, null, 35)); u.chaos++; };
+    const pre = () => it.slice(1).filter((x) => x.a === "prefix");
+    const down = () => {
+      while (it.length > 2) { it.splice(1 + Math.floor(R() * (it.length - 1)), 1); u.annul++; }
+      while (!pre().some(good)) swap(1);
+      for (let k = 0; k < 3; k++) { it.push(draw(p, it, "suffix", 35)); u.suffix++; }
+    };
+    down();
+    while (!(pre().length === 1 && good(pre()[0]) && g(it, "R") >= res)) if (pre().some(good)) swap(4); else down();
     return desecrate(p, it, 40, 2, score);
   };
 }

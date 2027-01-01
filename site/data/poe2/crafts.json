@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T20:11:47.192Z",
+ "generatedAt": "2027-01-01T20:17:18.353Z",
  "recipes": {},
  "fallbackPrices": {
   "Incurable Hide": 100
@@ -4832,10 +4832,11 @@
     "Vile Robe with 3 sockets, item level 80+",
     "T1 % energy shield (101%+), already fractured"
    ],
-   "summary": "No fracturing yourself. 750+ with spirit about 6 in 10, 750+ without it 3 in 10. About 88 Greater Chaos Orbs per robe, so keep money for twice that.",
+   "summary": "No fracturing yourself. 750+ with spirit about 6 in 10, 750+ without it 3 in 10. About 54 Greater Chaos Orbs and 10 Annulments per robe, so keep money for twice that.",
    "steps": [
-    "Buy the robe with 101%+ energy shield fractured. Six mods: one Orb of Annulment.",
-    "Greater Chaos Orb until one more prefix is good (flat energy shield 70+ or 40+ spirit), the last prefix is empty and the resistances are 60%+.",
+    "Buy the robe with 101%+ energy shield fractured. Annul until one other mod is left.",
+    "Greater Chaos Orb until that mod is flat energy shield 70+ or 40+ spirit. Fill the suffixes: Greater Exalted Orb + Omen of Dextral Exaltation.",
+    "Greater Chaos Orb until the resistances are 60%+, with the last prefix empty. Good prefix gone: annul to one mod again.",
     "Ancient Rib + Omen of Abyssal Echoes: take what is missing, spirit or energy shield.",
     "20% quality and three Greater Iron Runes."
    ],
@@ -4921,25 +4922,26 @@
      },
      "stages": [
       {
-       "label": "Orb of Annulment if the base has six mods",
-       "cost": [
-        [
-         "Orb of Annulment",
-         1
-        ]
-       ],
-       "chance": 1,
-       "est": true
-      },
-      {
-       "label": "Greater Chaos Orb until the rest is good (~88)",
+       "label": "Greater Chaos until the rest is good (~54), annulled to one loose mod first and when the prefix is lost (~9.5)",
        "cost": [
         [
          "Greater Chaos Orb",
          1
+        ],
+        [
+         "Orb of Annulment",
+         0.176
+        ],
+        [
+         "Greater Exalted Orb",
+         0.176
+        ],
+        [
+         "Omen of Dextral Exaltation",
+         0.176
         ]
        ],
-       "chance": 0.011363636363636364,
+       "chance": 0.018518518518518517,
        "est": true
       },
       {
@@ -4990,10 +4992,11 @@
     "Ancestral Tiara with 2 sockets, item level 80+",
     "T1 % energy shield (92%+), already fractured"
    ],
-   "summary": "No fracturing yourself. 550+ about 4 in 10, 500+ another 3 in 10. About 52 Greater Chaos Orbs per helmet.",
+   "summary": "No fracturing yourself. 550+ about 4 in 10, 500+ another 3 in 10. About 25 Greater Chaos Orbs and 6 Annulments per helmet.",
    "steps": [
-    "Buy the tiara with 92%+ energy shield fractured. Six mods: one Orb of Annulment.",
-    "Greater Chaos Orb until one more prefix is good (flat 61+, or 33%+ with life or mana), the last prefix is empty and the resistances are 60%+.",
+    "Buy the tiara with 92%+ energy shield fractured. Annul until one other mod is left.",
+    "Greater Chaos Orb until that mod is flat 61+, or 33%+ with life or mana. Fill the suffixes: Greater Exalted Orb + Omen of Dextral Exaltation.",
+    "Greater Chaos Orb until the resistances are 60%+, with the last prefix empty. Good prefix gone: annul to one mod again.",
     "Ancient Rib + Omen of Abyssal Echoes: take the most energy shield.",
     "20% quality and two Greater Iron Runes."
    ],
@@ -5070,25 +5073,26 @@
      },
      "stages": [
       {
-       "label": "Orb of Annulment if the base has six mods",
-       "cost": [
-        [
-         "Orb of Annulment",
-         1
-        ]
-       ],
-       "chance": 1,
-       "est": true
-      },
-      {
-       "label": "Greater Chaos Orb until the rest is good (~52)",
+       "label": "Greater Chaos until the rest is good (~25), annulled to one loose mod first and when the prefix is lost (~5.9)",
        "cost": [
         [
          "Greater Chaos Orb",
          1
+        ],
+        [
+         "Orb of Annulment",
+         0.236
+        ],
+        [
+         "Greater Exalted Orb",
+         0.236
+        ],
+        [
+         "Omen of Dextral Exaltation",
+         0.236
         ]
        ],
-       "chance": 0.019230769230769232,
+       "chance": 0.04,
        "est": true
       },
       {

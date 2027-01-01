@@ -21,12 +21,15 @@ const RESONATOR = { 1: "Primitive Chaotic Resonator", 2: "Potent Chaotic Resonat
 
 const OPTS = new WeakMap(); // craft -> the options it was built from (for tier variants)
 
+// poe.ninja's highest level is 86, which means 86 and up – so a range ending there has no upper limit.
+const ilvlText = ([lo, hi]) => (hi >= 86 ? `${lo}+` : lo > 1 ? `${lo}–${hi}` : `≤${hi}`);
+
 export function fracture(o) {
   const target = { kind: "fractured", text: o.mod, min: o.min };
   // extraMods: other stats of the same (hybrid) mod – fractured too, so they pin the hybrid
   const extra = (o.extraMods || []).map((m) => ({ kind: "fractured", text: m.text, min: m.min }));
   const sell = { ...(o.type ? { type: o.type } : {}), ...(o.category ? { category: o.category } : {}), mods: [target, ...extra], ...(o.sellIlvl ? { ilvl: o.sellIlvl } : {}) };
-  const base = { ninjaBase: { name: o.base, influence: "", ilvl: o.baseIlvl }, note: `${o.base} ilvl ${o.baseIlvl[0]}–${o.baseIlvl[1]} (poe.ninja)` };
+  const base = { ninjaBase: { name: o.base, influence: "", ilvl: o.baseIlvl }, note: `${o.base} ilvl ${ilvlText(o.baseIlvl)} (poe.ninja)` };
 
   // Route to the target mod on a rare with 4+ mods
   let prep, k;
@@ -87,7 +90,7 @@ export function fracture(o) {
     id: o.id, name: o.name, group: "Fractured", category: o.slot, tier: o.tier || "$$", phases: o.phases || ["v1", "mid", "late"],
     summary: o.summary || `Fractured ${o.short} on ${o.base}. Used as the starting point for other crafts, so demand follows the meta.`,
     steps: [
-      `Buy ${o.base} (ilvl ${o.baseIlvl[0]}+).`,
+      `Buy ${o.base} (ilvl ${ilvlText(o.baseIlvl)}).`,
       o.essence ? `Spam ${o.essence} – it guarantees ${o.short}.` : o.hollow ? "Hollow Fossil guarantees the abyssal socket." : `Alt + Aug until ${o.short}${o.altFromGuide ? ` (${o.alt}, from the guide)` : ""}, then Regal + Exalt to reach 4 mods.`,
       `Fracturing Orb: ${k === 4 ? "1/4" : "≈1/4.3"}. A miss: start over.`,
       `Alternative: ${helperSets.map((hs) => ["Fractured Fossil", ...hs].join(" + ")).join(" or ")} on a fresh base.`,

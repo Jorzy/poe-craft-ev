@@ -250,7 +250,8 @@ function priceOf(ctx, name, seen = new Set()) {
 function prettyItem(name) {
   if (!name.startsWith("base:")) return name;
   const [n, inf, range] = name.slice(5).split("|");
-  return `${inf ? inf + " " : ""}${n} (ilvl ${range.split("-")[0]}+)`;
+  const [lo, hi] = range.split("-").map(Number);
+  return `${inf ? inf + " " : ""}${n} (ilvl ${hi >= 86 ? `${lo}+` : lo > 1 ? `${lo}–${hi}` : `≤${hi}`})`;
 }
 
 const baseKey = (b) => `base:${b.name}|${b.influence || ""}|${(b.ilvl || [0, 100]).join("-")}`;
@@ -598,7 +599,8 @@ function ninjaBaseUrl(base) {
   if (!base?.ninjaBase) return null;
   const nb = base.ninjaBase;
   const misc = { fractured_item: { option: "false" }, corrupted: { option: "false" }, mirrored: { option: "false" } };
-  if (nb.ilvl) misc.ilvl = { min: nb.ilvl[0], ...(nb.ilvl[1] && nb.ilvl[1] < 100 ? { max: nb.ilvl[1] } : {}) };
+  // poe.ninja's 86 means 86 and up, so only a lower maximum (≤82 wands) is a real limit
+  if (nb.ilvl) misc.ilvl = { min: nb.ilvl[0], ...(nb.ilvl[1] && nb.ilvl[1] < 86 ? { max: nb.ilvl[1] } : {}) };
   // exactly the influences the craft needs (usually none): each one required, and no others
   const want = (nb.influence || "").toLowerCase().split("/").filter((x) => INFLUENCES.includes(x));
   const stats = [

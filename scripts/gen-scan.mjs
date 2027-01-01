@@ -94,6 +94,9 @@ function main({ mods, bases, essences, ninja }) {
     const tags = new Set(b.tags);
     const pool = Object.entries(mods).filter(([, m]) => m.domain === "item" && ["prefix", "suffix"].includes(m.generation_type) && !m.is_essence_only &&
       m.required_level <= ILVL && (m.spawn_weights.find((x) => tags.has(x.tag))?.weight || 0) > 0);
+    // The lowest item level that can still roll every mod on this base: 85 on gloves and helmets, 86 on
+    // boots (35% movement speed), body armour and shields. Nobody pays more for a level above it.
+    const need = Math.max(...pool.map(([, m]) => m.required_level));
     for (const k of KINDS) {
       let group = pool.filter(([, m]) => {
         const ids = m.stats.map((s) => s.id);
@@ -114,7 +117,7 @@ function main({ mods, bases, essences, ninja }) {
       const ess = deafening.find((e) => { const m = mods[e.mods?.[b.item_class]]; return m && m.type === type && (m.stats.find((s) => s.id === stat)?.min ?? -1) >= min; });
       out.push({
         id: `fs-${slug(b.name)}-${k.key}`, scan: true, slot: SLOTS[b.item_class], defence: DEFENCE[def],
-        name: `${b.name} – fractured ${label}`, base: b.name, baseIlvl: [ILVL, ILVL], type: b.name,
+        name: `${b.name} – fractured ${label}`, base: b.name, baseIlvl: [need, ILVL], type: b.name,
         mod: text, min, short: `${label} (${min}–${top.max})`,
         target: { stat, min, type },
         ...(k.hybrid ? { extraMods: [{ text: STUN.text, min: group[0][1].stats.find((s) => s.id === STUN.stat).min }] } : {}),
@@ -127,7 +130,7 @@ function main({ mods, bases, essences, ninja }) {
     if (b.item_class !== "Shield") {
       out.push({
         id: `fs-${slug(b.name)}-abyss`, scan: true, slot: SLOTS[b.item_class], defence: DEFENCE[def],
-        name: `${b.name} – fractured Abyssal Socket`, base: b.name, baseIlvl: [ILVL, ILVL], type: b.name,
+        name: `${b.name} – fractured Abyssal Socket`, base: b.name, baseIlvl: [need, ILVL], type: b.name,
         mod: "Has # Abyssal Sockets", min: 1, short: "the Abyssal Socket", hollow: true, helpers: [["Hollow Fossil"]],
         basePrice: price, baseListings: listings,
       });

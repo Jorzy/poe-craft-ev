@@ -458,15 +458,15 @@ export function listingStats(vals, indexed, maxAgeDays = MAX_LISTING_AGE_DAYS, n
 
 function priceFromListings(listings, curMap) {
   const rows = listings
-    .map((l) => ({ p: l?.listing?.price, t: l?.listing?.indexed || null, b: l?.item?.baseType || l?.item?.typeLine || "?", n: ["explicit", "fractured", "crafted", "desecrated"].reduce((a, k) => a + (l?.item?.[`${k}Mods`]?.length || 0), 0), id: (l?.item?.id || l?.id || "").slice(0, 16) }))
+    .map((l) => ({ p: l?.listing?.price, t: l?.listing?.indexed || null, b: l?.item?.baseType || l?.item?.typeLine || "?", n: ["explicit", "fractured", "crafted", "desecrated"].reduce((a, k) => a + (l?.item?.[`${k}Mods`]?.length || 0), 0), id: (l?.item?.id || l?.id || "").slice(0, 16), q: itemQuality(l?.item) }))
     .filter(({ p }) => p && p.amount > 0 && curMap[p.currency] != null)
-    .map(({ p, t, b, n, id }) => ({ c: p.amount * curMap[p.currency], t, b, n, id, amount: p.amount, cur: p.currency }))
+    .map(({ p, t, b, n, id, q }) => ({ c: p.amount * curMap[p.currency], t, b, n, id, q, amount: p.amount, cur: p.currency }))
     .sort((a, b) => a.c - b.c);
   const vals = rows.map((r) => round(r.c));
   const indexed = rows.map((r) => r.t);
   const st = listingStats(vals, indexed);
-  // items: the listed items we saw (short item id, price) – the next run compares them to spot sales
-  return { chaos: st.chaos, low: st.low, vals, indexed, fresh: st.fresh, usedFresh: st.usedFresh, items: rows.map((r) => [r.id, round(r.c), r.amount, r.cur]), types: rows.map((r) => r.b), lines: rows.map((r) => r.n) }; // lines: mod lines per listing (a hybrid mod has two)
+  // items: the listed items we saw (short item id, price, and in PoE 1 the quality – does a fractured base with extra quality sell for more?) – the next run compares them to spot sales
+  return { chaos: st.chaos, low: st.low, vals, indexed, fresh: st.fresh, usedFresh: st.usedFresh, items: rows.map((r) => [r.id, round(r.c), r.amount, r.cur, ...(P2 ? [] : [r.q])]), types: rows.map((r) => r.b), lines: rows.map((r) => r.n) }; // lines: mod lines per listing (a hybrid mod has two)
 }
 
 // Sales are not public, so they are estimated: an item that was among the cheapest listings last time
@@ -480,15 +480,17 @@ const SALES_GAP_H = 72;
 // Items carry their listed amount and currency, so the previous window is re-valued at today's rates
 // before comparing (an item listed in divines must not look "inside the window" just because the
 // divine rate moved).
-export function detectSales(prevItems, curItems, total, curMap = null) {
+export const detectSales = (...a) => soldItems(...a).map(([c]) => c);
+// [chaos, quality] of each item sold; no quality when it wasn't stored
+function soldItems(prevItems, curItems, total, curMap = null) {
   if (!prevItems?.length || !curItems) return [];
   const now = new Set(curItems.map(([id]) => id));
   const sawAll = total != null && total <= curItems.length;
   const maxC = curItems.length ? curItems[curItems.length - 1][1] : 0;
   const value = ([, c, amount, cur]) => (curMap && amount != null && curMap[cur] != null ? amount * curMap[cur] : c);
-  prevItems = prevItems.map((x) => [x[0], value(x)]);
+  prevItems = prevItems.map((x) => [x[0], value(x), x[4]]);
   // strictly cheaper: an item at the window's edge may just have been pushed out by a new, cheaper listing
-  return prevItems.filter(([id, c]) => id && !now.has(id) && (sawAll || c < maxC)).map(([, c]) => c);
+  return prevItems.filter(([id, c]) => id && !now.has(id) && (sawAll || c < maxC)).map(([, c, q]) => (q == null ? [c] : [c, q]));
 }
 
 // Latest rate-limit headers per endpoint ("search", "fetch"): "max:period:penalty,..." and "used:period:penalty,..."
@@ -904,13 +906,13 @@ function applyResult(e, r, curMap, label) {
   // not when the search was cut differently from last time (GGG's filter limit): then listings vanish without being sold
   const gap = e.updatedAt && Date.now() - Date.parse(e.updatedAt) > SALES_GAP_H * 36e5;
   if (gap) { e.sales = []; e.observedSince = null; }
-  const sold = !gap && (e.cut || 0) === (r.cut || 0) ? detectSales(e.items, r.items, r.total, curMap).map(round) : [];
+  const sold = !gap && (e.cut || 0) === (r.cut || 0) ? soldItems(e.items, r.items, r.total, curMap).map(([c, ...q]) => [round(c), ...q]) : [];
   const keepAfter = Date.now() - SALES_DAYS * 864e5;
-  e.sales = [...(e.sales || []).filter(([, at]) => Date.parse(at) >= keepAfter), ...sold.map((c) => [c, nowIso])];
+  e.sales = [...(e.sales || []).filter(([, at]) => Date.parse(at) >= keepAfter), ...sold.map(([c, ...q]) => [c, nowIso, ...q])];
   if (!e.observedSince && r.items?.length) e.observedSince = nowIso;
   else if (e.observedSince && Date.parse(e.observedSince) < keepAfter) e.observedSince = new Date(keepAfter).toISOString();
   Object.assign(e, r, { total: r.total ?? e.total ?? null, totalMin: r.total != null ? null : r.totalMin ?? null, updatedAt: nowIso, error: null });
-  if (sold.length) log(`    ${sold.length} sold since last look (${sold.map((c) => `${c}c`).join(", ")})`);
+  if (sold.length) log(`    ${sold.length} sold since last look (${sold.map(([c, q]) => `${c}c${q ? ` ${q}%` : ""}`).join(", ")})`);
   log(`  ${label}: ${r.total ?? "?"} listed, ${r.chaos ?? "-"} ${UNIT.id} (${r.fresh ?? 0}/${r.vals.length} cheapest listed within ${MAX_LISTING_AGE_DAYS} d)`);
 }
 

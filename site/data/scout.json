@@ -1,11 +1,46 @@
 {
- "generatedAt": "2026-12-31T22:06:24.292Z",
+ "generatedAt": "2027-01-01T18:08:55.874Z",
  "status": {
   "youtube": "16/16 channels",
-  "reddit": "Claude's Google scan 2027-01-01 (2 new)",
+  "reddit": "off – add REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET secrets",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "youtube",
+   "who": "anime princess",
+   "title": "How to Craft the ULTIMATE Absent Amulet | PoE 2 1.0",
+   "text": "In this Path of Exile 2 1.0 crafting guide, I'll walk you through how to craft an endgame Absent Amulet, one of the most powerful build-enabling items in the game. \n\nWhether you're looking for Cast on Critical, Cast on Elemental Ailment, Cast on Dodge, Archmage, Trinity, Eternal Rage or Rhoa Mount, the same core crafting principles apply. \n\nI'll be demonstrating how I crafted my +4 to All Spell Skills amulet with Spirit and Cast Speed, while sharing tips on recovering currency from failed crafts",
+   "url": "https://www.youtube.com/watch?v=-wQ-iFCtFL4",
+   "at": "2026-12-31T21:57:16+00:00",
+   "views": 16015,
+   "relevance": 5,
+   "tags": [
+    "money",
+    "craft",
+    "guide"
+   ],
+   "game": "poe2",
+   "firstSeen": "2027-01-01T18:08:55.874Z",
+   "hidden": false
+  },
+  {
+   "src": "youtube",
+   "who": "anime princess",
+   "title": "🔴1.5 MILLION SPARK DPS – Juicing Nuked Zones with Abyss",
+   "text": "Live Path of Exile 2 1.0 gameplay with Anime Princess! Playing Spark Comet Stormweaver, progressing through the league, farming endgame content, optimizing the build, and experimenting with new setups.\n\n⚡ **Spark Comet Stormweaver – Complete Build Guide**\nhttps://mobalytics.gg/poe-2/builds/animeprincess-stormweaver-sorc-league-starter\n\n💜 **Support my guides & unlock Mobalytics Plus**\nhttps://moba.lol/4CPZZoU\n\n🔴 **Watch me on Twitch**\nhttps://www.twitch.tv/animeprincess\n\nFeel free to ask questi",
+   "url": "https://www.youtube.com/watch?v=eLxc1Z0qmGM",
+   "at": "2027-01-01T02:09:41+00:00",
+   "views": 9795,
+   "relevance": 3,
+   "tags": [
+    "farm",
+    "guide"
+   ],
+   "game": "poe2",
+   "firstSeen": "2027-01-01T18:08:55.874Z",
+   "hidden": false
+  },
   {
    "src": "reddit",
    "who": "PathOfExile2",
@@ -49,7 +84,7 @@
    "text": "Streaming daily:\nhttps://www.twitch.tv/fubgun \n\nAll my farming startegies: https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats\n\n*Timestamps:*\n0:00 Intro & Bonus Boss\n0:53 Hey guys\n2:00 Atlas Tree Setup (Delirium & Breach)\n3:00 Travel Maps & Delirium Tablets\n4:42 Juicing Citadels (Waystones, Masters & Tablets)\n6:35 Breachstones & Hive Colonies\n7:37 Matriarch & Patriarch Calls\n8:10 Final Thoughts\n\n*Socials:*\nDiscord: https://discord.gg/XQneBuqJc5\nTwitter: https://x.com/fubgun\nTwitch: ",
    "url": "https://www.youtube.com/watch?v=IvokDm2JREA",
    "at": "2026-12-31T20:01:02+00:00",
-   "views": 5382,
+   "views": 67218,
    "relevance": 5,
    "tags": [
     "money",
@@ -66,7 +101,7 @@
    "text": "Stream: https://www.twitch.tv/empyriangaming\nX: https://x.com/empyriangaming\nMy Discord: https://discord.gg/CrWw3MW\n\nClick Join to become a member and support my channel:\nhttps://www.youtube.com/channel/UCx6GR83AbXiSX2gesCxSPPw/join\n\nMy character:\nhttps://poe.ninja/poe2/profile/Empyrian-4298/conquerorsofwraeclast/character/Empyrian_Fun\n\nTimestamps:\n00:00 Intro & explanation\n05:27 Highlights\n16:32 Liquidating\n20:33 Conclusion\n28:38 Outro\n\nOutro:\nDramatic - Loud & Proud\nhttps://ffm.to/bench002\n\n#p",
    "url": "https://www.youtube.com/watch?v=s-6ak60nWYs",
    "at": "2026-12-31T10:25:23+00:00",
-   "views": 53171,
+   "views": 90438,
    "relevance": 5,
    "tags": [
     "money",
@@ -103,7 +138,7 @@
    "text": "Live Path of Exile 2 1.0 gameplay with Anime Princess! Playing Spark Comet Stormweaver, progressing through the league, farming endgame content, optimizing the build, and experimenting with new setups.\n\n⚡ **Spark Comet Stormweaver – Complete Build Guide**\nhttps://mobalytics.gg/poe-2/builds/animeprincess-stormweaver-sorc-league-starter\n\n💜 **Support my guides & unlock Mobalytics Plus**\nhttps://moba.lol/4CPZZoU\n\n🔴 **Watch me on Twitch**\nhttps://www.twitch.tv/animeprincess\n\nFeel free to ask questi",
    "url": "https://www.youtube.com/watch?v=vxYnwofrp88",
    "at": "2026-12-31T00:10:16+00:00",
-   "views": 17547,
+   "views": 17813,
    "relevance": 3,
    "tags": [
     "farm",
@@ -210,7 +245,7 @@
    "text": "Streaming daily:\nhttps://www.twitch.tv/fubgun \n\n*Timestamps:*\n00:00 Intro\n00:13 Hey guys\n00:36 Loot tab & final temple layout\n01:32 Why Tier 16 maps & is it worth it?\n02:18 Raw currency & infuser loot breakdown\n03:50 Rare gear & exceptional item drops\n04:40 Time per run & crystal farming\n06:18 Divines per hour & gold profit\n06:40 Why infusers carry the strategy\n07:37 Atlas nodes & Master choices\n08:53 Final verdict\n\n*Socials:*\nDiscord: https://discord.gg/XQneBuqJc5\nTwitter: https://x.com/fubgun\n",
    "url": "https://www.youtube.com/watch?v=dCZNnIn14Rk",
    "at": "2026-12-28T16:13:32+00:00",
-   "views": 56895,
+   "views": 58810,
    "relevance": 3,
    "tags": [
     "money",
@@ -317,7 +352,7 @@
    "text": "After three days of crafting and over 5,000 Chaos Orbs, I finally crafted the PERFECT 6x T1 caster staff for my Spark Comet Stormweaver in Path of Exile 2 1.0! In this step-by-step crafting guide, I'll walk you through everything from selecting the right exceptional base and fracturing T1 More Spell Damage to rolling +4 to all Spell Skills, Abyssal crafting, optimizing suffixes with Omens of Whittling and Dextral Erasure, and the final 1-in-3 gamble with a Transcendent Alloy. Whether you're look",
    "url": "https://www.youtube.com/watch?v=NlbM_Pj61Hw",
    "at": "2026-12-28T15:15:13+00:00",
-   "views": 23864,
+   "views": 25596,
    "relevance": 5,
    "tags": [
     "craft",
@@ -335,7 +370,7 @@
    "text": "Live Path of Exile 2 1.0 gameplay with Anime Princess! Playing Spark Comet Stormweaver, progressing through the league, farming endgame content, optimizing the build, and experimenting with new setups.\n\n⚡ **Spark Comet Stormweaver – Complete Build Guide**\nhttps://mobalytics.gg/poe-2/builds/animeprincess-stormweaver-sorc-league-starter\n\n💜 **Support my guides & unlock Mobalytics Plus**\nhttps://moba.lol/4CPZZoU\n\n🔴 **Watch me on Twitch**\nhttps://www.twitch.tv/animeprincess\n\nFeel free to ask questi",
    "url": "https://www.youtube.com/watch?v=P3WLI0XpJ84",
    "at": "2026-12-28T06:35:49+00:00",
-   "views": 16090,
+   "views": 16124,
    "relevance": 5,
    "tags": [
     "craft",
@@ -353,7 +388,7 @@
    "text": "Streaming daily:\nhttps://www.twitch.tv/fubgun \n\n*Timestamps:*\n\n*Socials:*\nDiscord: https://discord.gg/XQneBuqJc5\nTwitter: https://x.com/fubgun\nTwitch: https://www.twitch.tv/fubgun \n--Extra support\nBecome a channel member: https://www.youtube.com/@Fubgun/join\n\nEditor: Fiamess (reach out on discord for any information)\n\n#pathofexile #poe2 #Conquerors #1.0 #guide",
    "url": "https://www.youtube.com/watch?v=ujmWHjmaDQw",
    "at": "2026-12-27T22:21:12+00:00",
-   "views": 157197,
+   "views": 162452,
    "relevance": 4,
    "tags": [
     "money",
@@ -370,7 +405,7 @@
    "text": "Spellcaster Leveling has never been easier. Use a Dusk Vigil Fire Spellcaster to completely demolish the PoE2 campaign. \nWatch Me Live at ► https://www.twitch.tv/palsteron \n\n#PathofExile2 #PoE2 #Witch\n\nFull Written Guide: https://maxroll.gg/poe2/build-guides/spellcaster-twink-leveling-build-guide\n\n00:00 Spell Caster Leveling\n02:02 Dusk Vigil\n05:08 Gems & Supports\n06:24 Spirits of Solerai\n07:21 Items\n09:55 Upgrades During Campaign\n12:14 Passive Tree\n14:08 Crafting Leveling Gear\n18:04 Ascendancy\n\n",
    "url": "https://www.youtube.com/watch?v=9oM9hMJx-ZY",
    "at": "2026-12-28T10:50:42+00:00",
-   "views": 41320,
+   "views": 44842,
    "relevance": 3,
    "tags": [
     "craft",
@@ -387,7 +422,7 @@
    "text": "Stream: https://www.twitch.tv/empyriangaming\nX: https://x.com/empyriangaming\nMy Discord: https://discord.gg/CrWw3MW\n\nClick Join to become a member and support my channel:\nhttps://www.youtube.com/channel/UCx6GR83AbXiSX2gesCxSPPw/join\n\nPricechecking with Exiled Exchange 2:\nhttps://kvan7.github.io/Exiled-Exchange-2/\n\nOutro:\nWilbert Roget, II - Ode to Liberty | Helldivers 2 (Original Game Soundtrack)\nhttps://youtu.be/8V54XuwpjL8\n\n#pathofexile2  #poe2 #pathofexile #poe",
    "url": "https://www.youtube.com/watch?v=W6AVysPAtdI",
    "at": "2026-12-28T08:00:53+00:00",
-   "views": 97547,
+   "views": 103349,
    "relevance": 3,
    "tags": [
     "craft"
@@ -474,7 +509,7 @@
    "text": "Chaos Dagger Chayula Moba: https://mobalytics.gg/poe-2/builds/chaos-dagger-chayula-shade-master\n\nPoE 2 Mobalytics profile: https://mobalytics.gg/poe-2/profile/captainlance\n\nPoE  Mobalytics Profile: https://mobalytics.gg/poe/profile/captainlance\n\nsolved exile profile to follow public builds: https://app.solvedexile.com/u/captainlance9\n\nhttps://www.twitch.tv/captainlance9 Streaming Sometimes\n\nMobalytics Build Tracker Service: mobalytics.gg/poe-2?creator=captainlance\n\nhttps://discord.com/invite/GAY",
    "url": "https://www.youtube.com/watch?v=8y0SIg-cNUk",
    "at": "2026-12-27T01:07:28+00:00",
-   "views": 13132,
+   "views": 13162,
    "relevance": 3,
    "tags": [
     "craft"
@@ -490,7 +525,7 @@
    "text": "Watch Me Live at ► https://www.twitch.tv/palsteron \n\nBusiness Email ►palsteron@mythictalent.com\nMaxroll Builds & Planners ► https://maxroll.gg/@palsteron\nJoin my Discord ► https://discord.gg/Cb2dB7majD\nFollow me on Twitter ► https://twitter.com/palsteron\nPoE Profile ► https://www.pathofexile.com/account/view-profile/Palsteron-4374\n\n#PathofExile2 #PoE2",
    "url": "https://www.youtube.com/watch?v=WdrKlPrzh6E",
    "at": "2026-12-26T19:00:19+00:00",
-   "views": 31199,
+   "views": 31426,
    "relevance": 3,
    "tags": [
     "craft"
@@ -506,7 +541,7 @@
    "text": "Streaming daily:\nhttps://www.twitch.tv/fubgun \n\n*Timestamps:*\n0:00 Intro \n0:22 hey guys\n0:29 ritual breakdown\n01:16 What to farm (Omens & prices)\n01:50 Tablet setup\n03:37 Waystones & map rolling\n05:05 Head of the King strategy\n08:09 How to run the map & Ritual shop\n09:58 Atlas tree & Atlas Master\n\n*Socials:*\nDiscord: https://discord.gg/XQneBuqJc5\nTwitter: https://x.com/fubgun\nTwitch: https://www.twitch.tv/fubgun \n--Extra support\nBecome a channel member: https://www.youtube.com/@Fubgun/join\n\nEdit",
    "url": "https://www.youtube.com/watch?v=YeWhDxU3HnU",
    "at": "2026-12-26T18:13:22+00:00",
-   "views": 159850,
+   "views": 165724,
    "relevance": 3,
    "tags": [
     "craft",
@@ -631,7 +666,7 @@
    "text": "Live Path of Exile 2 1.0 gameplay with Anime Princess! Playing Spark Comet Stormweaver, progressing through the league, farming endgame content, optimizing the build, and experimenting with new setups.\n\n⚡ **Spark Comet Stormweaver – Complete Build Guide**\nhttps://mobalytics.gg/poe-2/builds/animeprincess-stormweaver-sorc-league-starter\n\n💜 **Support my guides & unlock Mobalytics Plus**\nhttps://moba.lol/4CPZZoU\n\n🔴 **Watch me on Twitch**\nhttps://www.twitch.tv/animeprincess\n\nFeel free to ask questi",
    "url": "https://www.youtube.com/watch?v=fACA5XFiNTs",
    "at": "2026-12-26T05:43:16+00:00",
-   "views": 20631,
+   "views": 20655,
    "relevance": 5,
    "tags": [
     "craft",
@@ -666,7 +701,7 @@
    "text": "Link to the build guide!:\nhttps://www.poe-vault.com/poe2/monk/acolyte-of-chayula/breach-minions-build-guide\n\nGet our PoE inspired MERCH! https://ghazzytv.com/\n\nFull video on leveling is COMING SOON - STAY TUNED!\n\nFOLLOW GHAZZY!\n💗 Subscribe: https://bit.ly/Subscribe2GhazzyTV\n💗 Twitch: http://twitch.tv/GhazzyTV\n💗 Discord: https://www.discord.gg/GhazzyTV\n💗 Twitter: https://twitter.com/GhazzyTV\n💗 Patreon: https://www.patreon.com/ghazzytv\n\n\n········································­··············",
    "url": "https://www.youtube.com/watch?v=sd48rZnyPLs",
    "at": "2026-12-25T16:57:39+00:00",
-   "views": 102824,
+   "views": 105763,
    "relevance": 3,
    "tags": [
     "farm",
@@ -732,7 +767,7 @@
    "text": "Live Path of Exile 2 1.0 gameplay with Anime Princess! Playing Spark Comet Stormweaver, progressing through the league, farming endgame content, optimizing the build, and experimenting with new setups.\n\n⚡ **Spark Comet Stormweaver – Complete Build Guide**\nhttps://mobalytics.gg/poe-2/builds/animeprincess-stormweaver-sorc-league-starter\n\n💜 **Support my guides & unlock Mobalytics Plus**\nhttps://moba.lol/4CPZZoU\n\n🔴 **Watch me on Twitch**\nhttps://www.twitch.tv/animeprincess\n\nFeel free to ask questi",
    "url": "https://www.youtube.com/watch?v=ZhHtYjRcCJo",
    "at": "2026-12-22T04:57:46+00:00",
-   "views": 13521,
+   "views": 13533,
    "relevance": 6,
    "tags": [
     "craft",
@@ -767,7 +802,7 @@
    "text": "📺 Catch me live on Twitch:\nhttps://www.twitch.tv/davidddav\n\nMy discord:\nhttps://discord.gg/FfCVcG3AQr\n\nthe google doc: https://docs.google.com/spreadsheets/d/1ANXZmBx69MmPfRUM-T6i7n2ahWclWz5amF31OHIu180/edit?usp=sharing \n\n\n\nI craft multiple endgame elemental daggers for the popular Squire build in Path of Exile 2, step-by-step including bases, costs and rolls. This is the less popular but more expensive elemental version for max damage.\n\n#POE2 #PathOfExile2 #POE2Crafting",
    "url": "https://www.youtube.com/watch?v=ROVz8FggS-Q",
    "at": "2026-12-22T10:17:51+00:00",
-   "views": 3030,
+   "views": 3132,
    "relevance": 4,
    "tags": [
     "craft",
@@ -784,7 +819,7 @@
    "text": "Stream: https://www.twitch.tv/empyriangaming\nTwitter: https://twitter.com/empyriangaming\nMerch: https://teespring.com/stores/empyriangaming\nMy Discord: https://discord.gg/CrWw3MW\n\nClick Join to become a member and support my channel:\nhttps://www.youtube.com/channel/UCx6GR83AbXiSX2gesCxSPPw/join\n\nPricechecking with Exiled Exchange 2:\nhttps://kvan7.github.io/Exiled-Exchange-2/\n\nTimestamps:\n00:00 Intro & explanation\n02:01 Rolling & sorting\n07:14 Results\n08:43 Pricechecking & listing\n14:32 Conclusio",
    "url": "https://www.youtube.com/watch?v=e54WyA6ex-c",
    "at": "2026-12-22T11:03:51+00:00",
-   "views": 150874,
+   "views": 153899,
    "relevance": 3,
    "tags": [
     "money"
@@ -962,7 +997,7 @@
    "text": "📺 Catch me live on Twitch:\nhttps://www.twitch.tv/davidddav\n\nMy discord:\nhttps://discord.gg/FfCVcG3AQr\n\nthe google doc: https://docs.google.com/spreadsheets/d/1ANXZmBx69MmPfRUM-T6i7n2ahWclWz5amF31OHIu180/edit?usp=sharing \n0:00 Intro\n0:54 Unique flips example\n5:00 Body armour craft exmple\n16:00 boots example \n20:00 Gloves example ?\n25:13 bonus example ?\n\n\nTaking Path of Exile 2 armour crafting to the next level! In this guide, I show advanced crafting methods for expensive gear, the decisions beh",
    "url": "https://www.youtube.com/watch?v=D33uhy6G51Y",
    "at": "2026-12-20T18:14:37+00:00",
-   "views": 1303,
+   "views": 1325,
    "relevance": 5,
    "tags": [
     "money",
@@ -999,32 +1034,13 @@
    "text": "Get our PoE inspired MERCH! https://ghazzytv.com/\n\n\n\nFOLLOW GHAZZY!\n💗 Subscribe: https://bit.ly/Subscribe2GhazzyTV\n💗 Twitch: http://twitch.tv/GhazzyTV\n💗 Discord: https://www.discord.gg/GhazzyTV\n💗 Twitter: https://twitter.com/GhazzyTV\n💗 Patreon: https://www.patreon.com/ghazzytv\n\n\n········································­········································­····\n\n♬  FREQUENTLY USED MUSIC FROM EPIDEMICSOUND\nhttps://www.epidemicsound.com\n\n········································­···········",
    "url": "https://www.youtube.com/watch?v=Qr6FVUrMmCA",
    "at": "2026-12-19T22:45:10+00:00",
-   "views": 45800,
+   "views": 46540,
    "relevance": 3,
    "tags": [
     "craft"
    ],
    "game": "poe2",
    "firstSeen": "2026-12-20T22:22:54.658Z",
-   "hidden": false
-  },
-  {
-   "src": "youtube",
-   "who": "Daviddav",
-   "title": "PoE 2 Crafting for Profit: Budget & Mid-Tier Crafts (Buy, Craft, Sell)",
-   "text": "📺 Catch me live on Twitch:\nhttps://www.twitch.tv/davidddav\n\nMy discord:\nhttps://discord.gg/FfCVcG3AQr\n\nthe google doc: https://docs.google.com/spreadsheets/d/1ANXZmBx69MmPfRUM-T6i7n2ahWclWz5amF31OHIu180/edit?usp=sharing \n\nIn this Path of Exile 2 crafting guide, I show exactly what I buy, the currency and materials I use, how I craft budget and mid-tier items, and what I sell them for to make a profit.\n#poe2 #guide #currecny #craft",
-   "url": "https://www.youtube.com/watch?v=qcHPlPUTYik",
-   "at": "2026-12-18T02:58:10+00:00",
-   "views": 11028,
-   "relevance": 7,
-   "tags": [
-    "money",
-    "craft",
-    "guide"
-   ],
-   "game": "poe2",
-   "checked": "Two repeatable budget methods. 1) 'Sweatshop' boots: buy magic boots with movement speed + elemental resistance, and instead of the popular Greater Essence of Opulence (~47 ex) use a cheap resistance essence (Greater Insulation ~2.7 ex) – then exalt the open slots, add a resistance or Iron rune, sell at ~1 div (good ones 4–9 div). Armour bases can roll 'armour applies to elemental damage', a big seller. Same for 120+ life belts (Collarbone for the suffix). 2) 'Filling up': buy nearly finished armour pieces with one open slot (5–15 ex), Preserved Rib + Omen of Dextral/Sinistral Necromancy to aim the side, reveal at the Well. He skips rings and amulets ('too volatile'). The essence scan prices boots MS + Greater Insulation already.",
-   "firstSeen": "2026-12-20T10:25:26.201Z",
    "hidden": false
   },
   {
@@ -1159,7 +1175,7 @@
    "text": "Full Guide to Expedition for PoE2 Patch 1.0. \nWatch Me Live at ► https://www.twitch.tv/palsteron \n\n#PathofExile2 #PoE2 #Expedition\n\nExpedition Rumours Sheet by Jestra: https://docs.google.com/spreadsheets/d/16YU8mSS7TdLPdmOunVjiPn_NrKVGfcnMkuMQDy8jgZA\n\nExpedition Tablet Regex\nMagic: \"(xped)\" \"nca|ndo|^uniq|ant$\" \nRare: \"(xped)\" \"ndo|^uniq|ant$\"\n\nExpedition Remnant Price Check: https://github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker\n\nChapters\n00:00 Printing with Expedition\n01:03 I",
    "url": "https://www.youtube.com/watch?v=LWTuJyAirXg",
    "at": "2026-12-19T12:27:47+00:00",
-   "views": 306263,
+   "views": 315469,
    "relevance": 4,
    "tags": [
     "farm",
@@ -1221,80 +1237,6 @@
    "hidden": false
   },
   {
-   "src": "reddit",
-   "who": "r/PathOfExile2",
-   "title": "Me using cheap forgemarks on cheap trade items",
-   "text": "Meme thread about Forgemarking cheap trade items. A comment hints that low item level magic items (35 or below) are good Forgemark targets – e.g. +2 minion. Unverified: does Forgemark ignore item level? Worth an in-game test.",
-   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Me%20using%20cheap%20forgemarks%20on%20cheap%20trade%20items%22&restrict_sr=1",
-   "at": "2026-12-18T15:26:23.912Z",
-   "votes": null,
-   "comments": 70,
-   "relevance": 6,
-   "tags": [
-    "money"
-   ],
-   "game": "poe2",
-   "firstSeen": "2026-12-19T09:26:23.912Z",
-   "via": "claude",
-   "hidden": false
-  },
-  {
-   "src": "reddit",
-   "who": "r/PathOfExile2",
-   "title": "Most Budget Way to craft 35% MS any boots with Resist",
-   "text": "Budget guide (from r/Poe2BudgetCraftGuide): starts with a level 33 character in act 3 buying vendor boots with one mod. Only the first step is in the snippet – needs reading in full; likely Forgemark on low item level boots.",
-   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22Most%20Budget%20Way%20to%20craft%2035%25%20MS%20any%20boots%20with%20Resist%22&restrict_sr=1",
-   "at": "2026-12-18T11:26:23.912Z",
-   "votes": null,
-   "comments": 3,
-   "relevance": 6,
-   "tags": [
-    "craft",
-    "guide"
-   ],
-   "game": "poe2",
-   "firstSeen": "2026-12-19T09:26:23.912Z",
-   "via": "claude",
-   "hidden": true
-  },
-  {
-   "src": "reddit",
-   "who": "r/PathOfExile2",
-   "title": "New crafting methods the new currency enables",
-   "text": "Discussion: fracturing amulets with 5–6 mods, and a Jawbone + Chaos Orb loop to fish for one stat.",
-   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22New%20crafting%20methods%20the%20new%20currency%20enables%22&restrict_sr=1",
-   "at": "2026-12-18T10:26:23.912Z",
-   "votes": null,
-   "comments": 6,
-   "relevance": 3,
-   "tags": [
-    "money"
-   ],
-   "game": "poe2",
-   "firstSeen": "2026-12-19T09:26:23.912Z",
-   "via": "claude",
-   "hidden": false
-  },
-  {
-   "src": "youtube",
-   "who": "anime princess",
-   "title": "This +4 Spell Amulet Is Easier to Craft Than You Think! | PoE 2",
-   "text": "Learn how to craft a powerful endgame spellcaster amulet in Path of Exile 2 1.0, featuring +4 to Level of all Spell Skills, high Spirit, Cast Speed, and additional offensive or defensive modifiers.\n\nIn this step-by-step crafting guide, I'll show you how to combine fractured modifiers, Essence of the Breach, catalysts, targeted Exaltation Omens and Abyssal Desecration to craft an incredible amulet for Spark Comet Stormweaver or a wide variety of other spellcaster builds.\n\nThis is an aspirational ",
-   "url": "https://www.youtube.com/watch?v=xjriCSlfDe0",
-   "at": "2026-12-18T11:53:04+00:00",
-   "views": 66522,
-   "relevance": 5,
-   "tags": [
-    "craft",
-    "farm",
-    "guide"
-   ],
-   "game": "poe2",
-   "checked": "+4 spell amulet (~20–30 div, aspirational): amulet with +3 spell levels and exactly 4 mods → Fracturing Orb (a failed fracture still sells ~1 div) → Essence of the Breach → chaos spam for Spirit (~200 Chaos Orbs, ~14 ex each) → Skittering Catalysts to 40% + Omen of Catalysing Exaltation + Greater + Dextral Exaltation for cast speed → Preserved Collarbone (+ Omen of Abyssal Echoes) for the last prefix. 40% caster quality lifts +3 spell to +4. Too costly to price as one row; the fractured +spell amulet row on the Fractured Bases tab covers step 1.",
-   "firstSeen": "2026-12-19T09:26:23.456Z",
-   "hidden": false
-  },
-  {
    "src": "youtube",
    "who": "Fubgun",
    "title": "all guides updates, crafting soon !build - poe2",
@@ -1327,26 +1269,6 @@
    "game": "poe2",
    "firstSeen": "2026-12-18T22:19:12.242Z",
    "hidden": false
-  },
-  {
-   "src": "reddit",
-   "who": "r/PathOfExile2",
-   "title": "MSPaint guide for an underrated abyss crafting item (how Essence of the Abyss & Mark of the Abyss work)",
-   "text": "Essence of the Abyss (~6 ex) removes a random mod from a rare and adds 'Mark of the Abyssal Lord'. The next desecration (bone) always replaces the Mark with an unrevealed desecrated mod of a higher tier – so a full rare can still be desecrated. Checked on poe2db and the official forum (unchanged since Early Access). Desecrate the Mark before any Fracturing Orb. Added as a method on the General advice page; not a priceable craft on its own.",
-   "url": "https://www.reddit.com/r/PathOfExile2/search/?q=%22MSPaint%20guide%20for%20an%20underrated%20abyss%20crafting%20item%20(how%20Essence%20of%20the%20Abyss%20%26%20Mark%20of%20the%20Abyss%20work)%22&restrict_sr=1",
-   "at": "2026-12-17T22:11:14.924Z",
-   "votes": null,
-   "comments": 10,
-   "relevance": 7,
-   "tags": [
-    "craft",
-    "farm",
-    "guide"
-   ],
-   "game": "poe2",
-   "firstSeen": "2026-12-18T07:11:14.924Z",
-   "via": "claude",
-   "hidden": true
   }
  ]
 }

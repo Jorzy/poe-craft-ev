@@ -155,7 +155,8 @@ const ageDays = (iso) => (iso ? (Date.now() - Date.parse(iso)) / 864e5 : null);
 function listingStats(vals, indexed, maxAge) {
   const hasAge = maxAge > 0 && indexed?.length === vals.length;
   const freshIdx = hasAge ? vals.map((_, i) => i).filter((i) => indexed[i] && ageDays(indexed[i]) <= maxAge) : vals.map((_, i) => i);
-  const usedFresh = hasAge && freshIdx.length >= MIN_FRESH;
+  // PoE 1: all listings count – with few players left an old one is still what a new item has to undercut
+  const usedFresh = P2 && hasAge && freshIdx.length >= MIN_FRESH;
   const v = usedFresh ? freshIdx.map((i) => vals[i]) : vals;
   if (!v.length) return null;
   return { sell: sellFrom(v), low: v.length >= 3 ? v[1] : v[0], min: v[0], fresh: hasAge ? freshIdx.length : null, usedFresh };
@@ -164,11 +165,12 @@ function listingStats(vals, indexed, maxAge) {
 // Estimated sales (see detectSales in scripts/update.mjs): items that vanished from the cheapest
 // listings between two looks. perDay is only given once a search has been watched for a few hours.
 const MIN_SALES = 3;
+const SALES_DAYS = P2 ? 7 : 14; // as in scripts/update.mjs
 function salesStats(e) {
   if (!e.observedSince) return null;
   const now = Date.now();
-  const days = Math.min(7, (now - Date.parse(e.observedSince)) / 864e5);
-  const s = (e.sales || []).filter(([, at]) => now - Date.parse(at) <= 7 * 864e5);
+  const days = Math.min(SALES_DAYS, (now - Date.parse(e.observedSince)) / 864e5);
+  const s = (e.sales || []).filter(([, at]) => now - Date.parse(at) <= SALES_DAYS * 864e5);
   const prices = s.map(([c]) => c).sort((a, b) => a - b);
   return { n: s.length, days, perDay: days >= 0.25 ? s.length / days : null, median: prices.length ? prices[Math.floor(prices.length / 2)] : null };
 }
@@ -348,36 +350,40 @@ function evalMethod(ctx, craft, m) {
 const fracMin = (c) => c.group === "Fractured";
 // One new listing at less than half of the rest is a mispriced item that is gone soon, so the next one sets the price. If it has been
 // up for more than 6 hours nobody wanted it at that price either: then it counts (the owner, 27 Dec 2026).
-// PoE 2 only so far. Same rule as scripts/priority.mjs.
+// Both games since 1 Jan 2027. Same rule as scripts/priority.mjs.
 function loneLow(vals, indexed, at) {
   if (!(vals?.length >= 5) || !indexed?.[0] || !at) return false;
   const hours = (Date.parse(at) - Date.parse(indexed[0])) / 36e5;
   return hours <= 6 && vals[0] < vals[1] / 2 && vals[2] <= vals[1] * 1.5;
 }
-const skipLow = (t) => P2 && !!t?.entry && loneLow(t.vals, t.entry.indexed, t.entry.updatedAt);
+const skipLow = (t) => !!t?.entry && loneLow(t.vals, t.entry.indexed, t.entry.updatedAt);
 
 // ---------- unsure prices (the owner, 30 Dec 2026: "no more wrong prices") ----------
-// PoE 2 only so far. A price that fails one of these checks is shown as "unsure" with the reason, never as a number, and
+// Both games since 1 Jan 2027. A price that fails one of these checks is shown as "unsure" with the reason, never as a number, and
 // the craft gets no profit. Checked against the live data of 30 Dec: a 125 div base shown as 25, a 2 div item as 39.
 const UNSURE_AGE_H = 48;      // older than this
 const UNSURE_JUMP = 2;        // base this many times cheaper / item this many times dearer than its usual price
+const UNSURE_NO_SALE_D = 3;   // PoE 1: watched this many days without one sale – nobody pays the asked price
 const UNSURE_CUT_LISTED = 40; // GGG's filter limit left out some variants of a mod: with few listings the price is off
 // Usual price: the median of the last three days before today, in divines (the divine moves). what = 1 low, 2 to buy
 function usualPrice(key, what) {
   const today = new Date().toISOString().slice(0, 10);
-  const v = DATA.history.filter((d) => d.date < today && d.trade?.[key] && d.divine).slice(-3)
+  const since = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10); // older days say nothing about today's price
+  const v = DATA.history.filter((d) => d.date < today && d.date >= since && d.trade?.[key] && d.divine).slice(-3)
     .map((d) => { const [sell, low, buy] = d.trade[key]; return (what === 2 ? buy ?? low ?? sell : low ?? sell) / d.divine; }).filter((x) => x > 0).sort((a, b) => a - b);
   return v.length ? v[Math.floor(v.length / 2)] * DATA.prices.divine : null;
 }
 // Why a trade price can't be trusted, or null. kind: "base" (what you buy) or "sell"
 function unsureTrade(ctx, craftId, role, kind, capped = false) {
-  if (!P2 || !ctx.live) return null;
+  if (!ctx.live) return null;
   const key = DATA.useKey[`${craftId}|${role}`], t = ctx.trade[key], e = t?.entry;
   if (!e || !t.vals?.length) return null; // no price at all is already shown as missing
   const h = e.updatedAt ? (Date.now() - Date.parse(e.updatedAt)) / 36e5 : Infinity;
   if (h > UNSURE_AGE_H) return `price is ${Math.round(h / 24)} days old`;
   const n = e.total ?? e.totalMin ?? t.vals.length, sold = t.sales?.n ?? 0;
   if (role === "sell" && n < 5 && sold < MIN_SALES) return `only ${n} listed, ${sold || "none"} seen sold`;
+  if (!P2 && role === "sell" && !sold && (t.sales?.days ?? 0) >= UNSURE_NO_SALE_D) return `none seen sold in ${Math.floor(t.sales.days)} days`;
+  if (!P2 && role === "sell" && (t.sales?.perDay ?? 0) < 1 && t.vals.length >= 3 && t.vals[0] * 2.5 < t.low) return `listed from ${money(t.vals[0], false, true)}, the next ${money(t.vals[1], false, true)}, and few sold`;
   const nots = (e.body?.query?.stats || []).filter((g) => g.type === "not").reduce((a, g) => a + g.filters.length, 0);
   if (kind === "sell" && (e.cut || 0) > nots && e.total != null && e.total < UNSURE_CUT_LISTED) return "GGG's search limit hides some of the listings";
   if (capped) return null; // priced at what sold, not at what is asked
@@ -386,7 +392,7 @@ function unsureTrade(ctx, craftId, role, kind, capped = false) {
   return null;
 }
 function unsureBase(ctx, c, x) {
-  if (!P2 || !ctx.live || !x.m.base?.trade || x.base.self) return null;
+  if (!ctx.live || !x.m.base?.trade || x.base.self) return null;
   if ([...x.base.flags].some((f) => f.includes("costs more than the cheapest bases"))) return "its base type isn't among the cheapest listings";
   return unsureTrade(ctx, c.id, `base:${x.m.id}`, "base");
 }
@@ -401,12 +407,16 @@ function evalCraft(ctx, c) {
   // sellNinja: what the craft makes is priced on poe.ninja (bulk items, e.g. the PoE 2 Reforging Bench)
   // sellNinjaAvg: a random outcome among these, each equally likely – the average poe.ninja price
   const avgOf = (names) => { const v = names.map((n) => ctx.prices[n]).filter((x) => x != null); return v.length >= names.length * 0.8 ? v.reduce((a, x) => a + x, 0) / v.length : null; };
-  const asking = c.sellNinjaAvg ? avgOf(c.sellNinjaAvg) : c.sellNinja ? ctx.prices[c.sellNinja] ?? null : mainOf(ctx, c) ? mainOf(ctx, c).sell : fracMin(c) ? (skipLow(t) ? t.vals[1] : t?.min ?? t?.low) : c.group === "Fractured" || c.sellLow ? t?.low : t?.sell;
+  // PoE 1, less than one sold a day: you have to be among the cheapest, so the 2nd cheapest listing counts
+  const slow = !P2 && ctx.live && t?.low != null && (t.sales?.perDay ?? 0) < 1;
+  const asking = c.sellNinjaAvg ? avgOf(c.sellNinjaAvg) : c.sellNinja ? ctx.prices[c.sellNinja] ?? null : mainOf(ctx, c) ? mainOf(ctx, c).sell : fracMin(c) ? (skipLow(t) ? t.vals[1] : t?.min ?? t?.low) : c.group === "Fractured" || c.sellLow || slow ? t?.low : t?.sell;
   // With enough estimated sales, price from what actually sold instead of what is listed (not for sellLow:
   // what sold from its search includes the better items)
-  const useSold = ctx.live && SETTINGS.useSold && !c.sellLow && !fracMin(c) && t?.sales?.n >= MIN_SALES && t.sales.median != null;
+  const useSold = ctx.live && SETTINGS.useSold && !c.sellLow && !fracMin(c) && t?.sales?.n >= MIN_SALES && t.sales.median != null
+    // PoE 1: never more than what is asked now (1 Jan 2027: three vanished listings made a jewel listed from 25 div worth 1000)
+    && (P2 || asking == null || t.sales.median < asking);
   // fractured bases: never more than what they seem to sell for (30 Dec 2026: maces listed from 89 div, sold around 55)
-  const capped = P2 && ctx.live && fracMin(c) && asking != null && t?.sales?.n >= MIN_SALES && t.sales.median < asking;
+  const capped = ctx.live && fracMin(c) && asking != null && t?.sales?.n >= MIN_SALES && t.sales.median < asking;
   let raw = useSold || capped ? t.sales.median : asking;
   // floor + goodChance: the sell search is a good result; the other tries sell for the floor, so the price is the average
   let mix = null;
@@ -464,7 +474,7 @@ function confidence(r) {
   else if (n != null && n < 15) { score -= 1; reasons.push(`${n} listed`); }
   if (t?.fresh != null && SETTINGS.maxAge > 0 && t.fetched) {
     const old = t.fetched - t.fresh;
-    if (!t.usedFresh) { score -= 1; reasons.push(`only ${t.fresh} of the ${t.fetched} cheapest listed in the last ${SETTINGS.maxAge} days – price from old listings`); }
+    if (t.fresh < MIN_FRESH) { score -= 1; reasons.push(`only ${t.fresh} of the ${t.fetched} cheapest listed in the last ${SETTINGS.maxAge} days – price from old listings`); }
     else if (old / t.fetched >= 0.5) { score -= 1; reasons.push(`${old} of the ${t.fetched} cheapest are ${SETTINGS.maxAge}+ days old – slow to sell`); }
   }
   const vals = t?.usedFresh ? t.vals.filter((_, i) => t.entry.indexed[i] && ageDays(t.entry.indexed[i]) <= SETTINGS.maxAge) : t?.vals || [];
@@ -747,10 +757,11 @@ function renderTabChrome() {
 // disappears (the owner, 22 Dec 2026: "where did my crafts from yesterday go?" – Min profit had hidden them).
 const isSaved = (r) => (SETTINGS.saved || []).includes(r.c.id);
 const perDay = (r) => r.t?.sales?.perDay ?? null;
+const FAST = P2 ? 5 : 1, SAFE = P2 ? 1 : 0.5; // sold a day; PoE 1 has few players left
 const VIEWS = {
-  safe: { label: "Safer", tip: "Loss risk at most 25%, confidence medium or high, at least 5 listed and about one sold a day", test: (r) => r.profit > 0 && (r.risk?.loss ?? 1) <= 0.25 && r.conf.level >= 2 && (r.listings ?? 0) >= 5 && (perDay(r) == null ? !!(r.c.sellNinja || r.c.sellNinjaAvg) : perDay(r) >= 1) },
+  safe: { label: "Safer", tip: `Loss risk at most 25%, confidence medium or high, at least 5 listed and about one sold ${P2 ? "a day" : "every other day"}`, test: (r) => r.profit > 0 && (r.risk?.loss ?? 1) <= 0.25 && r.conf.level >= 2 && (r.listings ?? 0) >= 5 && (perDay(r) == null ? !!(r.c.sellNinja || r.c.sellNinjaAvg) : perDay(r) >= SAFE) },
   cheap: { label: "Cheap to try", tip: "90% budget at most 5 div", test: (r) => r.risk && r.risk.p90 <= 5 * (DATA.prices.divine || 1) },
-  fast: { label: "Sells fast", tip: "About 5 or more sold a day (estimated)", test: (r) => (perDay(r) ?? 0) >= 5 },
+  fast: { label: "Sells fast", tip: `About ${FAST} or more sold a day (estimated)`, test: (r) => (perDay(r) ?? 0) >= FAST },
   saved: { label: "★ Saved", tip: "The crafts you starred, whatever the other filters say", test: isSaved },
 };
 
@@ -907,8 +918,9 @@ function salesCellHtml(t) {
   if (!s) return "";
   if (s.perDay == null) return '<div class="small muted" title="Sales are estimated from listings that disappear between updates – needs a few hours of watching">measuring sales…</div>';
   if (!s.n) return `<div class="small warn" title="No listing vanished from the cheapest in ${s.days.toFixed(1)} days">no sales seen</div>`;
+  const rate = s.perDay < 0.95 ? `~1 per ${Math.round(1 / s.perDay)} days sold` : `~${s.perDay < 10 ? s.perDay.toFixed(1) : Math.round(s.perDay)}/day sold`;
   const cls = s.perDay >= 2 ? "pos" : s.perDay >= 0.5 ? "" : "warn";
-  return `<div class="small ${cls}" title="${s.n} estimated sales in ${s.days.toFixed(1)} days (listings that disappeared from the cheapest – an upper bound, delistings count too)">~${s.perDay < 10 ? s.perDay.toFixed(1) : Math.round(s.perDay)}/day sold</div>`;
+  return `<div class="small ${cls}" title="${s.n} estimated sales in ${s.days.toFixed(1)} days (listings that disappeared from the cheapest – an upper bound, delistings count too)">${rate}</div>`;
 }
 
 // Market depth: how long until your items sell at this price, assuming buyers take the cheapest

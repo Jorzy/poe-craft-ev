@@ -411,7 +411,8 @@ export function listingStats(vals, indexed, maxAgeDays = MAX_LISTING_AGE_DAYS, n
   if (!vals.length) return { chaos: null, low: null, fresh: 0, usedFresh: false };
   const hasAge = maxAgeDays > 0 && indexed?.length === vals.length;
   const fresh = hasAge ? vals.filter((_, i) => indexed[i] && (now - Date.parse(indexed[i])) / 864e5 <= maxAgeDays) : vals;
-  const usedFresh = hasAge && fresh.length >= MIN_FRESH;
+  // PoE 1 (1 Jan 2027, few players left): an old listing with instant buyout is what a new item has to undercut, so all count
+  const usedFresh = P2 && hasAge && fresh.length >= MIN_FRESH;
   const v = usedFresh ? fresh : vals;
   return { chaos: round(sellFrom(v)), low: round(v.length >= 3 ? v[1] : v[0]), fresh: fresh.length, usedFresh };
 }
@@ -433,7 +434,10 @@ function priceFromListings(listings, curMap) {
 // and is gone now – while it would still be inside the window we fetched (strictly cheaper than the
 // dearest listing we got, or we saw every listing) – was most likely bought. A reprice keeps the item id, so it
 // does not count. Delisted items do count, so this is an upper bound on sales.
-const SALES_DAYS = 7;
+// PoE 1 is slow late in its league (1 Jan 2027: the 20 cheapest listings were 17 days old at the median): two weeks there.
+const SALES_DAYS = P2 ? 7 : 14;
+// Longer than this since the last look (PoE 1 stood still 21 Dec – 1 Jan): what vanished can't be dated, so the watching starts over.
+const SALES_GAP_H = 72;
 // Items carry their listed amount and currency, so the previous window is re-valued at today's rates
 // before comparing (an item listed in divines must not look "inside the window" just because the
 // divine rate moved).
@@ -827,7 +831,9 @@ function applyResult(e, r, curMap, label) {
   const nowIso = new Date().toISOString();
   // estimated sales since the last look (see detectSales), kept for SALES_DAYS
   // not when the search was cut differently from last time (GGG's filter limit): then listings vanish without being sold
-  const sold = (e.cut || 0) === (r.cut || 0) ? detectSales(e.items, r.items, r.total, curMap).map(round) : [];
+  const gap = e.updatedAt && Date.now() - Date.parse(e.updatedAt) > SALES_GAP_H * 36e5;
+  if (gap) { e.sales = []; e.observedSince = null; }
+  const sold = !gap && (e.cut || 0) === (r.cut || 0) ? detectSales(e.items, r.items, r.total, curMap).map(round) : [];
   const keepAfter = Date.now() - SALES_DAYS * 864e5;
   e.sales = [...(e.sales || []).filter(([, at]) => Date.parse(at) >= keepAfter), ...sold.map((c) => [c, nowIso])];
   if (!e.observedSince && r.items?.length) e.observedSince = nowIso;
@@ -1016,7 +1022,7 @@ async function main() {
     const roleKeys = {};
     for (const [key, e] of Object.entries(entries)) for (const u of e.uses) roleKeys[`${u.craft}|${u.role}`] = key;
     const ninjaKeyOf = (b) => (b.ninjaBase ? baseKey(b.ninjaBase) : b.ninjaCluster ? clusterKey(b.ninjaCluster) : b.ninjaUnique ? uniqueKey(b.ninjaUnique) : null);
-    const profits = profitsAll = roughProfits({ skipLone: P2, crafts, recipes: craftsJson.recipes, fallbackPrices: craftsJson.fallbackPrices, prices, bases, entries, roleKey: (id, role) => roleKeys[`${id}|${role}`], ninjaKeyOf });
+    const profits = profitsAll = roughProfits({ skipLone: true, crafts, recipes: craftsJson.recipes, fallbackPrices: craftsJson.fallbackPrices, prices, bases, entries, roleKey: (id, role) => roleKeys[`${id}|${role}`], ninjaKeyOf });
     const tNow = Date.now();
     const kind = new Map(Object.values(entries).map((e) => [e, heat(e, profits)]));
     // What a run really gets through before GGG's 429: the median of the recent runs. The budget (50) is only a ceiling –

@@ -61,9 +61,9 @@ jobs:
           BUDGET_IN: ${{ github.event.inputs.trade_budget }}
           GAMES_IN: ${{ github.event.inputs.games }}
           EVENT: ${{ github.event_name }}
-          # The game the owner is focusing on (Actions variable FOCUS: poe1, poe2 or none). Default poe2 from
-          # 13 Dec 2026 for about four weeks. Timed runs always update the focus game, and it gets the bigger share.
-          FOCUS: ${{ vars.FOCUS || 'poe2' }}
+          # The game the owner is focusing on (Actions variable FOCUS: poe1, poe2, both or none). poe2 from 13 Dec 2026,
+          # both from 1 Jan 2027 (the owner: "50/50"): every timed run updates both games.
+          FOCUS: ${{ vars.FOCUS || 'both' }}
           # GATHER=on from 13 Dec 2026 while the owner levelled; off from 17 Dec (endgame). Actions variable GATHER=on to gather again:
           # the day follows the owner's playing hours instead of day/night – see "mode" below.
           GATHER: ${{ vars.GATHER || 'off' }}
@@ -95,6 +95,8 @@ jobs:
           [ "$FOCUS" = poe2 ] && vaalgap=21000
           # 20 Dec 2026, the owner: "PoE 1 doesn't need to run at all right now, only PoE 2" – with FOCUS=poe2 no Vaal scan
           [ "$FOCUS" = poe2 ] && vaal=false
+          # both: still off – few players left in PoE 1, 23 of its 31 Vaal crafts had no sale seen (21 Dec); the crafts get the searches
+          [ "$FOCUS" = both ] && vaal=false
           echo "Stockholm hour $h, gather: $GATHER, mode: $mode, budget $BUDGET, Vaal: $vaal"
           echo "night=$night" >> "$GITHUB_OUTPUT"; echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "vaal=$vaal" >> "$GITHUB_OUTPUT"; echo "vaalgap=$vaalgap" >> "$GITHUB_OUTPUT"
@@ -106,6 +108,7 @@ jobs:
           # Focus on PoE 2: timed runs and pushes update PoE 2 only (the owner, 20 Dec 2026: no PoE 1 at all for now);
           # the page's buttons can still update PoE 1 by hand
           if [ "$FOCUS" = poe2 ] && [ -z "$GAMES_IN" ] && [ "$n2" -gt 0 ]; then GAMES=poe2; fi
+          if [ "$FOCUS" = both ] && [ -z "$GAMES_IN" ] && [ "$n2" -gt 0 ]; then GAMES=both; fi
           # PoE 2's trade searches (sell + base searches of its crafts)
           s2=$(node -p "require('./site/data/poe2/crafts.json').crafts.reduce((a, c) => a + (c.sell ? 1 : 0) + c.methods.filter((m) => m.base && m.base.trade).length, 0)")
           p1=false; p2=false
@@ -125,64 +128,45 @@ jobs:
           # is reached (healthLog `rate`, 16–17 Dec 2026: state 11:300 against 30:300). Stop at 11 instead of running
           # into it; at two runs an hour that still keeps PoE 2's craft searches under ~2 h old.
           [ $b2 -gt 11 ] && b2=11
-          # …but a PoE 2-only run waits out the 429's retry-after and goes on (WAIT_ON_429 below), so it gets ~12 searches
-          # per retry window for its 25 minutes (20 Dec 2026, the owner: "100% focus on getting the fracture data up")
-          if [ $p2 = true ] && [ $p1 = false ] && [ -z "$BUDGET_IN" ] && [ "$EVENT" != push ]; then b2=50; fi
+          # …but a timed run waits out the 429's retry-after and goes on (WAIT_ON_429 below), so it gets ~12 searches
+          # per retry window for its 25 minutes, with PoE 1 searching beside it
+          if [ $p2 = true ] && [ -z "$BUDGET_IN" ] && [ "$EVENT" != push ]; then b2=50; fi
           echo "Focus: $FOCUS. Games: $GAMES – PoE 1: $p1 ($b1 searches), PoE 2: $p2 ($b2 searches, $n2 crafts, $s2 trade searches)"
           echo "poe1=$p1" >> "$GITHUB_OUTPUT"; echo "poe2=$p2" >> "$GITHUB_OUTPUT"
           echo "b1=$b1" >> "$GITHUB_OUTPUT"; echo "b2=$b2" >> "$GITHUB_OUTPUT"; echo "sb2=$((b2 / 2))" >> "$GITHUB_OUTPUT"
 
-      # PoE 2 first (the focus game gets GGG's limit before PoE 1 does): its own files under
-      # site/data/poe2/. A failure here never stops the PoE 1 page.
-      - name: Fetch PoE 2 prices (poe.ninja + trade2)
-        if: steps.plan.outputs.poe2 == 'true'
-        continue-on-error: true
+      # Both games at the same time (1 Jan 2027, the owner: "50/50"). Each has its own search limit at GGG, so PoE 1 uses the
+      # minutes PoE 2 spends waiting out trade2's retry-after. Files: site/data/ (PoE 1) and site/data/poe2/.
+      # A game this run skips, or whose update fails, keeps its last published files (the deploy replaces the whole site).
+      - name: Fetch prices (poe.ninja + trade)
         env:
+          P1: ${{ steps.plan.outputs.poe1 }}
+          P2: ${{ steps.plan.outputs.poe2 }}
           NIGHT: ${{ steps.plan.outputs.night }}
           RUN_MODE: ${{ steps.plan.outputs.mode }}
-          GAME: poe2
-          LEAGUE: ${{ vars.LEAGUE2 }}
-          TRADE_BUDGET: ${{ steps.plan.outputs.b2 }}
-          SCAN_BUDGET: ${{ steps.plan.outputs.sb2 }} # the scan (fractures, essences): up to half of PoE 2's searches
-          FILL_MAX_MINUTES: ${{ steps.plan.outputs.poe1 == 'true' && '20' || '25' }} # PoE 2 only: keep the 30-minute rhythm
-          TRADE_MAX_MINUTES: ${{ steps.plan.outputs.poe1 == 'true' && '15' || '25' }}
-          WAIT_ON_429: ${{ steps.plan.outputs.poe1 == 'true' && '0' || '1' }} # trade2 stops a runner after ~12 searches whatever the spacing: wait out its retry-after and go on
-          PREV_TRADE_URL: ${{ steps.pages.outputs.base_url }}/data/poe2/trade.json
-          PREV_HISTORY_URL: ${{ steps.pages.outputs.base_url }}/data/poe2/history.json
-        run: node scripts/update.mjs
-
-      - name: Keep the PoE 2 prices
-        if: steps.plan.outputs.poe2 != 'true'
-        continue-on-error: true
-        env:
-          GAME: poe2
-          KEEP_ONLY: "1"
-          PREV_PRICES_URL: ${{ steps.pages.outputs.base_url }}/data/poe2/prices.json
-          PREV_TRADE_URL: ${{ steps.pages.outputs.base_url }}/data/poe2/trade.json
-          PREV_HISTORY_URL: ${{ steps.pages.outputs.base_url }}/data/poe2/history.json
-        run: node scripts/update.mjs
-
-      - name: Fetch PoE 1 prices (poe.ninja + trade)
-        if: steps.plan.outputs.poe1 == 'true'
-        env:
-          NIGHT: ${{ steps.plan.outputs.night }}
-          RUN_MODE: ${{ steps.plan.outputs.mode }}
-          LEAGUE: ${{ vars.LEAGUE }}
-          TRADE_BUDGET: ${{ steps.plan.outputs.b1 }}
-          SCAN_BUDGET: ${{ github.event.inputs.scan_budget || '20' }}
-          PREV_TRADE_URL: ${{ steps.pages.outputs.base_url }}/data/trade.json
-          PREV_HISTORY_URL: ${{ steps.pages.outputs.base_url }}/data/history.json
-        run: node scripts/update.mjs
-
-      # A game this run skips keeps its last published files (the deploy replaces the whole site)
-      - name: Keep the PoE 1 prices
-        if: steps.plan.outputs.poe1 != 'true'
-        env:
-          KEEP_ONLY: "1"
-          PREV_PRICES_URL: ${{ steps.pages.outputs.base_url }}/data/prices.json
-          PREV_TRADE_URL: ${{ steps.pages.outputs.base_url }}/data/trade.json
-          PREV_HISTORY_URL: ${{ steps.pages.outputs.base_url }}/data/history.json
-        run: node scripts/update.mjs
+          LEAGUE1: ${{ vars.LEAGUE }}
+          LEAGUE2: ${{ vars.LEAGUE2 }}
+          B1: ${{ steps.plan.outputs.b1 }}
+          B2: ${{ steps.plan.outputs.b2 }}
+          SB1: ${{ github.event.inputs.scan_budget || '20' }}
+          SB2: ${{ steps.plan.outputs.sb2 }} # the scan (fractures, essences): up to half of PoE 2's searches
+          DATA: ${{ steps.pages.outputs.base_url }}/data
+          FILL_MAX_MINUTES: "25" # keep the 30-minute rhythm
+          TRADE_MAX_MINUTES: "25"
+        run: |
+          set -o pipefail
+          one() { # $1: update this game?
+            if [ "$1" = true ]; then
+              if node scripts/update.mjs; then return 0; fi
+              echo "::warning::The $GAME update failed – keeping its last published prices"
+            fi
+            KEEP_ONLY=1 node scripts/update.mjs
+          }
+          urls() { export PREV_PRICES_URL="$1/prices.json" PREV_TRADE_URL="$1/trade.json" PREV_HISTORY_URL="$1/history.json"; }
+          # trade2 stops a runner after ~12 searches whatever the spacing: wait out its retry-after and go on (WAIT_ON_429)
+          ( export GAME=poe2 LEAGUE="$LEAGUE2" TRADE_BUDGET="$B2" SCAN_BUDGET="$SB2" WAIT_ON_429=1; urls "$DATA/poe2"; one "$P2" 2>&1 | sed -u 's/^/[PoE 2] /' ) & j2=$!
+          ( export GAME=poe1 LEAGUE="$LEAGUE1" TRADE_BUDGET="$B1" SCAN_BUDGET="$SB1"; urls "$DATA"; one "$P1" 2>&1 | sed -u 's/^/[PoE 1] /' ) & j1=$!
+          ok=0; wait $j2 || ok=1; wait $j1 || ok=1; exit $ok
 
       - uses: actions/upload-pages-artifact@v5
         with:

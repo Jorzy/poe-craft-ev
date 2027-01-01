@@ -51,7 +51,7 @@ jobs:
 
       # Which game(s) this run updates: the page's buttons pass "games"; the ticker passes nothing, so
       # timed runs follow the AUTO_GAMES variable (set from the page's Settings; default poe1); a push
-      # updates both. PoE 1 (/api/trade) and PoE 2 (/api/trade2) have separate search limits: on 15 Dec 2026
+      # updates both. trade2 (PoE 2) has a stricter search limit of its own on top of the one both games share: on 15 Dec 2026
       # every PoE 1 step searched fine seconds after the PoE 2 step got a 429, run after run. So PoE 1 keeps the
       # whole budget; PoE 2's is sized to its own searches.
       - name: Plan
@@ -135,8 +135,8 @@ jobs:
           echo "poe1=$p1" >> "$GITHUB_OUTPUT"; echo "poe2=$p2" >> "$GITHUB_OUTPUT"
           echo "b1=$b1" >> "$GITHUB_OUTPUT"; echo "b2=$b2" >> "$GITHUB_OUTPUT"; echo "sb2=$((b2 / 2))" >> "$GITHUB_OUTPUT"
 
-      # Both games at the same time (1 Jan 2027, the owner: "50/50"). Each has its own search limit at GGG, so PoE 1 uses the
-      # minutes PoE 2 spends waiting out trade2's retry-after. Files: site/data/ (PoE 1) and site/data/poe2/.
+      # Both games at the same time (1 Jan 2027, the owner: "50/50"). GGG's limit (30 searches per 5 min) counts both games together, so
+      # they take turns through SHARED_CALLS; trade2 has a stricter one on top, and PoE 1 searches while PoE 2 waits that out. Files: site/data/ (PoE 1) and site/data/poe2/.
       # A game this run skips, or whose update fails, keeps its last published files (the deploy replaces the whole site).
       - name: Fetch prices (poe.ninja + trade)
         env:
@@ -153,6 +153,7 @@ jobs:
           DATA: ${{ steps.pages.outputs.base_url }}/data
           FILL_MAX_MINUTES: "25" # keep the 30-minute rhythm
           TRADE_MAX_MINUTES: "25"
+          SHARED_CALLS: ${{ runner.temp }}/ggg-calls.json
         run: |
           set -o pipefail
           one() { # $1: update this game?
@@ -165,7 +166,8 @@ jobs:
           urls() { export PREV_PRICES_URL="$1/prices.json" PREV_TRADE_URL="$1/trade.json" PREV_HISTORY_URL="$1/history.json"; }
           # trade2 stops a runner after ~12 searches whatever the spacing: wait out its retry-after and go on (WAIT_ON_429)
           ( export GAME=poe2 LEAGUE="$LEAGUE2" TRADE_BUDGET="$B2" SCAN_BUDGET="$SB2" WAIT_ON_429=1; urls "$DATA/poe2"; one "$P2" 2>&1 | sed -u 's/^/[PoE 2] /' ) & j2=$!
-          ( export GAME=poe1 LEAGUE="$LEAGUE1" TRADE_BUDGET="$B1" SCAN_BUDGET="$SB1"; urls "$DATA"; one "$P1" 2>&1 | sed -u 's/^/[PoE 1] /' ) & j1=$!
+          # FILL=0: the crafts go first; fill mode gave new fracture searches the whole run (they get their normal share instead)
+          ( export GAME=poe1 LEAGUE="$LEAGUE1" TRADE_BUDGET="$B1" SCAN_BUDGET="$SB1" FILL=0; urls "$DATA"; one "$P1" 2>&1 | sed -u 's/^/[PoE 1] /' ) & j1=$!
           ok=0; wait $j2 || ok=1; wait $j1 || ok=1; exit $ok
 
       - uses: actions/upload-pages-artifact@v5

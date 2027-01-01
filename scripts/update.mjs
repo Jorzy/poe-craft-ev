@@ -23,9 +23,11 @@
 //                   Which searches run first: scripts/priority.mjs
 //                   (crafts that make a profit or nearly do are refreshed most often).
 //   NIGHT=true      Night run: fetch all 20 cheapest listings per search while the fetch limit allows.
+//   SHARED_CALLS    A file both games' runs share when they run side by side: GGG counts their calls together.
 //   MAX_LISTING_AGE_DAYS  Listings older than this are ignored for prices when enough newer ones exist (default 5).
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { mkdirSync, rmdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -472,7 +474,7 @@ function rateWait(kind) {
   const now = Date.now();
   let wait = 0;
   for (const [max, period] of lim) {
-    const mine = CALLS[kind].filter((t) => now - t < period * 1000);
+    const mine = CALLS[kind].filter((t) => t <= now && now - t < period * 1000);
     const used = Math.max(st.find(([, p]) => p === period)?.[0] ?? 0, mine.length);
     if (used < max - 1) continue;
     if (period >= 3600) return Infinity;
@@ -489,16 +491,47 @@ function rateSpacing(kind, floor) {
   return Math.max(floor, ...lim.filter(([, p]) => p < 3600).map(([max, p]) => Math.ceil((p / max) * 1000) + 300));
 }
 
-let lastFetch = 0, lastSearch = 0;
+// GGG counts both games' calls together per IP (1 Jan 2027: 16 PoE 1 + 15 PoE 2 searches at the same time, both answered 429 with
+// state 31:300 and a 30-minute block). Runs side by side share one list of call times (SHARED_CALLS, a file): each call books the
+// next free slot, so together they stay inside the limit. trade2 has a stricter limit of its own on top (~12 searches).
+const SHARED = process.env.SHARED_CALLS || null;
+const last = { search: 0, fetch: 0 };
+async function takeSlot(kind, spacing) {
+  if (!SHARED) {
+    await sleep(Math.max(0, last[kind] + spacing - Date.now()));
+    last[kind] = Date.now();
+    CALLS[kind].push(last[kind]);
+    return;
+  }
+  const at = await withShared((s) => {
+    const now = Date.now();
+    if (s.blockedUntil > now) { const e = new Error("429 rate limited (the other game's run)"); e.status = 429; e.retryAfter = Math.ceil((s.blockedUntil - now) / 1000); throw e; }
+    const t = Math.max(now, (s[kind].at(-1) ?? 0) + spacing);
+    s[kind].push(t);
+    return t;
+  });
+  await sleep(Math.max(0, at - Date.now()));
+}
+// Reads, changes and writes the shared file under a lock (a folder: creating one is atomic)
+async function withShared(fn) {
+  const lock = `${SHARED}.lock`;
+  for (let i = 0; i < 500; i++) { try { mkdirSync(lock); break; } catch { await sleep(20); } } // ~10 s: the other run died holding it
+  try {
+    let s = { search: [], fetch: [], blockedUntil: 0 };
+    try { s = JSON.parse(readFileSync(SHARED, "utf8")); } catch {}
+    const r = fn(s);
+    writeFileSync(SHARED, JSON.stringify(s));
+    CALLS.search = s.search; CALLS.fetch = s.fetch;
+    return r;
+  } finally { try { rmdirSync(lock); } catch {} }
+}
 
 // One trade search (spaced SEARCH_SPACING_MS from the last one). Returns the raw answer.
 async function tradeSearchRaw(league, body) {
-  await sleep(Math.max(0, rateSpacing("search", SEARCH_SPACING_MS) - (Date.now() - lastSearch)));
   const w = rateWait("search");
   if (w === Infinity) { const e = new Error("search limit for 6 h nearly used up"); e.status = 429; throw e; }
   if (w > 0) { log(`Search window nearly full (${RATE.search.limits} / ${RATE.search.state}) – waiting ${Math.round(w / 1000)} s`); await sleep(w); }
-  lastSearch = Date.now();
-  CALLS.search.push(lastSearch);
+  await takeSlot("search", rateSpacing("search", SEARCH_SPACING_MS));
   const res = await fetch(`${TRADE}/${SEARCH}/${encodeURIComponent(league)}`, {
     method: "POST",
     headers: { "User-Agent": UA, "Content-Type": "application/json", Accept: "application/json" },
@@ -510,6 +543,8 @@ async function tradeSearchRaw(league, body) {
     const e = new Error("429 rate limited");
     e.status = 429;
     e.retryAfter = Number(res.headers.get("retry-after") || 60);
+    // a window marked with a penalty is the limit both games share: the other run must stop too
+    if (SHARED && RATE.search.state.split(",").some((x) => Number(x.split(":")[2]) > 0)) await withShared((s) => { s.blockedUntil = Date.now() + e.retryAfter * 1000; });
     throw e;
   }
   if (!res.ok) {
@@ -528,9 +563,8 @@ async function fetchIds(ids, queryId, all = false) {
     if (!all && i && listings.filter((l) => l?.listing?.indexed && (Date.now() - Date.parse(l.listing.indexed)) / 864e5 <= MAX_LISTING_AGE_DAYS).length >= ENOUGH_FRESH) break;
     const w = rateWait("fetch");
     if (w === Infinity) { const e = new Error("fetch limit for 6 h nearly used up"); e.status = 429; throw e; }
-    await sleep(Math.max(w, FETCH_SPACING_MS - (Date.now() - lastFetch)));
-    lastFetch = Date.now();
-    CALLS.fetch.push(lastFetch);
+    await sleep(w);
+    await takeSlot("fetch", FETCH_SPACING_MS);
     const { json, headers } = await getJson(`${TRADE}/fetch/${ids.slice(i, i + 10).join(",")}?query=${queryId}`);
     noteRate("fetch", headers);
     listings.push(...(json.result || []));

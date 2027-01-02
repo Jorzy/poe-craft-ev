@@ -2,10 +2,48 @@
  "generatedAt": "2027-01-01T18:08:55.874Z",
  "status": {
   "youtube": "16/16 channels",
-  "reddit": "off – add REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET secrets",
+  "reddit": "Claude's Google scan 2027-01-02 (2 new)",
   "youtubeSearch": "off – add a YOUTUBE_API_KEY secret"
  },
  "items": [
+  {
+   "src": "reddit",
+   "who": "r/pathofexile",
+   "title": "Farming strat 3.30",
+   "text": "Up to four Temples of Atzoatl per map, sold as itemised temples: the thread says 5-7 div each. poe.ninja 2 Jan: the best single rooms are 2-3.6 div (Cradle of Creation 3.6, Locus of Corruption 2.0, Doryani's Institute 2.0), most others 1. Only the snippet was readable.",
+   "url": "https://www.reddit.com/r/pathofexile/search/?q=%22Farming%20strat%203.30%22&restrict_sr=1",
+   "at": "2027-01-02T08:14:16.178Z",
+   "votes": null,
+   "comments": 30,
+   "relevance": 5,
+   "tags": [
+    "craft",
+    "farm"
+   ],
+   "game": "poe1",
+   "firstSeen": "2027-01-02T08:14:16.178Z",
+   "via": "claude",
+   "hidden": false
+  },
+  {
+   "src": "reddit",
+   "who": "r/pathofexile",
+   "title": "[Tool] I made a PoE 1 & 2 Crafting Solver",
+   "text": "Craftslinger: pick a base and mods and it plans the craft step by step from mod odds and poe.ninja prices. Not tried or checked.",
+   "url": "https://www.reddit.com/r/pathofexile/search/?q=%22%5BTool%5D%20I%20made%20a%20PoE%201%20%26%202%20Crafting%20Solver%22&restrict_sr=1",
+   "at": "2027-01-02T01:14:16.178Z",
+   "votes": null,
+   "comments": 10,
+   "relevance": 5,
+   "tags": [
+    "craft",
+    "guide"
+   ],
+   "game": "poe1",
+   "firstSeen": "2027-01-02T08:14:16.178Z",
+   "via": "claude",
+   "hidden": false
+  },
   {
    "src": "youtube",
    "who": "anime princess",

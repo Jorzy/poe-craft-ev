@@ -172,7 +172,9 @@ function salesStats(e) {
   const days = Math.min(SALES_DAYS, (now - Date.parse(e.observedSince)) / 864e5);
   const s = (e.sales || []).filter(([, at]) => now - Date.parse(at) <= SALES_DAYS * 864e5);
   const prices = s.map(([c]) => c).sort((a, b) => a - b);
-  return { n: s.length, days, perDay: days >= 0.25 ? s.length / days : null, median: prices.length ? prices[Math.floor(prices.length / 2)] : null };
+  // PoE 1: one sale in half a day is not "two a day" – a rate needs 3 sales, 2 over a day or 3 days of watching
+  const tooFew = !P2 && s.length > 0 && s.length < 3 && days < (s.length === 1 ? 3 : 1);
+  return { n: s.length, days, perDay: days >= 0.25 && !tooFew ? s.length / days : null, median: prices.length ? prices[Math.floor(prices.length / 2)] : null };
 }
 
 function liveContext() {
@@ -605,7 +607,7 @@ function ninjaBaseUrl(base, bestQuality) {
   if (bestQuality) misc.quality = { min: 21 };
   // exactly the influences the craft needs (usually none): each one required, and no others
   const want = (nb.influence || "").toLowerCase().split("/").filter((x) => INFLUENCES.includes(x));
-  const stats = [
+  const stats = !want.length ? [{ type: "and", filters: [{ id: "pseudo.pseudo_has_influence_count", value: { max: 0 } }] }] : [
     { type: "and", filters: want.map((inf) => ({ id: `pseudo.pseudo_has_${inf}_influence` })) },
     { type: "not", filters: INFLUENCES.filter((inf) => !want.includes(inf)).map((inf) => ({ id: `pseudo.pseudo_has_${inf}_influence` })) },
   ];

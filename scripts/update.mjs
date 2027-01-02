@@ -256,10 +256,8 @@ function qualityBases(crafts) {
   }
   return [...out.values()];
 }
-// No influence filters: the six of them made GGG answer "Query is too complex" for every base (1–2 Jan 2027). searchQuality drops
-// influenced listings itself.
 export function qualityBody({ name, ilvl }, maxC) {
-  const body = buildQuery({ type: name, ilvl: [ilvl], quality: 21, priceMax: maxC, fractured: false, mirrored: false });
+  const body = buildQuery({ type: name, ilvl: [ilvl], quality: 21, priceMax: maxC, fractured: false, mirrored: false, noInfluence: true });
   return { ...body, sort: { quality: "desc" } };
 }
 // "+28%" on a listing's Quality property → 28
@@ -345,6 +343,10 @@ function clusterEnchantId(enchant) {
 }
 
 // Builds a trade query from a short spec in crafts.json.
+const NO_INFLUENCE = { type: "and", filters: [{ id: "pseudo.pseudo_has_influence_count", value: { max: 0 } }] };
+// The same search as it was written before 2 Jan 2027, so its entry (price, listings) is found again under its old key
+const SIX_NOTS = { type: "not", filters: ["shaper", "elder", "crusader", "redeemer", "hunter", "warlord"].map((x) => ({ id: `pseudo.pseudo_has_${x}_influence` })) };
+const beforeInfluenceCount = (body) => ({ ...body, query: { ...body.query, stats: body.query.stats.map((g) => (g === NO_INFLUENCE ? SIX_NOTS : g)) } });
 export function buildQuery(spec) {
   const and = [];
   const stats = [{ type: "and", filters: and }];
@@ -400,8 +402,10 @@ export function buildQuery(spec) {
   if (spec.fractured === false) misc.fractured_item = { option: "false" };
   if (spec.mirrored === false) misc.mirrored = { option: "false" };
   if (spec.mutated != null) misc.mutated = { option: String(!!spec.mutated) }; // Foulborn uniques
-  // noInfluence: none of the influences except those the spec asks for
-  if (spec.noInfluence) {
+  // noInfluence: none of the influences except those the spec asks for. None at all is one filter, "Has # Influences" at most 0
+  // (the owner's tip, 2 Jan 2027): the six "not" filters used before were over GGG's filter limit and cut from every search.
+  if (spec.noInfluence && !spec.influences?.length) stats.push(NO_INFLUENCE);
+  else if (spec.noInfluence) {
     const others = ["shaper", "elder", "crusader", "redeemer", "hunter", "warlord"].filter((x) => !(spec.influences || []).includes(x));
     stats.push({ type: "not", filters: others.map((x) => ({ id: `pseudo.pseudo_has_${x}_influence` })) });
   }
@@ -1045,7 +1049,7 @@ async function main() {
           // A search whose status filter changed keeps its last prices until it has run again
           // (updatedAt stays empty, so fill mode picks it up first).
           const legacy = !prevEntries[key] && prevEntries[queryKey({ ...body, query: { ...body.query, status: { option: "available" } } })];
-          const old = prevEntries[key] || legacy;
+          const old = prevEntries[key] || legacy || prevEntries[queryKey(beforeInfluenceCount(body))];
           entries[key] = {
             body, uses: [],
             chaos: old?.chaos ?? null, low: old?.low ?? null, vals: old?.vals ?? [], indexed: old?.indexed ?? [], fresh: old?.fresh ?? null, usedFresh: old?.usedFresh ?? null,

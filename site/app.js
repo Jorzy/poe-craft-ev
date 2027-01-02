@@ -607,7 +607,7 @@ function ninjaBaseUrl(base, bestQuality) {
   if (bestQuality) misc.quality = { min: 21 };
   // exactly the influences the craft needs (usually none): each one required, and no others
   const want = (nb.influence || "").toLowerCase().split("/").filter((x) => INFLUENCES.includes(x));
-  const stats = !want.length ? [{ type: "and", filters: [{ id: "pseudo.pseudo_has_influence_count", value: { max: 0 } }] }] : [
+  const stats = !want.length ? [{ type: "not", filters: [{ id: "pseudo.pseudo_has_influence_count", value: { min: 1 } }] }] : [
     { type: "and", filters: want.map((inf) => ({ id: `pseudo.pseudo_has_${inf}_influence` })) },
     { type: "not", filters: INFLUENCES.filter((inf) => !want.includes(inf)).map((inf) => ({ id: `pseudo.pseudo_has_${inf}_influence` })) },
   ];

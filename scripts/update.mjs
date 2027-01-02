@@ -243,6 +243,7 @@ const abyssClasses = () => [["helmet", "armour.helmet"], ["gloves", "armour.glov
 // "the base with the highest quality before it starts to cost too much" – 23% on one base, 28% on another for the same 20c).
 // One search per price step, base and day, sorted by quality (100c alone would only show the 30% ones); all mods on a base share them. Stored in trade.json as "quality", outside the
 // entries: no sales, no history. Abyssal bases first, gloves before the rest (they sell best). The page builds the same search as a link (ninjaBaseUrl in site/app.js).
+const QUALITY_V = 2; // raise it when the search changes: every base is searched again
 const QUALITY_STEPS = [20, 50, 100], QUALITY_TOP = 30, QUALITY_HOURS = 22, QUALITY_PER_RUN = 6; // 30% is the highest a base drops with; bases per run
 const ARMOUR = new Set(["Body Armour", "Helmet", "Gloves", "Boots", "Shield"]);
 function qualityBases(crafts) {
@@ -343,10 +344,9 @@ function clusterEnchantId(enchant) {
 }
 
 // Builds a trade query from a short spec in crafts.json.
-const NO_INFLUENCE = { type: "and", filters: [{ id: "pseudo.pseudo_has_influence_count", value: { max: 0 } }] };
-// The same search as it was written before 2 Jan 2027, so its entry (price, listings) is found again under its old key
-const SIX_NOTS = { type: "not", filters: ["shaper", "elder", "crusader", "redeemer", "hunter", "warlord"].map((x) => ({ id: `pseudo.pseudo_has_${x}_influence` })) };
-const beforeInfluenceCount = (body) => ({ ...body, query: { ...body.query, stats: body.query.stats.map((g) => (g === NO_INFLUENCE ? SIX_NOTS : g)) } });
+// Not "at most 0" in the "and" group: that found nothing at all, 234 searches came back empty on 2 Jan 2027 (an item without
+// influence doesn't have the stat).
+const NO_INFLUENCE = { type: "not", filters: [{ id: "pseudo.pseudo_has_influence_count", value: { min: 1 } }] };
 export function buildQuery(spec) {
   const and = [];
   const stats = [{ type: "and", filters: and }];
@@ -402,7 +402,7 @@ export function buildQuery(spec) {
   if (spec.fractured === false) misc.fractured_item = { option: "false" };
   if (spec.mirrored === false) misc.mirrored = { option: "false" };
   if (spec.mutated != null) misc.mutated = { option: String(!!spec.mutated) }; // Foulborn uniques
-  // noInfluence: none of the influences except those the spec asks for. None at all is one filter, "Has # Influences" at most 0
+  // noInfluence: none of the influences except those the spec asks for. None at all is one filter: not "Has # Influences" from 1
   // (the owner's tip, 2 Jan 2027): the six "not" filters used before were over GGG's filter limit and cut from every search.
   if (spec.noInfluence && !spec.influences?.length) stats.push(NO_INFLUENCE);
   else if (spec.noInfluence) {
@@ -1032,7 +1032,7 @@ async function main() {
     tradeUp = false;
   }
   const entries = STATS ? {} : { ...prevEntries };
-  const quality = { steps: QUALITY_STEPS, bases: (prev?.league === league && String(prev.quality?.steps) === String(QUALITY_STEPS) && prev.quality.bases) || {} };
+  const quality = { v: QUALITY_V, steps: QUALITY_STEPS, bases: (prev?.league === league && prev.quality?.v === QUALITY_V && String(prev.quality?.steps) === String(QUALITY_STEPS) && prev.quality.bases) || {} };
   const errors = [];
   const failed = new Set(); // craft|role whose search couldn't be built this run
   for (const c of STATS ? [...crafts, ...(P2 ? await tabletSpecs() : abyssClasses())] : []) {
@@ -1049,7 +1049,7 @@ async function main() {
           // A search whose status filter changed keeps its last prices until it has run again
           // (updatedAt stays empty, so fill mode picks it up first).
           const legacy = !prevEntries[key] && prevEntries[queryKey({ ...body, query: { ...body.query, status: { option: "available" } } })];
-          const old = prevEntries[key] || legacy || prevEntries[queryKey(beforeInfluenceCount(body))];
+          const old = prevEntries[key] || legacy;
           entries[key] = {
             body, uses: [],
             chaos: old?.chaos ?? null, low: old?.low ?? null, vals: old?.vals ?? [], indexed: old?.indexed ?? [], fresh: old?.fresh ?? null, usedFresh: old?.usedFresh ?? null,

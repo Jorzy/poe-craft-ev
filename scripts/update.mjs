@@ -256,15 +256,18 @@ function qualityBases(crafts) {
   }
   return [...out.values()];
 }
+// No influence filters: the six of them made GGG answer "Query is too complex" for every base (1–2 Jan 2027). searchQuality drops
+// influenced listings itself.
 export function qualityBody({ name, ilvl }, maxC) {
-  const body = buildQuery({ type: name, ilvl: [ilvl], quality: 21, priceMax: maxC, fractured: false, mirrored: false, noInfluence: true });
+  const body = buildQuery({ type: name, ilvl: [ilvl], quality: 21, priceMax: maxC, fractured: false, mirrored: false });
   return { ...body, sort: { quality: "desc" } };
 }
 // "+28%" on a listing's Quality property → 28
 const itemQuality = (item) => Number((String((item?.properties || []).find((p) => /^Quality\b/.test(p.name || ""))?.values?.[0]?.[0] ?? "").match(/\d+/) || [0])[0]);
 async function searchQuality(league, b, maxC, curMap) {
   const s = await tradeSearchRaw(league, qualityBody(b, maxC));
-  const list = s.result?.length ? await fetchIds(s.result.slice(0, 10), s.id, true) : [];
+  const list = [], plain = (l) => l?.item && !Object.values(l.item.influences || {}).some(Boolean);
+  for (let i = 0; i < Math.min(20, s.result?.length || 0) && list.length < 5; i += 10) list.push(...(await fetchIds(s.result.slice(i, i + 10), s.id, true)).filter(plain));
   // [quality, chaos], in the order GGG gave them
   const rows = list.map((l) => [itemQuality(l?.item), l?.listing?.price?.amount * curMap[l?.listing?.price?.currency]]).filter(([q, c]) => q > 0 && c > 0).map(([q, c]) => [q, round(c)]);
   return { max: maxC, total: s.total ?? rows.length, rows };
